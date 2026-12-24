@@ -11,7 +11,7 @@ window.BOLS = {
   TiKra:['TiKra','तीक्र','IR'], TiNa:['TiNa','तिना','IN'], TuNa:['TuNa','तूना','UN'], KatTa:['KatTa','कत्ता','KN'],
   SDha:['–Dha','ऽधा','_D'], STa:['–Ta','ऽता','_N']
 };
-// marks: one per vibhag. X = sam clap, 0 = khali wave, a number = that clap.
+// marks: one per vibhag. X = sam clap, 0 = khali, palm up, a number = that clap.
 window.TAALS = [
   {id:'teentaal', name:'Teentaal', hi:'तीनताल', marks:'X 2 0 3', theka:'Dha Dhin Dhin Dha | Dha Dhin Dhin Dha | Dha Tin Tin Ta | Ta Dhin Dhin Dha', bpm:80,
    feet:'R L R L L R L R R L R L L R L R', syl:'ta thei thei tat aa thei thei tat ta thei thei tat aa thei thei tat',
@@ -19,9 +19,9 @@ window.TAALS = [
   {id:'jhaptaal', name:'Jhaptaal', hi:'झपताल', marks:'X 2 0 3', theka:'Dhi Na | Dhi Dhi Na | Ti Na | Dhi Dhi Na', bpm:80,
    note:'The vibhags alternate 2 and 3 beats, so the claps are not evenly spaced.'},
   {id:'ektaal', name:'Ektaal', hi:'एकताल', marks:'X 0 2 0 3 4', theka:'Dhin Dhin | DhaGe TRKT | Tu Na | Kat Ta | DhaGe TRKT | Dhin Na', bpm:70,
-   note:'Two waves, on beats 3 and 7. The last two vibhags are both claps.'},
+   note:'Two khalis, on beats 3 and 7. The last two vibhags are both claps.'},
   {id:'rupak', name:'Rupak', hi:'रूपक', marks:'0 1 2', theka:'Ti Ti Na | Dhi Na | Dhi Na', bpm:80,
-   note:'The first beat is a wave, not a clap: here sam and khali fall together.'},
+   note:'The first beat is khali, not a clap: here sam and khali fall together.'},
   {id:'dhamaar', name:'Dhamaar', hi:'धमार', marks:'X 2 0 3', theka:'Ka dhi ta dhi ta | Dha S | ga ti ta | ti ta Ta S', bpm:70,
    note:'Vibhags of 5, 2, 3 and 4. Beats 7 and 14 are held in silence. Some teachers count it 5 + 5 + 4 without a separate mark on 6.'},
   {id:'dadra', name:'Dadra', hi:'दादरा', marks:'X 0', theka:'Dha Dhi Na | Dha Ti Na', bpm:110,
@@ -29,7 +29,7 @@ window.TAALS = [
   {id:'kaharwa', name:'Kaharwa', hi:'कहरवा', marks:'X 0', theka:'Dha Ge Na Ti | Na Ka Dhi Na', bpm:140,
    note:'The everyday taal of folk and light songs, usually played quickly.'},
   {id:'chautaal', name:'Chautaal', hi:'चौताल', marks:'X 0 2 0 3 4', theka:'Dha Dha | Din Ta | KiTa Dha | Din Ta | TiTa KaTa | GaDi GaNa', bpm:70,
-   note:'A pakhawaj taal with the same claps and waves as Ektaal.'},
+   note:'A pakhawaj taal with the same claps and khalis as Ektaal.'},
   {id:'deepchandi', name:'Deepchandi', hi:'दीपचंदी', marks:'X 2 0 3', theka:'Dha Dhin S | Dha Dha Tin S | Ta Tin S | Dha Dha Dhin S', bpm:100,
    note:'Every vibhag ends on a silent beat. Keep the fingers counting through it.'},
   {id:'pancham-sawari', name:'Pancham Sawari', hi:'पंचम सवारी', marks:'X 2 0 3', theka:'Dhi Na DhiDhi | Kat DhiDhi NaDhi DhiNa | TiKra TiNa TRKT TuNa | KatTa DhiDhi NaDhi DhiNa', bpm:60,
@@ -37,13 +37,13 @@ window.TAALS = [
   {id:'tilwada', name:'Tilwada', hi:'तिलवाड़ा', marks:'X 2 0 3', theka:'Dha TRKT Dhin Dhin | Dha Dha Tin Tin | Ta TRKT Dhin Dhin | Dha Dha Dhin Dhin', bpm:50,
    note:'The same 16 beats and claps as Teentaal, for slow tempo.'},
   {id:'ada-chautaal', name:'Ada Chautaal', hi:'आड़ा चौताल', marks:'X 2 0 3 0 4 0', theka:'Dhin TRKT | Dhi Na | Tu Na | Kat Ta | TRKT Dhi | Na Dhi | Dhi Na', bpm:80,
-   note:'Seven pairs of beats, ending on a wave just before sam.'},
+   note:'Seven pairs of beats, ending on a khali just before sam.'},
   {id:'jhoomra', name:'Jhoomra', hi:'झूमरा', marks:'X 2 0 3', theka:'Dhin SDha TRKT | Dhin Dhin DhaGe TRKT | Tin STa TRKT | Dhin Dhin DhaGe TRKT', bpm:50,
    note:'Built 3 + 4 + 3 + 4 like Deepchandi, and played slowly.'},
   {id:'sooltaal', name:'Sooltaal', hi:'सूलताल', marks:'X 0 2 3 0', theka:'Dha Dha | Din Ta | KiTa Dha | KiTa TaKa | GaDi GaNa', bpm:110,
-   note:'A fast pakhawaj taal. The two waves are on beats 3 and 9.'},
+   note:'A fast pakhawaj taal. The two khalis are on beats 3 and 9.'},
   {id:'tivra', name:'Tivra', hi:'तीव्रा', marks:'X 2 3', theka:'Dha Din Ta | TiTa KaTa | GaDi GaNa', bpm:100,
-   note:'Seven beats like Rupak, but it starts with a clap and has no wave.'}
+   note:'Seven beats like Rupak, but it starts with a clap and has no khali.'}
 ].map(t => {
   const vib = t.theka.split('|').map(v => v.trim().split(/\s+/)), marks = t.marks.split(' ');
   const beats = [];

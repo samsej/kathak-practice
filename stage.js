@@ -6,7 +6,14 @@ window.Stage = (() => {
   let ren, scene, cam, ctl, right, left, ring, box, dirty = true;
 
   // --- poses for the right hand: numbers only, so any two can be blended ---
-  const flat = {thumb:0, index:2, middle:0, ring:2, pinky:4, index2:4, middle2:4, ring2:4, pinky2:6};
+  const flat = {thumb:0, index:2, middle:0, ring:2, pinky:4, index2:4, middle2:4, ring2:4, pinky2:6, indexS:0, middleS:0, ringS:0, pinkyS:0, t0:0, t1:0, t2:0, t3:0, t4:0};
+  // khali: the palm is up and the thumb touches a finger of its own hand. Finger: [knuckle, middle joint, sideways]
+  const RELAXED = {index:[8,12,6], middle:[8,12,2], ring:[10,14,0], pinky:[10,14,-6]};
+  const TOUCH = {
+    pinky:{pinky:[62.7,60.4,-19.1], thumb:[65.3,9.1,-35.6,47.8,17.3]}, ring:{ring:[60.8,55.1,-6.4], thumb:[59.5,.4,-27.8,35.2,17.6]},
+    middle:{middle:[57,51,2], thumb:[45.6,-.2,-13.5,28.2,17]}, index:{index:[49.3,48.5,1.2], thumb:[31.9,3,-4.5,24.4,14.3]}
+  };
+  const isUp = k => k === 'wave' || k.startsWith('up-'), fingerOf = k => FINGERS.indexOf(k.replace('up-', ''));
   const POSES = {};
   const place = (h, p) => {
     h.position.set(p.x, p.y, p.z);
@@ -23,24 +30,34 @@ window.Stage = (() => {
       const t = right.tip(f); p.x = .02 - t.x; p.y = .2 - t.y; p.z = -.05 - t.z;
       POSES[f] = p;
     }
+    for (const f of FINGERS) {
+      const p = {...flat, x:2.15, y:.55, z:-.25, yaw:14, pitch:10, roll:-172}, s = {...RELAXED, ...TOUCH[f]};
+      for (const g of FINGERS) [p[g], p[g + '2'], p[g + 'S']] = s[g];
+      s.thumb.forEach((v, i) => p['t' + i] = v);
+      place(right, p); right.updateMatrixWorld(true); p.at = right.tip(f);
+      POSES['up-' + f] = p;
+    }
     POSES.rest = {...POSES.clap, x:.4, y:1.15, z:.15, pitch:9, yaw:20};
     for (const k in POSES) POSES[k].name = k;
   }
-  const mix = (a, b, u) => { const o = {}; for (const k in a) if (k !== 'name') o[k] = a[k] + (b[k] - a[k]) * u; return o; };
+  const mix = (a, b, u) => { const o = {}; for (const k in a) if (k !== 'name' && k !== 'at') o[k] = a[k] + (b[k] - a[k]) * u; return o; };
   const smooth = u => u * u * (3 - 2 * u), clamp = u => Math.max(0, Math.min(1, u));
   // how high the hand goes before it lands
-  function above(b) {
-    if (b.name === 'wave') return {...b, x:b.x - .75, y:b.y + .75, roll:-70, yaw:26};
+  function above(b, turned) {
+    const open = {...b};
+    if (b.at) { const f = b.name.slice(3); open[f] *= .55; open[f + '2'] *= .55; for (let i = 0; i < 5; i++) open['t' + i] *= .55; }
+    if (turned) return open;                               // the palm is already up, so only the fingers move
+    if (isUp(b.name)) return {...open, x:b.x - .75, y:b.y + .75, roll:-70, yaw:26};
     if (b.name === 'clap') return {...b, x:b.x + .32, y:b.y + 1.35, z:b.z + .12, pitch:12};
     const o = {...b, y:b.y + .4, pitch:b.pitch + 3}; if (FINGERS.includes(b.name)) o[b.name] = 14; return o;
   }
   function blend(from, to, u, sec) {
-    const a = POSES[from], b = POSES[to], top = above(b);
+    const a = POSES[from], b = POSES[to], turned = isUp(from) && isUp(to), top = above(b, turned);
     const strike = Math.min(.42, .26 / sec), hold = Math.min(.22, .16 / sec), up = 1 - strike;
     if (u >= 1) return b;
     if (u < hold) return a;
     if (u < up) return mix(a, top, smooth((u - hold) / (up - hold)));
-    const k = (u - up) / strike; return mix(top, b, to === 'wave' ? smooth(k) : k * k);
+    const k = (u - up) / strike; return mix(top, b, isUp(to) && !turned ? smooth(k) : k * k);
   }
 
   const VIEWS = {mine:[V(.25, 5.3, 5.0), V(.5, .3, -.2)], facing:[V(.5, 4.4, -6.2), V(.5, .3, -.1)]};
@@ -72,9 +89,9 @@ window.Stage = (() => {
     pose(from, to, u, sec, age, calm) {
       if (calm) { from = u < 1 ? from : to; u = 0; }
       place(right, blend(from, to, clamp(u), sec));
-      tipOn.value = FINGERS.indexOf(sec && u > .45 ? to : from);
+      tipOn.value = fingerOf(sec && u > .45 ? to : from);
       const on = from !== 'wave' && from !== 'rest' && age >= 0 && age < .32; ring.visible = on;
-      if (on) { const k = age / .32, r = (from === 'clap' ? 1.5 : .55) * (.35 + .65 * k); ring.scale.setScalar(r); ring.material.opacity = (1 - k) * .95; }
+      if (on) { const k = age / .32, r = (from === 'clap' ? 1.5 : POSES[from].at ? .4 : .55) * (.35 + .65 * k), c = POSES[from].at; ring.position.set(c ? c.x : .02, c ? c.y : .2, c ? c.z : -.05); ring.scale.setScalar(r); ring.material.opacity = (1 - k) * .95; }
       dirty = true;
     },
     draw() { if (dirty && scene) { dirty = false; ren.render(scene, cam); } }

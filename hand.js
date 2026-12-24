@@ -49,15 +49,11 @@ window.HandKit = (() => {
     for (const f of ALL) rest[f] = chains[f].map(b => ({b, local:b.quaternion.clone(), world:b.getWorldQuaternion(new T.Quaternion())}));
     const bend = (r, axis, a) => { q.setFromAxisAngle(axis, a); r.b.quaternion.copy(r.local).multiply(r.world.clone().invert().multiply(q).multiply(r.world)); };
     const X = V(1,0,0), Yt = V(side === 'right' ? .5 : -.5, .3, -.8).normalize();
-    hand.fingers = p => {
-      for (const f of FINGERS) { bend(rest[f][1], X, -p[f] * D); bend(rest[f][2], X, -p[f + '2'] * D); bend(rest[f][3], X, -p[f + '2'] * .6 * D); }
-      bend(rest.thumb[1], Yt, p.thumb * D * (side === 'right' ? 1 : -1));
-    };
     // full control for mudras. finger: [knuckle, middle joint, sideways]. thumb: [across the palm, in the palm's plane, lift, middle joint, end joint]
     const Y = V(0,1,0), Z = V(0,0,1), m1 = side === 'right' ? 1 : -1, q2 = new T.Quaternion(), q3 = new T.Quaternion();
     const turn = (r, q) => r.b.quaternion.copy(r.local).multiply(r.world.clone().invert().multiply(q).multiply(r.world));
     const hinge = r => X.clone().applyQuaternion(r.world);
-    hand.shape = p => {
+    hand.shape = (p, sway = 0) => {
       for (const f of FINGERS) {
         const [a, b, c = 0] = p[f];
         turn(rest[f][1], q2.setFromAxisAngle(Y, c * D * m1).multiply(q3.setFromAxisAngle(X, -a * D)));
@@ -65,7 +61,13 @@ window.HandKit = (() => {
       }
       const t = p.thumb;
       turn(rest.thumb[0], new T.Quaternion().setFromEuler(new T.Euler(t[2] * D, t[1] * D * m1, t[0] * D * m1, 'ZYX')));
-      bend(rest.thumb[1], hinge(rest.thumb[1]), -t[3] * D); bend(rest.thumb[2], hinge(rest.thumb[2]), -t[4] * D);
+      turn(rest.thumb[1], q2.setFromAxisAngle(Yt, sway * D * m1).multiply(q3.setFromAxisAngle(hinge(rest.thumb[1]), -t[3] * D))); bend(rest.thumb[2], hinge(rest.thumb[2]), -t[4] * D);
+    };
+    // the same joints as plain numbers, so that two poses can be blended: index, index2, indexS, ... thumb (a simple swing), t0 to t4
+    hand.fingers = p => {
+      const o = {thumb:[p.t0, p.t1, p.t2, p.t3, p.t4]};
+      for (const f of FINGERS) o[f] = [p[f], p[f + '2'], p[f + 'S']];
+      hand.shape(o, p.thumb);
     };
     hand.joint = (f, n) => chains[f][n].getWorldPosition(V(0,0,0));
     hand.tip = f => chains[f][chains[f].length - 1].getWorldPosition(V(0,0,0));

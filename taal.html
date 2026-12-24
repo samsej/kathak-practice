@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Kathak taal practice</title>
-<meta name="description" content="A practice metronome for 15 Hindustani taals, with hands that show every clap, wave and finger count.">
+<meta name="description" content="A practice metronome for 15 Hindustani taals, with hands that show every clap, khali and finger count.">
 <meta property="og:title" content="Kathak taal practice">
-<meta property="og:description" content="15 Hindustani taals with hands that show every clap, wave and finger count.">
+<meta property="og:description" content="15 Hindustani taals with hands that show every clap, khali and finger count.">
 <meta property="og:image" content="https://samsej.github.io/kathak-practice/img/share.png">
 <link rel="icon" href="img/mayura.webp">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -124,10 +124,10 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
       <p>The hands and tabla hold the basic beat while the feet double, triple or quadruple.</p></div>
     <div><h2>Counting</h2>
       <label for="order">Fingers between claps</label>
-      <select id="order"><option value="pinky">Start from the little finger</option><option value="index">Start from the index finger</option><option value="none">No fingers, claps and waves only</option></select>
+      <select id="order"><option value="pinky">Start from the little finger</option><option value="index">Start from the index finger</option><option value="none">No fingers, claps and khali only</option></select>
       <label for="script">Bols in</label>
       <select id="script"><option value="0">Roman (Dha Dhin)</option><option value="1">Devanagari (धा धिं)</option></select>
-      <p>Teachers differ on the finger order. Use the one you were taught.</p></div>
+      <p>In khali the right palm faces up and the thumb counts that hand's own fingers. Teachers differ on the finger order. Use the one you were taught.</p></div>
     <div><h2>Practice</h2>
       <div class="o"><button id="countin">Count me in</button><button id="test">Silent test</button></div>
       <label for="ramp">Get faster each cycle</label>
@@ -155,17 +155,22 @@ let taal = TAALS.find(t => t.id === st.taal) || TAALS[0], bpm = st.tempos[taal.i
 let at = 0, queue = [], step = null, shown = null, handsUp = false;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-const NAMES = {clap:'Clap', wave:'Wave', pinky:'Little finger', ring:'Ring finger', middle:'Middle finger', index:'Index finger'};
+const NAMES = {clap:'Clap', wave:'Palm up', pinky:'Little finger', ring:'Ring finger', middle:'Middle finger', index:'Index finger'};
+const name = g => NAMES[g.replace('up-', '')];
 function gesture(i) {
   const b = taal.beats[i];
-  if (b.j === 0) return b.mark === '0' ? 'wave' : 'clap';
-  if (st.order === 'none') return 'rest';
+  const khali = b.mark === '0';                             // palm up, and the thumb counts from the khali beat itself
+  if (b.j === 0 && !khali) return 'clap';
+  if (st.order === 'none') return khali ? 'wave' : 'rest';
   const o = ['pinky', 'ring', 'middle', 'index']; if (st.order === 'index') o.reverse();
-  return o[(b.j - 1) % 4];
+  return khali ? 'up-' + o[b.j % 4] : o[(b.j - 1) % 4];
 }
 function how(i) {
   const g = gesture(i), b = taal.beats[i], sam = i === 0;
-  if (g === 'wave') return (sam ? 'Sam and khali together. ' : 'Khali, the empty beat. ') + 'Turn the right palm up and carry it out to the side. No sound.';
+  if (b.mark === '0') {
+    const turn = b.j ? 'Keep the right palm up' : (sam ? 'Sam and khali together. ' : 'Khali. ') + 'Turn the right palm up';
+    return turn + (g === 'wave' ? '. No clap.' : `, and touch its ${name(g).toLowerCase()} with the thumb.`);
+  }
   if (g === 'clap') return (sam ? 'Sam, the first beat. ' : `Clap ${b.mark}. `) + 'Bring the right palm down flat on the left palm.';
   if (g === 'rest') return 'Hold the right hand above the left and feel the beat pass.';
   return `Touch the ${NAMES[g].toLowerCase()} of the right hand to the left palm.`;
@@ -178,20 +183,20 @@ function paint(i, extra) {
   $('grid').querySelector(`[data-i="${i}"]`).classList.add('on');
   $('bol').textContent = text; $('bol').lang = st.script ? 'hi' : 'en'; $('bol').className = b.bol[2].length > 1 ? 'long' : '';
   $('count').textContent = `Beat ${i + 1} of ${taal.n}` + (extra ? ', silent cycle' : '');
-  $('move').textContent = g === 'rest' ? 'Hold' : NAMES[g] + (g === 'wave' ? ' (khali)' : g === 'clap' ? ' (tali)' : '');
+  $('move').textContent = g === 'rest' ? 'Hold' : name(g) + (g === 'clap' ? ' (tali)' : b.mark === '0' && !b.j ? ' (khali)' : '');
   $('how').textContent = how(i);
 }
 function layout() {
   shown = null;
   $('name').innerHTML = `${taal.name} <span lang="hi">${taal.hi}</span>`;
   const cl = taal.marks.filter(m => m !== '0').length, wv = taal.marks.length - cl, s = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-  $('shape').textContent = `${taal.n} beats, grouped ${taal.vib.map(v => v.length).join(' + ')}. ${s(cl, 'clap')}, ${wv ? s(wv, 'wave') : 'no wave'}.`;
+  $('shape').textContent = `${taal.n} beats, grouped ${taal.vib.map(v => v.length).join(' + ')}. ${s(cl, 'clap')}, ${wv ? wv + ' khali' : 'no khali'}.`;
   let i = 0;
   $('grid').innerHTML = taal.vib.map((v, vi) => {
-    const m = taal.marks[vi], sam = vi === 0, h = m === '0' ? (sam ? '0  Sam, wave' : '0  Wave') : sam ? 'X  Sam, clap' : m + '  Clap';
+    const m = taal.marks[vi], sam = vi === 0, h = m === '0' ? (sam ? '0  Sam, khali' : '0  Khali') : sam ? 'X  Sam, clap' : m + '  Clap';
     return `<div class="v${m === '0' ? ' kh' : ''}" style="flex:${v.length} 1 ${v.length * 62}px"><h3>${h}</h3><div>` + v.map(() => {
-      const b = taal.beats[i], g = gesture(i), t = b.bol[st.script], foot = st.feet && taal.feet ? `${taal.syl[i]} ${taal.feet[i]}` : g === 'rest' ? 'hold' : NAMES[g].split(' ')[0];
-      return `<button class="b${b.j ? '' : ' first'}" data-i="${i}" aria-label="Beat ${++i}, ${t}, ${NAMES[g] || 'hold'}"><small>${i}</small><b${t.length > 5 ? ' class="l"' : ''}>${t}</b><small>${foot}</small></button>`;
+      const b = taal.beats[i], g = gesture(i), t = b.bol[st.script], foot = st.feet && taal.feet ? `${taal.syl[i]} ${taal.feet[i]}` : g === 'rest' ? 'hold' : g === 'wave' ? 'up' : name(g).split(' ')[0];
+      return `<button class="b${b.j ? '' : ' first'}" data-i="${i}" aria-label="Beat ${++i}, ${t}, ${g === 'rest' ? 'hold' : name(g)}"><small>${i}</small><b${t.length > 5 ? ' class="l"' : ''}>${t}</b><small>${foot}</small></button>`;
     }).join('') + '</div></div>';
   }).join('');
   $('notep').textContent = taal.note + (st.feet && taal.feet ? ' Footwork: R is the right foot, L is the left.' : '');

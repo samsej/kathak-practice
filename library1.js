@@ -72,7 +72,7 @@ window.LIBRARY = [
  {id:'padhant', title:'Padhant: speaking the rhythm', body:`
 <p>Before dancing a piece, a Kathak dancer often recites its bols aloud while keeping taal with the hands. This is <i>padhant</i>. It lets the audience hear the pattern first and shows the tabla player what is coming.</p>
 <h3>How to practise it</h3>
-<ol class="steps"><li>Keep the claps and waves going on the <a href="taal.html">taal practice page</a> until your hands move without thought.</li><li>Speak the theka over them.</li><li>Speak your tukra slowly, one clear syllable at a time.</li><li>Check that your voice and your clap meet on sam.</li></ol>
+<ol class="steps"><li>Keep the claps and khali going on the <a href="taal.html">taal practice page</a> until your hands move without thought.</li><li>Speak the theka over them.</li><li>Speak your tukra slowly, one clear syllable at a time.</li><li>Check that your voice and your clap meet on sam.</li></ol>
 <p>If you can say it, you are much closer to dancing it.</p>`},
  {id:'music-dress', title:'Music, bells and costume', body:`
 <h3>The musicians</h3>
@@ -91,7 +91,7 @@ window.LIBRARY = [
 <dt>Vibhag</dt><dd>A group of beats inside the cycle. Teentaal has four vibhags of 4.</dd>
 <dt>Sam</dt><dd>The first beat, and the most important. Compositions end here. It is written X.</dd>
 <dt>Tali</dt><dd>A vibhag that starts with a clap.</dd>
-<dt>Khali</dt><dd>A vibhag that starts with a wave. It is written 0, and the tabla drops its bass.</dd>
+<dt>Khali</dt><dd>A vibhag without a clap. The right palm turns up, and the thumb counts that hand's own fingers from the little finger. It is written 0, and the tabla drops its bass.</dd>
 <dt>Avartan</dt><dd>One full trip around the cycle.</dd></dl>
 <p><a class="go" href="taal.html">Practise with the hands</a></p>`},
  {id:'theka', title:'Theka and bols', body:`

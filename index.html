@@ -89,9 +89,6 @@ table{border-collapse:collapse;width:100%;overflow-wrap:anywhere;margin-bottom:1
 figure.pic{margin:22px 0}.pic img{display:block;width:100%;height:auto;border-radius:12px;background:var(--panel)}
 .pic.tall img{width:auto;max-width:100%;max-height:620px}
 figcaption{margin-top:8px;line-height:1.45}figcaption small{display:block;font-size:13px;color:var(--soft)}figcaption small a{color:inherit}
-#film .screen{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;position:relative;background:#1b1548;cursor:pointer}#film svg{display:block;width:100%;height:auto}
-#film .screen i{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:#b8142be6}#film .screen i::after{content:"";position:absolute;left:33px;top:24px;border:18px solid transparent;border-left:27px solid #fff;border-right:0}#film .on i{display:none}
-#film .ctl{display:flex;gap:14px;align-items:center;margin:14px 0 6px}#film input{flex:1;min-width:0;accent-color:var(--alta)}#film .ctl button{min-width:92px}#film .now{min-height:3.2em}
 .note{color:var(--soft);font-size:16px}
 .hero{margin:0 0 24px!important}.hero.tall{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--stage);color:#fff;border-radius:12px;overflow:hidden}
 .hero.tall img{width:100%;height:100%;max-height:480px;object-fit:cover;object-position:50% 18%;border-radius:0}.hero.tall figcaption{align-self:end;margin:0;padding:22px 24px;font-size:19px}.hero.tall small{color:#b9d6d3;margin-top:8px}
@@ -171,21 +168,20 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <footer><p>Your reading progress and quiz scores stay in this browser. There is no login. Videos belong to the dancers and channels named beside them, and play from YouTube. Photographs and paintings come from Wikimedia Commons, with the maker and licence under each one.</p>
 <p>Verses follow the texts at <a href="https://sanskritdocuments.org">sanskritdocuments.org</a>. The meanings, drawings and lessons are our own.</p>
 <p>The dance has many schools. Where this site and your teacher differ, follow your teacher. Hand model: WebXR generic hand, © 2019 Amazon, MIT licence.</p></footer>
-<script src="library1.js?v=8"></script>
-<script src="library2.js?v=8"></script>
-<script src="quizzes.js?v=8"></script>
-<script src="videos.js?v=8"></script>
-<script src="mudras.js?v=8"></script>
-<script src="speak.js?v=8"></script>
-<script src="sanskrit.js?v=8"></script>
-<script src="verses.js?v=8"></script>
-<script src="steps.js?v=8"></script>
-<script src="pictures.js?v=8"></script>
-<script src="more.js?v=8"></script>
-<script src="face.js?v=8"></script>
-<script src="dance.js?v=8"></script>
-<script src="figure.js?v=8"></script>
-<script src="library3.js?v=8"></script>
+<script src="library1.js?v=9"></script>
+<script src="library2.js?v=9"></script>
+<script src="quizzes.js?v=9"></script>
+<script src="videos.js?v=9"></script>
+<script src="mudras.js?v=9"></script>
+<script src="speak.js?v=9"></script>
+<script src="sanskrit.js?v=9"></script>
+<script src="verses.js?v=9"></script>
+<script src="steps.js?v=9"></script>
+<script src="pictures.js?v=9"></script>
+<script src="more.js?v=9"></script>
+<script src="face.js?v=9"></script>
+<script src="figure.js?v=9"></script>
+<script src="library3.js?v=9"></script>
 <script>
 {
 const app = document.getElementById('app'), $ = s => app.querySelector(s), KEY = 'kathak-library';
@@ -237,12 +233,11 @@ function chapter(s, c) {
   const go = nx ? [id(s, nx), 'Next: ' + nx.title] : ns ? [ns.id, 'Next section: ' + ns.name] : ['library', 'Back to the library'];
   document.title = c.title + ' · Kathak practice';
   const m = MORE[c.id] || {}, steps = c.mudras ? hands() : STEPS[c.id];
-  app.innerHTML = `<div id="sec" class="band">${side(s, c.id)}<article><h1>${c.title}</h1>${m.hero ? pic(...m.hero, 'hero') : ''}${c.body}${c.id === 'tandava-lasya' ? FILM : ''}${verses(c)}${steps ? stepper(steps) : ''}${fill(m.html || '')}${watch(c)}
+  app.innerHTML = `<div id="sec" class="band">${side(s, c.id)}<article><h1>${c.title}</h1>${m.hero ? pic(...m.hero, 'hero') : ''}${c.body}${verses(c)}${steps ? stepper(steps) : ''}${fill(m.html || '')}${watch(c)}
     ${m.recap ? `<section class="recap"><h2>Quick recap</h2><ul>${m.recap.map(x => `<li>${x}</li>`).join('')}</ul></section>` : ''}
     <section id="quiz" aria-labelledby="qh"></section><section id="prog" aria-labelledby="ph"></section>
     ${VERSES[c.id] ? '<p class="src">The verses are read by the voice built into your device, so the sound varies. A teacher’s chanting is always better.</p>' : ''}
     <p class="src">Read more: ${s.sources.map(x => `<a href="${x[1]}">${x[0]}</a>`).join(', ')}.</p></article></div>`;
-  if (c.id === 'tandava-lasya') startFilm(app.querySelector('#film'));
   progress(s, c); if (steps) startSteps(steps, () => progress(s, c));
   quiz(s, c);
   app.querySelectorAll('.vid button').forEach(b => b.onclick = () => {
@@ -292,28 +287,6 @@ const thumb = (c, x) => c.kind === 'hand' ? `<img src="img/${x[0]}.webp" width="
 const stepper = c => `<section class="stp"><h2>${c.title}</h2><div class="mud"><div class="view${c.kind === 'hand' ? ' hand' : ''}"></div><div class="inf" aria-live="polite"></div></div>
   <div class="nav"><button data-by="-1">Previous</button><div><span></span><div class="track"><i></i></div></div><button data-by="1">Next</button></div>
   <div class="pick${c.kind === 'hand' ? '' : ' txt'}">${c.items.map((x, i) => `<button data-i="${i}" aria-pressed="false">${thumb(c, x)}${x[1]}</button>`).join('')}</div></section>`;
-const FILM = `<section id="film" aria-labelledby="fh"><h2 id="fh">Lasya in one short dance</h2><button class="screen" aria-label="Play the lasya dance, 45 seconds"></button>
-  <div class="ctl"><button class="o">Play</button><input type="range" min="0" max="45" step=".1" value="0" aria-label="Position in the dance"></div><p class="now" aria-live="polite"></p>
-  <p class="note">Our own drawing and music, 45 seconds, four cycles of Teentaal. It shows the mood and the order of ideas. Learn the exact movements from your teacher.</p></section>`;
-function startFilm(box) {
-  const au = new Audio('lasya.mp3'), [scr, btn] = box.querySelectorAll('button'), bar = box.querySelector('input'), now = box.querySelector('.now'); au.preload = 'none';
-  scr.innerHTML = `<svg viewBox="0 0 960 540" aria-hidden="true">${Dance.SCENE}<g></g></svg><i></i>`;
-  const g = scr.querySelector('svg>g:last-of-type'); let base = 0, at = 0, said = '';
-  const show = t => { const b = t * Dance.BPM / 60, [, h, w] = Dance.part(b); g.innerHTML = Dance.frame(b); if (h !== said) { said = h; now.innerHTML = `<b>${h}</b> ${w}`; } };
-  const tick = n => {
-    if (!box.isConnected) return au.pause();
-    if (au.paused) return;
-    // audio clocks move in jumps on some browsers, so run on the screen's clock and pull it to the sound
-    let t = base + (n - at) / 1000; const off = au.currentTime - t; if (Math.abs(off) > .12) { base += off; t += off; } else base += off * .05;
-    show(t); bar.value = t; requestAnimationFrame(tick);
-  };
-  const toggle = () => au.paused ? au.play().catch(() => { now.textContent = 'The music did not load. Check your connection and try again.'; }) : au.pause();
-  scr.onclick = btn.onclick = toggle;
-  au.onplaying = () => { base = au.currentTime; at = performance.now(); requestAnimationFrame(tick); };
-  au.onplay = au.onpause = au.onended = () => { btn.textContent = au.paused ? 'Play' : 'Pause'; scr.classList.toggle('on', !au.paused); scr.setAttribute('aria-label', au.paused ? 'Play the lasya dance' : 'Pause the lasya dance'); };
-  bar.oninput = () => { au.currentTime = +bar.value; base = +bar.value; at = performance.now(); show(+bar.value); };
-  show(4.5); 
-}
 function startSteps(c, changed) {
   const me = live, box = $('.view'), info = $('.inf'); let at = 0, act = () => {}, face, figure;
   const visual = (x, i) => {

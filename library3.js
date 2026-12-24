@@ -7,7 +7,10 @@ const chapter = (section, after, c) => {
   list.splice(list.findIndex(x => x.id === after) + 1, 0, {id, title, body, quiz, videos:[]});
   if (verses) VERSES[id] = verses; if (sanskrit) SANSKRIT[id] = sanskrit; if (steps) STEPS[id] = {...steps, ...(sanskrit && {group:id})}; MORE[id] = more;
 };
-STEPS.turns.figure = STEPS.walks.figure = true;
+// The hands each verse names. Where a photo or painting truly shows the pose it is given in the item itself; the rest is left to the words.
+const twice = m => [m, m];
+STEPS.walks.pairs = {hamsi:twice('kapittha'), mayuri:twice('kapittha'), mrigi:twice('tripataka'), gajalila:twice('pataka'), turangini:['shikhara','pataka'], simhi:twice('shikhara'), bhujangi:twice('tripataka'), manduki:twice('shikhara'), vira:['shikhara','pataka'], manavi:[0,'katakamukha']};
+for (const [id, k] of [['chakra','rounds9'], ['ekapada','rounds3']]) STEPS.turns.items.find(x => x[0] === id)[6] = k;
 
 chapter('mudras', 'gods', {id:'deities', title:'Hands for gods and guardians', body:`
 <p>Before the ten avatars, the <i>Abhinaya Darpana</i> gives a pair of hands for sixteen deities. The first nine are Brahma, Shiva, Vishnu and those close to them. The other seven, with Shiva, guard the eight directions and are called the <i>dikpalas</i>.</p>`,
@@ -99,10 +102,10 @@ chapter('anga', 'brows', {id:'stances', title:'Ten stances and six ways of stand
 <p>The <i>Abhinaya Darpana</i> lists ten <i>mandalas</i>, stances with a set place for the feet, knees and hands. It then gives six <i>sthanakas</i>, simple ways to stand or sit. Kathak is danced mostly upright, but its poses, parans and stories borrow many of these.</p>`,
  verses:[{title:'The ten mandalas', from:'Abhinaya Darpana 260 and 261', sa:['स्थानकं चायतालीढं प्रेङ्खणप्रेरितानि च ।','प्रत्यालीढं स्वस्तिकं च मोटितं समसूचिका ।','पार्श्वसूचीति च दश मण्डलानीरितानीह ॥'], en:'Sthanaka, Ayata, Alidha, Prenkhana, Prerita, Pratyalidha, Svastika, Motita, Samasuchi and Parshvasuchi. These are the ten mandalas.'},
  {title:'The six sthanakas', from:'Abhinaya Darpana 274 and 275', sa:['पादविन्यासभेदेन स्थानकं षड्विधं भवेत् ।','समपादं चैकपादं नागबन्धस्ततः परम् ।','ऐन्द्रं च गारुडं चैव ब्रह्मस्थानमिति क्रमात् ॥'], en:'By the placing of the feet, standing is of six kinds: Samapada, Ekapada, Nagabandha, Aindra, Garuda and Brahma.'}],
- steps:{figure:true, title:"Let's understand each stance", heads:['How to stand','What it is for'], items:[
+ steps:{pairs:{sthanaka:twice('ardhachandra'), prerita:['shikhara','pataka'], pratyalidha:['katakamukha','shikhara'], motita:twice('tripataka')}, title:"Let's understand each stance", heads:['How to stand','What it is for'], items:[
  ['sthanaka','Sthanaka','स्थानक','Standing','Stand with the feet level and Ardhachandra at both hips.','Mandala 1. A clear, neutral start.'],
  ['ayata','Ayata','आयत','Wide','Place the feet a hand-span apart and bend both knees outward.','Mandala 2. The deep position of many other dances. Kathak uses it now and then in parans.'],
- ['alidha','Alidha','आलीढ','The archer','Place the left foot three spans in front of the right. Hold Shikhara in the left hand and Katakamukha in the right.','Mandala 3. Rama or Arjuna drawing the bow.'],
+ ['alidha','Alidha','आलीढ','The archer','Place the left foot three spans in front of the right. Hold Shikhara in the left hand and Katakamukha in the right.','Mandala 3. Rama or Arjuna drawing the bow. In this painting Rama holds the bow in his left hand and draws with his right.','ravanaarrow','4% 50%'],
  ['prenkhana','Prenkhana','प्रेङ्खण','Stretched','Stretch one foot to the side of the other heel and hold Kurma with the hands.','Mandala 4.'],
  ['prerita','Prerita','प्रेरित','Thrown out','Strike one foot down three spans to the side, with bent knees. Hold Shikhara at the chest and stretch out Pataka.','Mandala 5. A strong stance for a paran.'],
  ['pratyalidha','Pratyalidha','प्रत्यालीढ','The archer reversed','Do Alidha on the other side.','Mandala 6. The arrow has flown.'],
@@ -114,11 +117,11 @@ chapter('anga', 'brows', {id:'stances', title:'Ten stances and six ways of stand
  ['ekapada','Ekapada','एकपाद','One foot','Stand on one leg with the other foot resting at the knee.','Sthanaka 2. Stillness, or a sage in meditation.'],
  ['nagabandha','Nagabandha','नागबन्ध','Knot of snakes','Wind one leg round the other, and one arm round the other.','Sthanaka 3. Entwined snakes.'],
  ['aindra','Aindra','ऐन्द्र','Indra\'s','Bend one leg, raise the other knee and rest a hand on it.','Sthanaka 4. Indra, or a king.'],
- ['garuda','Garuda','गारुड','The eagle\'s','From Alidha, lower one knee to the ground.','Sthanaka 5. Garuda. The source text is unclear about the hands, so the arms here are our reading.'],
+ ['garuda','Garuda','गारुड','The eagle\'s','From Alidha, lower one knee to the ground.','Sthanaka 5. Garuda. The source text is unclear about the hands, so ask your teacher.'],
  ['brahma','Brahma','ब्राह्म','Brahma\'s','Sit with each foot placed on the other knee.','Sthanaka 6. Prayer and meditation.']]},
  sanskrit:{sthanaka:['कटिं स्पृष्ट्वार्धचन्द्राख्यपाणिभ्यां समपादतः ।','समरेखतया तिष्ठेत् तत् स्यात् स्थानकमण्डलम् ॥'],ayata:['वितस्त्यन्तरितौ पादौ कृत्वा तु चतुरस्रकौ ।','तिर्यक् कुञ्चितजानुभ्यां स्थितिरायतमण्डलम् ॥'],alidha:['दक्षिणाङ्घ्रेश्च पुरतः वितस्तित्रितयान्तरम् ।','विन्यसेद् वामपादं च शिखरं वामपाणिना ।','कटकामुखहस्तश्च दक्षिणेन धृतो यदि ।','आलीढमण्डलमिति विख्यातं भरतादिभिः ॥'],pratyalidha:['आलीढस्य विपर्यासात् प्रत्यालीढाख्यमण्डलम् ॥'],prenkhana:['प्रसृत्यैकपदं पार्श्वे पार्ष्णिदेशस्य पादतः ।','स्थित्वान्ते कूर्महस्तेन स्थितिः प्रेङ्खणमण्डलम् ॥'],prerita:['सन्ताड्यैकं पदं पार्श्वे वितस्तित्रितयान्तरम् ।','तिर्यक् कुञ्चितजानुभ्यां स्थित्वाथ शिखरं करम् ।','विधाय वक्षस्यन्येन प्रसृता च पताकिका ।','प्रदर्शयेदिदं तज्ज्ञाः प्रेरितं मण्डलं जगुः ॥'],svastika:['दक्षिणोत्तरतः कुर्यात् पादे पादं करे करम् ।','व्यत्यासेन तदा प्रोक्तं स्वस्तिकं नाम मण्डलम् ॥'],motita:['प्रपदाभ्यां भुवि स्थित्वा जानुयुग्मेन संस्पृशेत् ।','क्रमाद् भूतलमेकैकं त्रिपताककरद्वयम् ।','कृत्वा तन्मोटितं नाम मण्डलं कथितं बुधैः ॥'],samasuchi:['पादाग्राभ्यां च जानुभ्यां भूतलं संस्पृशेद्यदि ।','मण्डलं समसूचीति कथितं पूर्वसूरिभिः ॥'],parshvasuchi:['स्थित्वा पादाग्रयुग्मेण जानुनैकेन पार्श्वतः ।','संस्पृशेद् भूतलं पार्श्वसूचीमण्डलमीरितम् ॥'],samapada:['स्थितिः समाभ्यां पादाभ्यां समपादमिति स्मृतम् ।','पुष्पाञ्जलौ देवरूपे समपादं नियुज्यते ॥'],ekapada:['जान्वाश्रित्य पदैकेन स्थितिः स्यादेकपादकम् ।','एकपादं त्विदं स्थानं निश्चले तपसि स्थितम् ॥'],nagabandha:['पादं पादेन संवेष्ट्य तथा पाणिं च पाणिना ।','स्थितिः स्यान्नागबन्धाख्या नागबन्धे प्रयुज्यते ॥'],aindra:['पादमेकं समाकुञ्च्य स्थित्वान्यपदजानुनी ।','उत्तानिते करं न्यस्य स्थितिरैन्द्रमितीरितम् ।','वासवे राजभावे च स्थानमैन्द्रं नियुज्यते ॥'],brahma:['जानूपरि पदं न्यस्य पदस्योपरि जानु च ।','स्थितं यदि भवेद् ब्राह्मं जपादिषु नियुज्यते ॥']},
  more:{hero:['flute','Krishna with his flute. Bundi, Rajasthan.'], html:`
-<h3>About the drawings</h3><p>Our dancer was drawn from the words of the verses. The drawings show where the feet, knees and arms go, not a finished Kathak line. Let your teacher correct the line.</p>
+<h3>About the pictures</h3><p>The 3D hands are the ones each verse names. For the legs and the line of the body, follow the words, and let your teacher correct you.</p>
 <h3>In Kathak</h3><p>Look for the archer in Rama or Arjuna pieces, the crossed feet of Krishna in a murali gat, and the drop to one knee on the last sam of a paran. Between them, Kathak returns to its own upright stance.</p>
 <p>Warm up first, and do not hold a deep stance if your knees hurt.</p>`,
  recap:['Ten mandalas and six sthanakas.','Alidha is the archer.','Svastika, the crossed stance, suits Krishna with his flute.','Kathak itself stays mostly upright.']},
@@ -128,7 +131,7 @@ chapter('anga', 'turns', {id:'steps', title:'Eight steps and five leaps', body:`
 <p>A <i>chari</i> is a way of moving the feet, and an <i>utplavana</i> is a leap. The <i>Abhinaya Darpana</i> lists eight of the first and five of the second.</p>`,
  verses:[{title:'The eight steps', from:'Abhinaya Darpana 299 and 300', sa:['आदौ तु चलनं प्रोक्तं पश्चाच्चङ्क्रमणं तथा ।','सरणं वेगिनी चैव कुट्टनं च ततः परम् ॥','लुठितं लोलितं चैव ततो विषमसञ्चरः ।','चारिभेदा अमी अष्टौ प्रोक्ता भरतवेदिभिः ॥'], en:'Chalana first, then Chankramana, Sarana, Vegini and Kuttana, then Luthita, Lolita and Vishama Sanchara. Those who know Bharata name these eight.'},
  {title:'The five leaps', from:'Abhinaya Darpana 283', sa:['अलगं कर्तरी वाश्वोत्प्लवनं मोटितं तथा ।','कृपालगमिति ख्यातं पञ्चधोत्प्लवनं बुधैः ॥'], en:'Alaga, Kartari, Ashva, Motita and Kripalaga. The wise know leaping in these five forms.'}],
- steps:{figure:true, title:"Let's understand each step and leap", heads:['How it is done','What it is like'], items:[
+ steps:{pairs:{sarana:twice('pataka'), vegini:['alapadma','tripataka'], alaga:twice('shikhara'), ashva:twice('tripataka'), motita:twice('tripataka')}, title:"Let's understand each step and leap", heads:['How it is done','What it is like'], items:[
  ['chalana','Chalana','चलन','Moving','Move the foot forward from its place.','Step 1. The simplest step.'],
  ['chankramana','Chankramana','चङ्क्रमण','Walking about','Lift the feet out to the sides, one after the other, and go.','Step 2.'],
  ['sarana','Sarana','सरण','Gliding','Draw one heel along the ground to the other, sideways, like a leech. Hold Pataka in both hands.','Step 3. Kathak\'s sliding steps come close.'],
@@ -147,7 +150,7 @@ chapter('anga', 'turns', {id:'steps', title:'Eight steps and five leaps', body:`
 <h3>Where Kathak goes further</h3><p>The old list has one striking step, Kuttana, with three ways to strike: heel, toes and whole foot. Kathak built a whole art on it. Tatkar uses the flat foot. Heels and toes add lighter and sharper sounds, and a ladi weaves them together.</p>
 <h3>Try it</h3><ol class="steps"><li>Strike with the flat foot, right and left, for four beats.</li><li>Strike with the heel only for four beats.</li><li>Strike with the toes only for four beats.</li><li>Mix them: flat, heel, flat, toes.</li></ol>
 <p>Leap only on a floor with some give, and land softly with bent knees.</p>
-<p class="note">The descriptions of the leaps are very short in the text. Our drawings are one reading of them.</p>`,
+<p class="note">The descriptions of the leaps are very short in the text. Teachers read them in different ways.</p>`,
  recap:['Eight charis and five utplavanas.','Kuttana, the strike, is nearest to tatkar.','Sarana glides and Vegini runs.','Ashva is the leap of the horse.']},
  quiz:[['Which step strikes the ground?',['Sarana','Kuttana','Chalana'],1,'With the heel, the toes or the whole sole.'],['What is an utplavana?',['A leap','A glance','A drum'],0,'The Abhinaya Darpana lists five.'],['Sarana moves like which creature?',['A horse','A peacock','A leech'],2,'One heel is drawn along the ground to the other.']]});
 
@@ -197,7 +200,7 @@ MORE['single-hand'].html += `
 MORE.compare.html = MORE.compare.html.replace('<dt>Sangita Ratnakara</dt>', `<dt>Abhinavabharati</dt><dd>Abhinavagupta, about the year 1000. The great commentary on the Natyashastra, and the fullest account of rasa.</dd><dt>Dasharupaka</dt><dd>Dhananjaya, 10th century. Ten kinds of play, and the heroes and heroines that dancers still study.</dd><dt>Gita Govinda</dt><dd>Jayadeva, 12th century. A poem of Radha and Krishna. Many Kathak dancers perform its songs.</dd><dt>Sangita Ratnakara</dt>`);
 const sec = id => LIBRARY.find(s => s.id === id);
 sec('mudras').blurb = 'All 28 single-hand gestures on a hand you can turn, 23 for two hands, and hands for gods, planets and family.';
-sec('anga').name = 'Head, eyes, stances and steps'; sec('anga').blurb = 'Head, eyes, neck and brows, then stances, turns, steps, leaps and walks, each shown by a moving figure.';
+sec('anga').name = 'Head, eyes, stances and steps'; sec('anga').blurb = 'Head, eyes, neck and brows, then stances, turns, steps, leaps and walks.';
 sec('taal').blurb = 'The words of rhythm and the ten pranas, with the practice page beside you.';
 sec('rasa').blurb = 'The nine flavours of feeling, how a dancer creates them, and the styles of staging them.';
 sec('taal').sources.push(['Ten pranas of taal, Gandharv Kendra','https://sites.google.com/view/gandharvshastra/TheoryofMusic/TaalShastra/10-pranas-of-taal']);

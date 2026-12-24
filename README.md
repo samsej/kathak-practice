@@ -18,7 +18,6 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `face.js`: the drawn face that shows head, eye and neck movements and the nine rasas
 - `clips.js`, `clips/`: short AI-made scenes, labelled as such on the page
 - `library3.js`: chapters added later, each kept in one piece with its verses and quiz
-- `figure.js`: the full-length drawn dancer for stances, steps, leaps, turns and walks
 - `mudras.js`: finger positions for the 28 mudras
 - `taal.html`: the practice page
 - `taals.js`: thekas, claps and khali for each taal

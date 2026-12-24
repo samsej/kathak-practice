@@ -168,21 +168,20 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <footer><p>Your reading progress and quiz scores stay in this browser. There is no login. Videos belong to the dancers and channels named beside them, and play from YouTube. Photographs and paintings come from Wikimedia Commons, with the maker and licence under each one.</p>
 <p>Verses follow the texts at <a href="https://sanskritdocuments.org">sanskritdocuments.org</a>. The meanings, drawings and lessons are our own.</p>
 <p>The dance has many schools. Where this site and your teacher differ, follow your teacher. Hand model: WebXR generic hand, © 2019 Amazon, MIT licence.</p></footer>
-<script src="library1.js?v=11"></script>
-<script src="library2.js?v=11"></script>
-<script src="quizzes.js?v=11"></script>
-<script src="videos.js?v=11"></script>
-<script src="mudras.js?v=11"></script>
-<script src="speak.js?v=11"></script>
-<script src="sanskrit.js?v=11"></script>
-<script src="verses.js?v=11"></script>
-<script src="steps.js?v=11"></script>
-<script src="pictures.js?v=11"></script>
-<script src="more.js?v=11"></script>
-<script src="face.js?v=11"></script>
-<script src="clips.js?v=11"></script>
-<script src="figure.js?v=11"></script>
-<script src="library3.js?v=11"></script>
+<script src="library1.js?v=12"></script>
+<script src="library2.js?v=12"></script>
+<script src="quizzes.js?v=12"></script>
+<script src="videos.js?v=12"></script>
+<script src="mudras.js?v=12"></script>
+<script src="speak.js?v=12"></script>
+<script src="sanskrit.js?v=12"></script>
+<script src="verses.js?v=12"></script>
+<script src="steps.js?v=12"></script>
+<script src="pictures.js?v=12"></script>
+<script src="more.js?v=12"></script>
+<script src="face.js?v=12"></script>
+<script src="clips.js?v=12"></script>
+<script src="library3.js?v=12"></script>
 <script>
 {
 const app = document.getElementById('app'), $ = s => app.querySelector(s), KEY = 'kathak-library';
@@ -290,14 +289,13 @@ const stepper = c => `<section class="stp"><h2>${c.title}</h2><div class="mud"><
   <div class="nav"><button data-by="-1">Previous</button><div><span></span><div class="track"><i></i></div></div><button data-by="1">Next</button></div>
   <div class="pick${c.kind === 'hand' ? '' : ' txt'}">${c.items.map((x, i) => `<button data-i="${i}" aria-pressed="false">${thumb(c, x)}${x[1]}</button>`).join('')}</div></section>`;
 function startSteps(c, changed) {
-  const me = live, box = $('.view'), info = $('.inf'); let at = 0, act = () => {}, face, figure;
+  const me = live, box = $('.view'), info = $('.inf'); let at = 0, act = () => {}, face;
   const visual = (x, i) => {
     if (c.kind === 'hand') return act(MUDRAS[i]);
-    if (c.figure) { figure ||= Figure.make(box); return figure(c.key, x[0], `A drawn dancer showing ${x[1]}`); }
     const p = c.pairs?.[x[0]], f = c.face ? [c.key, x[0]] : Array.isArray(x[6]) ? x[6] : null;
     if (f) { if (!face || !box.querySelector('svg')) face = Face.make(box); return face(f[0], f[1], `A dancer's face showing ${x[1]}`); }
     box.style.background = '';
-    if (x[6]) { box.innerHTML = `<figure><img src="${shot(x[6], 960)}" alt="${x[1]}"><small>${credit(x[6])}</small></figure>`; return; }
+    if (x[6]) { box.innerHTML = `<figure><img src="${shot(x[6], 960)}"${x[7] ? ` style="object-position:${x[7]}"` : ''} alt="${x[1]}"><small>${credit(x[6])}</small></figure>`; return; }
     box.innerHTML = p ? `<div class="both">${p.filter(Boolean).map(image).join('')}</div>` : `<div class="num" aria-hidden="true">${i + 1}</div>`;
   };
   const show = (i, mine) => {

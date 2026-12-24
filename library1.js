@@ -2,38 +2,41 @@
 window.LIBRARY = [
 {id:'kathak', name:'The story of Kathak', hi:'कथक की कहानी', blurb:'Where Kathak comes from, and its four gharanas.', chapters:[
  {id:'history', title:'From storytellers to the stage', body:`
-<p>Kathak begins with a story. The name comes from the Sanskrit word <i>katha</i>, a story, and a <i>kathakar</i> is a person who tells one. Long ago, travelling storytellers in North India told tales from the epics with words, song, gesture and dance.</p>
-<h3>Three worlds that shaped it</h3>
+<p>The name Kathak comes from the Sanskrit word <i>katha</i>, a story, and a <i>kathakar</i> is a person who tells one. In the traditional account, travelling storytellers in North India told tales from the epics with words, song, gesture and dance, and Kathak grew from their art.</p>
+<h3>The worlds that shaped it</h3>
 <ul class="steps">
-<li><b>The temple and the village.</b> During the Bhakti movement, stories of Krishna became a favourite subject. Many gat bhav pieces danced today still come from his childhood.</li>
-<li><b>The court.</b> Under the Mughals and later the nawabs of Awadh, Kathak was danced in palaces. Persian words such as <i>amad</i> (entrance) and <i>salami</i> (greeting) entered the dance.</li>
-<li><b>The modern stage.</b> Kathak declined in the 19th century under colonial rule, when Indian dance was looked down on. Hereditary families kept it alive by teaching at home, and it returned to public stages in the 20th century.</li></ul>
-<p>This is why one recital can hold both a prayer and a courtly salute. Kathak carries both histories at once.</p>`},
+<li><b>Storytelling and devotion.</b> The Bhakti movement made stories of Krishna a favourite subject. Many gat bhav pieces danced today still come from his childhood.</li>
+<li><b>The court.</b> Under the Mughals and later the nawabs of Awadh, dance was a palace art. Persian words such as <i>amad</i> (entrance) and <i>salami</i> (greeting) entered the dance.</li>
+<li><b>The courtesans.</b> <i>Tawaifs</i> were highly trained singers and dancers, and thumri and expressive abhinaya owe them a great deal. Their part was later played down, and many histories still leave them out.</li>
+<li><b>The modern stage.</b> From the 1890s a campaign against dance performers, the anti-nautch movement, drove many of them out of work. Families of teachers and drummers passed the art on, and in the 20th century it moved to public stages and schools.</li></ul>
+<h3>What historians disagree about</h3>
+<p>Many books say that Kathak is thousands of years old. The historian Margaret Walker looked for evidence and came to a different view. She found no dance called Kathak in writing before the 1930s. In her account, today\'s Kathak was put together from several older arts: the work of hereditary performers called Kathaks, courtesan dance, and the drummers\' repertoire. The old stories still matter to dancers, but it helps to know which parts are tradition and which are documented.</p>
+<p>This is why one recital can hold both a prayer and a courtly salute.</p>`},
  {id:'what-makes-kathak', title:'What makes Kathak Kathak', body:`
 <ul class="steps"><li><b>The legs are straight.</b> The dancer stands tall, which makes fast footwork and spins possible.</li><li><b>The spins are fast and many.</b> Chakkars are often counted in sets of three.</li><li><b>The dancer talks to the tabla.</b> They trade phrases in a <i>jugalbandi</i>, or question and answer.</li><li><b>The bols are spoken.</b> The dancer recites a piece before dancing it.</li><li><b>The music is Hindustani.</b> The taals, ragas and instruments are those of North Indian music.</li><li><b>One dancer plays everyone.</b> A single turn changes Radha into Krishna.</li></ul>`},
  {id:'lucknow', title:'Lucknow gharana', body:`
 <p>A <i>gharana</i> is a school with its own style, passed from teacher to student. The word comes from <i>ghar</i>, a house.</p>
-<p>The Lucknow gharana grew in Awadh, where Nawab Wajid Ali Shah was both a patron and a dancer. The family traces its line to Ishwari Prasad of Handia. Bindadin Maharaj and Kalka Prasad gave the style its shape in the 19th century.</p>
+<p>The Lucknow gharana grew in Awadh, where Nawab Wajid Ali Shah was both a patron and a dancer. By tradition the family line begins with Ishwari Prasad of Handia. Thakur Prasad and Durga Prasad came next to the court, and Durga Prasad\'s sons, Bindadin Maharaj and Kalka Prasad, gave the style its shape in the 19th century.</p>
 <h3>What to look for</h3>
 <ul><li>Grace, called <i>nazakat</i>, with soft wrists and curved lines</li><li>Expressive abhinaya, often to a thumri</li><li>Footwork that is clear without looking forceful</li></ul>
 <h3>Names to know</h3>
 <p>Kalka Prasad's sons were Achchan, Lachhu and Shambhu Maharaj. Achchan Maharaj's son, Birju Maharaj (1938 to 2022), became one of the best-known Kathak dancers in the world.</p>`},
  {id:'jaipur', title:'Jaipur gharana', body:`
-<p>The Jaipur gharana developed in the courts of Rajasthan. Its story begins with Bhanuji, a devotee of Shiva. Later members of the family, Laluji and Kanhuji, are remembered for carrying it forward.</p>
+<p>The Jaipur gharana developed in the courts of Rajasthan. Its traditional story begins with Bhanuji, who learned Shiva\'s tandava from a saint. His grandsons Laluji and Kanhuji are remembered for carrying it forward, and Kanhuji is said to have learned lasya in Vrindavan. The gharana is really several families of teachers, not one single line.</p>
 <h3>What to look for</h3>
 <ul><li>Strong, fast and complex footwork</li><li>Long runs of chakkars, or spins</li><li>Many pakhawaj compositions, called parans, with heavy, ringing bols</li><li>Rhythm games that stretch across several cycles before landing on sam</li></ul>
-<h3>Names to know</h3><p>Jailal, Sunder Prasad and Durga Lal are among its celebrated dancers.</p>`},
+<h3>Names to know</h3><p>Jailal and his brother Sunder Prasad were famous dancers and teachers. Later came Kundan Lal Gangani, Durga Lal and Rajendra Gangani. Roshan Kumari danced in Satyajit Ray\'s film <i>Jalsaghar</i> in 1958.</p>`},
  {id:'banaras', title:'Banaras gharana', body:`
-<p>The Banaras gharana belongs to Varanasi and is linked to Janki Prasad. He is credited with building compositions from <i>natwari</i> bols, the dance's own syllables such as ta, thei and tat, instead of tabla or pakhawaj syllables.</p>
+<p>The Banaras gharana is linked to Janki Prasad, who came from Bikaner in Rajasthan and settled in Varanasi. For this reason it is also called the Janki Prasad gharana. He is credited with building compositions from <i>natwari</i> bols, the dance's own syllables such as ta, thei and tat, instead of tabla or pakhawaj syllables.</p>
 <h3>What to look for</h3>
-<ul><li>Natwari bols at the centre of the dance</li><li>Careful, even footwork that uses the whole foot and the heel</li><li>Turns to the left as well as the right</li><li>A calm, devotional mood</li></ul>`},
+<ul><li>Natwari bols at the centre of the dance</li><li>More use of the floor</li><li>Fewer chakkars, taken from the left as well as the right</li><li>A devotional mood</li></ul><p class="note">Writers describe this gharana in different ways, and its history is less well documented than the others. A teacher from the tradition is the best guide.</p>`},
  {id:'raigarh', title:'Raigarh gharana', body:`
-<p>The youngest of the four grew at the court of Raja Chakradhar Singh of Raigarh, in today's Chhattisgarh. He was born in 1905 and died in 1947. He played tabla and pakhawaj, danced, and wrote books on music and rhythm.</p>
-<p>He invited masters of the older schools, including Kalka Prasad's sons from Lucknow and Jagannath Prasad from Jaipur. Dancers trained at Raigarh therefore learned from more than one tradition.</p>
+<p>The youngest of the four grew at the court of Raja Chakradhar Singh of Raigarh, in today's Chhattisgarh. He was born in 1905, ruled from 1924 and died in 1947. He played tabla and pakhawaj, danced, and wrote books on music and rhythm.</p>
+<p>He invited masters of the older schools, including Kalka Prasad\'s sons from Lucknow, and Jailal and Jagannath Prasad from Jaipur. Dancers trained at Raigarh therefore learned from more than one tradition.</p>
 <h3>What to look for</h3>
 <ul><li>A blend of Lucknow grace and Jaipur power</li><li>Compositions created at the court, many named after sounds and scenes in nature</li></ul>
 <p>Some writers count only three gharanas and treat Raigarh as a meeting place of the others.</p>`}],
- sources:[['Kathak, Wikipedia','https://en.wikipedia.org/wiki/Kathak'],['Lucknow gharana, Wikipedia','https://en.wikipedia.org/wiki/Lucknow_gharana'],['Chakradhar Singh, Wikipedia','https://en.wikipedia.org/wiki/Chakradhar_Singh']]},
+ sources:[['Dancing through time, on Margaret Walker\'s research, Queen\'s University','https://www.queensu.ca/research/features/dancing-through-time'],['Review of her book, Dawn','https://www.dawn.com/news/1210178'],['The Janki Prasad gharana, Natawari','https://www.natwari.org/gharana/'],['Kathak, Wikipedia','https://en.wikipedia.org/wiki/Kathak'],['Lucknow gharana, Wikipedia','https://en.wikipedia.org/wiki/Lucknow_gharana'],['Chakradhar Singh, Wikipedia','https://en.wikipedia.org/wiki/Chakradhar_Singh']]},
 
 {id:'performance', name:'Inside a Kathak recital', hi:'कथक प्रस्तुति', blurb:'The pieces a dancer performs, in order, and the words you will hear.', chapters:[
  {id:'order', title:'The order of a recital', body:`
@@ -52,7 +55,7 @@ window.LIBRARY = [
 <dt>Tatkar</dt><dd>Footwork, built on the bols ta thei thei tat. It is the first thing every student learns.</dd>
 <dt>Tukra</dt><dd>A short piece made of dance bols, often one cycle long.</dd>
 <dt>Tora</dt><dd>Like a tukra, but longer and more elaborate. Many teachers use the two words for the same thing.</dd>
-<dt>Tihai</dt><dd>A phrase danced three times so that its last step lands on sam.</dd>
+<dt>Tihai</dt><dd>A phrase danced three times so that its last step lands on sam. With a pause between the phrases it is <i>damdar</i>. Without one it is <i>bedam</i>.</dd>
 <dt>Chakkardar</dt><dd>A whole composition, with its own tihai, danced three times.</dd>
 <dt>Paran</dt><dd>A piece set to the deep bols of the pakhawaj, danced with force.</dd>
 <dt>Ladi</dt><dd>A chain of footwork. One pattern is taken apart and rearranged, then closed with a tihai.</dd>
@@ -68,7 +71,7 @@ window.LIBRARY = [
 <dt>Bhajan</dt><dd>A devotional song.</dd>
 <dt>Tarana</dt><dd>A lively song made of rhythmic syllables in place of a story.</dd></dl>
 <h3>Small movements with big names</h3>
-<p><b>Kasak</b> is a gentle play of the wrist. <b>Masak</b> is a slight movement of the chest and shoulders with the breath. <b>Kataksh</b> is a quick sidelong glance. <b>Ghunghat</b> is the gesture of drawing a veil.</p>`},
+<p><b>Kasak</b> is a gentle play of the wrist. <b>Masak</b> is a slight movement of the shoulders and chest with the breath. <b>Kataksh</b> is a quick sidelong glance. <b>Ghunghat</b> is the gesture of drawing a veil.</p>`},
  {id:'padhant', title:'Padhant: speaking the rhythm', body:`
 <p>Before dancing a piece, a Kathak dancer often recites its bols aloud while keeping taal with the hands. This is <i>padhant</i>. It lets the audience hear the pattern first and shows the tabla player what is coming.</p>
 <h3>How to practise it</h3>
@@ -123,7 +126,7 @@ window.LIBRARY = [
 <ul><li><b>Asking pardon.</b> We are about to strike the earth with our feet, so we ask her forgiveness first.</li><li><b>Giving thanks.</b> To the guru, the musicians, the audience and the divine.</li><li><b>Settling the mind.</b> The bow draws a line between ordinary life and practice.</li></ul>
 <p>A well-known prayer to the earth, <i>Samudra vasane Devi</i>, asks her to forgive the touch of our feet. The exact steps and words of the namaskar differ from one school to another, so learn the version your teacher gives you.</p>`},
  {id:'tandava-lasya', title:'Tandava and lasya', body:`
-<p>Indian dance speaks of two energies. The <i>Natyashastra</i> tells how Shiva had his attendant Tandu teach his dance to Bharata, and names it <i>tandava</i> after him. Its gentle form was danced by Parvati and is called <i>lasya</i>.</p>
+<p>Indian dance speaks of two energies. The <i>Natyashastra</i> tells how Shiva had his attendant Tandu teach his dance to Bharata, and names it <i>tandava</i> after him. It also tells how Parvati danced in a gentle, delicate way. Later books, the <i>Abhinaya Darpana</i> among them, call her dance <i>lasya</i>.</p>
 <div class="two"><div><h3>Tandava</h3><p>Strong, wide and forceful. Think of parans, stamping feet and Shiva as Nataraja.</p></div><div><h3>Lasya</h3><p>Soft, curved and flowing. Think of thaat, a thumri and the play of the wrists.</p></div></div>
 <p>They are often described as masculine and feminine, but every dancer needs both. In Kathak you can move from a thundering paran to the smallest glance within a minute.</p>
 <h3>Karanas</h3><p>The fourth chapter lists 108 <i>karanas</i>, units of movement that join hands, feet and body, and 32 longer sequences called <i>angaharas</i>.</p>`}],
@@ -131,8 +134,8 @@ window.LIBRARY = [
 
 {id:'texts', name:'The two great books', hi:'ग्रंथ', blurb:'The Natyashastra and the Abhinaya Darpana, and how they differ.', chapters:[
  {id:'natyashastra', title:'Natyashastra', body:`
-<p>The <i>Natyashastra</i> is the oldest surviving handbook of Indian theatre, dance and music. Tradition gives its author as the sage Bharata. Scholars usually date it between 200 BCE and 200 CE, and some think several people wrote it.</p>
-<p>It has 36 chapters and about 6,000 verses. It covers nearly everything a theatre needs: how to build a stage, how to move the eyes and hands, make-up and costume, poetry, musical scales, drums, and the kinds of play.</p>
+<p>The <i>Natyashastra</i> is the oldest surviving handbook of Indian theatre, dance and music. Tradition gives its author as the sage Bharata. Scholars often date it between 200 BCE and 200 CE, though some place parts of it later, and many think that several people wrote it.</p>
+<p>It has 36 chapters, or 37 in some manuscripts, and about 6,000 verses. It covers nearly everything a theatre needs: how to build a stage, how to move the eyes and hands, make-up and costume, poetry, musical scales, drums, and the kinds of play.</p>
 <p>Its most famous idea is <i>rasa</i>, the flavour of feeling that an audience tastes. You can read about it in <a href="#rasa">Rasa and bhava</a>.</p>`},
  {id:'abhinaya-darpana', title:'Abhinaya Darpana', body:`
 <p><i>Abhinaya Darpana</i> means the mirror of gesture. It is credited to Nandikeshvara and is much shorter, with about 324 verses. Scholars are unsure of its date and often place it in the medieval period.</p>

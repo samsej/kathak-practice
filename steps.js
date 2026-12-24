@@ -4,7 +4,7 @@ window.USES = {
 pataka:['Opening a dance','Clouds, a forest, a river, the night','A horse, the wind, waves','Blessing someone','Saying "stop", or keeping silent','Bright moonlight or harsh sun','Opening or closing a door','Taking an oath, or pointing to oneself'],
 tripataka:['A crown','A tree','The thunderbolt, and Indra who carries it','A lamp, and flames rising','A pigeon','An arrow','Turning around','Drawing patterns on the face or body'],
 ardhapataka:['Tender leaves','A board for writing or painting','The bank of a river','Saying "both"','A knife or a saw','A flag, a temple tower, a horn'],
-kartarimukha:['The parting of a couple','Turning against someone, or disorder','The corner of the eye','Lightning','Lying apart on one bed','Falling','A creeper'],
+kartarimukha:['The parting of a couple','Death','Turning against someone, or disorder','The corner of the eye','Lightning','Lying apart on one bed','Falling','A creeper'],
 mayura:['The beak of a peacock','A creeper','A bird of omen','Smoothing back the hair','A mark on the forehead','Sprinkling river water','Discussing a sacred text'],
 ardhachandra:['The moon in its waning half','Seizing someone by the throat','A spear','Bathing the image of a deity','The waist','Thinking','Meditation and prayer','A simple greeting'],
 arala:['Drinking poison or nectar','A violent wind'],
@@ -33,7 +33,7 @@ trishula:['A bel leaf','Three things together']};
 window.STEPS = {
 'two-hands':{group:'pair', title:"Let's understand each two-hand gesture", pairs:{anjali:['pataka','pataka'],kapota:['pataka','pataka'],karkata:0,svastika:['pataka','pataka'],dola:['pataka','pataka'],pushpaputa:['sarpashirsha','sarpashirsha'],utsanga:['mrigashirsha','mrigashirsha'],shivalinga:['ardhachandra','shikhara'],katakavardhana:['katakamukha','katakamukha'],kartarisvastika:['kartarimukha','kartarimukha'],shakata:['bhramara','bhramara'],shankha:['shikhara','shikhara'],chakra:['ardhachandra','ardhachandra'],samputa:['ardhachandra','ardhachandra'],pasha:['suchi','suchi'],kilaka:['mrigashirsha','mrigashirsha'],matsya:['pataka','pataka'],kurma:['ardhachandra','ardhachandra'],varaha:['mrigashirsha','mrigashirsha'],garuda:['ardhachandra','ardhachandra'],nagabandha:['sarpashirsha','sarpashirsha'],khatva:['chatura','chatura'],bherunda:['kapittha','kapittha']}, items:[
 ['anjali','Anjali','अञ्जलि','A salutation','Bring two Patakas together, palm against palm.','A greeting. Above the head for a deity, before the face for the guru, at the chest for the learned.'],
-['kapota','Kapota','कपोत','Dove','Start from Anjali and hollow the palms, so the hands meet only at the base, sides and fingertips.','Taking a vow, speaking to the guru, accepting humbly.'],
+['kapota','Kapota','कपोत','Dove','Start from Anjali and hollow the palms, so the hands meet only at the base, sides and fingertips.','A respectful bow, speaking to the guru, accepting humbly. Some editions read taking an oath in place of the bow.'],
 ['karkata','Karkata','कर्कट','Crab','Pass the fingers of each hand between those of the other, inside or outside.','A crowd arriving, a big belly, blowing a conch, stretching, bending a branch.'],
 ['svastika','Svastika','स्वस्तिक','Crossed','Cross two Patakas at the wrists.','A crocodile.'],
 ['dola','Dola','डोला','Swing','Let two Patakas hang loose beside the thighs.','The beginning of a dance.'],

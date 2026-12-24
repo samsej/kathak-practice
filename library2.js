@@ -26,7 +26,7 @@ LIBRARY.push(
 <ul class="steps"><li><b>Vibhava, the cause.</b> Radha hears a flute at night.</li><li><b>Anubhava, the visible result.</b> She turns her head, her eyes widen, she smiles.</li><li><b>Vyabhichari bhava, the passing moods.</b> Hope, shyness, then worry that he may not come.</li></ul>
 <p>Under all of these lies one lasting emotion, the <i>sthayi bhava</i>. Here it is love, and the rasa is shringara.</p>`},
  {id:'nine-rasas', title:'The nine rasas', body:`
-<p>Bharata names eight. Shanta, or peace, was added by later writers, which gives the <i>navarasa</i>. Behind each face below is the colour the tradition gives that rasa.</p>
+<p>Bharata\'s verse names eight. Shanta, or peace, appears in a passage found only in some manuscripts, and later writers made it the ninth. That gives the <i>navarasa</i>. Behind each face below is the colour the tradition gives that rasa.</p>
 <p>Bharata gives colours for the first eight only. Shringara's is <i>shyama</i>, a dark shade that translators describe differently.</p>`},
  {id:'sattvika', title:'Eight signs the body cannot hide', body:`
 <p>The <i>sattvika bhavas</i> are reactions that seem to happen by themselves. A dancer reaches them by feeling, not by pulling a face.</p>`+cards([
@@ -68,7 +68,7 @@ LIBRARY.push(
 <p>Old texts also sort heroines by experience. <b>Mugdha</b> is young and shy. <b>Madhya</b> is caught between shyness and desire. <b>Pragalbha</b> is confident.</p>
 <p>They describe her relationship too. <b>Svakiya</b> is a faithful wife, such as Sita. <b>Parakiya</b> loves someone outside her marriage, and poets place the gopis here. <b>Samanya</b> is a courtesan, tied to no one.</p>
 <p>These categories come from another age and reflect its ideas about women. Dancers use them as ways into a character, not as rules about real people.</p>`},
- {id:'nayaka', title:'Four kinds of hero', body:'<p>Every nayaka is called <i>dhira</i>, or steady. What differs is his temperament.</p>'+cards([
+ {id:'nayaka', title:'Four kinds of hero', body:'<p>Every nayaka is called <i>dhira</i>, or steady. What differs is his temperament. The <i>Natyashastra</i> names the four and says who they suit: gods are uddhata, kings lalita, generals and ministers udatta, and brahmins and merchants prashanta. The examples below come from later books on drama.</p>'+cards([
  ['Dhirodatta','Noble, patient and firm. Rama.'],['Dhiroddhata','Proud and hot-tempered. Ravana, Parashurama.'],['Dhiralalita','Light-hearted and fond of the arts. King Udayana.'],['Dhiraprashanta','Calm and gentle. Madhava in the play Malatimadhava.']])+`
 <p>In love he may be <b>anukula</b>, faithful to one; <b>dakshina</b>, kind to several; <b>shatha</b>, a deceiver; or <b>dhrishta</b>, shameless about it.</p>`}],
  sources:[['Ashta Nayika, Wikipedia','https://en.wikipedia.org/wiki/Ashta_Nayika'],['Nayakas and nayikas, INFLIBNET','https://ebooks.inflibnet.ac.in/icp04/chapter/nayakas-and-nayikas-in-kavyas/']]}

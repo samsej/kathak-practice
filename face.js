@@ -18,8 +18,8 @@ window.Face = (() => {
       bibhatsa:t => ({smile:-1, yaw:.75, tilt:7, lid:.42, low:.45, pinch:.7, brow:-.45, px:-.6}), adbhuta:t => ({smile:.25, open:.55, brow:1.25 , lid:-.26, pitch:-.2, tilt:-3}), shanta:t => ({lid:.72, py:.3, smile:.35, ny:1.2 * sin(t, 4.6)})}
   };
   const f = n => n.toFixed(1);
-  function draw(p, t) {
-    const s = 1 + p.grow, sh = p.shake * sin(t, .11) * 1.1, X = p.yaw * 16, Y = p.pitch * 15;
+  function draw(p, t, headOnly) {
+    const s = 1 + (p.grow || 0), sh = p.shake * sin(t, .11) * 1.1, X = p.yaw * 16, Y = p.pitch * 15;
     const eye = side => {
       const near = 1 - Math.max(0, side * p.yaw) * .28, cx = 160 + side * 28 * near + X, cy = 161 + Y, w = 18.5 * near, up = 15.5 * (1 - p.lid), dn = 8.5 * (1 - p.low * .85), out = side * w;
       const a = `M${f(-out)} 2.5Q${f(-out * .1)} ${f(-up)} ${f(out)} -2.5Q${f(out * .1)} ${f(dn)} ${f(-out)} 2.5Z`, lash = `M${f(-out)} 3Q${f(-out * .1)} ${f(-up - 1.5)} ${f(out)} -3L${f(out * 1.42)} -8.5`;
@@ -35,9 +35,7 @@ window.Face = (() => {
       + (o > 1.5 ? `<path d="M${f(mx - mw * .74)} ${f(my - c * .55 + .5)}Q${f(mx)} ${f(my + 1.5)} ${f(mx + mw * .74)} ${f(my - c * .55 + .5)}Q${f(mx)} ${f(my + 5 + c * .7 + o)} ${f(mx - mw * .74)} ${f(my - c * .55 + .5)}Z" fill="#3b0710"/>${p.smile > .6 ? `<path d="M${f(mx - mw * .66)} ${f(my - c * .5 + 1.2)}Q${f(mx)} ${f(my + 2)} ${f(mx + mw * .66)} ${f(my - c * .5 + 1.2)}Q${f(mx)} ${f(my + 7)} ${f(mx - mw * .66)} ${f(my - c * .5 + 1.2)}Z" fill="#fff"/>` : ''}` : `<path d="M${f(mx - mw)} ${f(my - c)}Q${f(mx)} ${f(my + 1 + c * .55)} ${f(mx + mw)} ${f(my - c)}" fill="none" stroke="#6b0c1c" stroke-width="1.6"/>`);
     const nx = 160 + X * 1.4, ny = 187 + Y * 1.15, hx = X * .35, ht = X * .75;
     const ear = side => `<g transform="translate(${f(160 + side * 61 - X * .55)} ${f(172 + Y * -.25)}) rotate(${f(-p.tilt)})"><circle r="5" fill="#e2a72e"/><path d="M-11 9a11 11 0 0 1 22 0z" fill="#e2a72e"/><path d="M-11 9h22" stroke="#b8142b" stroke-width="2.4"/><g fill="#f6e7bd"><circle cx="-8" cy="14" r="2.6"/><circle cy="15" r="2.8"/><circle cx="8" cy="14" r="2.6"/></g></g>`;
-    return `<g transform="translate(0 -24)"><path d="M22 400c0-86 60-100 104-114h68c44 14 104 28 104 114z" fill="#d98a1c"/><path d="M22 400c0-86 60-100 104-114l10 6c-50 16-84 44-84 108zM298 400c0-86-60-100-104-114l-10 6c50 16 84 44 84 108z" fill="#8f0f22"/><path d="M118 292c12 22 72 22 84 0l14 6c-14 36-98 36-112 0z" fill="#c98a5e"/><path d="M106 300c16 34 92 34 108 0" fill="none" stroke="#e2a72e" stroke-width="7"/><path d="M106 300c16 34 92 34 108 0" fill="none" stroke="#b8142b" stroke-width="7" stroke-dasharray="3 11" stroke-linecap="round"/>
-    <path d="M${f(137 + p.nx * .55)} ${f(246 + p.ny)}L128 296q32 18 64 0L${f(183 + p.nx * .55)} ${f(246 + p.ny)}z" fill="#bd7c52"/></g>
-    <g transform="translate(${f(p.nx + sh)} ${f(p.ny)}) rotate(${f(p.tilt)} 160 235) translate(${f(160 * (1 - s))} ${f(180 * (1 - s))}) scale(${s.toFixed(3)})">
+    const head = `<g transform="translate(${f(p.nx + sh)} ${f(p.ny)}) rotate(${f(p.tilt)} 160 235) translate(${f(160 * (1 - s))} ${f(180 * (1 - s))}) scale(${s.toFixed(3)})">
     <path d="M160 50C98 50 74 98 77 160c1 40-9 70-26 98 28 12 52 8 66-8l43-18 43 18c14 16 38 20 66 8-17-28-27-58-26-98 3-62-21-110-83-110z" fill="#b8142b"/><path d="M160 58C104 58 83 102 85 160c1 38-7 66-21 92M160 58c56 0 77 44 75 102-1 38 7 66 21 92" fill="none" stroke="#e2a72e" stroke-width="5"/>
     <path d="M160 74c-46 0-68 34-66 84 1 30 8 52 20 66h92c12-14 19-36 20-66 2-50-20-84-66-84z" fill="#1b0f0d"/>
     <path d="M160 96c-40 0-58 26-57 66 1 45 30 80 57 80s56-35 57-80c1-40-17-66-57-66z" fill="url(#skin)"/>
@@ -50,6 +48,8 @@ window.Face = (() => {
     <circle cx="${f(nx - 8.5)}" cy="${f(ny + 3.5)}" r="5.6" fill="none" stroke="#e2a72e" stroke-width="1.7"/><circle cx="${f(nx - 8.5)}" cy="${f(ny + 9)}" r="1.8" fill="#fff"/>
     ${mouth}
     ${p.tear > .05 ? `<path transform="translate(${f(186 + X)} ${f(177 + Y + (t % 3) * 15)})" d="M0-7C5 0 5 6 0 6S-5 0 0-7z" fill="#d9f2ff" stroke="#7fb9d6" opacity="${f(Math.min(1, (3 - t % 3) * 1.4) * p.tear)}"/>` : ''}</g>`;
+    return headOnly ? head : `<g transform="translate(0 -24)"><path d="M22 400c0-86 60-100 104-114h68c44 14 104 28 104 114z" fill="#d98a1c"/><path d="M22 400c0-86 60-100 104-114l10 6c-50 16-84 44-84 108zM298 400c0-86-60-100-104-114l-10 6c50 16 84 44 84 108z" fill="#8f0f22"/><path d="M118 292c12 22 72 22 84 0l14 6c-14 36-98 36-112 0z" fill="#c98a5e"/><path d="M106 300c16 34 92 34 108 0" fill="none" stroke="#e2a72e" stroke-width="7"/><path d="M106 300c16 34 92 34 108 0" fill="none" stroke="#b8142b" stroke-width="7" stroke-dasharray="3 11" stroke-linecap="round"/>
+    <path d="M${f(137 + p.nx * .55)} ${f(246 + p.ny)}L128 296q32 18 64 0L${f(183 + p.nx * .55)} ${f(246 + p.ny)}z" fill="#bd7c52"/></g>` + head;
   }
   // rasa colours come from the Natyashastra; shanta has none, so it keeps the stage colour
   const BACK = {shringara:'#1d3b36', hasya:'#f4f1e8', karuna:'#8d9197', raudra:'#5e0a16', vira:'#e8c98f', bhayanaka:'#15171a', bibhatsa:'#1f4fa3', adbhuta:'#f0c21c'};
@@ -63,5 +63,7 @@ window.Face = (() => {
     return (group, id, label) => { fn = MOVES[group][id]; t0 = performance.now(); svg.setAttribute('aria-label', label); box.style.background = group === 'nine-rasas' && BACK[id] || ''; };
   }
   const still = (group, id, t = 1.1) => draw({...REST, ...MOVES[group][id](t)}, t);
-  return {make, still, MOVES, BACK};
+  const SKIN = '<radialGradient id="skin" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#e0a578"/><stop offset=".7" stop-color="#d0905f"/><stop offset="1" stop-color="#b0703f"/></radialGradient>';
+  const head = (p, t) => draw({...REST, ...p}, t, true);          // the head alone, for the full-length dancer
+  return {make, still, head, SKIN, MOVES, BACK};
 })();

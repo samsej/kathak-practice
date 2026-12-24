@@ -16,6 +16,7 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `steps.js`, `sanskrit.js`: the one-at-a-time sections and the verse for each item
 - `pictures.js`: photographs and paintings on Wikimedia Commons, with credits
 - `face.js`: the drawn face that shows head, eye and neck movements and the nine rasas
+- `dance.js`, `lasya.mp3`: the drawn dancer and our own music for the lasya dance
 - `mudras.js`: finger positions for the 28 mudras
 - `taal.html`: the practice page
 - `taals.js`: thekas, claps and khali for each taal

@@ -2,7 +2,7 @@
 window.Face = (() => {
   // tilt: head roll in degrees. yaw, pitch: turn and nod, -1 to 1. nx, ny, grow: neck slide, and forward reach.
   // px, py: pupils. lid: 0 wide, 1 closed. low: lower lid raised. brow: height. inner: inner ends up. pinch: brows together. smile, open: mouth.
-  const REST = {tilt:0, yaw:0, pitch:0, nx:0, ny:0, grow:0, px:0, py:0, lid:.16, low:0, brow:0, inner:0, pinch:0, smile:.35, open:0, tear:0, shake:0, rage:0};
+  const REST = {tilt:0, yaw:0, pitch:0, nx:0, ny:0, grow:0, px:0, py:0, lid:.16, low:0, brow:0, inner:0, pinch:0, smile:.35, open:0, tear:0, shake:0, rage:0, one:0, arch:0};
   const sin = (t, s) => Math.sin(t / s * 2 * Math.PI), cos = (t, s) => Math.cos(t / s * 2 * Math.PI);
   const hold = (t, s, on = .6) => { const u = (t % s) / s, e = x => x * x * (3 - 2 * x); return u < .2 ? e(u / .2) : u < .2 + on ? 1 : e(Math.max(0, 1 - (u - .2 - on) / (.8 - on))); };
   const MOVES = {
@@ -12,6 +12,8 @@ window.Face = (() => {
     eyes:{sama:() => ({lid:.08}), alokita:t => ({px:.9 * sin(t, 1.8), py:.85 * cos(t, 1.8), lid:-.12, brow:.4}), sachi:t => ({px:hold(t, 3.4), lid:.26}), pralokita:t => ({px:sin(t, 1.7)}),
       nimilita:t => ({lid:.16 + .42 * hold(t, 5), py:.35 * hold(t, 5)}), ullokita:t => ({py:-hold(t, 3.6), lid:-.05, brow:.35 * hold(t, 3.6)}), anuvritta:t => ({py:sin(t, 1), lid:.05}), avalokita:t => ({py:hold(t, 3.8), lid:.16 + .3 * hold(t, 3.8)})},
     neck:{sundari:t => ({nx:19 * sin(t, 1.7)}), tirashchina:t => { const a = sin(t, 2.4); return {nx:15 * a, ny:-11 * Math.abs(a), tilt:9 * a}; }, parivartita:t => { const a = sin(t, 2.6); return {nx:13 * a, ny:9 * a * a, yaw:.55 * a, tilt:-6 * a}; }, prakampita:t => ({grow:.075 * sin(t, 1.2), ny:3 * sin(t, 1.2)})},
+    brows:{utkshepa:t => ({brow:1.3 * hold(t, 3.4), lid:.1 - .2 * hold(t, 3.4)}), patana:t => ({brow:-.8 * hold(t, 3.4), lid:.16 + .16 * hold(t, 3.4)}), bhrukuti:t => ({pinch:hold(t, 3.6), inner:-.5 * hold(t, 3.6), brow:-.2 * hold(t, 3.6), lid:-.1, smile:.35 - .8 * hold(t, 3.6)}),
+      chatura:t => ({brow:.45 + .16 * sin(t, 1.6), lid:.24, smile:.7}), kunchita:t => ({arch:hold(t, 3.4), one:.2 * hold(t, 3.4), px:.5 * hold(t, 3.4), smile:.55}), rechita:t => ({one:1.3 * hold(t, 2.8), smile:.6}), sahaja:() => ({})},
     'nine-rasas':{shringara:t => ({smile:.75, brow:.35, lid:.28, px:.45 * hold(t, 4.5), tilt:-6, yaw:-.18}), hasya:t => ({smile:1.15, open:.55 + .12 * sin(t, .5), low:.55, lid:.3, brow:.4, ny:1.6 * sin(t, .5), tilt:3 * sin(t, 2.6)}),
       karuna:t => ({smile:-.7, inner:1, lid:.42, py:.55, pitch:.35, tilt:6, tear:1, ny:.6 * sin(t, 2.8)}), raudra:t => ({smile:-.55, pinch:1, brow:-.3, inner:-.55, lid:-.2, low:.2, pitch:.18, shake:.7, rage:1}),
       vira:t => ({smile:.18, brow:.15, inner:-.35, lid:.05, pitch:-.32}), bhayanaka:t => ({smile:-.45, open:.35, brow:1, inner:.75, lid:-.28, px:.85 * Math.sign(sin(t, 1.5)) * Math.min(1, Math.abs(sin(t, 1.5)) * 4), shake:1, pitch:.1}),
@@ -23,12 +25,12 @@ window.Face = (() => {
     const eye = side => {
       const near = 1 - Math.max(0, side * p.yaw) * .28, cx = 160 + side * 28 * near + X, cy = 161 + Y, w = 18.5 * near, up = 15.5 * (1 - p.lid), dn = 8.5 * (1 - p.low * .85), out = side * w;
       const a = `M${f(-out)} 2.5Q${f(-out * .1)} ${f(-up)} ${f(out)} -2.5Q${f(out * .1)} ${f(dn)} ${f(-out)} 2.5Z`, lash = `M${f(-out)} 3Q${f(-out * .1)} ${f(-up - 1.5)} ${f(out)} -3L${f(out * 1.42)} -8.5`;
-      const by = -19 - p.brow * 7, ix = -out * (.95 - p.pinch * .02) + side * -p.pinch * 5, iy = by + 3 - p.inner * 8 + p.pinch * 4;
+      const by = -19 - (p.brow + (side > 0 ? p.one : 0)) * 7, bend = side > 0 ? p.arch * 9 : 0, ix = -out * (.95 - p.pinch * .02) + side * -p.pinch * 5, iy = by + 3 - p.inner * 8 + p.pinch * 4;
       const crease = p.lid < .6 ? `<path d="M${f(-out * .8)} ${f(-up * .62 - 4)}Q0 ${f(-up * .8 - 8)} ${f(out * 1.05)} -8" fill="none" stroke="#8d4a2c" stroke-width="1.3" opacity=".55"/>` : '';
       const id = side > 0 ? 'eR' : 'eL';
       return `<g transform="translate(${f(cx)} ${f(cy)})"><clipPath id="${id}"><path d="${a}"/></clipPath><path d="${a}" fill="${p.rage > .1 ? "#f3c0b4" : "#fdf6ec"}"/><g clip-path="url(#${id})"><circle cx="${f(p.px * w * .48)}" cy="${f(-1.5 + p.py * 6)}" r="8.6" fill="#4a2412"/><circle cx="${f(p.px * w * .48)}" cy="${f(-1.5 + p.py * 6)}" r="4.6" fill="#120805"/><circle cx="${f(p.px * w * .48 + 2.6)}" cy="${f(-4.6 + p.py * 6)}" r="1.9" fill="#fff"/><path d="M-26 ${f(-up - 6)}h52v7h-52z" fill="#3a1608" opacity=".22"/></g>${crease}
         <path d="${lash}" fill="none" stroke="#170b08" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M${f(-out)} 2.8Q${f(out * .1)} ${f(dn + .6)} ${f(out)} -2.5" fill="none" stroke="#170b08" stroke-width="1.9"/>
-        <path d="M${f(ix)} ${f(iy)}Q${f(out * .1)} ${f(by - 5.5 + p.pinch * 2)} ${f(out * 1.36)} ${f(by + 5 + Math.max(0, p.inner) * 2)}Q${f(out * .1)} ${f(by - .5 + p.pinch * 2)} ${f(ix)} ${f(iy + 4.4)}Z" fill="#1d0f0b"/></g>`;
+        <path d="M${f(ix)} ${f(iy)}Q${f(out * .1)} ${f(by - 5.5 + p.pinch * 2 - bend)} ${f(out * 1.36)} ${f(by + 5 + Math.max(0, p.inner) * 2)}Q${f(out * .1)} ${f(by - .5 + p.pinch * 2 - bend)} ${f(ix)} ${f(iy + 4.4)}Z" fill="#1d0f0b"/></g>`;
     };
     const mx = 160 + X * 1.08, my = 208 + Y * .9, mw = 15.5 + Math.max(0, p.smile) * 6.5 - p.open * 2, c = p.smile * 6.5, o = p.open * 14;
     const mouth = `<path d="M${f(mx - mw)} ${f(my - c)}Q${f(mx - 7)} ${f(my - 6.5)} ${f(mx)} ${f(my - 3.6)}Q${f(mx + 7)} ${f(my - 6.5)} ${f(mx + mw)} ${f(my - c)}Q${f(mx)} ${f(my + 9.5 + c * .75 + o)} ${f(mx - mw)} ${f(my - c)}Z" fill="#a8182c"/>`

@@ -171,19 +171,21 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <footer><p>Your reading progress and quiz scores stay in this browser. There is no login. Videos belong to the dancers and channels named beside them, and play from YouTube. Photographs and paintings come from Wikimedia Commons, with the maker and licence under each one.</p>
 <p>Verses follow the texts at <a href="https://sanskritdocuments.org">sanskritdocuments.org</a>. The meanings, drawings and lessons are our own.</p>
 <p>The dance has many schools. Where this site and your teacher differ, follow your teacher. Hand model: WebXR generic hand, © 2019 Amazon, MIT licence.</p></footer>
-<script src="library1.js?v=7"></script>
-<script src="library2.js?v=7"></script>
-<script src="quizzes.js?v=7"></script>
-<script src="videos.js?v=7"></script>
-<script src="mudras.js?v=7"></script>
-<script src="speak.js?v=7"></script>
-<script src="sanskrit.js?v=7"></script>
-<script src="verses.js?v=7"></script>
-<script src="steps.js?v=7"></script>
-<script src="pictures.js?v=7"></script>
-<script src="more.js?v=7"></script>
-<script src="face.js?v=7"></script>
-<script src="dance.js?v=7"></script>
+<script src="library1.js?v=8"></script>
+<script src="library2.js?v=8"></script>
+<script src="quizzes.js?v=8"></script>
+<script src="videos.js?v=8"></script>
+<script src="mudras.js?v=8"></script>
+<script src="speak.js?v=8"></script>
+<script src="sanskrit.js?v=8"></script>
+<script src="verses.js?v=8"></script>
+<script src="steps.js?v=8"></script>
+<script src="pictures.js?v=8"></script>
+<script src="more.js?v=8"></script>
+<script src="face.js?v=8"></script>
+<script src="dance.js?v=8"></script>
+<script src="figure.js?v=8"></script>
+<script src="library3.js?v=8"></script>
 <script>
 {
 const app = document.getElementById('app'), $ = s => app.querySelector(s), KEY = 'kathak-library';
@@ -313,19 +315,20 @@ function startFilm(box) {
   show(4.5); 
 }
 function startSteps(c, changed) {
-  const me = live, box = $('.view'), info = $('.inf'); let at = 0, act = () => {}, face;
+  const me = live, box = $('.view'), info = $('.inf'); let at = 0, act = () => {}, face, figure;
   const visual = (x, i) => {
     if (c.kind === 'hand') return act(MUDRAS[i]);
+    if (c.figure) { figure ||= Figure.make(box); return figure(c.key, x[0], `A drawn dancer showing ${x[1]}`); }
     const p = c.pairs?.[x[0]], f = c.face ? [c.key, x[0]] : Array.isArray(x[6]) ? x[6] : null;
     if (f) { if (!face || !box.querySelector('svg')) face = Face.make(box); return face(f[0], f[1], `A dancer's face showing ${x[1]}`); }
     box.style.background = '';
-    if (x[6]) { box.innerHTML = `<figure><img src="${shot(x[6], 960)}" alt="Painting: ${x[1]}"><small>${credit(x[6])}</small></figure>`; return; }
+    if (x[6]) { box.innerHTML = `<figure><img src="${shot(x[6], 960)}" alt="${x[1]}"><small>${credit(x[6])}</small></figure>`; return; }
     box.innerHTML = p ? `<div class="both">${p.filter(Boolean).map(image).join('')}</div>` : `<div class="num" aria-hidden="true">${i + 1}</div>`;
   };
   const show = (i, mine) => {
-    at = (i + c.items.length) % c.items.length; const x = c.items[at], k = c.kind === 'hand' ? SANSKRIT.single[x[0]] : c.group && [SANSKRIT[c.group][x[0]]];
+    at = (i + c.items.length) % c.items.length; const x = c.items[at], k = c.kind === 'hand' ? SANSKRIT.single[x[0]] : SANSKRIT[c.group]?.[x[0]] && [SANSKRIT[c.group][x[0]]];
     Sanskrit.stop();
-    const [h1, h2] = c.key === 'ashtanayika' ? ['What has happened', 'How to show it'] : c.key === 'gods' ? ['Which hands', 'The story'] : c.key === 'nine-rasas' ? ['How to show it', 'Where it comes from'] : c.key === 'turns' ? ['How it is done', 'What it is like'] : c.key === 'walks' ? ['How it is done', 'Who walks like this'] : ['How to make it', 'Where it is used'];
+    const [h1, h2] = c.heads || (c.key === 'ashtanayika' ? ['What has happened', 'How to show it'] : c.key === 'gods' ? ['Which hands', 'The story'] : c.key === 'nine-rasas' ? ['How to show it', 'Where it comes from'] : c.key === 'turns' ? ['How it is done', 'What it is like'] : c.key === 'walks' ? ['How it is done', 'Who walks like this'] : ['How to make it', 'Where it is used']);
     info.innerHTML = `<h3>${x[1]}</h3><p class="m"><span lang="hi">${x[2]}</span>, ${x[3]}</p><h4>${h1}</h4><p>${x[4]}</p><h4>${h2}</h4>${Array.isArray(x[5]) ? `<ul>${x[5].map(u => `<li>${u}</li>`).join('')}</ul>` : `<p>${x[5]}</p>`}
       ${k ? `<details${innerWidth > 799 && c.kind !== 'hand' ? ' open' : ''}><summary>The verse</summary>${lines(k.flat())}</details>` : ''}`;
     const seen = st.seen[c.key] ||= []; if ((mine || at) && !seen.includes(x[0])) { seen.push(x[0]); save(); }

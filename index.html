@@ -168,20 +168,20 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <footer><p>Your reading progress and quiz scores stay in this browser. There is no login. Videos belong to the dancers and channels named beside them, and play from YouTube. Photographs and paintings come from Wikimedia Commons, with the maker and licence under each one.</p>
 <p>Verses follow the texts at <a href="https://sanskritdocuments.org">sanskritdocuments.org</a>. The meanings, drawings and lessons are our own.</p>
 <p>The dance has many schools. Where this site and your teacher differ, follow your teacher. Hand model: WebXR generic hand, © 2019 Amazon, MIT licence.</p></footer>
-<script src="library1.js?v=13"></script>
-<script src="library2.js?v=13"></script>
-<script src="quizzes.js?v=13"></script>
-<script src="videos.js?v=13"></script>
-<script src="mudras.js?v=13"></script>
-<script src="speak.js?v=13"></script>
-<script src="sanskrit.js?v=13"></script>
-<script src="verses.js?v=13"></script>
-<script src="steps.js?v=13"></script>
-<script src="pictures.js?v=13"></script>
-<script src="more.js?v=13"></script>
-<script src="face.js?v=13"></script>
-<script src="clips.js?v=13"></script>
-<script src="library3.js?v=13"></script>
+<script src="library1.js?v=14"></script>
+<script src="library2.js?v=14"></script>
+<script src="quizzes.js?v=14"></script>
+<script src="videos.js?v=14"></script>
+<script src="mudras.js?v=14"></script>
+<script src="speak.js?v=14"></script>
+<script src="sanskrit.js?v=14"></script>
+<script src="verses.js?v=14"></script>
+<script src="steps.js?v=14"></script>
+<script src="pictures.js?v=14"></script>
+<script src="more.js?v=14"></script>
+<script src="face.js?v=14"></script>
+<script src="clips.js?v=14"></script>
+<script src="library3.js?v=14"></script>
 <script>
 {
 const app = document.getElementById('app'), $ = s => app.querySelector(s), KEY = 'kathak-library';
@@ -196,7 +196,7 @@ const CARD = {kathak:'spin', performance:'rounds11', taal:'tabla', foundations:'
 const page = f => 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.replace(/ /g, '_'));
 const shot = (k, w) => { const [h, f,,, fw] = PICTURES[k], n = encodeURIComponent(f.replace(/ /g, '_')), b = 'https://upload.wikimedia.org/wikipedia/commons/'; return fw <= w ? b + h + '/' + n : `${b}thumb/${h}/${n}/${w}px-${n}`; };
 const credit = k => `<a href="${page(PICTURES[k][1])}" target="_blank" rel="noopener">${PICTURES[k][2]}, ${PICTURES[k][3]}</a>`;
-const clip = c => `<figure class="pic"><video src="clips/${c.id}.mp4" poster="clips/${c.id}.jpg" width="1280" height="720" controls loop playsinline preload="none" aria-label="AI-generated scene: ${CLIPS[c.id]}"></video><figcaption>${CLIPS[c.id]}<small>AI-generated scene, made with Google Flow. The dancer is not a real person. Enjoy the mood, and learn technique from your teacher${c.videos.length ? " and the real dancers below" : ""}.</small></figcaption></figure>`;
+const clip = c => `<figure class="pic"><video src="clips/${c.id}.mp4" poster="clips/${c.id}.jpg" width="1280" height="720" controls loop playsinline preload="none" aria-label="AI-generated scene: ${CLIPS[c.id]}"></video><figcaption>${CLIPS[c.id]}<small>AI-generated scene, made with Google Flow. Nobody in it is a real person. Enjoy the mood, and learn technique from your teacher${c.videos.length ? " and the real dancers below" : ""}.</small></figcaption></figure>`;
 const pic = (k, text, cls = '') => { const [,,,, w, h] = PICTURES[k], tall = h > w * 1.08; return `<figure class="pic ${cls}${tall ? ' tall' : ''}"><img src="${shot(k, 960)}" width="${w}" height="${h}" loading="${cls ? 'eager' : 'lazy'}" alt=""><figcaption>${text}<small>${credit(k)}</small></figcaption></figure>`; };
 const fill = t => t.replace(/\[\[(\w+)\|(.*?)\]\]/g, (_, k, t) => pic(k, t));
 

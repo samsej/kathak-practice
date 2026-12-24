@@ -10,6 +10,7 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `index.html`: the home page and library
 - `library1.js`, `library2.js`: the chapters
 - `quizzes.js`: three questions for each chapter
+- `videos.js`: YouTube videos for each chapter. To add one, copy a line and change the video id, title, credit, length and note
 - `mudras.js`: finger positions for the 28 mudras
 - `taal.html`: the practice page
 - `taals.js`: thekas, claps and khali for each taal

@@ -97,6 +97,15 @@ table{border-collapse:collapse;width:100%;margin-bottom:18px}th,td{text-align:le
 #pick img{width:88px;height:97px}
 #pick button[aria-pressed=true]{background:var(--stage);color:#fff}
 /* quiz */
+#watch{margin-top:36px;padding-top:26px;border-top:1px solid var(--line);max-width:780px}#watch h2{margin-bottom:16px}
+.vids{display:grid;gap:26px 20px}.vids.many{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.vid button,.vid iframe{display:block;position:relative;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--stage)}
+.vid img{display:block;width:100%;height:100%;object-fit:cover}
+.vid button::before{content:"";position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill)}
+.vid button::after{content:"";position:absolute;inset:0;margin:auto;width:22px;height:26px;translate:3px 0;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.vid button:hover::before{background:#98091f}
+.vid button span{position:absolute;right:8px;bottom:8px;padding:0 8px;border-radius:4px;background:#000c;color:#fff;font-size:14px;line-height:24px}
+.vid h3{margin:10px 0 2px}.vid p{margin:0;line-height:1.45}.vid .who{font-size:15px;color:var(--soft);margin-top:4px}
 #quiz{max-width:780px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}#quiz h2{margin-bottom:18px}
 fieldset{border:0;padding:0;margin:0 0 26px}legend{font-weight:700;font-size:19px;padding:0;margin-bottom:8px;line-height:1.35}
 fieldset button{display:flex;width:100%;text-align:left;font-weight:500;margin-bottom:8px}
@@ -122,11 +131,12 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <body>
 <nav aria-label="Main"><a href="#home">Kathak practice</a><a href="taal.html">Taal practice</a><a href="#library">Library</a></nav>
 <main id="app"></main>
-<footer><p>Your reading progress and quiz scores stay in this browser. There is no login.</p>
+<footer><p>Your reading progress and quiz scores stay in this browser. There is no login. Videos belong to the dancers and channels named beside them, and play from YouTube.</p>
 <p>The dance has many schools. Where this site and your teacher differ, follow your teacher. Hand model: WebXR generic hand, © 2019 Amazon, MIT licence.</p></footer>
 <script src="library1.js"></script>
 <script src="library2.js"></script>
 <script src="quizzes.js"></script>
+<script src="videos.js"></script>
 <script src="mudras.js"></script>
 <script>
 {
@@ -149,17 +159,27 @@ const mark = (s, c) => { const b = st.best[id(s, c)]; return b != null ? `${b}/$
 function side(s, now) {
   return `<aside id="side"><h2>${s.name}</h2><p lang="hi">${s.hi}</p><ol>${s.chapters.map(c => `<li><a href="#${id(s, c)}" data-r="${mark(s, c)}"${c.id === now ? ' aria-current="page"' : ''}>${c.title}</a></li>`).join('')}</ol></aside>`;
 }
+function watch(c) {
+  if (!c.videos.length) return '';
+  return `<section id="watch" aria-labelledby="wh"><h2 id="wh">Watch</h2><div class="vids${c.videos.length > 1 ? ' many' : ''}">${c.videos.map(([v, t, who, len, see]) => `<div class="vid"><button data-v="${v}" data-t="${t}" aria-label="Play ${t}, ${len}"><img src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt="" loading="lazy"><span>${len}</span></button>
+    <h3>${t}</h3><p>${see}</p><p class="who">${who}. <a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">Open on YouTube</a></p></div>`).join('')}</div></section>`;
+}
 function chapter(s, c) {
   const i = s.chapters.indexOf(c), nx = s.chapters[i + 1], ns = LIBRARY[LIBRARY.indexOf(s) + 1];
   const go = nx ? [id(s, nx), 'Next: ' + nx.title] : ns ? [ns.id, 'Next section: ' + ns.name] : ['library', 'Back to the library'];
   document.title = c.title + ' · Kathak practice';
-  app.innerHTML = `<div id="sec" class="band">${side(s, c.id)}<article${c.mudras ? ' class="wide"' : ''}><h1>${c.title}</h1>${c.body}${c.mudras ? viewer() : ''}
+  app.innerHTML = `<div id="sec" class="band">${side(s, c.id)}<article${c.mudras ? ' class="wide"' : ''}><h1>${c.title}</h1>${c.body}${c.mudras ? viewer() : ''}${watch(c)}
     <section id="quiz" aria-labelledby="qh"></section>
     <div class="foot"><a class="go" id="nx" href="#${go[0]}">${go[1]}</a><button id="rd" aria-pressed="${!!st.read[id(s, c)]}">${st.read[id(s, c)] ? 'Mark as unread' : 'Mark as read'}</button></div>
     <p class="src">Read more: ${s.sources.map(x => `<a href="${x[1]}">${x[0]}</a>`).join(', ')}.</p></article></div>`;
   $('#nx').onclick = () => { st.read[id(s, c)] = 1; save(); };
   $('#rd').onclick = () => { if (st.read[id(s, c)]) delete st.read[id(s, c)]; else st.read[id(s, c)] = 1; save(); const y = scrollY; const v = !!st.read[id(s, c)]; $('#rd').textContent = v ? 'Mark as unread' : 'Mark as read'; $('#rd').setAttribute('aria-pressed', v); $('[aria-current]').dataset.r = mark(s, c); scrollTo(0, y); };
   quiz(s, c);
+  app.querySelectorAll('.vid button').forEach(b => b.onclick = () => {
+    app.querySelectorAll('.vid iframe').forEach(f => f.replaceWith(f.still));      // one video at a time
+    const f = document.createElement('iframe'); f.still = b; f.title = b.dataset.t; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0&playsinline=1`; b.replaceWith(f); f.focus();
+  });
   if (c.mudras) startViewer();
 }
 function quiz(s, c) {

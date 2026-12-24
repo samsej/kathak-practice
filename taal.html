@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kathak taal practice</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Rozha+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#062a2d);--ink:light-dark(#10292b,#eef6f3);--soft:light-dark(#4b6466,#a9c4c2);--line:light-dark(#c9d8d6,#24565a);--panel:light-dark(#eaf3f0,#0b393d);--alta:light-dark(#b8142b,#ff8d92);--fill:#b8142b;--stage:#0b5c60;--big:"Rozha One",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+header,main>section,footer{padding-inline:max(16px,calc((100vw - 1240px)/2))}
+header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+h1{font:400 32px/1.05 var(--big);margin:0}
+h2{font:400 26px/1.1 var(--big);margin:0}
+p{margin:0}
+button,select,input{font:inherit;color:inherit}
+button,select{min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 14px;cursor:pointer}
+button:hover,select:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid #e2a72e;outline-offset:2px}
+label.f{display:flex;align-items:center;gap:10px;font-weight:500}
+#taal{font-size:19px;font-weight:700;max-width:100%}
+#stage{background:var(--stage);color:#fff;display:grid;grid-template-columns:minmax(220px,3fr) 8fr;align-items:center;gap:0 16px;position:relative}
+#say{padding-block:24px}
+#bol{font:400 clamp(52px,7.6vw,104px)/1.1 var(--big);min-height:1.1em;white-space:nowrap}
+[lang=hi]{font-family:Mukta,"Noto Sans Devanagari",sans-serif!important;font-weight:700!important}
+#bol.long{font-size:clamp(38px,4.4vw,62px);line-height:1.85}
+#count{font-weight:500;color:#cfe8e3}
+#move{font-size:24px;font-weight:700;line-height:1.25;margin-top:6px}
+#how{color:#dcefeb;max-width:34ch;min-height:4.5em;margin-top:4px}
+#hands{height:min(50vh,470px);min-height:300px;position:relative;margin-right:calc(-1*max(16px,(100vw - 1240px)/2))}
+#hands canvas{display:block;width:100%;height:100%;cursor:grab}
+#wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+#views{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#stage button{background:#07474a;border-color:#4f8f90;color:#fff}
+#stage button[aria-pressed=true]{background:#fff;color:#0b3d40;border-color:#fff}
+#bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-block:16px;background:var(--panel)}
+#play{background:var(--fill);border-color:var(--fill);color:#fff;font-size:20px;font-weight:700;min-width:124px;min-height:54px}
+#play:hover{background:#98091f}
+.grp{display:flex;gap:6px;align-items:center}
+.grp button{min-width:44px}
+#tempo{flex:1 1 300px}
+#bpm{width:78px;min-height:44px;font-size:20px;font-weight:700;text-align:center;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+input[type=range]{flex:1;min-height:44px;accent-color:var(--fill);min-width:90px}
+#cyc{padding-block:22px 8px}
+#info{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:14px}
+#grid{display:flex;flex-wrap:wrap;gap:16px 14px}
+.v h3{font-size:15px;font-weight:700;margin:0 0 6px;white-space:nowrap}
+.v.kh h3{color:var(--soft)}
+.v>div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+.b{display:grid;justify-items:center;align-content:center;gap:1px;padding:7px 2px;min-height:88px;line-height:1.2;background:var(--panel);border-color:transparent}
+.kh .b{background:none;border:1.5px dashed var(--line)}
+.b small{font-size:13px;color:var(--soft)}
+.b b{font-size:18px;white-space:nowrap}
+.b b.l{font-size:14px;letter-spacing:-.02em}
+.b.first{border:1.5px solid var(--alta)}
+.kh .b.first{border:1.5px dashed var(--alta)}
+.b.on{background:var(--fill)!important;border-color:var(--fill)!important;color:#fff}.b.on small{color:#fff}
+#note{padding-block:12px 26px;color:var(--soft)}
+#more{background:var(--panel);padding-block:26px 34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:26px 40px}
+#more h2{margin-bottom:10px}
+#more .o{display:flex;flex-wrap:wrap;gap:8px}
+#more p{font-size:15px;color:var(--soft);margin-top:8px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#more select{width:100%}
+#more label{display:block;font-weight:500;margin-top:10px}
+footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-width:95ch}
+@media(min-width:700px){#hands{align-self:stretch;height:auto;min-height:min(50vh,470px)}#hands canvas{position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%);mask-image:linear-gradient(90deg,transparent,#000 16%)}}
+@media(max-width:699px){
+ h1{font-size:27px}header{padding-block:10px}
+ #stage{grid-template-columns:1fr}#say{display:grid;grid-template-columns:auto 1fr;gap:0 16px;padding-block:10px 0;align-items:center}
+ #bol,#bol.long{grid-row:span 2;font-size:46px;line-height:1.2;min-width:2.2em}#bol.long{font-size:30px}
+ #move{font-size:20px;margin:0}#how{grid-column:1/-1;font-size:15px;min-height:3.1em;max-width:none}
+ #hands{height:270px;min-height:0}#hands{margin-inline:-16px}
+ #views{position:absolute;right:16px;bottom:8px;margin:0;z-index:1}#views button{padding:4px 10px;font-size:15px}
+ #play{flex:1 1 100%}#tempo label{display:none}.b{min-height:76px}#grid{gap:12px 10px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kathak taal practice</h1>
+  <label class="f" for="taal">Taal <select id="taal"></select></label>
+</header>
+<main>
+  <section id="stage" aria-label="Hand movement">
+    <div id="say">
+      <div id="bol">Dha</div>
+      <p id="count">Beat 1</p>
+      <p id="move">Clap</p>
+      <p id="how"></p>
+      <div id="views"><button id="mine" aria-pressed="true">Your own hands</button><button id="facing" aria-pressed="false">Facing you</button></div>
+    </div>
+    <div id="hands"><p id="wait">Loading the hands…</p></div>
+  </section>
+  <section id="bar" aria-label="Player">
+    <button id="play">Play</button>
+    <div class="grp"><button id="prev" aria-label="Previous beat">‹ Beat</button><button id="next" aria-label="Next beat">Beat ›</button></div>
+    <div class="grp" id="tempo">
+      <label for="bpm">Tempo</label><button id="down" aria-label="Slower">−</button><input id="bpm" type="number" min="20" max="320" inputmode="numeric" aria-label="Beats per minute"><button id="up" aria-label="Faster">+</button>
+      <input id="slide" type="range" min="20" max="320" aria-label="Tempo slider">
+      <button id="tap">Tap</button>
+    </div>
+  </section>
+  <section id="cyc">
+    <div id="info"><h2 id="name"></h2><p id="shape"></p></div>
+    <div id="grid"></div>
+  </section>
+  <section id="note"><p id="notep"></p></section>
+  <section id="more" aria-label="Practice settings">
+    <div><h2>Sound</h2>
+      <div class="o"><button id="tabla">Tabla</button><button id="feet">Footwork</button><button id="click">Click</button></div>
+      <label for="laya">Footwork speed</label>
+      <select id="laya"><option value="1">Barabar, 1 step a beat</option><option value="2">Dugun, 2 steps a beat</option><option value="3">Tigun, 3 steps a beat</option><option value="4">Chaugun, 4 steps a beat</option></select>
+      <p>The hands and tabla hold the basic beat while the feet double, triple or quadruple.</p></div>
+    <div><h2>Counting</h2>
+      <label for="order">Fingers between claps</label>
+      <select id="order"><option value="pinky">Start from the little finger</option><option value="index">Start from the index finger</option><option value="none">No fingers, claps and waves only</option></select>
+      <label for="script">Bols in</label>
+      <select id="script"><option value="0">Roman (Dha Dhin)</option><option value="1">Devanagari (धा धिं)</option></select>
+      <p>Teachers differ on the finger order. Use the one you were taught.</p></div>
+    <div><h2>Practice</h2>
+      <div class="o"><button id="countin">Count me in</button><button id="test">Silent test</button></div>
+      <label for="ramp">Get faster each cycle</label>
+      <select id="ramp"><option value="0">Keep the tempo steady</option><option value="2">2 beats a minute faster</option><option value="5">5 beats a minute faster</option><option value="10">10 beats a minute faster</option></select>
+      <p>Silent test mutes every second cycle. Keep going, and see if you land on sam together.</p></div>
+  </section>
+</main>
+<footer><p>Space plays and stops, the arrow keys step one beat. Thekas follow common Hindustani teaching and can vary by gharana. Tabla and ghungroo sounds are synthesised. Hand model: WebXR generic hand, © 2019 Amazon, MIT licence.</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="hands.js"></script>
+<script src="taals.js"></script>
+<script src="sound.js"></script>
+<script src="stage.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), KEY = 'kathak-taal';
+const st = {taal:'teentaal', tempos:{}, tabla:true, feet:false, click:false, laya:1, order:'pinky', script:0, countin:false, test:false, ramp:0};
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY))); } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+let base = 0;                                              // tempo to go back to after a speed-up run
+let taal = TAALS.find(t => t.id === st.taal) || TAALS[0], bpm = st.tempos[taal.id] || taal.bpm;
+let at = 0, queue = [], step = null, shown = null, handsUp = false;
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+const NAMES = {clap:'Clap', wave:'Wave', pinky:'Little finger', ring:'Ring finger', middle:'Middle finger', index:'Index finger'};
+function gesture(i) {
+  const b = taal.beats[i];
+  if (b.j === 0) return b.mark === '0' ? 'wave' : 'clap';
+  if (st.order === 'none') return 'rest';
+  const o = ['pinky', 'ring', 'middle', 'index']; if (st.order === 'index') o.reverse();
+  return o[(b.j - 1) % 4];
+}
+function how(i) {
+  const g = gesture(i), b = taal.beats[i], sam = i === 0;
+  if (g === 'wave') return (sam ? 'Sam and khali together. ' : 'Khali, the empty beat. ') + 'Turn the right palm up and carry it out to the side. No sound.';
+  if (g === 'clap') return (sam ? 'Sam, the first beat. ' : `Clap ${b.mark}. `) + 'Bring the right palm down flat on the left palm.';
+  if (g === 'rest') return 'Hold the right hand above the left and feel the beat pass.';
+  return `Touch the ${NAMES[g].toLowerCase()} of the right hand to the left palm.`;
+}
+function paint(i, extra) {
+  const k = i + '|' + (extra || ''); if (shown === k) return; shown = k;
+  document.querySelector('.b.on')?.classList.remove('on');
+  if (i < 0) { $('bol').textContent = -i; $('bol').lang = 'en'; $('bol').className = ''; $('count').textContent = 'Counting in'; $('move').textContent = 'Get ready'; $('how').textContent = 'The first beat is sam.'; return; }
+  const b = taal.beats[i], g = gesture(i), text = b.bol[st.script];
+  $('grid').querySelector(`[data-i="${i}"]`).classList.add('on');
+  $('bol').textContent = text; $('bol').lang = st.script ? 'hi' : 'en'; $('bol').className = b.bol[2].length > 1 ? 'long' : '';
+  $('count').textContent = `Beat ${i + 1} of ${taal.n}` + (extra ? ', silent cycle' : '');
+  $('move').textContent = g === 'rest' ? 'Hold' : NAMES[g] + (g === 'wave' ? ' (khali)' : g === 'clap' ? ' (tali)' : '');
+  $('how').textContent = how(i);
+}
+function layout() {
+  shown = null;
+  $('name').innerHTML = `${taal.name} <span lang="hi">${taal.hi}</span>`;
+  const cl = taal.marks.filter(m => m !== '0').length, wv = taal.marks.length - cl, s = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  $('shape').textContent = `${taal.n} beats, grouped ${taal.vib.map(v => v.length).join(' + ')}. ${s(cl, 'clap')}, ${wv ? s(wv, 'wave') : 'no wave'}.`;
+  let i = 0;
+  $('grid').innerHTML = taal.vib.map((v, vi) => {
+    const m = taal.marks[vi], sam = vi === 0, h = m === '0' ? (sam ? '0  Sam, wave' : '0  Wave') : sam ? 'X  Sam, clap' : m + '  Clap';
+    return `<div class="v${m === '0' ? ' kh' : ''}" style="flex:${v.length} 1 ${v.length * 62}px"><h3>${h}</h3><div>` + v.map(() => {
+      const b = taal.beats[i], g = gesture(i), t = b.bol[st.script], foot = st.feet && taal.feet ? `${taal.syl[i]} ${taal.feet[i]}` : g === 'rest' ? 'hold' : NAMES[g].split(' ')[0];
+      return `<button class="b${b.j ? '' : ' first'}" data-i="${i}" aria-label="Beat ${++i}, ${t}, ${NAMES[g] || 'hold'}"><small>${i}</small><b${t.length > 5 ? ' class="l"' : ''}>${t}</b><small>${foot}</small></button>`;
+    }).join('') + '</div></div>';
+  }).join('');
+  $('notep').textContent = taal.note + (st.feet && taal.feet ? ' Footwork: R is the right foot, L is the left.' : '');
+  paint(at);
+}
+function controls() {
+  for (const k of ['tabla', 'feet', 'click', 'countin', 'test']) $(k).setAttribute('aria-pressed', !!st[k]);
+  for (const k of ['laya', 'order', 'script', 'ramp']) $(k).value = st[k];
+  $('taal').value = taal.id; tempo(bpm);
+}
+function tempo(v) {
+  bpm = Math.max(20, Math.min(320, Math.round(v) || taal.bpm));
+  if (document.activeElement !== $('bpm')) $('bpm').value = bpm;
+  $('slide').value = bpm; st.tempos[taal.id] = bpm; save();
+}
+function play(from = at, count = st.countin) {
+  step = null; queue = [{i:from, t:-1, dur:1, idle:true}];
+  Sound.start({taal, from, countIn: count ? 4 : 0, get: () => ({...st, bpm}), onTempo: v => { base ||= bpm; tempo(v); }, onBeat: b => queue.push(b)});
+  $('play').textContent = 'Stop';
+}
+function stop() { Sound.stop(); if (base) { tempo(base); base = 0; } queue = []; $('play').textContent = 'Play'; paint(at); if (Stage.ok && handsUp) Stage.pose(gesture(at), gesture(at), 0, 1, -1); }
+function go(i) {
+  i = (i + taal.n) % taal.n;
+  if (Sound.running) return play(i, false);
+  step = {from:handsUp ? gesture(at) : 'rest', to:gesture(i), t0:performance.now()}; handsUp = true; at = i; paint(i);
+}
+function frame() {
+  requestAnimationFrame(frame);
+  if (Sound.running && queue.length) {
+    const now = Sound.now();
+    while (queue.length > 1 && queue[1].t <= now) queue.shift();
+    const c = queue[0], n = queue[1];
+    if (c.idle) Stage.ok && Stage.pose('rest', n && n.i >= 0 ? gesture(n.i) : 'rest', n ? 1 - (n.t - now) / .4 : 0, .4, -1, calm.matches);
+    else {
+      const next = c.i < 0 ? (c.i === -1 ? startAt : -1) : (c.i + 1) % taal.n;
+      if (c.i >= 0) { at = c.i; handsUp = true; } else startAt = at;
+      paint(c.i, c.quiet ? 'q' : '');
+      const from = c.i < 0 ? 'rest' : gesture(c.i), to = c.i === -1 ? gesture(at) : next < 0 ? 'rest' : gesture(next);
+      Stage.ok && Stage.pose(from, to, (now - c.t) / c.dur, c.dur, c.i < 0 ? -1 : now - c.t, calm.matches);
+    }
+  } else if (step && Stage.ok) {
+    const e = (performance.now() - step.t0) / 1000, d = .8;
+    if (e < d) Stage.pose(step.from, step.to, e / d, d, -1, calm.matches);
+    else { Stage.pose(step.to, step.to, 0, d, e - d, calm.matches); if (e > d + .4) step = null; }
+  }
+  if (Stage.ok) Stage.draw();
+}
+let startAt = 0;
+
+$('taal').innerHTML = TAALS.map(t => `<option value="${t.id}">${t.name}, ${t.n} beats</option>`).join('');
+$('taal').onchange = e => { const on = Sound.running; stop(); taal = TAALS.find(t => t.id === e.target.value); st.taal = taal.id; at = 0; handsUp = false; tempo(st.tempos[taal.id] || taal.bpm); layout(); if (Stage.ok) Stage.pose('rest', 'rest', 0, 1, -1); if (on) play(0); };
+$('play').onclick = () => { if (Sound.running) stop(); else { at = 0; play(0); } };
+$('prev').onclick = () => go(at - 1); $('next').onclick = () => go(at + 1);
+$('grid').onclick = e => { const b = e.target.closest('.b'); if (b) go(+b.dataset.i); };
+$('down').onclick = () => tempo(bpm - 2); $('up').onclick = () => tempo(bpm + 2);
+$('slide').oninput = e => tempo(+e.target.value);
+$('bpm').onchange = e => { tempo(+e.target.value); e.target.value = bpm; };
+let taps = [];
+$('tap').onclick = () => { const n = performance.now(); if (taps.length && n - taps.at(-1) > 3000) taps = []; taps.push(n); taps = taps.slice(-5); if (taps.length > 1) tempo(60000 * (taps.length - 1) / (n - taps[0])); };
+for (const k of ['tabla', 'feet', 'click', 'countin', 'test']) $(k).onclick = () => { st[k] = !st[k]; save(); controls(); if (k === 'feet') layout(); };
+for (const k of ['laya', 'order', 'script', 'ramp']) $(k).onchange = e => { st[k] = k === 'order' ? e.target.value : +e.target.value; if (k === 'laya' && st.laya > 1) st.feet = true; save(); controls(); layout(); };
+for (const k of ['mine', 'facing']) $(k).onclick = () => { if (!Stage.ok) return; Stage.view(k); if (!Sound.running && !step) { const g = handsUp ? gesture(at) : 'rest'; Stage.pose(g, g, 0, 1, -1); } $('mine').setAttribute('aria-pressed', k === 'mine'); $('facing').setAttribute('aria-pressed', k === 'facing'); };
+addEventListener('keydown', e => {
+  if (e.target.matches('input,select') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === ' ' && !e.target.matches('button')) { e.preventDefault(); $('play').click(); }
+  if (e.key === 'ArrowRight') go(at + 1); if (e.key === 'ArrowLeft') go(at - 1);
+});
+controls(); layout(); frame();
+(async () => { try { await Stage.init($('hands')); $('wait').remove(); Stage.ok = true; Stage.pose('rest', 'rest', 0, 1, -1); } catch (e) { console.error(e); $('wait').textContent = 'The 3D hands could not load here. The beats, sounds and written hand moves still work.'; } })();
+}
+</script>
+</body>
+</html>

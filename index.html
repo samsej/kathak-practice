@@ -86,7 +86,7 @@ blockquote{margin:18px 0;padding:18px 22px;background:var(--panel);border-radius
 table{border-collapse:collapse;width:100%;overflow-wrap:anywhere;margin-bottom:18px}th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:700}
 .src{font-size:15px;color:var(--soft);margin-top:22px}
 /* pictures and verses */
-figure.pic{margin:22px 0}.pic img{display:block;width:100%;height:auto;border-radius:12px;background:var(--panel)}
+figure.pic{margin:22px 0}.pic img,.pic video{display:block;width:100%;height:auto;border-radius:12px;background:var(--panel)}
 .pic.tall img{width:auto;max-width:100%;max-height:620px}
 figcaption{margin-top:8px;line-height:1.45}figcaption small{display:block;font-size:13px;color:var(--soft)}figcaption small a{color:inherit}
 .note{color:var(--soft);font-size:16px}
@@ -168,20 +168,21 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <footer><p>Your reading progress and quiz scores stay in this browser. There is no login. Videos belong to the dancers and channels named beside them, and play from YouTube. Photographs and paintings come from Wikimedia Commons, with the maker and licence under each one.</p>
 <p>Verses follow the texts at <a href="https://sanskritdocuments.org">sanskritdocuments.org</a>. The meanings, drawings and lessons are our own.</p>
 <p>The dance has many schools. Where this site and your teacher differ, follow your teacher. Hand model: WebXR generic hand, © 2019 Amazon, MIT licence.</p></footer>
-<script src="library1.js?v=9"></script>
-<script src="library2.js?v=9"></script>
-<script src="quizzes.js?v=9"></script>
-<script src="videos.js?v=9"></script>
-<script src="mudras.js?v=9"></script>
-<script src="speak.js?v=9"></script>
-<script src="sanskrit.js?v=9"></script>
-<script src="verses.js?v=9"></script>
-<script src="steps.js?v=9"></script>
-<script src="pictures.js?v=9"></script>
-<script src="more.js?v=9"></script>
-<script src="face.js?v=9"></script>
-<script src="figure.js?v=9"></script>
-<script src="library3.js?v=9"></script>
+<script src="library1.js?v=10"></script>
+<script src="library2.js?v=10"></script>
+<script src="quizzes.js?v=10"></script>
+<script src="videos.js?v=10"></script>
+<script src="mudras.js?v=10"></script>
+<script src="speak.js?v=10"></script>
+<script src="sanskrit.js?v=10"></script>
+<script src="verses.js?v=10"></script>
+<script src="steps.js?v=10"></script>
+<script src="pictures.js?v=10"></script>
+<script src="more.js?v=10"></script>
+<script src="face.js?v=10"></script>
+<script src="clips.js?v=10"></script>
+<script src="figure.js?v=10"></script>
+<script src="library3.js?v=10"></script>
 <script>
 {
 const app = document.getElementById('app'), $ = s => app.querySelector(s), KEY = 'kathak-library';
@@ -196,6 +197,7 @@ const CARD = {kathak:'spin', performance:'rounds11', taal:'tabla', foundations:'
 const page = f => 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.replace(/ /g, '_'));
 const shot = (k, w) => { const [h, f,,, fw] = PICTURES[k], n = encodeURIComponent(f.replace(/ /g, '_')), b = 'https://upload.wikimedia.org/wikipedia/commons/'; return fw <= w ? b + h + '/' + n : `${b}thumb/${h}/${n}/${w}px-${n}`; };
 const credit = k => `<a href="${page(PICTURES[k][1])}" target="_blank" rel="noopener">${PICTURES[k][2]}, ${PICTURES[k][3]}</a>`;
+const clip = c => `<figure class="pic"><video src="clips/${c.id}.mp4" poster="clips/${c.id}.jpg" width="1280" height="720" controls loop playsinline preload="none" aria-label="AI-generated scene: ${CLIPS[c.id]}"></video><figcaption>${CLIPS[c.id]}<small>AI-generated scene, made with Google Flow. The dancer is not a real person. Enjoy the mood, and learn technique from your teacher and the real dancers below.</small></figcaption></figure>`;
 const pic = (k, text, cls = '') => { const [,,,, w, h] = PICTURES[k], tall = h > w * 1.08; return `<figure class="pic ${cls}${tall ? ' tall' : ''}"><img src="${shot(k, 960)}" width="${w}" height="${h}" loading="${cls ? 'eager' : 'lazy'}" alt=""><figcaption>${text}<small>${credit(k)}</small></figcaption></figure>`; };
 const fill = t => t.replace(/\[\[(\w+)\|(.*?)\]\]/g, (_, k, t) => pic(k, t));
 
@@ -233,7 +235,7 @@ function chapter(s, c) {
   const go = nx ? [id(s, nx), 'Next: ' + nx.title] : ns ? [ns.id, 'Next section: ' + ns.name] : ['library', 'Back to the library'];
   document.title = c.title + ' · Kathak practice';
   const m = MORE[c.id] || {}, steps = c.mudras ? hands() : STEPS[c.id];
-  app.innerHTML = `<div id="sec" class="band">${side(s, c.id)}<article><h1>${c.title}</h1>${m.hero ? pic(...m.hero, 'hero') : ''}${c.body}${verses(c)}${steps ? stepper(steps) : ''}${fill(m.html || '')}${watch(c)}
+  app.innerHTML = `<div id="sec" class="band">${side(s, c.id)}<article><h1>${c.title}</h1>${CLIPS[c.id] ? clip(c) : m.hero ? pic(...m.hero, 'hero') : ''}${c.body}${CLIPS[c.id] && m.hero ? pic(...m.hero) : ''}${verses(c)}${steps ? stepper(steps) : ''}${fill(m.html || '')}${watch(c)}
     ${m.recap ? `<section class="recap"><h2>Quick recap</h2><ul>${m.recap.map(x => `<li>${x}</li>`).join('')}</ul></section>` : ''}
     <section id="quiz" aria-labelledby="qh"></section><section id="prog" aria-labelledby="ph"></section>
     ${VERSES[c.id] ? '<p class="src">The verses are read by the voice built into your device, so the sound varies. A teacher’s chanting is always better.</p>' : ''}

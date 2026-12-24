@@ -16,6 +16,7 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `steps.js`, `sanskrit.js`: the one-at-a-time sections and the verse for each item
 - `pictures.js`: photographs and paintings on Wikimedia Commons, with credits
 - `face.js`: the drawn face that shows head, eye and neck movements and the nine rasas
+- `clips.js`, `clips/`: short AI-made scenes, labelled as such on the page
 - `library3.js`: chapters added later, each kept in one piece with its verses and quiz
 - `figure.js`: the full-length drawn dancer for stances, steps, leaps, turns and walks
 - `mudras.js`: finger positions for the 28 mudras

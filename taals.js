@@ -9,9 +9,12 @@ window.BOLS = {
   TiTa:['TiTa','तिट','TT'], KaTa:['KaTa','कत','KT'], GaDi:['GaDi','गदि','GU'], GaNa:['GaNa','गन','GN'],
   TaKa:['TaKa','तक','TK'], DhiDhi:['DhiDhi','धीधी','HH'], NaDhi:['NaDhi','नाधी','NH'], DhiNa:['DhiNa','धीना','HN'],
   TiKra:['TiKra','तीक्र','IR'], TiNa:['TiNa','तिना','IN'], TuNa:['TuNa','तूना','UN'], KatTa:['KatTa','कत्ता','KN'],
+  Dhet:['Dhet','धेत्','H'], Kita:['Kita','किट','KT'], Titi:['Titi','तिटि','TT'], Kata:['Kata','कत','KT'], Gadi:['Gadi','गदि','GU'], Gana:['Gana','गन','GN'],
   SDha:['–Dha','ऽधा','_D'], STa:['–Ta','ऽता','_N']
 };
 // marks: one per vibhag. X = sam clap, 0 = khali, palm up, a number = that clap.
+// signs: for a taal whose claps and khalis also fall inside a vibhag. mark@beat, in place of marks.
+// theka2: a second theka that some schools use, with the same claps.
 window.TAALS = [
   {id:'teentaal', name:'Teentaal', hi:'तीनताल', marks:'X 2 0 3', theka:'Dha Dhin Dhin Dha | Dha Dhin Dhin Dha | Dha Tin Tin Ta | Ta Dhin Dhin Dha', bpm:80,
    feet:'R L R L L R L R R L R L L R L R', syl:'ta thei thei tat aa thei thei tat ta thei thei tat aa thei thei tat',
@@ -43,10 +46,18 @@ window.TAALS = [
   {id:'sooltaal', name:'Sooltaal', hi:'सूलताल', marks:'X 0 2 3 0', theka:'Dha Dha | Din Ta | KiTa Dha | KiTa TaKa | GaDi GaNa', bpm:110,
    note:'A fast pakhawaj taal. The two khalis are on beats 3 and 9.'},
   {id:'tivra', name:'Tivra', hi:'तीव्रा', marks:'X 2 3', theka:'Dha Din Ta | TiTa KaTa | GaDi GaNa', bpm:100,
-   note:'Seven beats like Rupak, but it starts with a clap and has no khali.'}
+   note:'Seven beats like Rupak, but it starts with a clap and has no khali.'},
+  {id:'raas', name:'Raas Taal', hi:'रास ताल', signs:'X@1 0@3 2@5 3@7 0@9 4@11', theka:'Dha Dhin Ta Kita | Dha Dhin Ta | Dhet Ta | Titi Kata Gadi Gana', theka2:'Dha Dhin Ta Kita | Dha Dhin Ta | Dha Ta | Titi Kata Gadi Gana', bpm:80,
+   note:'Thirteen beats, with claps on 1, 5, 7 and 11 and khali on 3 and 9. The claps do not all fall where a group begins, so follow the marks and not only the groups. Beat 8 is Dhet in one theka and Dha in the other. Schools mark this taal in different ways.'}
 ].map(t => {
-  const vib = t.theka.split('|').map(v => v.trim().split(/\s+/)), marks = t.marks.split(' ');
-  const beats = [];
-  vib.forEach((v, vi) => v.forEach((k, j) => beats.push({key:k, bol:BOLS[k], v:vi, j, mark:marks[vi]})));
-  return {...t, vib, marks, beats, n:beats.length, feet:t.feet?.split(' '), syl:t.syl?.split(' ')};
+  const build = theka => {
+    const vib = theka.split('|').map(v => v.trim().split(/\s+/)), marks = (t.signs || t.marks).split(' ').map(m => m.split('@')[0]);
+    const starts = t.signs ? t.signs.split(' ').map(m => m.split('@')[1] - 1) : vib.map((v, i) => vib.slice(0, i).flat().length);
+    const beats = vib.flatMap((v, vi) => v.map(k => ({key:k, bol:BOLS[k], v:vi})));
+    // j counts from the last clap or khali, which is where the finger count starts again
+    beats.forEach((b, i) => { const s = starts.findLastIndex(x => x <= i); b.j = i - starts[s]; b.mark = marks[s]; });
+    return {...t, vib, marks, beats, n:beats.length, feet:t.feet?.split(' '), syl:t.syl?.split(' ')};
+  };
+  const taal = build(t.theka); if (t.theka2) taal.other = build(t.theka2);
+  return taal;
 });

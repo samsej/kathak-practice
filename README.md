@@ -2,7 +2,7 @@
 
 A practice site for Kathak students: https://samsej.github.io/kathak-practice/
 
-- A practice metronome for 15 Hindustani taals, with 3D hands that show the clap, khali and finger count on every beat.
+- A practice metronome for 16 Hindustani taals, with 3D hands that show the clap, khali and finger count on every beat.
 - A library of 48 chapters on Kathak in 10 sections. Chapters have verses with transliteration, meaning and a Listen button, pictures, videos, step-by-step explanations, a quiz and a progress section.
 
 Plain HTML and JavaScript with no build step. To run it locally: `python3 -m http.server`, then open http://localhost:8000.

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Kathak taal practice</title>
-<meta name="description" content="A practice metronome for 15 Hindustani taals, with hands that show every clap, khali and finger count.">
+<meta name="description" content="A practice metronome for 16 Hindustani taals, with hands that show every clap, khali and finger count.">
 <meta property="og:title" content="Kathak taal practice">
-<meta property="og:description" content="15 Hindustani taals with hands that show every clap, khali and finger count.">
+<meta property="og:description" content="16 Hindustani taals with hands that show every clap, khali and finger count.">
 <meta property="og:image" content="https://samsej.github.io/kathak-practice/img/share.png">
 <link rel="icon" href="img/mayura.webp">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -53,6 +53,8 @@ input[type=range]{flex:1;min-height:44px;accent-color:var(--fill);min-width:90px
 #cyc{padding-block:22px 8px}
 #info{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:14px}
 #grid{display:flex;flex-wrap:wrap;gap:16px 14px}
+.b.up{background:none;border:1.5px dashed var(--line)}.b.up.first{border-color:var(--alta)}
+#alt[hidden]{display:none}#alt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:100%}#alt select{max-width:100%}
 .v h3{font-size:15px;font-weight:700;margin:0 0 6px;white-space:nowrap}
 .v.kh h3{color:var(--soft)}
 .v>div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
@@ -112,7 +114,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
     </div>
   </section>
   <section id="cyc">
-    <div id="info"><h2 id="name"></h2><p id="shape"></p></div>
+    <div id="info"><h2 id="name"></h2><p id="shape"></p><label for="which" id="alt" hidden>Theka <select id="which"></select></label></div>
     <div id="grid"></div>
   </section>
   <section id="note"><p id="notep"></p></section>
@@ -140,7 +142,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script src="hands.js"></script>
-<script src="taals.js"></script>
+<script src="taals.js?v=2"></script>
 <script src="sound.js"></script>
 <script src="hand.js"></script>
 <script src="stage.js"></script>
@@ -151,7 +153,8 @@ const st = {taal:'teentaal', tempos:{}, tabla:true, feet:false, click:false, lay
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY))); } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
 let base = 0;                                              // tempo to go back to after a speed-up run
-let taal = TAALS.find(t => t.id === st.taal) || TAALS[0], bpm = st.tempos[taal.id] || taal.bpm;
+const find = id => { const t = TAALS.find(t => t.id === id) || TAALS[0]; return st.theka2 && t.other || t; };
+let taal = find(st.taal), bpm = st.tempos[taal.id] || taal.bpm;
 let at = 0, queue = [], step = null, shown = null, handsUp = false;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -191,12 +194,16 @@ function layout() {
   $('name').innerHTML = `${taal.name} <span lang="hi">${taal.hi}</span>`;
   const cl = taal.marks.filter(m => m !== '0').length, wv = taal.marks.length - cl, s = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   $('shape').textContent = `${taal.n} beats, grouped ${taal.vib.map(v => v.length).join(' + ')}. ${s(cl, 'clap')}, ${wv ? wv + ' khali' : 'no khali'}.`;
+  const both = TAALS.find(t => t.id === taal.id); $('alt').hidden = !both.other;
+  if (both.other) { const d = both.beats.findIndex((b, k) => b.key !== both.other.beats[k].key); $('which').innerHTML = [both, both.other].map((t, k) => `<option value="${k}">${t.beats[d].bol[st.script]} on beat ${d + 1}</option>`).join(''); $('which').value = +!!st.theka2; }
+  // where claps and khalis fall inside a group too, the heading names each one with its beat
+  const inside = vi => taal.beats.flatMap((b, k) => b.v !== vi || b.j ? [] : [k === 0 ? 'X  Sam, clap' : b.mark === '0' ? `0  Khali on ${k + 1}` : `${b.mark}  Clap on ${k + 1}`]).join(', ');
   let i = 0;
   $('grid').innerHTML = taal.vib.map((v, vi) => {
-    const m = taal.marks[vi], sam = vi === 0, h = m === '0' ? (sam ? '0  Sam, khali' : '0  Khali') : sam ? 'X  Sam, clap' : m + '  Clap';
-    return `<div class="v${m === '0' ? ' kh' : ''}" style="flex:${v.length} 1 ${v.length * 62}px"><h3>${h}</h3><div>` + v.map(() => {
+    const m = taal.marks[vi], sam = vi === 0, h = taal.signs ? inside(vi) : m === '0' ? (sam ? '0  Sam, khali' : '0  Khali') : sam ? 'X  Sam, clap' : m + '  Clap';
+    return `<div class="v${m === '0' && !taal.signs ? ' kh' : ''}" style="flex:${v.length} 1 ${v.length * 62}px"><h3>${h}</h3><div>` + v.map(() => {
       const b = taal.beats[i], g = gesture(i), t = b.bol[st.script], foot = st.feet && taal.feet ? `${taal.syl[i]} ${taal.feet[i]}` : g === 'rest' ? 'hold' : g === 'wave' ? 'up' : name(g).split(' ')[0];
-      return `<button class="b${b.j ? '' : ' first'}" data-i="${i}" aria-label="Beat ${++i}, ${t}, ${g === 'rest' ? 'hold' : name(g)}"><small>${i}</small><b${t.length > 5 ? ' class="l"' : ''}>${t}</b><small>${foot}</small></button>`;
+      return `<button class="b${b.j ? '' : ' first'}${taal.signs && b.mark === '0' ? ' up' : ''}" data-i="${i}" aria-label="Beat ${++i}, ${t}, ${g === 'rest' ? 'hold' : name(g)}"><small>${i}</small><b${t.length > 5 ? ' class="l"' : ''}>${t}</b><small>${foot}</small></button>`;
     }).join('') + '</div></div>';
   }).join('');
   $('notep').textContent = taal.note + (st.feet && taal.feet ? ' Footwork: R is the right foot, L is the left.' : '');
@@ -247,7 +254,8 @@ function frame() {
 let startAt = 0;
 
 $('taal').innerHTML = TAALS.map(t => `<option value="${t.id}">${t.name}, ${t.n} beats</option>`).join('');
-$('taal').onchange = e => { const on = Sound.running; stop(); taal = TAALS.find(t => t.id === e.target.value); st.taal = taal.id; at = 0; handsUp = false; tempo(st.tempos[taal.id] || taal.bpm); layout(); if (Stage.ok) Stage.pose('rest', 'rest', 0, 1, -1); if (on) play(0); };
+$('taal').onchange = e => { const on = Sound.running; stop(); taal = find(e.target.value); st.taal = taal.id; at = 0; handsUp = false; tempo(st.tempos[taal.id] || taal.bpm); layout(); if (Stage.ok) Stage.pose('rest', 'rest', 0, 1, -1); if (on) play(0); };
+$('which').onchange = e => { const on = Sound.running, i = at; stop(); st.theka2 = +e.target.value; save(); taal = find(taal.id); at = i; layout(); if (on) play(at, false); };
 $('play').onclick = () => { if (Sound.running) stop(); else { at = 0; play(0); } };
 $('prev').onclick = () => go(at - 1); $('next').onclick = () => go(at + 1);
 $('grid').onclick = e => { const b = e.target.closest('.b'); if (b) go(+b.dataset.i); };

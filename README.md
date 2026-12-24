@@ -3,7 +3,7 @@
 A practice site for Kathak students: https://samsej.github.io/kathak-practice/
 
 - A practice metronome for 15 Hindustani taals, with 3D hands that show the clap, khali and finger count on every beat.
-- A library of 37 short chapters on Kathak in 10 sections, with a quiz in every chapter and a 3D hand for the 28 single-hand mudras.
+- A library of 40 chapters on Kathak in 10 sections. Chapters have verses with transliteration, meaning and a Listen button, pictures, videos, step-by-step explanations, a quiz and a progress section.
 
 Plain HTML and JavaScript with no build step. To run it locally: `python3 -m http.server`, then open http://localhost:8000.
 
@@ -11,6 +11,11 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `library1.js`, `library2.js`: the chapters
 - `quizzes.js`: three questions for each chapter
 - `videos.js`: YouTube videos for each chapter. To add one, copy a line and change the video id, title, credit, length and note
+- `more.js`: the fuller text, main picture and quick recap for each chapter
+- `verses.js`: the Sanskrit verses and their meanings. The transliteration is worked out by `speak.js`, which also reads verses aloud with the device's voice
+- `steps.js`, `sanskrit.js`: the one-at-a-time sections and the verse for each item
+- `pictures.js`: photographs and paintings on Wikimedia Commons, with credits
+- `face.js`: the drawn face that shows head, eye and neck movements and the nine rasas
 - `mudras.js`: finger positions for the 28 mudras
 - `taal.html`: the practice page
 - `taals.js`: thekas, claps and khali for each taal

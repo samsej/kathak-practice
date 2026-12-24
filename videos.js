@@ -82,6 +82,11 @@ ashtanayika:[
 'nayika-types':[
  ['MUfDFU1B76M','Mugdha nayika','Parwati Dutta, Mahagami','6 min','The young, shy heroine, danced to a pada.']],
 nayaka:[
- ['43-5isW7FKE','Nayaka bheda: kinds of hero','Dr Piyush Raj, choreography by Dr Puru Dadheech','11 min','Compare noble Rama, dhirodatta, with proud Ravana, dhiroddhata.']]
+ ['43-5isW7FKE','Nayaka bheda: kinds of hero','Dr Piyush Raj, choreography by Dr Puru Dadheech','11 min','Compare noble Rama, dhirodatta, with proud Ravana, dhiroddhata.']],
+turns:[
+ ['Qk22EcoYsIk','Techniques of chakkars','Guru Pali Chandra, in English','8 min','Watch the head. It leaves last and arrives first.']],
+walks:[
+ ['2t9fYjk7CDY','Gat nikas','Saswati Sen and Kalashram Repertory, in Hindi','6 min','Name the animal or person before the dancer tells you.'],
+ ['uZI7jO66Jaw','Gat nikas and gat bhav','Prerana Deshpande','3 min','Look at the weight of each step.']]
 };
 for (const s of LIBRARY) for (const c of s.chapters) c.videos = VIDEOS[c.id] || [];

@@ -21,13 +21,13 @@ window.Stage = (() => {
     h.fingers(p);
   };
   function buildPoses(tilt) {                               // tilt opens the hand toward whoever is looking
-    POSES.clap = {...flat, x:.06, y:.36, z:-.06, yaw:20, pitch:-1, roll:0};
+    POSES.clap = {...flat, x:.06, y:.4, z:-.06, yaw:20, pitch:-1, roll:0};
     POSES.wave = {...flat, x:2.15, y:.55, z:-.25, yaw:14, pitch:10, roll:-172, thumb:-6, index2:8, middle2:10, ring2:13, pinky2:15, index:6, middle:9, ring:13, pinky:17};
     for (const f of FINGERS) {                             // the counting finger reaches down, the others stay lifted
       const p = {...flat, yaw:{pinky:26, ring:29, middle:32, index:35}[f], pitch:-4, roll:{pinky:-62, ring:-52, middle:-40, index:-20}[f] * tilt, thumb:-20, x:0, y:0, z:0};
       for (const g of FINGERS) { p[g] = g === f ? 50 : -14; p[g + '2'] = g === f ? 10 : 10; }
       place(right, p); right.updateMatrixWorld(true);
-      const t = right.tip(f); p.x = .02 - t.x; p.y = .2 - t.y; p.z = -.05 - t.z;
+      const t = right.tip(f); p.x = .02 - t.x; p.y = {pinky:.23, ring:.255, middle:.27, index:.255}[f] - t.y; p.z = -.05 - t.z;
       POSES[f] = p;
     }
     for (const f of FINGERS) {
@@ -70,13 +70,13 @@ window.Stage = (() => {
     get canvas() { return ren?.domElement; },
     async init(el) {
       box = el;
-      ren = new T.WebGLRenderer({antialias:true, alpha:true}); ren.outputEncoding = T.sRGBEncoding; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1;
+      ren = new T.WebGLRenderer({antialias:true, alpha:true}); ren.outputEncoding = T.sRGBEncoding; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.05;
       ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap; box.append(ren.domElement);
-      scene = new T.Scene(); cam = new T.PerspectiveCamera(34, 1, .1, 60);
-      scene.add(new T.HemisphereLight('#fff6e6', '#2b6b6b', .55));
-      const sun = new T.DirectionalLight('#fff1da', 1.15); sun.position.set(-2.5, 7, 2.5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 5; sun.shadow.bias = -.0006; sun.shadow.normalBias = .02;
+      scene = new T.Scene(); cam = new T.PerspectiveCamera(34, 1, .1, 60); scene.environment = HandKit.surroundings(ren);
+      scene.add(new T.HemisphereLight('#fff6e6', '#2b6b6b', .22));
+      const sun = new T.DirectionalLight('#fff1da', .95); sun.position.set(-2.5, 7, 2.5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 5; sun.shadow.bias = -.0006; sun.shadow.normalBias = .02;
       Object.assign(sun.shadow.camera, {left:-4, right:4, top:4, bottom:-4, near:1, far:16}); scene.add(sun);
-      const rim = new T.DirectionalLight('#bfe9e2', .5); rim.position.set(4, 3, -5); scene.add(rim);
+      const rim = new T.DirectionalLight('#bfe9e2', .25); rim.position.set(4, 3, -5); scene.add(rim);
       [left, right] = await Promise.all([HandKit.make('left'), HandKit.make('right')]); scene.add(left, right);
       place(left, {...flat, x:0, y:0, z:0, yaw:-30, pitch:0, roll:180, index:5, middle:5, ring:6, pinky:8, index2:7, middle2:7, ring2:8, pinky2:9, thumb:-8});
       buildPoses(1);

@@ -31,7 +31,7 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `stage.js`: the clap, khali and count animation
 - `foot.js`: the two feet for tatkar, with ghungroo tied by a cord over leggings, and their flat and heel strikes
 - `feet.js`: the foot model, cut from the MakeHuman base mesh in MPFB2 (CC0). It loads the first time Tatkar is opened
-- `hands.js`: hand models from `@webxr-input-profiles/assets` (MIT, © 2019 Amazon)
+- `hands.js`: the skin of the two hands from the MakeHuman base mesh in MPFB2 (CC0), fitted to the joints of the hands in `@webxr-input-profiles/assets` (MIT, © 2019 Amazon)
 
 ## Adding a padhant
 

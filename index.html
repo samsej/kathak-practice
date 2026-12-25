@@ -176,7 +176,7 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <main id="app"></main>
 <footer><p>Your reading progress and quiz scores stay in this browser. There is no login. Videos belong to the dancers and channels named beside them, and play from YouTube. Photographs and paintings come from Wikimedia Commons, with the maker and licence under each one.</p>
 <p>Verses follow the texts at <a href="https://sanskritdocuments.org">sanskritdocuments.org</a>. The meanings, drawings and lessons are our own.</p>
-<p>The dance has many schools. Where this site and your teacher differ, follow your teacher. Hand model: WebXR generic hand, © 2019 Amazon, MIT licence.</p></footer>
+<p>The dance has many schools. Where this site and your teacher differ, follow your teacher. Hand model: MakeHuman, CC0, on the joints of the WebXR generic hand, © 2019 Amazon, MIT licence.</p></footer>
 <script src="library1.js?v=16"></script>
 <script src="library2.js?v=16"></script>
 <script src="quizzes.js?v=16"></script>
@@ -299,8 +299,8 @@ function quiz(s, c) {
 let live = 0;
 const hands = () => ({key:'single', kind:'hand', title:"Let's understand each hasta, its meaning and its uses", items:MUDRAS.map(m => [m.id, m.name, m.hi, m.means, m.form, USES[m.id]])});
 for (const k in STEPS) STEPS[k].key = k;
-const image = m => `<img src="img/${m}.webp" width="242" height="267" alt="">`;
-const thumb = (c, x) => c.kind === 'hand' ? `<img src="img/${x[0]}.webp" width="88" height="97" loading="lazy" alt="">` : '';
+const image = m => `<img src="img/${m}.webp?v=2" width="242" height="267" alt="">`;
+const thumb = (c, x) => c.kind === 'hand' ? `<img src="img/${x[0]}.webp?v=2" width="88" height="97" loading="lazy" alt="">` : '';
 const stepper = c => `<section class="stp"><h2>${c.title}</h2><div class="mud"><div class="view${c.kind === 'hand' ? ' hand' : ''}"></div><div class="inf" aria-live="polite"></div></div>
   <div class="nav"><button data-by="-1">Previous</button><div><span></span><div class="track"><i></i></div></div><button data-by="1">Next</button></div>
   <div class="pick${c.kind === 'hand' ? '' : ' txt'}">${c.items.map((x, i) => `<button data-i="${i}" aria-pressed="false">${thumb(c, x)}${x[1]}</button>`).join('')}</div></section>`;
@@ -335,15 +335,15 @@ async function hand3d(box, me, ready) {
   try {
     const C = 'https://cdn.jsdelivr.net/npm/three@0.147.0/';
     await add(C + 'build/three.min.js');
-    await Promise.all([add(C + 'examples/js/loaders/GLTFLoader.js'), add(C + 'examples/js/controls/OrbitControls.js'), add('hands.js')]);
-    await add('hand.js');
+    await Promise.all([add(C + 'examples/js/controls/OrbitControls.js'), add('hands.js?v=2')]);
+    await add('hand.js?v=2');
     const T = THREE, hand = await HandKit.make('right');
     if (me !== live) return;
-    const r = new T.WebGLRenderer({antialias:true, alpha:true}); r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping; r.shadowMap.enabled = true;
+    const r = new T.WebGLRenderer({antialias:true, alpha:true}); r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.shadowMap.enabled = true;
     box.replaceChildren(r.domElement);
-    const scene = new T.Scene(), turn = new T.Group(), cam = new T.PerspectiveCamera(27, 1, .1, 60);
-    hand.rotation.x = Math.PI / 2; turn.add(hand); scene.add(turn, new T.HemisphereLight('#fff6e6', '#2b6b6b', .6));
-    const sun = new T.DirectionalLight('#fff1da', 1.15); sun.position.set(-2, 3, 4); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.normalBias = .02; sun.shadow.bias = -.0006; Object.assign(sun.shadow.camera, {left:-3, right:3, top:3, bottom:-3}); scene.add(sun);
+    const scene = new T.Scene(), turn = new T.Group(), cam = new T.PerspectiveCamera(27, 1, .1, 60); scene.environment = HandKit.surroundings(r);
+    hand.rotation.x = Math.PI / 2; turn.add(hand); scene.add(turn, new T.HemisphereLight('#fff6e6', '#2b6b6b', .25));
+    const sun = new T.DirectionalLight('#fff1da', .95); sun.position.set(-2, 3, 4); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.normalBias = .02; sun.shadow.bias = -.0006; Object.assign(sun.shadow.camera, {left:-3, right:3, top:3, bottom:-3}); scene.add(sun);
     const ctl = new T.OrbitControls(cam, r.domElement); ctl.enableZoom = ctl.enablePan = false; r.domElement.style.touchAction = 'pan-y';
     const copy = p => JSON.parse(JSON.stringify(p)), mix = (a, b, u) => { const o = {}; for (const f in b) o[f] = b[f].map((v, i) => (a[f][i] ?? 0) + (v - (a[f][i] ?? 0)) * u); return o; };
     let from, to, now, t0 = 0, cur, yaw0 = 0, yaw1 = 0;

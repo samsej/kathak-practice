@@ -107,4 +107,4 @@ Photographs and paintings load from Wikimedia Commons and stay under their own l
 [MPFB2](https://github.com/makehumancommunity/mpfb2). The mesh is released under
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
-`img/feet-*.webp` are AI-generated: made for this site with Google Flow, then cut out, with the second toe lengthened. They show no real person.
+`img/feet-*.webp` are AI-generated: made for this site with Google Flow, then cut out, with the inner edge of the big toe straightened. They show no real person.

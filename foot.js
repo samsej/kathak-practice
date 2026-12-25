@@ -2,7 +2,7 @@
 // A step is R, L (the whole sole), Rh, Lh (the heel alone) or - (hold). At u = 1 the foot is in contact, so the strike lands on the beat.
 window.FootStage = (() => {
   const T = window.THREE, D = Math.PI / 180, V = (x, y, z) => new T.Vector3(x, y, z), col = c => new T.Color(c).convertSRGBToLinear();
-  const ANKLE = .78, BALL = [.17, 1.28], GAP = .86, OUT = 16;       // ankle height, the toe joint [y, z], half the space between the feet, toes turned out
+  const ANKLE = .78, BALL = [.17, 1.28], GAP = .86, OUT = 9;       // ankle height, the toe joint [y, z], half the space between the feet, toes turned out
   let ren, scene, cam, ctl, box, feet, ring, dirty = true;
 
   const raw = (s, A) => new A(Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer);
@@ -154,7 +154,7 @@ window.FootStage = (() => {
         const hit = now && now[0] === s && age >= 0 && age < .3 && !calm; if (hit || feet[s].shook) { feet[s].bells.shake(hit ? .05 * (1 - age / .3) : 0, age); feet[s].shook = hit; }
       }
       const on = now && now !== '-' && age >= 0 && age < .34; ring.visible = !!on;
-      if (on) { const k = age / .34, h = now[1] === 'h'; ring.position.x = feet[now[0]].home + Math.sign(feet[now[0]].home) * (h ? -.1 : .32); ring.position.z = h ? -.42 : .72; const r = (h ? .7 : 1.75) * (.5 + .5 * k); ring.scale.set(r * (h ? 1 : .62), r, 1); ring.material.opacity = (1 - k) * .95; }
+      if (on) { const k = age / .34, h = now[1] === 'h'; ring.position.x = feet[now[0]].home + Math.sign(feet[now[0]].home) * (h ? -.05 : .16); ring.position.z = h ? -.42 : .72; const r = (h ? .7 : 1.75) * (.5 + .5 * k); ring.scale.set(r * (h ? 1 : .62), r, 1); ring.material.opacity = (1 - k) * .95; }
       dirty = true;
     },
     draw() { if (dirty && scene) { dirty = false; ren.render(scene, cam); } }

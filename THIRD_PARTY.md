@@ -104,5 +104,5 @@ Photographs and paintings load from Wikimedia Commons and stay under their own l
 ## Foot model
 
 `feet.js` contains a right foot and ankle cut from the MakeHuman base mesh, as shipped in
-[MPFB2](https://github.com/makehumancommunity/mpfb2), smoothed and reshaped. The mesh is released under
+[MPFB2](https://github.com/makehumancommunity/mpfb2), smoothed, with the four smaller toes moved. The mesh is released under
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The ghungroo, cord and leggings are our own.

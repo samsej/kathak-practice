@@ -22,7 +22,7 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `mudras.js`: finger positions for the 28 mudras
 - `taal.html`: the practice page
 - `taals.js`: thekas, claps and khali for each taal
-- `padhants.js`, `padhants/`: recorded padhants that can lead a taal (Raas Taal has 8, Dhamaar 7, Pancham Sawari 7), with their tempo and length
+- `padhants.js`, `padhants/`: recorded padhants that can lead a taal, shown on the page as Nrutya (Raas Taal has 8, Dhamaar 7, Pancham Sawari 7), with their tempo and length
 - `notation.js`: the recited bols of a padhant, avartan by avartan, in Bhatkhande notation
 - `tools/prepare_padhant.py`: finds the beat in a new recording and makes the mp3 the site needs
 - Theka speeds and tatkar: `parts()` in `sound.js` says which bols or steps fall inside a beat at 0.5, 1, 2, 3 or 4 a beat. The sound, the boxes and the feet all read it. The steps of each taal are set in `tatkar()` in `taals.js`

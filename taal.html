@@ -138,12 +138,12 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 <main>
   <section id="stage" aria-label="Hand and foot movement">
     <div id="say">
-      <div id="mode" role="group" aria-label="What to show"><button data-mode="hands" aria-pressed="true">Hands</button><button data-mode="feet" aria-pressed="false">Tatkar</button></div>
+      <div id="mode" role="group" aria-label="What to show"><button data-mode="hands" aria-pressed="true">Padhant</button><button data-mode="feet" aria-pressed="false">Tatkar</button></div>
       <div id="bol">Dha</div>
       <p id="count">Beat 1</p>
       <p id="move">Clap</p>
       <p id="how"></p>
-      <div id="views"><button id="mine" aria-pressed="true">Your own hands</button><button id="facing" aria-pressed="false">Facing you</button></div>
+      <div id="views"><button id="mine" aria-pressed="true">Your hands</button><button id="facing" aria-pressed="false">Facing you</button></div>
     </div>
     <div id="hands"><p id="wait">Loading the hands…</p></div>
   </section>
@@ -159,16 +159,16 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
   </section>
   <section id="cyc">
     <div id="info"><h2 id="name"></h2><p id="shape"></p><label for="which" id="alt" class="pick" hidden>Theka <select id="which"></select></label>
-      <div id="lead" class="pick" hidden><label for="pad">Padhant <select id="pad"></select></label><label for="round" id="rounds">Cycle <select id="round"></select></label><button id="own"></button><p id="padsay" role="status"></p></div></div>
+      <div id="lead" class="pick" hidden><label for="pad">Nrutya <select id="pad"></select></label><label for="round" id="rounds">Cycle <select id="round"></select></label><button id="own"></button><p id="padsay" role="status"></p></div></div>
     <div id="grid"></div>
   </section>
   <section id="note"><p id="notep"></p></section>
   <section id="more" aria-label="Practice settings">
     <div><h2>Sound</h2>
       <div class="o"><button id="tabla">Tabla</button><button id="feet">Footwork</button><button id="click">Click</button></div>
-      <label for="steps">Footwork speed</label>
+      <div id="fw"><label for="steps">Footwork speed</label>
       <select id="steps"><option value="0">Same as the theka</option><option value="0.5">1 step in 2 beats</option><option value="1">Barabar, 1 step a beat</option><option value="2">Dugun, 2 steps a beat</option><option value="3">Tigun, 3 steps a beat</option><option value="4">Chaugun, 4 steps a beat</option></select>
-      <p>Speed, beside the tempo, changes the theka and the feet together. Pick a footwork speed here to keep the theka steady while the feet double or quadruple.</p></div>
+      <p>Speed, beside the tempo, changes the theka and the feet together. Pick a footwork speed here to keep the theka steady while the feet double or quadruple.</p></div></div>
     <div><h2>Counting</h2>
       <label for="order">Fingers between claps</label>
       <select id="order"><option value="pinky">Start from the little finger</option><option value="index">Start from the index finger</option><option value="none">No fingers, claps and khali only</option></select>
@@ -194,8 +194,8 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 <script src="stage.js?v=3"></script>
 <script src="foot.js?v=4"></script>
 <script src="speak.js?v=17"></script>
-<script src="read.js?v=2"></script>
-<script src="find.js?v=19"></script>
+<script src="read.js?v=3"></script>
+<script src="find.js?v=20"></script>
 <script src="app.js?v=1"></script>
 <script>
 {
@@ -226,7 +226,8 @@ const LAYERS = ['tabla', 'feet', 'click'], sounds = () => pad ? st.over : st;
 let bpm = st.tempos[key()] || home(), cyc = 0, turn = 0, playing = false;       // turn: only the latest press of Play may start the sound
 // speed of the theka (bols a beat) and of the feet; a recording keeps its own. At half speed one theka fills two avartans.
 const speed = () => pad ? 1 : st.speed, pace = () => st.steps || speed(), span = () => pad ? pad.cycles : speed() < 1 || pace() < 1 ? 2 : 1;
-const feet = () => st.mode === 'feet', total = i => cyc * taal.n + i, mod = k => (k % taal.n + taal.n) % taal.n;
+// a nrutya has footwork of its own, not plain tatkar, so the feet are neither shown nor heard with one
+const feet = () => st.mode === 'feet' && !pad, total = i => cyc * taal.n + i, mod = k => (k % taal.n + taal.n) % taal.n;
 const bolsAt = all => Sound.parts(all, speed()).map(([w, a]) => a < 0 ? BOLS.S : taal.beats[mod(w)].bol);
 const stepsAt = all => Sound.parts(all, pace()).map(([w, a]) => a < 0 ? '-' : taal.steps[mod(w)]);
 const STEP = {R:'Right foot', L:'Left foot', Rh:'Right heel', Lh:'Left heel', '-':'Hold'};
@@ -348,7 +349,7 @@ function controls() {
   for (const k of ['countin', 'test']) $(k).setAttribute('aria-pressed', !!st[k]);
   for (const k of LAYERS) $(k).setAttribute('aria-pressed', !!sounds()[k]);
   for (const k of ['speed', 'steps', 'order', 'script', 'ramp']) $(k).value = k === 'script' ? script() : st[k];
-  $('fast').hidden = !!pad; $('bar').className = pad ? 'lead' : '';
+  $('fast').hidden = $('feet').hidden = $('fw').hidden = document.querySelector('[data-mode=feet]').hidden = !!pad; $('bar').className = pad ? 'lead' : '';
   $('taal').value = taal.id; tempo(bpm);
 }
 function tempo(v) {
@@ -365,7 +366,7 @@ async function play(from = at, count = st.countin) {
     catch (e) { console.error(e); if (me === turn) { playing = false; $('play').textContent = 'Play'; $('padsay').textContent = 'This recording could not load. Check the connection and press Play again.'; } return; }
   }
   step = null; queue = [{i:from, t:-1, dur:1, idle:true}];
-  Sound.start({taal, from, cycle:cyc, rec: pad && rec, countIn: count ? 4 : 0, get: () => ({...st, speed:speed(), steps:pace(), tabla:sounds().tabla, feet:sounds().feet, click:sounds().click, bpm}), onTempo: v => { base ||= bpm; tempo(v); }, onBeat: b => queue.push(b)});
+  Sound.start({taal, from, cycle:cyc, rec: pad && rec, countIn: count ? 4 : 0, get: () => ({...st, speed:speed(), steps:pace(), tabla:sounds().tabla, feet:!pad && sounds().feet, click:sounds().click, bpm}), onTempo: v => { base ||= bpm; tempo(v); }, onBeat: b => queue.push(b)});
   $('play').textContent = 'Stop'; hold = 0; follow(true);
 }
 function stop() { turn++; playing = false; Sound.stop(); if (base) { tempo(base); base = 0; } queue = []; $('play').textContent = 'Play'; paint(at); still(); }
@@ -430,7 +431,7 @@ function lead() { chosen = false; pad = find2(); sheet = read(); cyc = at = 0; h
 function linked() {
   const [t, p = ''] = decodeURIComponent(location.hash.slice(1)).split('--'); if (!TAALS.some(x => x.id === t)) return;
   history.replaceState(null, '', location.pathname + location.search);
-  stop(); st.taal = t; st.pad = p; taal = find(t); lead(); tempo(st.tempos[key()] || home()); controls(); layout(); still(); scrollTo(0, 0);
+  stop(); st.taal = t; st.pad = p; taal = find(t); lead(); tempo(st.tempos[key()] || home()); controls(); layout(); still(); show(); scrollTo(0, 0);
 }
 // what the page reader says here (read.js): the taal, then its claps, khali, fingers or steps, shown while they are told
 window.pageStory = () => {
@@ -441,7 +442,7 @@ window.pageStory = () => {
   put($('shape'), $('shape').textContent.replaceAll(' + ', ', '));
   put(null, taal.note);
   if (pad) {
-    put($('lead'), `A padhant is chosen: ${pad.name}. It is a recording of the bols being recited, at ${pad.bpm} beats a minute, over ${pad.cycles} cycles. Press Play to hear it. The hands keep the taal, and ${sheet ? 'the written bols light up as they are said' : 'the boxes light up beat by beat'}.`);
+    put($('lead'), `A nrutya is chosen: ${pad.name}. It is a recording of the bols being recited, at ${pad.bpm} beats a minute, over ${pad.cycles} cycles. Press Play to hear it. The hands keep the taal, and ${sheet ? 'the written bols light up as they are said' : 'the boxes light up beat by beat'}.`);
   } else {
     put($('grid').querySelector('.v'), 'These are the bols of the theka.');
     taal.vib.forEach((v, k) => { const b = taal.beats.slice(from(k), from(k) + v.length).map(x => x.bol); put($('grid').querySelectorAll('.v')[k], [{sa:b.map(x => x[1].replace(/ऽ/g, ' ').trim()).filter(Boolean).join(', '), or:b.map(x => x[0].toLowerCase().replace(/–/g, ' ')).join(', ') + '.'}]); });
@@ -461,11 +462,11 @@ window.pageStory = () => {
   return out;
 };
 addEventListener('hashchange', linked);
-$('pad').onchange = e => { const on = playing; stop(); st.pad = e.target.value; lead(); tempo(st.tempos[key()] || home()); controls(); layout(); still(); if (on) play(0); };
+$('pad').onchange = e => { const on = playing; stop(); st.pad = e.target.value; lead(); tempo(st.tempos[key()] || home()); controls(); layout(); still(); show(); if (on) play(0); };
 let chosen = false;                                        // a cycle picked while stopped is where Play begins
 $('round').onchange = e => { const on = playing; cyc = +e.target.value; if (on) play(0, false); else { go(0); chosen = true; } };
 $('own').onclick = () => tempo(pad.bpm);
-$('taal').onchange = e => { const on = playing; stop(); taal = find(e.target.value); st.taal = taal.id; lead(); tempo(st.tempos[key()] || home()); controls(); layout(); still(); if (on) play(0); };
+$('taal').onchange = e => { const on = playing; stop(); taal = find(e.target.value); st.taal = taal.id; lead(); tempo(st.tempos[key()] || home()); controls(); layout(); still(); show(); if (on) play(0); };
 $('which').onchange = e => { const on = playing, i = at; stop(); st.theka2 = +e.target.value; save(); taal = find(taal.id); at = i; layout(); if (on) play(at, false); };
 $('play').onclick = () => { if (playing) stop(); else { if (!chosen) cyc = 0; at = 0; chosen = false; play(0); } };
 $('prev').onclick = () => go(at - 1); $('next').onclick = () => go(at + 1);
@@ -479,13 +480,13 @@ for (const k of [...LAYERS, 'countin', 'test']) $(k).onclick = () => { const to 
 for (const k of ['speed', 'steps', 'order', 'script', 'ramp']) $(k).onchange = e => { (k === 'script' && sheet ? st.over : st)[k] = k === 'order' ? e.target.value : +e.target.value; if (k === 'steps' && st.steps) sounds().feet = true; cyc %= span(); save(); controls(); layout(); };
 const views = {hands:'mine', feet:'facing'};
 function look() {
-  const m = st.mode, v = views[m], s = feet() ? FootStage : Stage;
+  const m = feet() ? 'feet' : 'hands', v = views[m], s = feet() ? FootStage : Stage;
   document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
-  $('mine').textContent = feet() ? 'From behind' : 'Your own hands'; for (const k of ['mine', 'facing']) $(k).setAttribute('aria-pressed', k === v);
+  $('mine').textContent = feet() ? 'From behind' : 'Your hands'; for (const k of ['mine', 'facing']) $(k).setAttribute('aria-pressed', k === v);
   if (Stage.canvas) Stage.canvas.style.display = feet() ? 'none' : ''; if (FootStage.canvas) FootStage.canvas.style.display = feet() ? '' : 'none';
   if (s.ok) s.view(v); if (!Sound.running && !step) still();
 }
-for (const k of ['mine', 'facing']) $(k).onclick = () => { views[st.mode] = k; look(); };
+for (const k of ['mine', 'facing']) $(k).onclick = () => { views[feet() ? 'feet' : 'hands'] = k; look(); };
 function wait(text) { let w = $('wait'); if (!text) return w?.remove(); if (!w) { w = document.createElement('p'); w.id = 'wait'; $('hands').append(w); } w.textContent = text; }
 let coming;                                                // the feet are fetched the first time they are wanted
 async function showFeet() {
@@ -496,9 +497,10 @@ async function showFeet() {
     if (!FootStage.ok) FootStage.init($('hands')); wait('');
   } catch (e) { coming = null; console.error(e); wait('The 3D feet could not load here. The beats, sounds and written steps still work.'); }
 }
+function show() { if (feet()) showFeet().then(look); else if (Stage.ok) wait(''); look(); }
 $('mode').onclick = e => {
   const m = e.target.dataset.mode; if (!m || m === st.mode) return;
-  st.mode = m; st.feet = st.over.feet = feet(); save(); controls(); layout(); if (feet()) showFeet().then(look); else if (Stage.ok) wait(''); look();
+  st.mode = m; if (!pad) st.feet = feet(); save(); controls(); layout(); show();
 };
 addEventListener('keydown', e => {
   if (e.target.matches('input,select') || e.ctrlKey || e.metaKey || e.altKey) return;

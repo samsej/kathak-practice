@@ -21,10 +21,21 @@ tr.reading{box-shadow:none}#hero .reading{background:#07474a!important;color:#ff
 @media(max-height:500px) and (orientation:landscape){[data-read]{padding:0;width:44px}[data-read] span{display:none}}`;
 document.head.append(css);
 
-// an Indian English voice says the names best; a voice that needs the internet is no use without it
-const voice = () => { const all = synth.getVoices().filter(v => /^en\b/i.test(v.lang) && (v.localService || navigator.onLine)), is = l => all.filter(v => v.lang.replace('_', '-').toLowerCase() === l);
+// The voice is an Indian woman's: Marathi first, for the accent, then Indian English, then Hindi. Voices do not say who speaks,
+// so the men are known by name (list: github.com/readium/speech). A voice that needs the internet is no use without it.
+const MEN = /rishi|aman|neel\b|manohar|madhur|hemant|ravi\b|prabhat|-x-(hid|hie|end|ene)-|Google हिन्दी [34]|Chrome OS हिन्दी [45]/i;
+const voice = () => { const all = synth.getVoices().filter(v => v.localService || navigator.onLine), is = l => all.filter(v => v.lang.replace('_', '-').toLowerCase() === l);
   const best = l => l.find(v => /natural|premium|enhanced|google/i.test(v.name)) || l.find(v => v.default) || l[0], mine = (navigator.language || 'en-US').toLowerCase();
-  return best(is('en-in')) || all.find(v => v.default) || best(is(mine)) || best(is('en-us')) || all[0] || null; };
+  for (const l of ['mr-in', 'en-in', 'hi-in']) { const v = best(is(l).filter(v => !MEN.test(v.name))); if (v) return v; }
+  const en = all.filter(v => /^en\b/i.test(v.lang));
+  return best(is('en-in')) || en.find(v => v.default) || best(en.filter(v => is(mine).includes(v))) || best(is('en-us')) || en[0] || null; };
+// Marathi and Hindi voices would say figures in their own language in the middle of an English sentence, so they get them as English words
+const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '), TENS = '- - twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+const count = n => n < 20 ? ONES[n] : n < 100 ? TENS[n / 10 | 0] + (n % 10 ? ' ' + ONES[n % 10] : '') : n < 1000 ? `${ONES[n / 100 | 0]} hundred${n % 100 ? ' and ' + count(n % 100) : ''}` : `${count(n / 1000 | 0)} thousand${n % 1000 ? (n % 1000 < 100 ? ' and ' : ' ') + count(n % 1000) : ''}`;
+const year = n => n % 100 ? `${count(n / 100 | 0)} ${n % 100 < 10 ? 'oh ' : ''}${count(n % 100)}` : `${count(n / 100 | 0)} hundred`;
+const spell = s => s.replace(/(\d),(?=\d{3}\b)/g, '$1').replace(/\b(\d{1,6})(?:\.(\d+))?(s\b|(?:st|nd|rd|th)\b)?/g, (m, n, dec, tail) => {
+  const w = !dec && n > 1099 && n < 2000 ? year(+n) : count(+n) + (dec ? ' point ' + [...dec].map(d => ONES[d]).join(' ') : '');
+  return !tail ? w : tail === 's' ? w.replace(/y$/, 'ie') + 's' : w.replace(/\w+$/, x => ({one:'first', two:'second', three:'third', five:'fifth', eight:'eighth', nine:'ninth', twelve:'twelfth'})[x] || x.replace(/y$/, 'ie') + 'th'); });
 synth.getVoices();
 
 const HINDI = /[\u0900-\u097f]+/g;
@@ -80,7 +91,7 @@ function read(i, from = 0) {
     if (me !== run) return; clearTimeout(timer); bit = k;
     if (k >= say.length) { bit = 0; if (at + 1 < list.length) timer = setTimeout(() => me === run && read(at + 1), 350); else shut(); return; }
     const x = say[k], u = x.sa ? Sanskrit.utter(x.sa) : new SpeechSynthesisUtterance(x);
-    if (!x.sa) { const v = voice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-IN'; u.rate = speed; }
+    if (!x.sa) { const v = voice(); if (v) { u.voice = v; u.lang = v.lang; if (!/^en/i.test(v.lang)) u.text = spell(x); } else u.lang = 'en-IN'; u.rate = speed; }
     const t0 = performance.now(), long = (x.sa || x).length > 12;
     let gone = false; const done = () => { if (gone || me !== run) return; gone = true;
       if (long && performance.now() - t0 < 40) { pause(); return note('No voice here'); }    // some built-in browsers stay silent and say at once that they have finished

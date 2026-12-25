@@ -30,8 +30,7 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `sound.js`: synthesised tabla, ghungroo and click, the beat clock, and the pitch-true stretching that keeps a recording on the beat at any tempo
 - `hand.js`: the posable 3D hand
 - `stage.js`: the clap, khali and count animation
-- `foot.js`: the two feet for tatkar, with ghungroo tied by a cord over leggings, and their flat and heel strikes
-- `feet.js`: the foot model, cut from the MakeHuman base mesh in MPFB2 (CC0). It loads the first time Tatkar is opened
+- `foot.js`: the two feet for tatkar, drawn from six photo-real pictures `img/feet-*.webp` (front and behind; flat, on the heel, lifted). Each shows the left foot of the picture, the other is its mirror image. `AT` holds the heights at which the pictures are matched, so new pictures need new numbers there. The list of files, with their `?v=`, is `FEET` in `taal.html`
 - `hands.js`: the skin of the two hands from the MakeHuman base mesh in MPFB2 (CC0), fitted to the joints of the hands in `@webxr-input-profiles/assets` (MIT, © 2019 Amazon)
 
 - `read.js`: the Read page button. It reads a lesson from the page itself (new chapters need nothing), then opens each gesture or step while reading it. On the taal page `pageStory()` in `taal.html` says what is being shown. It uses the voices of the device: an Indian English one if there is one, and the verse voice of `speak.js` for Sanskrit and bols

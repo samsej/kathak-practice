@@ -101,8 +101,10 @@ Photographs and paintings load from Wikimedia Commons and stay under their own l
 - [Kathak Dancer Namrata Rai, clicked by famous photographer (Padma Shri) Shri Avinash Pasricha](https://commons.wikimedia.org/wiki/File:Kathak_Dancer_Namrata_Rai%2C_clicked_by_famous_photographer_%28Padma_Shri%29_Shri_Avinash_Pasricha.jpg), Nishasinghrai, CC BY-SA 4.0
 - [Indian Classical Dance Kathak at Kamani Auditorium 04](https://commons.wikimedia.org/wiki/File:Indian_Classical_Dance_Kathak_at_Kamani_Auditorium_04.jpg), Goutam1962, CC BY-SA 4.0
 
-## Hand and foot models
+## Hand model and pictures of the feet
 
-`hands.js` contains the skin of a hand, fitted to those joints, and `feet.js` a right foot and ankle, both cut from the MakeHuman base mesh, as shipped in
-[MPFB2](https://github.com/makehumancommunity/mpfb2), smoothed, with the smaller toes moved and the inner edge straightened. The mesh is released under
-[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The ghungroo, cord and leggings are our own.
+`hands.js` contains the skin of a hand, fitted to those joints, cut from the MakeHuman base mesh, as shipped in
+[MPFB2](https://github.com/makehumancommunity/mpfb2). The mesh is released under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+`img/feet-*.webp` are AI-generated: made for this site with Google Flow, then cut out, with the second toe lengthened. They show no real person.

@@ -73,7 +73,7 @@ input[type=range]{flex:1;min-height:44px;accent-color:var(--fill);min-width:90px
 .av>div{display:flex;flex-wrap:wrap;gap:12px 0}
 .sheet .v>div{gap:2px}.sheet .v{padding-inline:6px;border-right:2px solid var(--ink)}.sheet .v:first-child{padding-left:0}.sheet .v:last-child{border-right:6px double var(--ink)}
 .sheet .b{background:none;border:1.5px solid transparent;min-height:104px;padding:4px 1px;align-content:start;grid-template-rows:16px 30px 18px 9px 20px}
-.sheet .b:hover{border-color:var(--line)}.sheet .b b{font-size:19px;line-height:30px;word-spacing:.12em}.sheet .b b.l{font-size:15px;letter-spacing:0}
+.sheet .b:hover{border-color:var(--line)}.sheet .b b{font-size:19px;line-height:30px;word-spacing:.12em}.sheet .b b.l{font-size:15px;letter-spacing:0}.sheet .b b.m{font-size:13px}
 .sheet .b small{font-size:13px;white-space:nowrap}.sheet .b i{width:min(74%,64px);height:8px;border-bottom:2px solid;border-radius:0 0 50% 50%}
 .sheet .b u{text-decoration:none;font-weight:700;font-size:15px;color:var(--alta)}.sheet .b.on u{color:#fff}.sheet .b.mute{color:var(--soft)}
 #note{padding-block:12px 26px;color:var(--soft)}
@@ -104,7 +104,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
  #cyc{padding-block:12px 8px}#info{gap:2px 12px;margin-bottom:10px}#info h2{font-size:21px}#shape{font-size:14px;color:var(--soft)}
  #lead{gap:6px;margin-top:4px}#lead label{flex:1 1 auto;gap:6px;margin:0;font-size:15px}#lead select{flex:1;min-width:0;padding-inline:8px}#own{font-size:15px;padding-inline:10px}
  .b{min-height:76px}#grid{gap:12px 10px}#grid.sheet{gap:10px}.av>div{gap:6px 0}.av>h3{margin:0 0 1px;font-size:13px}
- .sheet .b{min-height:80px;padding:2px 1px;grid-template-rows:13px 25px 15px 7px 16px;gap:0}.sheet .b b{font-size:17px;line-height:25px}.sheet .b b:not([lang]){font-size:14px}.sheet .b b.l.l{font-size:12px}
+ .sheet .b{min-height:80px;padding:2px 1px;grid-template-rows:13px 25px 15px 7px 16px;gap:0}.sheet .b b{font-size:17px;line-height:25px}.sheet .b b:not([lang]){font-size:14px}.sheet .b b.l.l{font-size:12px}.sheet .b b.l.m{font-size:11px}
  .sheet .b small{font-size:11px;line-height:1.2}.sheet .b i{height:6px}.sheet .b u{font-size:13px;line-height:1.2}
 }
 @media(max-width:345px){#bar{padding-inline:8px;gap:4px 3px;grid-template-columns:minmax(52px,1fr) repeat(3,auto) 46px auto}#bar .grp button{min-width:38px;padding:2px}#bar #bpm{width:46px;font-size:16px}#move{font-size:15px}}
@@ -174,7 +174,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 <script src="hands.js"></script>
 <script src="taals.js?v=2"></script>
 <script src="padhants.js?v=2"></script>
-<script src="notation.js?v=3"></script>
+<script src="notation.js?v=4"></script>
 <script src="sound.js?v=2"></script>
 <script src="hand.js"></script>
 <script src="stage.js"></script>
@@ -277,7 +277,7 @@ function layout() {
     const last = c === pad.cycles - 1, text = NOTATION[pad.id][c] || '', title = text === 'theka' ? ', theka' : text.includes(':') ? ', ' + text.split(':')[0].toLowerCase() : last ? ', landing on sam' : '';
     return `<div class="av"><h3>Avartan ${c + 1}${title}</h3><div>` + taal.vib.map(v => `<div class="v" style="flex:${v.length} 1 ${v.length * 62}px"><div>` + v.map(() => {
       const b = taal.beats[i], t = row[i], k = script(), sign = b.j ? '' : b.mark === '0' ? '0' : last ? (i ? '' : '×') : '×' + (i ? b.mark : 1);
-      return `<button class="b${t ? '' : ' mute'}" data-c="${c}" data-i="${i}" aria-label="Avartan ${c + 1}, beat ${++i}, ${t ? t[0] : 'music'}"><small>${i}</small>${t ? `<b${k ? ' lang="hi"' : ''}${t[k].length > 8 ? ' class="l"' : ''}>${t[k]}</b><small${k ? '' : ' lang="hi"'}>${t[1 - k]}</small><i></i>` : '<b>·</b><small></small><span></span>'}<u>${sign}</u></button>`;
+      return `<button class="b${t ? '' : ' mute'}" data-c="${c}" data-i="${i}" aria-label="Avartan ${c + 1}, beat ${++i}, ${t ? t[0] : 'music'}"><small>${i}</small>${t ? `<b${k ? ' lang="hi"' : ''}${t[k].length > 10 ? ' class="l m"' : t[k].length > 8 ? ' class="l"' : ''}>${t[k]}</b><small${k ? '' : ' lang="hi"'}>${t[1 - k]}</small><i></i>` : '<b>·</b><small></small><span></span>'}<u>${sign}</u></button>`;
     }).join('') + '</div></div>').join('') + '</div></div>';
   }).join('');
   else $('grid').innerHTML = taal.vib.map((v, vi) => {

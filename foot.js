@@ -132,7 +132,6 @@ window.FootStage = (() => {
       scene.add(new T.HemisphereLight('#fff6e6', '#2b6b6b', .22));
       const sun = new T.DirectionalLight('#fff1da', .95); sun.position.set(-3.2, 7.5, 3.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.bias = -.0005; sun.shadow.normalBias = .02;
       Object.assign(sun.shadow.camera, {left:-4, right:4, top:5, bottom:-4, near:1, far:18}); scene.add(sun);
-      const floor = new T.Mesh(new T.PlaneGeometry(40, 40), new T.ShadowMaterial({opacity:.34})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
       const cloth = new T.MeshStandardMaterial({color:col('#1d1b1b'), roughness:.9, envMapIntensity:.6, side:T.DoubleSide, transparent:true});
       cloth.onBeforeCompile = sh => {                              // the leg fades out above, it is not cut off
         sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vUp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvUp = position.y;');

@@ -1,5 +1,5 @@
 // Read page: reads the open page aloud with the device's own voice, one part at a time, and marks the part being read.
-// Library pages: the lesson, then its gestures or steps one by one. Menus, credits, videos and quizzes are left out.
+// Library pages: the definition, the verse and each item in turn. Menus, credits, videos, quizzes, family trees and closed background reading are left out.
 // A page that is a tool, not a text, tells its own story: window.pageStory() returns the parts (taal.html).
 // A part is {el: what to mark, say: [text or {sa: Devanagari, or: text for a device without such a voice}], act: done first}.
 (() => {
@@ -15,7 +15,7 @@ css.textContent = `
 #reader button:hover,#reader select:hover{border-color:#fff}#reader .go1{min-width:84px;background:#fff;color:#0b5c60;border-color:#fff;font-weight:700}
 #reader p{margin:0;padding:0 6px;min-width:64px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
 .reading:not(.b){background:light-dark(#fdeec4,#4a3f14)!important;color:light-dark(#10292b,#fff)!important;box-shadow:0 0 0 6px light-dark(#fdeec4,#4a3f14);border-radius:2px}
-tr.reading{box-shadow:none}#hero .reading{background:#07474a!important;color:#fff!important;box-shadow:0 0 0 6px #07474a}#cards a.reading,.stp .inf.reading,.b.reading{box-shadow:0 0 0 4px #e2a72e}
+.reading b,.reading i,.reading small{color:inherit!important}tr.reading{box-shadow:none}#hero .reading{background:#07474a!important;color:#fff!important;box-shadow:0 0 0 6px #07474a}#cards a.reading,.b.reading{box-shadow:0 0 0 4px #e2a72e}
 @media(max-width:799px){[data-read]{padding:0;width:44px}[data-read] span{display:none}#reader{left:0;right:0;bottom:0;border-radius:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}#reader p{flex:1;min-width:0;padding:0}#reader .go1{min-width:72px;padding:0 4px}#reader select{appearance:none;padding:0;width:54px;min-width:0;text-align:center;text-align-last:center}#info:has([data-read]){position:relative;padding-right:54px}#info [data-read]{position:absolute;right:0;top:0}}
 @media(max-width:345px){#reader p{visibility:hidden}}
 @media(max-height:500px) and (orientation:landscape){[data-read]{padding:0;width:44px}[data-read] span{display:none}}`;
@@ -47,7 +47,7 @@ const end = s => /[.!?:]$/.test(s) ? s : s + '.';
 function lesson(root) {
   const out = [], put = (el, ...say) => { say = say.filter(x => x && (x.sa || x.length > 1)); if (say.length) out.push({el, say}); };
   for (const el of root.querySelectorAll('h1,h2,h3,h4,p,li,dt,tr,blockquote,figcaption,.lines')) {
-    if (el.closest('.path,.src,.who,.from,#side,#watch,#quiz,#prog,.stp,nav,button,thead') || el.parentElement.closest('blockquote,.lines,li,dt,tr')) continue;
+    if (el.closest('.path,.src,.who,.from,#side,#watch,#quiz,#prog,.tree,.key,.see,nav,button,thead,details:not([open])') || el.parentElement.closest('blockquote,.lines,li,dt,tr')) continue;
     if (el.matches('figcaption')) { if (!el.parentElement.querySelector('video')) { const t = words(el); if (t) put(el, 'Picture: ' + end(t)); } continue; }
     if (el.matches('.lines')) { const sa = [...el.querySelectorAll('.sa span')]; if (Sanskrit.ready()) out.push({el, say:sa.map(x => ({sa:x.textContent}))}); continue; }
     if (el.matches('dt')) { const dd = el.nextElementSibling; put(el, end(words(el)), dd?.matches('dd') && end(words(dd))); continue; }
@@ -56,12 +56,6 @@ function lesson(root) {
       put(el, [...el.cells].map((c, i) => { const t = words(c); return t && end(i && head[i] ? `${head[i]}: ${t}` : t); }).filter(Boolean).join(' ')); continue;
     }
     put(el, end(words(el)));
-  }
-  // gestures and steps come last: each is opened on the page while it is read
-  const s = root.querySelector('.stp'), inf = s?.querySelector('.inf');
-  if (s) {
-    out.push({el:s.querySelector('h2'), say:[end(words(s.querySelector('h2')))]});
-    s.querySelectorAll('.pick button').forEach((b, i) => out.push({el:inf, item:i, act:() => { if (b.getAttribute('aria-pressed') !== 'true') b.click(); }, say:() => [...inf.querySelectorAll('h3,p,h4,li')].map(x => end(words(x))).filter(x => x.length > 1)}));
   }
   return out;
 }
@@ -135,9 +129,4 @@ addEventListener('hashchange', () => bar && shut()); addEventListener('pagehide'
 // the page's own voice, its player and its choices come before the reader
 document.addEventListener('click', e => { if (on && e.target.closest('.ear')) pause(); if (bar && e.target.closest('#play,#mode button')) shut(); }, true);
 document.addEventListener('change', e => { if (bar && e.target.closest('#taal,#pad,#which,#order,#speed,#steps')) shut(); }, true);
-document.addEventListener('click', e => {                 // another gesture picked by hand: go on from there
-  if (!bar || !e.isTrusted || !e.target.closest('.stp .nav button,.stp .pick button')) return;
-  const i = [...document.querySelectorAll('.stp .pick button')].findIndex(b => b.getAttribute('aria-pressed') === 'true'), k = list.findIndex(p => p.item === i);
-  if (k >= 0) { if (on) read(k); else { at = k; bit = 0; show(); } }
-});
 })();

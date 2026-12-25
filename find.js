@@ -20,6 +20,7 @@ html:has(#find[open]){overflow:hidden}
 #find summary{font:400 21px/1.2 var(--big);color:light-dark(#0b5c60,#f3cf86);padding:8px;list-style:none}#find summary::-webkit-details-marker{display:none}
 #find .toc a{padding:4px 10px;margin-left:8px;font-size:16px;line-height:1.35;color:var(--soft)}#find .toc a:hover,#find .toc a:focus-visible{color:var(--ink)}
 #find .in{background:var(--panel);border-radius:10px;overflow:hidden;padding-bottom:8px}#find .in summary{background:#0b5c60;color:#fff;padding:10px 14px;margin-bottom:6px}#find .in a{margin-inline:8px;color:var(--ink)}#find .in a:hover,#find .in a:focus-visible{background:var(--line)}
+#find .toc a b{color:var(--ink);font-weight:700}#find .toc a[aria-current] b{color:#fff}#find .toc a[aria-current]:has(b){font-weight:400}
 #find .toc a[aria-current]{background:var(--fill);color:#fff;font-weight:700;font-size:17px}
 #find .you{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin:0 -24px 8px;padding:6px 24px;position:sticky;top:-12px;z-index:1;background:var(--bg);border-bottom:1px solid var(--line)}#find .you p{margin:0;padding:4px 8px;color:var(--soft)}#find .you b{color:var(--ink)}
 #find .all{font-weight:700;padding:8px;width:fit-content;text-decoration:underline;text-underline-offset:4px}
@@ -36,7 +37,7 @@ html:has(#find[open]){overflow:hidden}
 @media(max-height:500px) and (orientation:landscape){[data-find=search]{padding:0;width:44px}[data-find=search] span{display:none}}`;
 document.head.append(css);
 
-const PARTS = ['library1', 'library2', 'quizzes', 'videos', 'mudras', 'sanskrit', 'verses', 'steps', 'pictures', 'more', 'clips', 'library3', 'reading1', 'reading2', 'reading3', 'taals', 'padhants'];
+const PARTS = ['library1', 'library2', 'quizzes', 'videos', 'mudras', 'sanskrit', 'verses', 'steps', 'pictures', 'more', 'clips', 'library3', 'reading1', 'reading2', 'reading3', 'syllabus1', 'syllabus2', 'syllabus3', 'taals', 'padhants'];
 const has = {library1:() => window.LIBRARY, taals:() => window.TAALS, padhants:() => window.PADHANTS};
 const version = document.currentScript.src.split('?')[1] || '';
 let ready, index;
@@ -67,10 +68,10 @@ function build() {
   for (const s of LIBRARY) {
     put(3, s.name, 'Library section', lib(s.id), s.hi, s.blurb);
     for (const c of s.chapters) {
-      const at = `${s.id}--${c.id}`, steps = (window.STEPS || {})[c.id], verse = (window.VERSES || {})[c.id] || [];
-      put(2, c.title, s.name, lib(at), '', plain([c.body, (MORE[c.id] || {}).html || '', ((MORE[c.id] || {}).recap || []).join(' '), ...verse.map(v => v.title + ' ' + v.en), ((window.READING || {})[c.id] || '').replace(/^# (.*)$/gm, '$1.').replace(/\*/g, '')].join(' ')));
+      const at = `${s.id}--${c.id}`, steps = (window.STEPS || {})[c.id], verse = (window.VERSES || {})[c.id] || [], y = SYLLABUS[c.id];
+      put(2, c.title, s.name, lib(at), y.hi, plain([y.def, y.html || (MORE[c.id] || {}).html || '', y.table ? y.table.rows.flat().join('. ') : '', ((MORE[c.id] || {}).recap || []).join(' '), ...verse.map(v => v.title + ' ' + v.en), ((window.READING || {})[c.id] || '').replace(/^# (.*)$/gm, '$1.').replace(/\*/g, '')].join(' ')));
       const items = c.mudras ? MUDRAS.map(m => [m.id, m.name, m.hi, m.means, m.form, USES[m.id]]) : steps ? steps.items : [];
-      for (const x of items) put(1, plain(x[1]), c.title, lib(`${at}--${x[0]}`), x[2] + ' ' + x[3], plain([x[3], x[4], [].concat(x[5]).join('. ')].join('. ').replace(/\.\. /g, '. ')));
+      for (const x of items) { const o = y.it?.[x[0]] || {}; put(1, plain(x[1]), c.term, lib(`${at}--${x[0]}`), x[2] + ' ' + x[3], plain([x[3], ...(o.p ? o.p.map(p => p[2]) : [x[4], [].concat(o.u || x[5]).join('. ')]), o.k || ''].join('. ').replace(/\.\. /g, '. '))); }
     }
   }
 }
@@ -101,8 +102,8 @@ const input = box.querySelector('input'), out = box.querySelector('.out'), wide 
 function contents() {
   const [s0, c0] = page === 'library' ? decodeURIComponent(location.hash.slice(1)).split('--') : [], now = page === 'taal' ? document.getElementById('taal').value : '';
   const block = (name, open, links) => `<details name="toc"${open ? ' class="in"' : ''}${wide.matches || open ? ' open' : ''}><summary>${name}</summary>${links.map(([h, t, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</details>`;
-  const sec = LIBRARY.find(s => s.id === s0), at = sec ? [sec.name, sec.chapters.find(c => c.id === shown())?.title] : now ? ['Taal practice', TAALS.find(t => t.id === now)?.name] : null;
-  out.innerHTML = `<div class="you">${at ? `<p>You are in <b>${at.filter(Boolean).join(', ')}</b></p>` : ''}<a class="all" href="${lib('library')}">All sections, with pictures</a></div><div class="toc">` + LIBRARY.map(s => block(s.name, s.id === s0, s.chapters.map(c => [lib(`${s.id}--${c.id}`), c.title, s.id === s0 && c.id === shown()]))).join('')
+  const sec = LIBRARY.find(s => s.id === s0), at = sec ? [sec.name, sec.chapters.find(c => c.id === shown())?.term] : now ? ['Taal practice', TAALS.find(t => t.id === now)?.name] : null;
+  out.innerHTML = `<div class="you">${at ? `<p>You are in <b>${at.filter(Boolean).join(', ')}</b></p>` : ''}<a class="all" href="${lib('library')}">All sections, with pictures</a></div><div class="toc">` + LIBRARY.map(s => block(s.name, s.id === s0, s.chapters.map(c => [lib(`${s.id}--${c.id}`), `<span><b>${c.term}</b> ${c.en}</span>`, s.id === s0 && c.id === shown()]))).join('')
     + block('Taal practice', !!now, TAALS.map(t => [beat(t.id), `${t.name}, ${t.n}`, t.id === now])) + '</div>';
   if (wide.matches) out.querySelectorAll('details').forEach(d => { d.removeAttribute('name'); d.open = true; });
   function shown() { return document.querySelector('#side [aria-current]')?.getAttribute('href').split('--')[1] || c0; }
@@ -119,7 +120,7 @@ async function open(what) {
   if (!box.open) box.showModal();
   what === 'search' ? input.focus() : out.focus();
   try { await load(); show(); if (what === 'menu') out.querySelector('[aria-current]')?.scrollIntoView({block:'center'}); }
-  catch { out.innerHTML = '<p class="none">This could not load. Check the connection, then close and try again.</p>'; }
+  catch (e) { console.error(e); out.innerHTML = '<p class="none">This could not load. Check the connection, then close and try again.</p>'; }
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-find]'); if (b) open(b.dataset.find); });
 addEventListener('keydown', e => { if (e.key === '/' && !box.open && !e.target.matches('input,select,textarea')) { e.preventDefault(); open('search'); } });

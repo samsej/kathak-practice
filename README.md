@@ -11,13 +11,14 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `library1.js`, `library2.js`: the chapters
 - `quizzes.js`: three questions for each chapter
 - `videos.js`: YouTube videos for each chapter. To add one, copy a line and change the video id, title, credit, length and note
-- `more.js`: the fuller text, main picture and quick recap for each chapter
+- `syllabus1.js`, `syllabus2.js`, `syllabus3.js`: what each library page shows, in the order a dance syllabus teaches it: the Kathak term, a definition, the verse, every item with how to do it, what it is for and where Kathak uses it, a table, and what to remember. The format is at the top of `syllabus1.js`. The text here takes the place of `body` in the library files and `html` in `more.js`
+- `more.js`: the recap for each chapter, and older text used only where the syllabus files give none
 - `verses.js`: the Sanskrit verses and their meanings. The transliteration is worked out by `speak.js`, which also reads verses aloud with the device's voice
-- `steps.js`, `sanskrit.js`: the one-at-a-time sections and the verse for each item
+- `steps.js`, `sanskrit.js`: the items of a page (head movements, turns, heroines) and the verse for each
 - `pictures.js`: photographs and paintings on Wikimedia Commons, with credits
 - `face.js`: the drawn face that shows head, eye and neck movements and the nine rasas
 - `clips.js`, `clips/`: short AI-made scenes, labelled as such on the page
-- `reading1.js`, `reading2.js`, `reading3.js`: the full lesson of each chapter, by chapter id (one paragraph a line, `# ` starts a heading, `*word*` is italic)
+- `reading1.js`, `reading2.js`, `reading3.js`: the background reading at the end of each chapter, by chapter id (one paragraph a line, `# ` starts a heading, `*word*` is italic)
 - `library3.js`: chapters added later, each kept in one piece with its verses and quiz
 - `mudras.js`: finger positions for the 28 mudras
 - `taal.html`: the practice page
@@ -33,7 +34,7 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `foot.js`: the two feet for tatkar, drawn from six photo-real pictures `img/feet-*.webp` (front and behind; flat, on the heel, lifted). Each shows the left foot of the picture, the other is its mirror image. `AT` holds the heights at which the pictures are matched, so new pictures need new numbers there. The list of files, with their `?v=`, is `FEET` in `taal.html`
 - `hands.js`: the skin of the two hands from the MakeHuman base mesh in MPFB2 (CC0), fitted to the joints of the hands in `@webxr-input-profiles/assets` (MIT, © 2019 Amazon)
 
-- `read.js`: the Read page button. It reads a lesson from the page itself (new chapters need nothing), then opens each gesture or step while reading it. On the taal page `pageStory()` in `taal.html` says what is being shown. It uses the voices of the device: an Indian English one if there is one, and the verse voice of `speak.js` for Sanskrit and bols
+- `read.js`: the Read page button. It reads a lesson from the page itself (new chapters need nothing), closed parts and family trees are left out. On the taal page `pageStory()` in `taal.html` says what is being shown. It uses the voices of the device: an Indian English one if there is one, and the verse voice of `speak.js` for Sanskrit and bols
 - `app.js`, `sw.js`, `manifest.webmanifest`, `img/icon-*.png`: the site as an installed app. `sw.js` saves both pages and every script they name, so it needs no list to keep up; a changed page is noticed and saved the next time the site opens with internet. In the installed app `app.js` also saves the padhants (about 15 MB). Saved recordings are never fetched again: if an mp3 changes, give it a new name, or raise the number in `AUDIO` in `sw.js`
 
 ## Adding a padhant

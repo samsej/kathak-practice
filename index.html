@@ -74,8 +74,9 @@ button:hover{border-color:var(--ink)}
 #side li a{display:flex;gap:10px;align-items:center;min-height:40px;padding:5px 12px;border-radius:8px;color:var(--soft);font-size:16px;text-decoration:none;line-height:1.25}#side .in li a{color:var(--ink)}
 #side li a:hover{color:var(--ink);background:var(--panel)}#side .in li a:hover{background:var(--line)}
 #side .in li a[aria-current]{background:var(--fill);color:#fff;font-weight:700;font-size:17px}
+#side li a b{display:block;font-weight:700}#side li a small{display:block;font-size:14px;line-height:1.25;color:var(--soft);font-weight:400}#side .in li a[aria-current] small{color:#ffe1e4}
 #side li a::after{content:attr(data-r);margin-left:auto;font-size:13px;white-space:nowrap}
-article h1{margin-bottom:18px}
+article h1{margin-bottom:16px}
 .path{margin:0 0 6px;font-weight:500;color:var(--soft)}.path a{color:var(--ok);font-weight:700;text-decoration:none}.path a:hover{text-decoration:underline}
 article{max-width:860px}
 article li{margin-bottom:8px}article ul,article ol{padding-left:22px;margin:0 0 16px}
@@ -104,48 +105,58 @@ figure.pic{margin:22px 0}.pic img,.pic video{display:block;width:100%;height:aut
 .pic.tall img{width:auto;max-width:100%;max-height:620px}
 figcaption{margin-top:8px;line-height:1.45}figcaption small{display:block;font-size:13px;color:var(--soft)}figcaption small a{color:inherit}
 .note{color:var(--soft);font-size:16px}
-.hero{margin:0 0 24px!important}.hero.tall{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--stage);color:#fff;border-radius:12px;overflow:hidden}
-.hero.tall img{width:100%;height:100%;max-height:480px;object-fit:cover;object-position:50% 18%;border-radius:0}.hero.tall figcaption{align-self:end;margin:0;padding:22px 24px;font-size:19px}.hero.tall small{color:#b9d6d3;margin-top:8px}
 .pair,.gal{display:grid;gap:18px;margin:18px 0}.pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.gal{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
 .pair .pic,.gal .pic{margin:0}.pair img{height:320px!important;width:100%!important;object-fit:cover;object-position:50% 20%}.gal img{height:210px!important;width:100%!important;object-fit:cover;object-position:50% 25%}
 .verse{margin:24px 0;border-radius:12px;background:var(--panel);padding:20px 24px 22px}
-.verse h2,.verse h3{margin:0 0 12px;font:400 24px/1.2 var(--big)}
+.verse h2,.verse h3{margin:0 0 10px!important;font:400 21px/1.2 var(--big)!important}
 .lines{overflow-wrap:anywhere}
 .sa{font-size:clamp(19px,2.3vw,23px);line-height:1.6;margin:0}.sa span,.ro span{display:block;border-radius:5px;transition:background .2s}.sa span.on,.ro span.on{background:#e2a72e;color:#10292b}
-.ro{font-style:italic;color:var(--soft);margin:10px 0 0;line-height:1.55}.lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px 28px}.lines .ro{margin:0}.inf .lines{grid-template-columns:1fr}
+.ro{font-style:italic;color:var(--soft);margin:10px 0 0;line-height:1.55}.lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px 28px}.lines .ro{margin:0}
 .verse .en{margin:14px 0 0;max-width:62ch}.from{font-size:14px;color:var(--soft);margin:10px 0 0}
 .ear{margin-top:14px}.ear::before{content:"";width:12px;height:14px;margin-right:10px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.ear[data-on]::before{clip-path:none;height:12px}
 .voice{font-size:14px;color:var(--soft)}
-/* one at a time */
-.full{margin:34px 0 0;padding-top:26px;border-top:1px solid var(--line)}.full p{max-width:68ch}.full .len{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:6px 0 0;font-size:16px;color:var(--soft)}.full .len button{font:inherit;min-height:44px;padding:0;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer}.full h3{font:400 24px/1.2 var(--big)}
-.stp{margin:34px 0}.stp>h2{margin-bottom:16px}
-.mud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--stage);color:#fff;border-radius:12px 12px 0 0;overflow:hidden}
-.view{min-height:400px;height:100%;position:relative;overflow:hidden;transition:background .5s}.view>p{position:absolute;inset:0;display:grid;place-content:center;margin:0;padding:20px;text-align:center}
-.view.hand{cursor:grab}.view canvas,.view>svg{position:absolute;inset:0;display:block;width:100%!important;height:100%!important}
-.view figure{margin:0;position:absolute;inset:0}.view figure img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}.view figure small{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 8px;background:linear-gradient(#0000,#000b);font-size:13px}.view figure a{color:#fff}
-.both{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2px}.both img{width:46%;max-width:230px;height:auto}.both img:first-child:not(:only-child){transform:scaleX(-1)}
-.num{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:400 clamp(100px,16vw,190px)/1 var(--big);color:#e2a72e}
-.inf{padding:24px 26px}.inf h3{font:400 clamp(30px,3.6vw,42px)/1.1 var(--big);margin:0}.inf .m{font-size:20px;color:#dcefeb;margin:6px 0 0}.inf h4{margin:16px 0 2px;font-size:17px;color:#f3cf86}.inf p{margin:0}
-.inf ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.inf li{margin:0;padding:3px 10px;border-radius:6px;background:#07474a;font-size:15px;line-height:1.4}
-.inf details{margin-top:16px;border-top:1px solid #3d8385;padding-top:8px}.inf summary{cursor:pointer;min-height:36px;display:list-item;line-height:36px;font-weight:500}.inf .sa{font-size:18px}.inf .ro{color:#c4dedb;font-size:15px;margin-top:6px}
-.inf .ear{background:#07474a;border-color:#4f8f90;color:#fff;font-weight:500}
-.nav{display:flex;gap:12px;align-items:center;background:#07474a;color:#fff;border-radius:0 0 12px 12px;padding:12px 16px;margin-bottom:16px}
-.nav button{background:none;border-color:#6aa9a8;color:#fff}.nav button:hover{background:#0b5c60}.nav div{flex:1;text-align:center;font-weight:500}
-.track{height:8px;border-radius:4px;background:#0003;overflow:hidden;margin-top:6px}.track i{display:block;height:100%;background:#e2a72e;border-radius:4px;transition:width .3s}
-.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
-.pick button{position:relative;flex-direction:column;padding:4px 2px 8px;font-size:14px;font-weight:500;line-height:1.2;background:var(--panel);border-color:transparent;justify-content:flex-end;text-align:center}
-.pick.txt{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.pick.txt button{padding:8px;justify-content:center;min-height:52px}
-.pick img{width:88px;height:97px}.pick button[aria-pressed=true]{background:var(--stage);color:#fff}
-.pick .seen::after{content:"";position:absolute;right:7px;top:7px;width:9px;height:9px;border-radius:50%;background:#e2a72e}
-.recap{margin:34px 0 0;padding:18px 24px;border-radius:12px;background:#e2a72e;color:#1d1503}.recap h2{font-size:26px;margin-bottom:8px}.recap ul{margin:0}.recap li:last-child{margin:0}
+/* what matters most comes first and largest; English glosses, verses and background are quieter.
+   Colours: teal = how to do it, red = what it is for, gold = in Kathak, indigo = who, what or why. */
+article{--how:light-dark(#0b5c60,#8fd6cf);--howb:light-dark(#e4f1ee,#0c4145);--use:light-dark(#b8142b,#ffa3a8);--useb:light-dark(#fcebed,#45202a);--kat:light-dark(#7a4f00,#f3cf86);--katb:light-dark(#fdf2d8,#40361a);--base:light-dark(#463e80,#c9c3f5);--baseb:light-dark(#efedf8,#2a2a52)}
+article h2{font-size:28px;margin:38px 0 12px}article h2+h3{margin-top:0}
+article h1 span,article h1 small{display:block}article h1 span{font:500 24px/1.3 Mukta,"Noto Sans Devanagari",sans-serif;color:var(--soft);margin-top:8px}article h1 small{font:400 20px/1.35 Mukta,sans-serif;color:var(--soft)}
+.def{background:var(--stage);color:#fff;border-radius:12px;padding:20px 24px;margin:0 0 20px;font-size:20px;line-height:1.5}.def p{margin:0 0 10px}.def p:last-child{margin:0}.def p+p{font-size:17px;color:#dcefeb}.def b{color:#f7cf6d}
+.jump{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px;margin:0 0 24px}
+.jump a{display:block;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--ink);text-decoration:none;line-height:1.25;min-height:44px}.jump a:hover{background:var(--line)}.jump b{display:block;font-size:17px}.jump small{font-size:14px;color:var(--soft)}.jump i{font-style:normal;color:var(--alta);font-weight:700}
+.key{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}.key li{margin:0;padding:3px 12px;border-radius:6px;font-size:15px;font-weight:700}
+.how{background:var(--howb)}.use{background:var(--useb)}.kat{background:var(--katb)}.base{background:var(--baseb)}
+.key .how,.how h4{color:var(--how)}.key .use,.use h4{color:var(--use)}.key .kat,.kat h4{color:var(--kat)}.key .base,.base h4{color:var(--base)}
+.grp{font:400 23px/1.2 var(--big);margin:30px 0 12px;color:var(--how)}
+.it{display:grid;grid-template-columns:250px minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 18px;scroll-margin-top:76px}.it.no{grid-template-columns:minmax(0,1fr)}
+.see{position:relative;background:var(--stage);color:#fff;min-height:250px;transition:background .5s;overflow:hidden}.see>svg,.see canvas{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:340px;display:block}.see canvas{max-height:none;height:auto!important}.see>svg{padding-top:10px}
+.see>img{display:block;width:100%;height:auto;max-width:242px;margin:auto}.see canvas{cursor:grab}.see p{position:absolute;inset:0;display:grid;place-content:center;margin:0;padding:16px;text-align:center}
+.see figure{margin:0;height:100%}.see figure img{display:block;width:100%;height:100%;min-height:250px;max-height:460px;object-fit:cover;object-position:50% 25%}.see figure small{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 8px;background:linear-gradient(#0000,#000c);font-size:12px;line-height:1.3}.see a{color:#fff}
+.see button{display:flex;width:calc(100% - 20px);margin:6px 10px 10px;min-height:44px;padding:4px 12px;font-size:15px;font-weight:500;justify-content:center;background:#07474a;border-color:#6aa9a8;color:#fff}.see button:hover{border-color:#fff}.see button[aria-pressed=true]{background:#fff;color:#0b5c60}
+.both{display:flex;align-items:center;justify-content:center;height:100%;min-height:200px;gap:2px;padding:10px 4px}.both img{width:49%;max-width:200px;height:auto}.both img:first-child:not(:only-child){transform:scaleX(-1)}
+.say{padding:18px 20px 20px}.say>h3{font:400 31px/1.1 var(--big);margin:0}.say>h3 i{font-style:normal;color:var(--alta);margin-right:4px}.say>h3 span{font:500 20px/1 Mukta,"Noto Sans Devanagari",sans-serif;color:var(--soft);margin-left:4px;white-space:nowrap}
+.say .g{margin:2px 0 12px;color:var(--soft);font-size:17px}.part{border-radius:8px;padding:9px 14px 11px;margin-top:8px}.part h4{margin:0 0 1px;font-size:15px;line-height:1.4}.part p{margin:0;line-height:1.5}.part ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:2px 0}.part li{margin:0;line-height:1.5}.part li:not(:last-child)::after{content:"·";margin:0 8px;color:var(--use);font-weight:700}
+.ver{margin-top:14px;color:var(--soft);font-size:15px}.ver h4{margin:0;font-size:15px;font-weight:500}.ver .sa{font-size:17px}.ver .ro{font-size:15px}.ver .lines{gap:2px 24px;grid-template-columns:minmax(0,1fr)}.ver p{margin:4px 0 0}.ver .ear{margin-top:6px;min-height:44px;padding:4px 14px;font-size:15px;font-weight:500;color:inherit}
+.terms,.who2{margin:0 0 20px}.terms>div,.who2>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:2px 22px;padding:11px 0;border-top:1px solid var(--line)}.terms>div:last-child,.who2>div:last-child{border-bottom:1px solid var(--line)}
+.terms dt,.who2 dt{font:400 21px/1.2 var(--big);color:var(--how)}.who2 dt{color:var(--use)}.terms dt small,.who2 dt small{display:block;font:400 15px/1.35 Mukta,sans-serif;color:var(--soft);margin-top:2px}.terms dd,.who2 dd{margin:0}
+article thead th{color:var(--how);border-bottom-width:2px}article td small{color:var(--soft)}
+/* a family tree: side by side where there is room, one below the other on a phone */
+.tree{margin:16px 0 24px;padding:18px 14px 14px;border-radius:12px;background:var(--panel)}.tree ul{list-style:none;margin:0;padding:18px 0 0;display:flex;justify-content:center;position:relative}.tree>ul{padding-top:0}
+.tree li{margin:0;padding:18px 5px 0;position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}.tree>ul>li{padding-top:0}
+.tree li::before,.tree li::after{content:"";position:absolute;top:0;width:50%;height:18px;border-top:2px solid var(--soft)}.tree li::before{right:50%}.tree li::after{left:50%;border-left:2px solid var(--soft)}
+.tree li:first-child::before,.tree li:last-child::after,.tree>ul>li::before,.tree>ul>li::after{border-top:0}.tree>ul>li::after{border:0}.tree li li:last-child::before{border-right:0}
+.tree ul ul::before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:2px solid var(--soft)}
+.tree span{display:inline-block;padding:7px 10px;border-radius:8px;background:var(--bg);border:1.5px solid var(--soft);line-height:1.2;max-width:170px}.tree span b{display:block;font-size:16px}.tree span small{font-size:13px;color:var(--soft)}
+.tree .main{background:var(--fill);border-color:var(--fill);color:#fff}.tree .main small{color:#ffe1e4}.tree .pupil>span{border-style:dashed}.tree .pupil>.main{border-color:#ffd9dc}.tree figcaption{font-size:15px;color:var(--soft);margin-top:14px}
+.back{margin:36px 0 0;border:1px solid var(--line);border-radius:12px;color:var(--soft)}.back summary{cursor:pointer;padding:12px 18px;font-weight:500;min-height:44px}.back>div{padding:0 18px 12px;font-size:16px}.back p{max-width:68ch}.back h3{font-size:18px;margin:20px 0 4px}
+.recap{margin:34px 0 0;padding:18px 24px;border-radius:12px;background:#e2a72e;color:#1d1503}.recap h2{font-size:26px;margin:0 0 8px}.recap ul{margin:0}.recap li:last-child{margin:0}
 /* progress */
 #prog{margin-top:36px;border-radius:12px;background:var(--panel);padding:20px 24px 24px}
-#prog h2{font-size:26px}#prog>p{margin:4px 0 12px;color:var(--soft)}
+#prog h2{font-size:26px;margin:0}#prog>p{margin:4px 0 12px;color:var(--soft)}
 #prog ol{list-style:none;margin:0 0 16px;padding:0;display:flex;gap:5px}#prog ol li{flex:1;margin:0}#prog ol a{display:block;height:44px;padding:16px 0}#prog ol a::before{content:"";display:block;height:12px;border-radius:6px;background:var(--line)}#prog ol a.r::before{background:var(--ok)}#prog ol a[aria-current]::before{outline:2.5px solid #e2a72e;outline-offset:2px}
 #prog dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0 0 18px}#prog dt{font-size:14px;color:var(--soft)}#prog dd{margin:0;font-weight:700;font-size:19px;line-height:1.3}
 .go2{display:flex;flex-wrap:wrap;gap:12px}
 /* quiz */
-#watch{margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}#watch h2{margin-bottom:16px}
+#watch{margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}#watch h2{margin:0 0 16px}
 .vids{display:grid;gap:26px 20px}.vids.many{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .vid button,.vid iframe{display:block;position:relative;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--stage)}
 .vid img{display:block;width:100%;height:100%;object-fit:cover}
@@ -154,7 +165,7 @@ figcaption{margin-top:8px;line-height:1.45}figcaption small{display:block;font-s
 .vid button:hover::before{background:#98091f}
 .vid button span{position:absolute;right:8px;bottom:8px;padding:0 8px;border-radius:4px;background:#000c;color:#fff;font-size:14px;line-height:24px}
 .vid h3{margin:10px 0 2px}.vid p{margin:0;line-height:1.45}.vid .who{font-size:15px;color:var(--soft);margin-top:4px}
-#quiz{margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}#quiz h2{margin-bottom:18px}
+#quiz{margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}#quiz h2{margin:0 0 18px}
 fieldset{border:0;padding:0;margin:0 0 26px}legend{font-weight:700;font-size:19px;padding:0;margin-bottom:8px;line-height:1.35}
 fieldset button{display:flex;width:100%;text-align:left;font-weight:500;margin-bottom:8px}
 fieldset button:disabled{cursor:default;color:var(--ink);opacity:1}
@@ -169,12 +180,19 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
  #side .here{display:flex;align-items:center;margin-inline:-16px;padding-inline:4px;border-bottom:1px solid var(--line)}
  #side .here [data-find]{flex:1;min-width:0;font-size:15px;font-weight:700;color:var(--ok)}.path{display:none}#side .here span{overflow:hidden;text-overflow:ellipsis}
  #side .here>a{flex:none;width:44px;height:44px;display:grid;place-content:center;color:inherit}#side .here>a::before{content:"";width:11px;height:11px;border:solid;border-width:0 0 2.5px 2.5px;rotate:45deg;translate:3px 0}#side .here>a:last-child::before{rotate:225deg;translate:-3px 0}
- .mud{grid-template-columns:minmax(0,1fr)}.view{min-height:0;height:330px}.inf{padding:18px 20px 20px}.nav{padding:10px}.nav button{padding:8px 14px}
+ article h2{font-size:25px;margin-top:32px}
+}
+@media(max-width:699px){
+ .it{grid-template-columns:minmax(0,1fr)}.see{min-height:0}.see:has(>svg){height:250px}.see figure{height:260px}.see figure img{min-height:0}.both{min-height:0}.both img{width:auto;height:150px}.see>img{height:220px;width:auto;max-width:none}.say{padding:14px 16px 16px}
+ .jump{grid-template-columns:repeat(2,minmax(0,1fr))}.jump a{overflow-wrap:anywhere}.def{padding:16px 18px;font-size:19px}
+ .terms>div,.who2>div{grid-template-columns:minmax(0,1fr)}
+ .tree ul{display:block;padding:0 0 0 8px}.tree>ul{padding:0}.tree li{display:block;text-align:left;padding:10px 0 0 13px}.tree>ul>li{padding-left:0}.tree span{max-width:none}.tree span b{display:inline}.tree span small{display:inline;margin-left:8px}
+ .tree li li::before{display:block;top:0;left:0;right:auto;width:13px;height:28px;border:solid var(--soft)!important;border-width:0 0 2px 2px!important}.tree li li::after{display:block;top:0;left:0;width:0;height:100%;border:0;border-left:2px solid var(--soft)}.tree li li:last-child::after{display:none}.tree ul ul::before{display:none}
 }
 @media(max-width:599px){
  #cards{gap:10px}#cards a{flex-direction:row}#cards figure{flex:0 0 104px;height:auto;min-height:112px;position:relative}#cards img{position:absolute;inset:0}#cards div{padding:10px 14px}#cards h3{font-size:20px}#cards p{margin:2px 0 6px;font-size:15px;line-height:1.35}#cards span[lang]{font-size:14px;line-height:1.3}
  #lib{padding-block:22px 32px}
- .hero.tall{grid-template-columns:minmax(0,1fr)}.hero.tall figcaption{padding:14px 18px 18px;font-size:17px}.verse{padding:18px}
+ .verse{padding:18px}
  #hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;height:auto;padding:0}#hero>div{padding:30px 16px 20px}#hero figure{height:250px}#hero figure::before{display:none}#hero p{font-size:18px}
  .cards{grid-template-columns:1fr}.cards dt{border:0;padding:12px 0 0;max-width:none}.cards dd{padding-top:0}
  .stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td:nth-child(2)::before{content:"Natyashastra: ";font-weight:500}.stack td:nth-child(3)::before{content:"Abhinaya Darpana: ";font-weight:500}
@@ -199,14 +217,17 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <script src="steps.js?v=16"></script>
 <script src="pictures.js?v=16"></script>
 <script src="more.js?v=16"></script>
-<script src="face.js?v=16"></script>
+<script src="face.js?v=17"></script>
 <script src="clips.js?v=16"></script>
 <script src="library3.js?v=16"></script>
 <script src="reading1.js?v=1"></script>
 <script src="reading2.js?v=1"></script>
 <script src="reading3.js?v=1"></script>
-<script src="read.js?v=3"></script>
-<script src="find.js?v=20"></script>
+<script src="syllabus1.js?v=1"></script>
+<script src="syllabus2.js?v=1"></script>
+<script src="syllabus3.js?v=1"></script>
+<script src="read.js?v=4"></script>
+<script src="find.js?v=21"></script>
 <script src="app.js?v=1"></script>
 <script>
 {
@@ -256,31 +277,33 @@ function beside(s, c) {
 function side(s, c) {
   const [a, b] = beside(s, c), step = (x, w) => x ? `<a href="#${id(...x)}" aria-label="${w} chapter: ${x[1].title}"></a>` : '<a aria-hidden="true" style="visibility:hidden"></a>';
   return `<nav id="side" aria-label="Library"><div class="here">${step(a, 'Previous')}<button data-find="menu" aria-haspopup="dialog"><span>${s.name}, ${s.chapters.indexOf(c) + 1} of ${s.chapters.length}</span></button>${step(b, 'Next')}</div>
-    ${LIBRARY.map(x => `<details ${x === s ? 'class="in" open' : 'name="side"'}><summary>${x.name}${x === s ? `<small>${s.chapters.indexOf(c) + 1} of ${s.chapters.length}</small>` : ''}</summary><ol>${x.chapters.map(y => `<li><a href="#${id(x, y)}" data-r="${mark(x, y)}"${y === c ? ' aria-current="page"' : ''}>${y.title}</a></li>`).join('')}</ol></details>`).join('')}</nav>`;
+    ${LIBRARY.map(x => `<details ${x === s ? 'class="in" open' : 'name="side"'}><summary>${x.name}${x === s ? `<small>${s.chapters.indexOf(c) + 1} of ${s.chapters.length}</small>` : ''}</summary><ol>${x.chapters.map(y => `<li><a href="#${id(x, y)}" data-r="${mark(x, y)}"${y === c ? ' aria-current="page"' : ''}><span><b>${y.term}</b><small>${y.en}</small></span></a></li>`).join('')}</ol></details>`).join('')}</nav>`;
 }
 function watch(c) {
-  if (!c.videos.length) return '';
-  return `<section id="watch" aria-labelledby="wh"><h2 id="wh">Watch</h2><div class="vids${c.videos.length > 1 ? ' many' : ''}">${c.videos.map(([v, t, who, len, see]) => `<div class="vid"><button data-v="${v}" data-t="${t}" aria-label="Play ${t}, ${len}"><img src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt="" loading="lazy"><span>${len}</span></button>
+  if (!c.videos.length && !CLIPS[c.id]) return '';
+  return `<section id="watch" aria-labelledby="wh"><h2 id="wh">Watch</h2>${CLIPS[c.id] ? clip(c) : ''}<div class="vids${c.videos.length > 1 ? ' many' : ''}">${c.videos.map(([v, t, who, len, see]) => `<div class="vid"><button data-v="${v}" data-t="${t}" aria-label="Play ${t}, ${len}"><img src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt="" loading="lazy"><span>${len}</span></button>
     <h3>${t}</h3><p>${see}</p><p class="who">${who}. <a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">Open on YouTube</a></p></div>`).join('')}</div></section>`;
 }
-// the lesson to read, from reading1.js to reading3.js: one paragraph a line, "# " starts a heading, *word* is italic
-function lesson(c, steps) {
+// the long lesson, from reading1.js to reading3.js, closed at the end of the page: one paragraph a line, "# " starts a heading, *word* is italic
+function lesson(c) {
   const text = READING[c.id]; if (!text) return '';
-  const min = Math.round(text.split(/\s+/).length / 180);
-  return `<section class="full" aria-labelledby="fh"><h2 id="fh">The full lesson</h2><div class="len"><span>About ${min} minutes to read</span>${steps ? '<button type="button" data-skip>Skip to the items, one by one</button>' : ''}</div>${
-    text.split('\n').map(l => l.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*([^*]+)\*/g, '<i>$1</i>')).map(l => l.startsWith('# ') ? `<h3>${l.slice(2)}</h3>` : `<p>${l}</p>`).join('')}</section>`;
+  return `<details class="back"><summary>Background reading, about ${Math.round(text.split(/\s+/).length / 180)} minutes</summary><div>${
+    text.split('\n').map(l => l.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*([^*]+)\*/g, '<i>$1</i>')).map(l => l.startsWith('# ') ? `<h3>${l.slice(2)}</h3>` : `<p>${l}</p>`).join('')}</div></details>`;
 }
-function chapter(s, c, item) {
-  document.title = c.title + ' · Kathak practice';
-  const m = MORE[c.id] || {}, steps = c.mudras ? hands() : STEPS[c.id];
-  app.innerHTML = `<div id="sec" class="band">${side(s, c)}<article><p class="path"><a href="#${s.id}--${s.chapters[0].id}">${s.name}</a>, ${s.chapters.indexOf(c) + 1} of ${s.chapters.length}</p><h1>${c.title}</h1>${CLIPS[c.id] ? clip(c) : m.hero ? pic(...m.hero, 'hero') : ''}${c.body}${CLIPS[c.id] && m.hero ? pic(...m.hero) : ''}${lesson(c, steps)}${verses(c)}${steps ? stepper(steps) : ''}${fill(m.html || '')}${watch(c)}
-    ${m.recap ? `<section class="recap"><h2>Quick recap</h2><ul>${m.recap.map(x => `<li>${x}</li>`).join('')}</ul></section>` : ''}
-    <section id="quiz" aria-labelledby="qh"></section><section id="prog" aria-labelledby="ph"></section>
+// Every page keeps one order (syllabus1.js to 3): the term, what it is, the items by name, the verse, each item with how and what for,
+// a table to compare them, what to remember, then videos, quiz, progress and background reading.
+let open = null;
+function chapter(s, c) {
+  open = c; document.title = c.title + ' · Kathak practice';
+  const m = MORE[c.id] || {}, y = SYLLABUS[c.id], steps = c.mudras ? hands() : STEPS[c.id], at = id(s, c), t = y.table, table = t ? `<h2>${t.title}</h2>${LAYOUT.table(t.head, t.rows)}` : '';
+  app.innerHTML = `<div id="sec" class="band">${side(s, c)}<article><p class="path"><a href="#${s.id}--${s.chapters[0].id}">${s.name}</a>, ${s.chapters.indexOf(c) + 1} of ${s.chapters.length}</p><h1>${y.term}<span lang="hi">${y.hi}</span><small>${y.en}</small></h1><section class="def">${y.def}</section>
+    ${steps ? `<nav class="jump" aria-label="Go to one">${steps.items.map((x, i) => `<a href="#${at}--${x[0]}"><b><i>${i + 1}</i> ${x[1]}</b><small>${x[3]}</small></a>`).join('')}</nav>` : ''}${verses(c)}${steps ? items(c, steps) : ''}${table}${fill(y.html || m.html || '')}
+    ${m.recap ? `<section class="recap"><h2>Remember</h2><ul>${m.recap.map(x => `<li>${x}</li>`).join('')}</ul></section>` : ''}${watch(c)}
+    <section id="quiz" aria-labelledby="qh"></section><section id="prog" aria-labelledby="ph"></section>${lesson(c)}
     ${VERSES[c.id] ? '<p class="src">The verses are read by the voice built into your device, so the sound varies. A teacher’s chanting is always better.</p>' : ''}
     <p class="src">Read more: ${s.sources.map(x => `<a href="${x[1]}">${x[0]}</a>`).join(', ')}.</p></article></div>`;
-  progress(s, c); if (steps) startSteps(steps, () => progress(s, c), item);
+  progress(s, c); if (steps) startItems(steps, () => progress(s, c));
   quiz(s, c);
-  app.querySelector('[data-skip]')?.addEventListener('click', () => app.querySelector('.stp').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
   app.querySelectorAll('.vid button').forEach(b => b.onclick = () => {
     app.querySelectorAll('.vid iframe').forEach(f => f.replaceWith(f.still));      // one video at a time
     const f = document.createElement('iframe'); f.still = b; f.title = b.dataset.t; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -294,7 +317,7 @@ function progress(s, c) {
   const had = s.chapters.filter(x => st.read[id(s, x)]).length, all = LIBRARY.reduce((a, s) => a + s.chapters.filter(x => st.read[id(s, x)]).length, 0), best = st.best[id(s, c)], seen = steps ? (st.seen[steps.key] || []).length : 0;
   $('#prog').innerHTML = `<h2 id="ph">Your progress</h2><p>${s.name}, chapter ${i + 1} of ${n}</p>
     <ol>${s.chapters.map(x => `<li><a href="#${id(s, x)}" class="${st.read[id(s, x)] ? 'r' : ''}" title="${x.title}" aria-label="${x.title}${st.read[id(s, x)] ? ', read' : ''}"${x === c ? ' aria-current="page"' : ''}></a></li>`).join('')}</ol>
-    <dl><div><dt>This chapter</dt><dd>${read ? 'Read' : 'Not read yet'}</dd></div>${steps ? `<div><dt>Explored one by one</dt><dd>${seen} of ${steps.items.length}</dd></div>` : ''}<div><dt>Best quiz score</dt><dd>${best == null ? 'Not taken' : best + ' of ' + c.quiz.length}</dd></div><div><dt>This section</dt><dd>${had} of ${n} read</dd></div><div><dt>Whole library</dt><dd>${all} of ${total} read</dd></div></dl>
+    <dl><div><dt>This chapter</dt><dd>${read ? 'Read' : 'Not read yet'}</dd></div>${steps ? `<div><dt>Items looked at</dt><dd>${seen} of ${steps.items.length}</dd></div>` : ''}<div><dt>Best quiz score</dt><dd>${best == null ? 'Not taken' : best + ' of ' + c.quiz.length}</dd></div><div><dt>This section</dt><dd>${had} of ${n} read</dd></div><div><dt>Whole library</dt><dd>${all} of ${total} read</dd></div></dl>
     <div class="go2"><a class="go" id="nx" href="#${go[0]}">${go[1]}</a>${back ? `<a class="go" id="bk" style="background:none;color:inherit;border-color:var(--line)" href="#${back[0]}">Previous: ${back[1]}</a>` : ''}<button id="rd" aria-pressed="${read}">${read ? 'Mark as unread' : 'Mark as read'}</button></div>`;
   $('#side [aria-current]').dataset.r = mark(s, c);
   $('#nx').onclick = () => { st.read[id(s, c)] = 1; save(); };
@@ -319,79 +342,98 @@ function quiz(s, c) {
   };
 }
 
-// --- one at a time: single hands on a 3D model, faces that move, pictures, or the two hands that make a gesture ---
+// --- the items of a page, all in view: a picture, a hand or a moving face beside how it is done, what it is for and where Kathak uses it ---
 let live = 0;
-const hands = () => ({key:'single', kind:'hand', title:"Let's understand each hasta, its meaning and its uses", items:MUDRAS.map(m => [m.id, m.name, m.hi, m.means, m.form, USES[m.id]])});
+const hands = () => ({key:'single', kind:'hand', items:MUDRAS.map(m => [m.id, m.name, m.hi, m.means, m.form, USES[m.id]])});
 for (const k in STEPS) STEPS[k].key = k;
-const image = m => `<img src="img/${m}.webp?v=2" width="242" height="267" alt="">`;
-const thumb = (c, x) => c.kind === 'hand' ? `<img src="img/${x[0]}.webp?v=2" width="88" height="97" loading="lazy" alt="">` : '';
-const stepper = c => `<section class="stp"><h2>${c.title}</h2><div class="mud"><div class="view${c.kind === 'hand' ? ' hand' : ''}"></div><div class="inf" aria-live="polite"></div></div>
-  <div class="nav"><button data-by="-1">Previous</button><div><span></span><div class="track"><i></i></div></div><button data-by="1">Next</button></div>
-  <div class="pick${c.kind === 'hand' ? '' : ' txt'}">${c.items.map((x, i) => `<button data-i="${i}" aria-pressed="false">${thumb(c, x)}${x[1]}</button>`).join('')}</div></section>`;
-function startSteps(c, changed, item) {
-  const me = live, box = $('.view'), info = $('.inf'); let at = 0, act = () => {}, face;
-  const visual = (x, i) => {
-    if (c.kind === 'hand') return act(MUDRAS[i]);
-    const p = c.pairs?.[x[0]], f = c.face ? [c.key, x[0]] : Array.isArray(x[6]) ? x[6] : null;
-    if (f) { if (!face || !box.querySelector('svg')) face = Face.make(box); return face(f[0], f[1], `A dancer's face showing ${x[1]}`); }
-    box.style.background = '';
-    if (x[6]) { box.innerHTML = `<figure><img src="${shot(x[6], 960)}"${x[7] ? ` style="object-position:${x[7]}"` : ''} alt="${x[1]}"><small>${credit(x[6])}</small></figure>`; return; }
-    box.innerHTML = p ? `<div class="both">${p.filter(Boolean).map(image).join('')}</div>` : `<div class="num" aria-hidden="true">${i + 1}</div>`;
+const image = m => `<img src="img/${m}.webp?v=2" width="242" height="267" loading="lazy" alt="">`;
+const LABEL = {how:'How to do it', use:'What it is for', kat:'In Kathak', base:'What it is'};
+function look(c, x) {
+  if (c.kind === 'hand') return `${image(x[0])}<button data-turn="${x[0]}" aria-pressed="false">Turn it in 3D</button>`;
+  const p = c.pairs?.[x[0]], f = c.face ? [c.key, x[0]] : Array.isArray(x[6]) ? x[6] : null;
+  if (f) return `<i data-face="${f}" data-name="${x[1]}"></i>`;
+  if (x[6]) return `<figure><img src="${shot(x[6], 500)}"${x[7] ? ` style="object-position:${x[7]}"` : ''} loading="lazy" alt="${x[1]}"><small>${credit(x[6])}</small></figure>`;
+  return p ? `<div class="both">${p.filter(Boolean).map(image).join('')}</div>` : '';
+}
+function items(c, steps) {
+  const y = SYLLABUS[c.id], kinds = y.kinds || ['how', 'use'], names = y.labels || steps.heads || [];
+  const parts = x => {
+    const o = y.it?.[x[0]] || {}; if (o.p) return o.p;
+    return [[kinds[0], names[0], x[4]], [kinds[1], names[1], o.u || x[5]], ...(o.k ? [['kat', names[2], o.k]] : [])];
   };
-  const show = (i, mine) => {
-    at = (i + c.items.length) % c.items.length; const x = c.items[at], k = c.kind === 'hand' ? SANSKRIT.single[x[0]] : SANSKRIT[c.group]?.[x[0]] && [SANSKRIT[c.group][x[0]]];
-    Sanskrit.stop();
-    const [h1, h2] = c.heads || (c.key === 'ashtanayika' ? ['What has happened', 'How to show it'] : c.key === 'gods' ? ['Which hands', 'The story'] : c.key === 'nine-rasas' ? ['How to show it', 'Where it comes from'] : c.key === 'turns' ? ['How it is done', 'What it is like'] : c.key === 'walks' ? ['How it is done', 'Who walks like this'] : ['How to make it', 'Where it is used']);
-    info.innerHTML = `<h3>${x[1]}</h3><p class="m"><span lang="hi">${x[2]}</span>, ${x[3]}</p><h4>${h1}</h4><p>${x[4]}</p><h4>${h2}</h4>${Array.isArray(x[5]) ? `<ul>${x[5].map(u => `<li>${u}</li>`).join('')}</ul>` : `<p>${x[5]}</p>`}
-      ${k ? `<details${innerWidth > 799 && c.kind !== 'hand' ? ' open' : ''}><summary>The verse</summary>${lines(k.flat())}</details>` : ''}`;
-    const seen = st.seen[c.key] ||= []; if ((mine || at) && !seen.includes(x[0])) { seen.push(x[0]); save(); }
-    app.querySelectorAll('.pick button').forEach((b, j) => { b.setAttribute('aria-pressed', j === at); b.classList.toggle('seen', seen.includes(c.items[j][0])); });
-    $('.nav span').textContent = `${at + 1} of ${c.items.length}`; $('.track i').style.width = 100 * (at + 1) / c.items.length + '%';
-    visual(x, at); if (mine) changed();
-  };
-  $('.nav').onclick = e => { const b = e.target.closest('button'); if (b) show(at + +b.dataset.by, true); };
-  $('.pick').onclick = e => { const b = e.target.closest('button'); if (!b) return; show(+b.dataset.i, true); const r = $('.mud').getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .6) $('.stp').scrollIntoView(); };
-  show(Math.max(0, c.items.findIndex(x => x[0] === item)), !!item);
-  if (c.kind === 'hand') { box.innerHTML = '<p>Loading the hand…</p>'; hand3d(box, me, f => { act = f; act(MUDRAS[at]); }); }
+  const text = t => Array.isArray(t) ? `<ul>${t.map(u => `<li>${u}</li>`).join('')}</ul>` : `<p>${t}</p>`, seen = {};
+  const cards = steps.items.map((x, i) => {
+    const o = y.it?.[x[0]] || {}, v = steps.kind === 'hand' ? SANSKRIT.single[x[0]] : SANSKRIT[steps.group]?.[x[0]] && [SANSKRIT[steps.group][x[0]]], see = look(steps, x);
+    return `${y.groups?.[x[0]] ? `<h3 class="grp">${y.groups[x[0]]}</h3>` : ''}<section class="it${see ? '' : ' no'}" id="it-${x[0]}" data-id="${x[0]}">${see ? `<div class="see">${see}</div>` : ''}<div class="say"><h3><i>${i + 1}</i> ${x[1]} <span lang="hi">${x[2]}</span></h3><p class="g">${x[3]}</p>${
+      parts(x).map(([k, h, t]) => { h ||= LABEL[k]; seen[k] ||= h; return `<div class="part ${k}"><h4>${h}</h4>${text(t)}</div>`; }).join('')}${
+      v ? `<div class="ver"><h4>The verse</h4>${lines(v.flat())}${o.m ? `<p>${o.m}</p>` : ''}${o.w ? `<p>${o.w.split('|').map(w => { const [a, b] = w.split('='); return `<i>${Sanskrit.roman(a)}</i>, ${b}`; }).join('; ')}</p>` : ''}</div>` : ''}</div></section>`;
+  }).join('');
+  const auto = y.auto ? `<h2>At a glance</h2>${LAYOUT.table(['Name', 'Meaning', 'Used for'], steps.items.map(x => [`${x[1]} <small lang="hi">${x[2]}</small>`, x[3], (y.it[x[0]].u || []).slice(0, 3).join(', ')]))}` : '';
+  return `<h2 id="list">${y.list}</h2><ul class="key" aria-label="Colours on this page">${Object.entries(seen).map(([k, h]) => `<li class="${k}">${h}</li>`).join('')}</ul>${cards}${auto}`;
+}
+function startItems(c, changed) {
+  const me = live, list = st.seen[c.key] ||= [], wait = new Map();
+  app.querySelectorAll('[data-face]').forEach(e => { const box = e.parentNode, [g, k] = e.dataset.face.split(','), name = e.dataset.name; Face.make(box)(g, k, `A dancer's face showing ${name}`); });
+  // an item counts as looked at when its name has been on the screen for a moment
+  const io = new IntersectionObserver(l => l.forEach(({target:h, isIntersecting:on}) => {
+    const k = h.closest('.it').dataset.id; clearTimeout(wait.get(k)); if (!on || list.includes(k)) return;
+    wait.set(k, setTimeout(() => { if (me !== live || list.includes(k)) return; list.push(k); save(); changed(); }, 1200));
+  }), {rootMargin:'-60px 0px -15% 0px'});
+  app.querySelectorAll('.it .say>h3').forEach(h => io.observe(h));
+  // one 3D hand for the page: it moves to the card where it is asked for, and the picture comes back when it leaves
+  let go = null;
+  app.querySelectorAll('[data-turn]').forEach(b => b.onclick = async () => {
+    const box = b.parentNode, m = MUDRAS.find(m => m.id === b.dataset.turn);
+    if (go?.at === box) return go(null);
+    if (!go) { b.textContent = 'Loading…'; go = await hand3d(me); if (!go) { b.textContent = 'The 3D hand could not load'; return; } }
+    if (me === live) go(m, box);
+  });
 }
 const add = src => new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = () => { e.remove(); no(new Error('Could not load ' + src)); }; document.head.append(e); });
-async function hand3d(box, me, ready) {
+async function hand3d(me) {
   try {
     await add('https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js');
     await Promise.all([add('https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js'), add('hands.js?v=2')]);
     await add('hand.js?v=2');
     const T = THREE, hand = await HandKit.make('right');
-    if (me !== live) return;
+    if (me !== live) return null;
     const r = new T.WebGLRenderer({antialias:true, alpha:true}); r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.shadowMap.enabled = true;
-    box.replaceChildren(r.domElement);
     const scene = new T.Scene(), turn = new T.Group(), cam = new T.PerspectiveCamera(27, 1, .1, 60); scene.environment = HandKit.surroundings(r);
     hand.rotation.x = Math.PI / 2; turn.add(hand); scene.add(turn, new T.HemisphereLight('#fff6e6', '#2b6b6b', .25));
     const sun = new T.DirectionalLight('#fff1da', .95); sun.position.set(-2, 3, 4); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.normalBias = .02; sun.shadow.bias = -.0006; Object.assign(sun.shadow.camera, {left:-3, right:3, top:3, bottom:-3}); scene.add(sun);
     const ctl = new T.OrbitControls(cam, r.domElement); ctl.enableZoom = ctl.enablePan = false; r.domElement.style.touchAction = 'pan-y';
     const copy = p => JSON.parse(JSON.stringify(p)), mix = (a, b, u) => { const o = {}; for (const f in b) o[f] = b[f].map((v, i) => (a[f][i] ?? 0) + (v - (a[f][i] ?? 0)) * u); return o; };
     let from, to, now, t0 = 0, cur, yaw0 = 0, yaw1 = 0;
-    const calm = matchMedia('(prefers-reduced-motion: reduce)');
-    const show3d = m => { from = copy(now || m.shape); to = m.shape; yaw0 = turn.rotation.y || Math.PI - .35; yaw1 = Math.PI - (m.side ? 1.05 : .35); t0 = performance.now(); cur = m; cam.position.set(0, .7, 7); ctl.target.set(0, .4, 0); ctl.update(); };
-    const open = MUDRAS.find(m => m.id === 'padmakosha').shape;
-    const size = () => { const w = box.clientWidth, h = box.clientHeight; if (!w) return; r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
-    const ro = new ResizeObserver(size); ro.observe(box); size(); ready(show3d);
+    const calm = matchMedia('(prefers-reduced-motion: reduce)'), flat = MUDRAS.find(m => m.id === 'padmakosha').shape;
+    const size = () => { const b = go.at; if (!b?.clientWidth) return; const w = b.clientWidth, h = b.querySelector('button').offsetTop; r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.setSize(w, h, false); r.domElement.style.setProperty('height', h + 'px', 'important'); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+    const ro = new ResizeObserver(size);
+    // go(gesture, card) puts the hand there; go(null) puts the picture back
+    const go = (m, box) => {
+      if (go.at) { ro.unobserve(go.at); go.at.querySelector('img').style.visibility = ''; const b = go.at.querySelector('button'); b.textContent = 'Turn it in 3D'; b.setAttribute('aria-pressed', false); r.domElement.remove(); go.at = null; }
+      if (!m) return;
+      go.at = box; box.querySelector('img').style.visibility = 'hidden'; box.prepend(r.domElement); const b = box.querySelector('button'); b.textContent = 'Drag to turn. Tap here to close'; b.setAttribute('aria-pressed', true);
+      from = copy(now || m.shape); to = m.shape; yaw0 = turn.rotation.y || Math.PI - .35; yaw1 = Math.PI - (m.side ? 1.05 : .35); t0 = performance.now(); cur = m; cam.position.set(0, .7, 7.6); ctl.target.set(0, .15, 0); ctl.update(); ro.observe(box); size();
+    };
     const tick = () => {
       if (me !== live) { ro.disconnect(); ctl.dispose(); r.dispose(); r.forceContextLoss(); return; }
-      requestAnimationFrame(tick);
+      requestAnimationFrame(tick); if (!go.at) return;
       const e = performance.now() - t0; let u = calm.matches ? 1 : Math.min(1, e / 450); u = u * u * (3 - 2 * u);
-      now = mix(from, to, u); if (cur.id === 'sandamsha' && u === 1 && !calm.matches) now = mix(to, open, .5 - .5 * Math.cos((e - 450) / 420));
+      now = mix(from, to, u); if (cur.id === 'sandamsha' && u === 1 && !calm.matches) now = mix(to, flat, .5 - .5 * Math.cos((e - 450) / 420));
       turn.rotation.y = yaw0 + (yaw1 - yaw0) * u; hand.shape(now); r.render(scene, cam);
     };
-    tick();
-  } catch (e) { console.error(e); if (me === live) box.innerHTML = '<p>The 3D hand could not load here. The pictures below show each gesture.</p>'; }
+    tick(); return go;
+  } catch (e) { console.error(e); return null; }
 }
 
+const card = item => item && document.getElementById('it-' + item);
 function route() {
-  live++; Sanskrit.stop();
   const [a, b, item] = decodeURIComponent(location.hash.slice(1)).split('--'), s = LIBRARY.find(x => x.id === a);
+  // another item of the page that is already open: go to it and keep the page
+  if (s && open && open.id === b && $('article') && card(item)) { card(item).scrollIntoView(); return; }
+  live++; Sanskrit.stop(); open = null;
   if (!s) { home(); if (a === 'library') $('#lib').scrollIntoView({behavior:'instant'}); else scrollTo({top:0, behavior:'instant'}); return; }
-  chapter(s, s.chapters.find(c => c.id === b) || s.chapters.find(c => !st.read[id(s, c)]) || s.chapters[0], item);
-  scrollTo({top:0, behavior:'instant'}); if (item) $('.stp')?.scrollIntoView({behavior:'instant'});
+  chapter(s, s.chapters.find(c => c.id === b) || s.chapters.find(c => !st.read[id(s, c)]) || s.chapters[0]);
+  scrollTo({top:0, behavior:'instant'}); card(item)?.scrollIntoView({behavior:'instant'});
 }
 addEventListener('hashchange', route); route();
 }

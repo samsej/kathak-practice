@@ -60,7 +60,8 @@ window.Face = (() => {
     const svg = box.firstChild, g = svg.lastChild, calm = matchMedia('(prefers-reduced-motion: reduce)');
     let fn = () => ({}), now = {...REST}, t0 = performance.now(), last = t0;
     const step = n => { const t = (n - t0) / 1000, to = {...REST, ...fn(calm.matches ? 1.1 : t)}, k = calm.matches ? 1 : 1 - Math.exp(-(n - last) / 90); last = n; for (const a in to) now[a] += (to[a] - now[a]) * k; g.innerHTML = draw(now, calm.matches ? 1.1 : t); };
-    const tick = n => { if (!box.isConnected) return; step(n); requestAnimationFrame(tick); };
+    let on = true, first = true; new IntersectionObserver(e => on = e.at(-1).isIntersecting).observe(box);      // only the faces in view move
+    const tick = n => { if (!box.isConnected) return; if (on || first) step(n); first = false; requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
     return (group, id, label) => { fn = MOVES[group][id]; t0 = performance.now(); svg.setAttribute('aria-label', label); box.style.background = group === 'nine-rasas' && BACK[id] || ''; };
   }

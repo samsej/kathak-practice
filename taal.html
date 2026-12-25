@@ -54,7 +54,8 @@ input[type=range]{flex:1;min-height:44px;accent-color:var(--fill);min-width:90px
 #info{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:14px}
 #grid{display:flex;flex-wrap:wrap;gap:16px 14px}
 .b.up{background:none;border:1.5px dashed var(--line)}.b.up.first{border-color:var(--alta)}
-#alt[hidden]{display:none}#alt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:100%}#alt select{max-width:100%}
+.pick[hidden]{display:none}.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:100%}.pick select{max-width:100%}
+#lead{flex:1 1 100%;margin-top:8px;font-weight:700}#lead>*{font-weight:500}#lead label{display:flex;gap:8px;align-items:center;margin-right:8px}#pad{font-weight:700}
 .v h3{font-size:15px;font-weight:700;margin:0 0 6px;white-space:nowrap}
 .v.kh h3{color:var(--soft)}
 .v>div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
@@ -114,7 +115,8 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
     </div>
   </section>
   <section id="cyc">
-    <div id="info"><h2 id="name"></h2><p id="shape"></p><label for="which" id="alt" hidden>Theka <select id="which"></select></label></div>
+    <div id="info"><h2 id="name"></h2><p id="shape"></p><label for="which" id="alt" class="pick" hidden>Theka <select id="which"></select></label>
+      <div id="lead" class="pick" hidden><label for="pad">Padhant <select id="pad"></select></label><label for="round" id="rounds">Cycle <select id="round"></select></label><button id="own"></button><p id="padsay" role="status"></p></div></div>
     <div id="grid"></div>
   </section>
   <section id="note"><p id="notep"></p></section>
@@ -137,24 +139,31 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
       <p>Silent test mutes every second cycle. Keep going, and see if you land on sam together.</p></div>
   </section>
 </main>
-<footer><p>Space plays and stops, the arrow keys step one beat. Thekas follow common Hindustani teaching and can vary by gharana. Tabla and ghungroo sounds are synthesised. Hand model: WebXR generic hand, © 2019 Amazon, MIT licence.</p></footer>
+<footer><p>Space plays and stops, the arrow keys step one beat. Thekas follow common Hindustani teaching and can vary by gharana. Tabla and ghungroo sounds are synthesised, padhants are recordings. Hand model: WebXR generic hand, © 2019 Amazon, MIT licence.</p></footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script src="hands.js"></script>
 <script src="taals.js?v=2"></script>
-<script src="sound.js"></script>
+<script src="padhants.js?v=1"></script>
+<script src="sound.js?v=2"></script>
 <script src="hand.js"></script>
 <script src="stage.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id), KEY = 'kathak-taal';
-const st = {taal:'teentaal', tempos:{}, tabla:true, feet:false, click:false, laya:1, order:'pinky', script:0, countin:false, test:false, ramp:0};
+const st = {taal:'teentaal', tempos:{}, tabla:true, feet:false, click:false, laya:1, order:'pinky', script:0, countin:false, test:false, ramp:0, pad:'', over:{}};
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY))); } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
 let base = 0;                                              // tempo to go back to after a speed-up run
 const find = id => { const t = TAALS.find(t => t.id === id) || TAALS[0]; return st.theka2 && t.other || t; };
-let taal = find(st.taal), bpm = st.tempos[taal.id] || taal.bpm;
+let taal = find(st.taal);
+// a padhant leads the beat: it brings its own tempo, and its own choice of extra sounds on top
+const list = () => PADHANTS[taal.id] || [], find2 = () => list().find(p => p.id === st.pad);
+let pad = find2(), rec = null;
+const key = () => pad ? taal.id + ':' + pad.id : taal.id, home = () => pad ? pad.bpm : taal.bpm;
+const LAYERS = ['tabla', 'feet', 'click'], sounds = () => pad ? st.over : st;
+let bpm = st.tempos[key()] || home(), cyc = 0, turn = 0, playing = false;       // turn: only the latest press of Play may start the sound
 let at = 0, queue = [], step = null, shown = null, handsUp = false;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -179,13 +188,14 @@ function how(i) {
   return `Touch the ${NAMES[g].toLowerCase()} of the right hand to the left palm.`;
 }
 function paint(i, extra) {
-  const k = i + '|' + (extra || ''); if (shown === k) return; shown = k;
+  const k = i + '|' + (extra || '') + '|' + cyc; if (shown === k) return; shown = k;
   document.querySelector('.b.on')?.classList.remove('on');
   if (i < 0) { $('bol').textContent = -i; $('bol').lang = 'en'; $('bol').className = ''; $('count').textContent = 'Counting in'; $('move').textContent = 'Get ready'; $('how').textContent = 'The first beat is sam.'; return; }
   const b = taal.beats[i], g = gesture(i), text = b.bol[st.script];
   $('grid').querySelector(`[data-i="${i}"]`).classList.add('on');
   $('bol').textContent = text; $('bol').lang = st.script ? 'hi' : 'en'; $('bol').className = b.bol[2].length > 1 ? 'long' : '';
-  $('count').textContent = `Beat ${i + 1} of ${taal.n}` + (extra ? ', silent cycle' : '');
+  $('count').textContent = `Beat ${i + 1} of ${taal.n}` + (pad ? `, cycle ${cyc + 1} of ${pad.cycles}` : '') + (extra === 'q' ? ', silent cycle' : '');
+  if (pad) $('round').value = cyc;
   $('move').textContent = g === 'rest' ? 'Hold' : name(g) + (g === 'clap' ? ' (tali)' : b.mark === '0' && !b.j ? ' (khali)' : '');
   $('how').textContent = how(i);
 }
@@ -196,38 +206,51 @@ function layout() {
   $('shape').textContent = `${taal.n} beats, grouped ${taal.vib.map(v => v.length).join(' + ')}. ${s(cl, 'clap')}, ${wv ? wv + ' khali' : 'no khali'}.`;
   const both = TAALS.find(t => t.id === taal.id); $('alt').hidden = !both.other;
   if (both.other) { const d = both.beats.findIndex((b, k) => b.key !== both.other.beats[k].key); $('which').innerHTML = [both, both.other].map((t, k) => `<option value="${k}">${t.beats[d].bol[st.script]} on beat ${d + 1}</option>`).join(''); $('which').value = +!!st.theka2; }
+  $('lead').hidden = !list().length;
+  if (list().length) $('pad').innerHTML = '<option value="">None, just the theka</option>' + list().map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+  $('pad').value = pad ? pad.id : ''; $('rounds').hidden = $('own').hidden = !pad;
+  if (pad) { $('round').innerHTML = Array.from({length:pad.cycles}, (_, k) => `<option value="${k}">${k + 1} of ${pad.cycles}${k === pad.cycles - 1 ? ', landing' : ''}</option>`).join(''); $('own').textContent = `Recorded tempo, ${pad.bpm}`; }
   // where claps and khalis fall inside a group too, the heading names each one with its beat
   const inside = vi => taal.beats.flatMap((b, k) => b.v !== vi || b.j ? [] : [k === 0 ? 'X  Sam, clap' : b.mark === '0' ? `0  Khali on ${k + 1}` : `${b.mark}  Clap on ${k + 1}`]).join(', ');
   let i = 0;
   $('grid').innerHTML = taal.vib.map((v, vi) => {
     const m = taal.marks[vi], sam = vi === 0, h = taal.signs ? inside(vi) : m === '0' ? (sam ? '0  Sam, khali' : '0  Khali') : sam ? 'X  Sam, clap' : m + '  Clap';
     return `<div class="v${m === '0' && !taal.signs ? ' kh' : ''}" style="flex:${v.length} 1 ${v.length * 62}px"><h3>${h}</h3><div>` + v.map(() => {
-      const b = taal.beats[i], g = gesture(i), t = b.bol[st.script], foot = st.feet && taal.feet ? `${taal.syl[i]} ${taal.feet[i]}` : g === 'rest' ? 'hold' : g === 'wave' ? 'up' : name(g).split(' ')[0];
+      const b = taal.beats[i], g = gesture(i), t = b.bol[st.script], foot = sounds().feet && taal.feet ? `${taal.syl[i]} ${taal.feet[i]}` : g === 'rest' ? 'hold' : g === 'wave' ? 'up' : name(g).split(' ')[0];
       return `<button class="b${b.j ? '' : ' first'}${taal.signs && b.mark === '0' ? ' up' : ''}" data-i="${i}" aria-label="Beat ${++i}, ${t}, ${g === 'rest' ? 'hold' : name(g)}"><small>${i}</small><b${t.length > 5 ? ' class="l"' : ''}>${t}</b><small>${foot}</small></button>`;
     }).join('') + '</div></div>';
   }).join('');
-  $('notep').textContent = taal.note + (st.feet && taal.feet ? ' Footwork: R is the right foot, L is the left.' : '');
+  $('notep').textContent = (pad ? `The recording leads: every beat of ${pad.name} is tied to the hands at any tempo. The boxes still show the theka, not the words being recited. The recitation lands on sam of the last cycle, the music finishes that cycle, and it starts again. ` : '') + taal.note + (sounds().feet && taal.feet ? ' Footwork: R is the right foot, L is the left.' : '');
   paint(at);
 }
 function controls() {
-  for (const k of ['tabla', 'feet', 'click', 'countin', 'test']) $(k).setAttribute('aria-pressed', !!st[k]);
+  for (const k of ['countin', 'test']) $(k).setAttribute('aria-pressed', !!st[k]);
+  for (const k of LAYERS) $(k).setAttribute('aria-pressed', !!sounds()[k]);
   for (const k of ['laya', 'order', 'script', 'ramp']) $(k).value = st[k];
   $('taal').value = taal.id; tempo(bpm);
 }
 function tempo(v) {
-  bpm = Math.max(20, Math.min(320, Math.round(v) || taal.bpm));
+  bpm = Math.max(20, Math.min(320, Math.round(v) || home()));
   if (document.activeElement !== $('bpm')) $('bpm').value = bpm;
-  $('slide').value = bpm; st.tempos[taal.id] = bpm; save();
+  $('slide').value = bpm; st.tempos[key()] = bpm; save();
 }
-function play(from = at, count = st.countin) {
+async function play(from = at, count = st.countin) {
+  const me = ++turn; playing = true;
+  if (pad && rec?.id !== pad.id) {
+    Sound.stop(); $('play').textContent = 'Loading'; $('padsay').textContent = '';
+    const p = pad;
+    try { const got = await Sound.load(`padhants/${p.id}.mp3`); if (me !== turn) return; rec = {...got, ...p}; }
+    catch (e) { console.error(e); if (me === turn) { playing = false; $('play').textContent = 'Play'; $('padsay').textContent = 'This recording could not load. Check the connection and press Play again.'; } return; }
+  }
   step = null; queue = [{i:from, t:-1, dur:1, idle:true}];
-  Sound.start({taal, from, countIn: count ? 4 : 0, get: () => ({...st, bpm}), onTempo: v => { base ||= bpm; tempo(v); }, onBeat: b => queue.push(b)});
+  Sound.start({taal, from, cycle: pad ? cyc : 0, rec: pad && rec, countIn: count ? 4 : 0, get: () => ({...st, tabla:sounds().tabla, feet:sounds().feet, click:sounds().click, bpm}), onTempo: v => { base ||= bpm; tempo(v); }, onBeat: b => queue.push(b)});
   $('play').textContent = 'Stop';
 }
-function stop() { Sound.stop(); if (base) { tempo(base); base = 0; } queue = []; $('play').textContent = 'Play'; paint(at); if (Stage.ok && handsUp) Stage.pose(gesture(at), gesture(at), 0, 1, -1); }
+function stop() { turn++; playing = false; Sound.stop(); if (base) { tempo(base); base = 0; } queue = []; $('play').textContent = 'Play'; paint(at); if (Stage.ok && handsUp) Stage.pose(gesture(at), gesture(at), 0, 1, -1); }
 function go(i) {
+  if (pad) cyc = (cyc + Math.floor(i / taal.n) + pad.cycles) % pad.cycles;     // stepping past sam moves to the next cycle of the recording
   i = (i + taal.n) % taal.n;
-  if (Sound.running) return play(i, false);
+  if (playing) return play(i, false);
   step = {from:handsUp ? gesture(at) : 'rest', to:gesture(i), t0:performance.now()}; handsUp = true; at = i; paint(i);
 }
 function frame() {
@@ -239,7 +262,7 @@ function frame() {
     if (c.idle) Stage.ok && Stage.pose('rest', n && n.i >= 0 ? gesture(n.i) : 'rest', n ? 1 - (n.t - now) / .4 : 0, .4, -1, calm.matches);
     else {
       const next = c.i < 0 ? (c.i === -1 ? startAt : -1) : (c.i + 1) % taal.n;
-      if (c.i >= 0) { at = c.i; handsUp = true; } else startAt = at;
+      if (c.i >= 0) { at = c.i; if (pad) cyc = c.cycle; handsUp = true; } else startAt = at;
       paint(c.i, c.quiet ? 'q' : '');
       const from = c.i < 0 ? 'rest' : gesture(c.i), to = c.i === -1 ? gesture(at) : next < 0 ? 'rest' : gesture(next);
       Stage.ok && Stage.pose(from, to, (now - c.t) / c.dur, c.dur, c.i < 0 ? -1 : now - c.t, calm.matches);
@@ -254,9 +277,14 @@ function frame() {
 let startAt = 0;
 
 $('taal').innerHTML = TAALS.map(t => `<option value="${t.id}">${t.name}, ${t.n} beats</option>`).join('');
-$('taal').onchange = e => { const on = Sound.running; stop(); taal = find(e.target.value); st.taal = taal.id; at = 0; handsUp = false; tempo(st.tempos[taal.id] || taal.bpm); layout(); if (Stage.ok) Stage.pose('rest', 'rest', 0, 1, -1); if (on) play(0); };
-$('which').onchange = e => { const on = Sound.running, i = at; stop(); st.theka2 = +e.target.value; save(); taal = find(taal.id); at = i; layout(); if (on) play(at, false); };
-$('play').onclick = () => { if (Sound.running) stop(); else { at = 0; play(0); } };
+// a new taal or padhant starts from its first sam
+function lead() { pad = find2(); cyc = at = 0; handsUp = false; $('padsay').textContent = ''; if (pad) Sound.load(`padhants/${pad.id}.mp3`).catch(() => {}); }
+$('pad').onchange = e => { const on = playing; stop(); st.pad = e.target.value; lead(); tempo(st.tempos[key()] || home()); controls(); layout(); if (Stage.ok) Stage.pose('rest', 'rest', 0, 1, -1); if (on) play(0); };
+$('round').onchange = e => { const on = playing; cyc = +e.target.value; if (on) play(0, false); else go(0); };
+$('own').onclick = () => tempo(pad.bpm);
+$('taal').onchange = e => { const on = playing; stop(); taal = find(e.target.value); st.taal = taal.id; lead(); tempo(st.tempos[key()] || home()); controls(); layout(); if (Stage.ok) Stage.pose('rest', 'rest', 0, 1, -1); if (on) play(0); };
+$('which').onchange = e => { const on = playing, i = at; stop(); st.theka2 = +e.target.value; save(); taal = find(taal.id); at = i; layout(); if (on) play(at, false); };
+$('play').onclick = () => { if (playing) stop(); else { at = cyc = 0; play(0); } };
 $('prev').onclick = () => go(at - 1); $('next').onclick = () => go(at + 1);
 $('grid').onclick = e => { const b = e.target.closest('.b'); if (b) go(+b.dataset.i); };
 $('down').onclick = () => tempo(bpm - 2); $('up').onclick = () => tempo(bpm + 2);
@@ -264,8 +292,8 @@ $('slide').oninput = e => tempo(+e.target.value);
 $('bpm').onchange = e => { tempo(+e.target.value); e.target.value = bpm; };
 let taps = [];
 $('tap').onclick = () => { const n = performance.now(); if (taps.length && n - taps.at(-1) > 3000) taps = []; taps.push(n); taps = taps.slice(-5); if (taps.length > 1) tempo(60000 * (taps.length - 1) / (n - taps[0])); };
-for (const k of ['tabla', 'feet', 'click', 'countin', 'test']) $(k).onclick = () => { st[k] = !st[k]; save(); controls(); if (k === 'feet') layout(); };
-for (const k of ['laya', 'order', 'script', 'ramp']) $(k).onchange = e => { st[k] = k === 'order' ? e.target.value : +e.target.value; if (k === 'laya' && st.laya > 1) st.feet = true; save(); controls(); layout(); };
+for (const k of [...LAYERS, 'countin', 'test']) $(k).onclick = () => { const to = LAYERS.includes(k) ? sounds() : st; to[k] = !to[k]; save(); controls(); if (k === 'feet') layout(); };
+for (const k of ['laya', 'order', 'script', 'ramp']) $(k).onchange = e => { st[k] = k === 'order' ? e.target.value : +e.target.value; if (k === 'laya' && st.laya > 1) sounds().feet = true; save(); controls(); layout(); };
 for (const k of ['mine', 'facing']) $(k).onclick = () => { if (!Stage.ok) return; Stage.view(k); if (!Sound.running && !step) { const g = handsUp ? gesture(at) : 'rest'; Stage.pose(g, g, 0, 1, -1); } $('mine').setAttribute('aria-pressed', k === 'mine'); $('facing').setAttribute('aria-pressed', k === 'facing'); };
 addEventListener('keydown', e => {
   if (e.target.matches('input,select') || e.ctrlKey || e.metaKey || e.altKey) return;

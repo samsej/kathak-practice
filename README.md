@@ -2,7 +2,7 @@
 
 A practice site for Kathak students: https://samsej.github.io/kathak-practice/
 
-- A practice metronome for 16 Hindustani taals, with 3D hands that show the clap, khali and finger count on every beat.
+- A practice metronome for 16 Hindustani taals, with photo-real hands that show the clap, khali and finger count on every beat.
 - A library of 48 chapters on Kathak in 10 sections. Chapters have verses with transliteration, meaning and a Listen button, pictures, videos, step-by-step explanations, a quiz and a progress section.
 
 Plain HTML and JavaScript with no build step. To run it locally: `python3 -m http.server`, then open http://localhost:8000.
@@ -28,8 +28,8 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - Theka speeds and tatkar: `parts()` in `sound.js` says which bols or steps fall inside a beat at 0.5, 1, 2, 3 or 4 a beat. The sound, the boxes and the feet all read it. The steps of each taal are set in `tatkar()` in `taals.js`
 - `find.js`: the search and contents panel used by both pages. It reads the library, taal and padhant files itself, so new chapters and recordings are found without extra work. When a content file changes, raise the `?v=` on `find.js` in both pages too. Links it uses: `#section--chapter--item` in the library, `taal.html#taal` and `taal.html#taal--padhant`
 - `sound.js`: synthesised tabla, ghungroo and click, the beat clock, and the pitch-true stretching that keeps a recording on the beat at any tempo
-- `hand.js`: the posable 3D hand
-- `stage.js`: the clap, khali and count animation
+- `hand.js`: the posable 3D hand, for the gestures in the library
+- `stage.js`: the clap, khali and count on the taal page, drawn from twelve photo-real cut-outs `img/taalhand-*.webp`: the left palm, the right hand palm down (open, or one finger bent) and palm up (open, ready, or the thumb on one finger). `AT` says where each cut-out lies, so new pictures need new numbers there. The list of files, with their `?v=`, is `HANDS` in `taal.html`
 - `foot.js`: the two feet for tatkar, drawn from six photo-real pictures `img/feet-*.webp` (front and behind; flat, on the heel, lifted). Each shows the left foot of the picture, the other is its mirror image. `AT` holds the heights at which the pictures are matched, so new pictures need new numbers there. The list of files, with their `?v=`, is `FEET` in `taal.html`
 - `hands.js`: the skin of the two hands from the MakeHuman base mesh in MPFB2 (CC0), fitted to the joints of the hands in `@webxr-input-profiles/assets` (MIT, © 2019 Amazon)
 

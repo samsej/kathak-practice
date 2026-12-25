@@ -42,7 +42,7 @@ label.f{display:flex;align-items:center;gap:10px;font-weight:500}
 #move{font-size:24px;font-weight:700;line-height:1.25;margin-top:6px}
 #how{color:#dcefeb;max-width:34ch;min-height:4.5em;margin-top:4px}
 #hands{height:min(50vh,470px);min-height:300px;position:relative;margin-right:calc(-1*max(16px,(100vw - 1240px)/2))}
-#hands canvas{display:block;width:100%;height:100%;cursor:grab}
+#hands canvas{display:block;width:100%;height:100%}
 #hands canvas.feet.feet{-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
 #wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
 #mode{display:flex;gap:4px;width:fit-content;margin-bottom:14px;padding:4px;border-radius:10px;background:#07474a}#stage #mode button{border:0;min-height:40px;padding:4px 18px;font-weight:700;background:none}#stage #mode button[aria-pressed=true]{background:#fff}
@@ -96,7 +96,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 #more select{width:100%}
 #more label{display:block;font-weight:500;margin-top:10px}
 footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-width:95ch}
-@media(min-width:700px){#hands{align-self:stretch;height:auto;min-height:min(50vh,470px)}#hands canvas{position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%);mask-image:linear-gradient(90deg,transparent,#000 16%)}}
+@media(min-width:700px){#hands{align-self:stretch;height:auto;min-height:min(50vh,470px)}#hands canvas{position:absolute;inset:0}}
 /* Phones: the hands stay on top, the player stays at the bottom, and the notation scrolls between them. */
 @media(max-width:699px),(max-height:500px) and (orientation:landscape){
  body{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
@@ -182,16 +182,12 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
       <p>Silent test mutes every second cycle. Keep going, and see if you land on sam together.</p></div>
   </section>
 </main>
-<footer><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p><p>Space plays and stops, the arrow keys step one beat. Thekas follow common Hindustani teaching and can vary by gharana. Tabla and ghungroo sounds are synthesised, padhants are recordings. Hand model: MakeHuman, CC0. The feet are AI-generated pictures made with Google Flow. Hand joints: WebXR generic hand, © 2019 Amazon, MIT licence.</p></footer>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
-<script src="hands.js?v=2"></script>
+<footer><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p><p>Space plays and stops, the arrow keys step one beat. Thekas follow common Hindustani teaching and can vary by gharana. Tabla and ghungroo sounds are synthesised, padhants are recordings. The hands and feet are AI-generated pictures made with Google Flow.</p></footer>
 <script src="taals.js?v=5"></script>
 <script src="padhants.js?v=4"></script>
 <script src="notation.js?v=10"></script>
 <script src="sound.js?v=4"></script>
-<script src="hand.js?v=2"></script>
-<script src="stage.js?v=3"></script>
+<script src="stage.js?v=4"></script>
 <script src="foot.js?v=7"></script>
 <script src="speak.js?v=17"></script>
 <script src="read.js?v=3"></script>
@@ -488,7 +484,15 @@ function look() {
 }
 for (const k of ['mine', 'facing']) $(k).onclick = () => { views[feet() ? 'feet' : 'hands'] = k; look(); };
 function wait(text) { let w = $('wait'); if (!text) return w?.remove(); if (!w) { w = document.createElement('p'); w.id = 'wait'; $('hands').append(w); } w.textContent = text; }
-const FEET = ['img/feet-front-flat.webp?v=2', 'img/feet-front-heel.webp?v=2', 'img/feet-front-lift.webp?v=2', 'img/feet-back-flat.webp?v=2', 'img/feet-back-heel.webp?v=2', 'img/feet-back-lift.webp?v=2'];   // sw.js finds them here too
+const HANDS = ['img/taalhand-left.webp?v=1', 'img/taalhand-open.webp?v=1', 'img/taalhand-open-little.webp?v=1', 'img/taalhand-open-ring.webp?v=1', 'img/taalhand-open-middle.webp?v=1', 'img/taalhand-open-index.webp?v=1', 'img/taalhand-up-open.webp?v=1', 'img/taalhand-up-ready.webp?v=1', 'img/taalhand-up-little.webp?v=1', 'img/taalhand-up-ring.webp?v=1', 'img/taalhand-up-middle.webp?v=1', 'img/taalhand-up-index.webp?v=1'];   // sw.js finds these and the next line too
+const FEET = ['img/feet-front-flat.webp?v=2', 'img/feet-front-heel.webp?v=2', 'img/feet-front-lift.webp?v=2', 'img/feet-back-flat.webp?v=2', 'img/feet-back-heel.webp?v=2', 'img/feet-back-lift.webp?v=2'];
+let arriving;
+async function showHands() {
+  if (Stage.ok) return;
+  if (!feet()) wait('Loading the hands…');
+  try { await (arriving ||= Stage.init($('hands'), HANDS)); if (!feet()) wait(''); }
+  catch (e) { arriving = null; console.error(e); if (!feet()) wait('The pictures of the hands could not load here. The beats, sounds and written hand moves still work.'); }
+}
 let coming;                                                // the feet are fetched the first time they are wanted
 async function showFeet() {
   if (FootStage.ok) return;
@@ -496,7 +500,7 @@ async function showFeet() {
   try { await (coming ||= FootStage.init($('hands'), FEET)); wait(''); }
   catch (e) { coming = null; console.error(e); wait('The pictures of the feet could not load here. The beats, sounds and written steps still work.'); }
 }
-function show() { if (feet()) showFeet().then(look); else if (Stage.ok) wait(''); look(); }
+function show() { if (feet()) showFeet().then(look); else if (Stage.ok) wait(''); else showHands().then(look); look(); }
 $('mode').onclick = e => {
   const m = e.target.dataset.mode; if (!m || m === st.mode) return;
   st.mode = m; if (!pad) st.feet = feet(); save(); controls(); layout(); show();
@@ -508,7 +512,7 @@ addEventListener('keydown', e => {
 });
 sheet = read(); controls(); layout(); linked(); frame();
 if (feet()) showFeet().then(look);
-(async () => { try { await Stage.init($('hands')); Stage.ok = true; if (!feet()) wait(''); } catch (e) { console.error(e); if (!feet()) wait('The 3D hands could not load here. The beats, sounds and written hand moves still work.'); } look(); })();
+showHands().then(look);
 }
 </script>
 </body>

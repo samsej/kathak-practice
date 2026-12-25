@@ -13,7 +13,7 @@ const save = () => busy ||= (async () => {
   const text = (await Promise.all(pages.map(r => r.clone().text()))), all = text.join('\n');
   const want = new Set(['manifest.webmanifest', 'img/icon-192.png'].map(here));
   for (const [x] of all.matchAll(/\b[\w-]+\.js\?v=\d+/g)) want.add(here(x));
-  for (const [x] of all.matchAll(/img\/feet-[\w-]+\.webp\?v=\d+/g)) want.add(here(x));
+  for (const [x] of all.matchAll(/img\/(?:feet|taalhand)-[\w-]+\.webp\?v=\d+/g)) want.add(here(x));
   for (const [x] of all.matchAll(/https:\/\/cdn\.jsdelivr\.net\/npm\/[^"'`]+\.js/g)) want.add(x);
   const pic = all.match(/\.webp\?v=\d+/)?.[0] || '.webp';
   for (const g of GESTURES) want.add(here(`img/${g}${pic}`));

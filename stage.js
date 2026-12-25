@@ -1,12 +1,13 @@
 // The two hands, from photo-real pictures (img/taalhand-*.webp, made with Google Flow). pose(from, to, u) is exact: at u = 1
 // the hand is in contact, so contact lands on the beat. The left palm lies still. The right hand is a cut-out with its palm down
 // or up (the thumb on one of its own fingers). To count, the
-// hand turns so that one finger lands on the marked spot of the left palm; that finger is gold. It is moved, lifted and turned over,
-// and one picture dissolves into the next. handover/tests/cut_hands2.py made the pictures and the line AT.
+// hand turns so that one finger lands on the marked spot of the left palm; that finger is gold. It is moved and lifted,
+// and one picture dissolves into the next. The palm turns over in four photos of the hand on the way (turn-1 to turn-4). handover/tests/cut_hands2.py made the pictures and the line AT.
 window.Stage = (() => {
   const D = Math.PI / 180, FINGERS = {pinky:'little', ring:'ring', middle:'middle', index:'index'};
   // where the top left corner of each cut-out lies in the scene, which is 1074 units wide
-  const AT = {'left':[-220,187], 'up-open':[596,190], 'up-little':[617,191], 'up-ring':[591,191], 'up-middle':[578,204], 'up-index':[578,199], 'up-ready':[596,191], 'open':[299,294]};
+  const AT = {'left':[-220,187], 'up-open':[596,190], 'up-little':[617,191], 'up-ring':[591,191], 'up-middle':[578,204], 'up-index':[578,199], 'up-ready':[596,191], 'open':[299,294], 'turn-1':[329,307], 'turn-2':[321,315], 'turn-3':[313,330], 'turn-4':[287,319]};
+  const TURN = ['open', 'turn-1', 'turn-2', 'turn-3', 'turn-4'];                             // the hand rolling over from palm down, over the thumb side, to palm up
   const DOWN = {x:740, y:740, th:-132.6}, UP = {x:815, y:715, th:-104.5};                    // wrist and direction of the hand in the pictures
   const VIEW = [25, 95, 1015, 930], PALM = [318, 512], SPOT = [334, 470];                    // the part of the scene to show; the middle of the left palm; the spot the fingers count on
   const POSES = {clap:{pic:'open', x:DOWN.x - 240, y:DOWN.y - 72}, rest:{pic:'open', x:DOWN.x - 165, y:DOWN.y - 125, s:1.08, h:.9}, wave:{pic:'up-open', up:true}};
@@ -23,45 +24,35 @@ window.Stage = (() => {
   const BENT = {'up-little':[[620,440],[628,418],[650,410],[672,420],[684,436],[686,456],[676,466],[655,462],[638,470],[628,486]], 'up-ring':[[648,390],[655,369],[675,362],[693,370],[704,395],[709,415],[701,436],[690,453],[679,454],[668,440],[656,418]],
     'up-middle':[[686,385],[691,353],[712,340],[734,346],[744,372],[735,400],[730,428],[718,435],[698,435],[689,415]], 'up-index':[[745,378],[752,350],[775,339],[798,350],[808,382],[790,397],[776,402],[764,412],[751,410],[746,396]]};
   const smooth = u => u * u * (3 - 2 * u), clamp = u => Math.max(0, Math.min(1, u)), ease = (a, b, x) => smooth(clamp((x - a) / (b - a)));
-  const pics = {}, soft = {}, turned = {}, golds = {}; let cv, g, tmp, tg, box, low = 0, view = 'mine', state, ring = null, spot = false, dirty = true;
+  const pics = {}, soft = {}, golds = {}; let cv, g, tmp, tg, box, low = 0, view = 'mine', state, ring = null, spot = false, dirty = true;
 
   // where the right hand is: wrist x, y; th direction; s size, larger when nearer to the eye; h height above the left palm;
-  // t: 0 palm down to 1 palm up; a, b, f: picture a dissolved into b by f
+  // t: 0 palm down to 1 palm up; a, b, f: picture a dissolved into b by f. While the palm turns over (0 < t < 1) there is one picture
+  // at a time, never two at once or a squeezed one, so that every moment is a real hand
   const still = p => ({...p, a:p.pic, b:p.pic, f:0, gold:p.gold ? [[p.gold, 1]] : []});
-  const mix = (p, q, k) => { const o = {}; for (const i of ['x', 'y', 'th', 's', 'h', 't']) o[i] = p[i] + (q[i] - p[i]) * k; return o; };
+  const mix = (p, q, k) => { const o = {}; for (const i of ['x', 'y', 'th', 's', 'h']) o[i] = p[i] + (q[i] - p[i]) * k; return o; };
   function blend(p, q, u, sec) {
     if (u >= 1) return still(q);
     const strike = Math.min(.42, .26 / sec), hold = Math.min(.22, .16 / sec), up = 1 - strike, size = Math.min(1, .35 + sec * .9);
     if (u < hold) return still(p);
+    const quick = end => Math.min(end, hold + .08 / sec);    // one picture gives way to the next in a moment, however slow the tempo, so that two are never seen together for long
     const rising = u < up, r = rising ? smooth((u - hold) / (up - hold)) : 1, k = rising ? 0 : (u - up) / strike;
     const via = q.up ? (q.pic === 'up-open' ? 'up-open' : 'up-ready') : 'open', from = p.up ? (p.pic === 'up-open' ? 'up-open' : 'up-ready') : 'open';
     const turn = !!p.up !== !!q.up, lift = q.tip ? [Math.cos(q.th * D) * -78, Math.sin(q.th * D) * -78 - 26, .05] : [72, -78, .1];   // a counting finger draws back along its own line, so the spot shows
-    const top = p.up && q.up ? {...q, y:q.y - 7 * size} : turn ? {x:(p.x + q.x) / 2 + 20, y:Math.min(p.y, q.y) - 60, th:(p.th + q.th) / 2, s:1.07, h:1, t:.5} : {...q, x:q.x + lift[0] * size, y:q.y + lift[1] * size, s:1 + lift[2] * size, h:size};
+    const top = p.up && q.up ? {...q, y:q.y - 7 * size} : turn ? {x:(p.x + q.x) / 2 + 20, y:Math.min(p.y, q.y) - 22, th:(p.th + q.th) / 2, s:1.05, h:1} : {...q, x:q.x + lift[0] * size, y:q.y + lift[1] * size, s:1 + lift[2] * size, h:size};
     const o = rising ? mix(p, top, r) : mix(top, q, q.up ? smooth(k) : k * k);
-    const gold = p.gold === q.gold && q.gold ? [[q.gold, 1]] : [[p.gold, rising ? 1 - ease(.05, .35, r) : 0], [q.gold, rising ? (q.up ? 0 : ease(.3, .65, r)) : q.up ? ease(.5, .9, k) : 1]].filter(x => x[0] && x[1]);   // the next finger is gold before it lands
-    return rising ? {...o, a:p.pic, b:from, f:ease(.12, .5, r), gold} : {...o, a:via, b:q.pic, f:ease(.3, .8, k), gold};
+    if (turn) {                                              // it takes about a third of a second around the highest point, at a slow tempo too
+      const end = up + strike * .5, start = end - Math.min(.5, .36 / sec), t = clamp((u - start) / (end - start)), i = Math.min(5, Math.floor(t * 6)), pic = [...TURN, q.up ? via : from][q.up ? i : 5 - i];
+      const before = ease(hold, quick(start), u), land = (end + .97) / 2, after = ease(Math.max(end, land - .04 / sec), Math.min(.97, land + .04 / sec), u);
+      if (t === 0) return {...o, t:p.t, a:p.pic, b:from, f:before, gold:p.gold ? [[p.gold, 1 - before]] : []};
+      return t < 1 ? {...o, t:q.up ? t : 1 - t, a:pic, b:pic, f:0, gold:[]} : {...o, t:q.t, a:via, b:q.pic, f:after, gold:q.gold ? [[q.gold, after]] : []};
+    }
+    o.t = q.t;
+    const change = ease(hold, quick(hold + (up - hold) * .5), u), gold = p.gold === q.gold && q.gold ? [[q.gold, 1]] : [[p.gold, rising ? 1 - (p.up ? change : ease(.05, .35, r)) : 0], [q.gold, rising ? (q.up ? 0 : ease(.3, .65, r)) : q.up ? ease(.5, .9, k) : 1]].filter(x => x[0] && x[1]);   // the next finger is gold before it lands
+    return rising ? {...o, a:p.pic, b:from, f:change, gold} : {...o, a:via, b:q.pic, f:ease(.42, .72, k), gold};
   }
 
   const put = (c, o, base) => { c.translate(o.x, o.y); c.rotate((o.th - base.th) * D); c.scale(o.s, o.s); c.translate(-base.x, -base.y); };
-  // the hand turning over: strips across the hand get narrower toward the fingers, while the sleeve keeps its width.
-  // In the palm up pictures the forearm leans to one side (LEAN), so on the way it leans over little by little
-  const SL = {w:760, up:620, down:760, k:.8, n:20}, LEAN = .263;
-  function strips(name) {
-    if (turned[name]) return turned[name];
-    const c = document.createElement('canvas'), x = c.getContext('2d'), base = name.startsWith('up') ? UP : DOWN; c.width = SL.w * SL.k; c.height = (SL.up + SL.down) * SL.k;
-    x.scale(SL.k, SL.k); x.translate(SL.w / 2, SL.up); x.rotate((-90 - base.th) * D); x.translate(-base.x, -base.y); x.drawImage(pics[name], ...AT[name]);
-    return turned[name] = c;
-  }
-  function turning(c, o, name) {
-    const im = strips(name), thin = Math.hypot(.4, .917 * Math.cos(Math.PI * o.t));
-    c.save(); c.translate(o.x, o.y); c.rotate((o.th + 90) * D); c.scale(o.s, o.s); const lean = LEAN * (o.t - (name.startsWith('up') ? 1 : 0));
-    for (let y = 0; y < SL.up + SL.down; y += SL.n) {
-      if (y === SL.up) c.transform(1, 0, lean, 1, 0, 0);
-      const w = 1 + (thin - 1) * ease(-130, 60, SL.up - y);
-      c.drawImage(im, 0, y * SL.k, SL.w * SL.k, SL.n * SL.k, -SL.w / 2 * w, y - SL.up, SL.w * w, SL.n + .6);
-    }
-    c.restore();
-  }
   const layer = (c, o, name) => { c.save(); put(c, o, name.startsWith('up') ? UP : DOWN); c.drawImage(pics[name], ...AT[name]); c.restore(); };
   function gilded(name) {                                    // the hand again, but only its counting finger and in gold
     if (golds[name]) return golds[name];
@@ -118,13 +109,11 @@ window.Stage = (() => {
         const s = shadow(o.a), im = pics[o.a]; g.save(); g.globalCompositeOperation = 'source-atop'; g.globalAlpha = (.62 - .34 * o.h) * (1 - 2 * t);
         put(g, {...o, x:o.x + 8 + 34 * o.h, y:o.y + 12 + 46 * o.h}, DOWN); g.drawImage(s, AT[o.a][0] - 2 * s.k, AT[o.a][1] - 2 * s.k, s.width * s.k, s.height * s.k); g.restore();
       }
-      const parts = t > 0 && t < 1 ? (e => [['open', 1 - e], [o.a.startsWith('up') ? (o.a === 'up-open' ? 'up-open' : 'up-ready') : o.b.startsWith('up') ? o.b : 'up-ready', e]])(ease(.44, .56, t)) : [[o.a, 1 - o.f], [o.b, o.a === o.b ? 0 : o.f]];
-      if (o.a === o.b && !(t > 0 && t < 1)) parts[0][1] = 1;
-      const one = parts.filter(p => p[1] > 0), draw = t > 0 && t < 1 ? turning : layer;
-      if (one.length === 1) draw(g, o, one[0][0]);
+      const one = o.a === o.b ? [[o.a, 1]] : [[o.a, 1 - o.f], [o.b, o.f]].filter(p => p[1] > 0);
+      if (one.length === 1) layer(g, o, one[0][0]);
       else {                                                 // a true dissolve: the two pictures always add up to one solid hand
         tg.setTransform(1, 0, 0, 1, 0, 0); tg.globalCompositeOperation = 'source-over'; tg.globalAlpha = 1; tg.clearRect(0, 0, W, H); tg.setTransform(...m); tg.imageSmoothingQuality = 'high';
-        for (const [n, a] of one) { tg.globalAlpha = a; draw(tg, o, n); tg.globalCompositeOperation = 'lighter'; }
+        for (const [n, a] of one) { tg.globalAlpha = a; layer(tg, o, n); tg.globalCompositeOperation = 'lighter'; }
         g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(tmp, 0, 0); g.setTransform(...m);
       }
       if (t === 0 || t === 1) for (const [n, a] of o.gold) {

@@ -24,10 +24,13 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `padhants.js`, `padhants/`: recorded padhants that can lead a taal (Raas Taal has 8, Dhamaar 7, Pancham Sawari 7), with their tempo and length
 - `notation.js`: the recited bols of a padhant, avartan by avartan, in Bhatkhande notation
 - `tools/prepare_padhant.py`: finds the beat in a new recording and makes the mp3 the site needs
+- Theka speeds and tatkar: `parts()` in `sound.js` says which bols or steps fall inside a beat at 0.5, 1, 2, 3 or 4 a beat. The sound, the boxes and the feet all read it. The steps of each taal are set in `tatkar()` in `taals.js`
 - `find.js`: the search and contents panel used by both pages. It reads the library, taal and padhant files itself, so new chapters and recordings are found without extra work. When a content file changes, raise the `?v=` on `find.js` in both pages too. Links it uses: `#section--chapter--item` in the library, `taal.html#taal` and `taal.html#taal--padhant`
 - `sound.js`: synthesised tabla, ghungroo and click, the beat clock, and the pitch-true stretching that keeps a recording on the beat at any tempo
 - `hand.js`: the posable 3D hand
 - `stage.js`: the clap, khali and count animation
+- `foot.js`: the two feet for tatkar, with ghungroo, alta and churidar, and their flat and heel strikes
+- `feet.js`: the foot model, cut from the MakeHuman base mesh in MPFB2 (CC0). It loads the first time Tatkar is opened
 - `hands.js`: hand models from `@webxr-input-profiles/assets` (MIT, © 2019 Amazon)
 
 ## Adding a padhant

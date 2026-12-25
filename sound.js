@@ -21,6 +21,16 @@ window.Sound = (() => {
       d[i] = s * Math.min(1, t / .001);
     }
   };
+  // a foot on the floor: a thud made of tones, then the ghungroo, many small brass bells that each start a moment apart
+  const step = (thud, count, loud) => (d, r) => {
+    const bells = Array.from({length:count}, () => [2300 + Math.random() * 4200, .002 + Math.random() * .04, loud * (.4 + Math.random() * .8), .03 + Math.random() * .07]);
+    for (let i = 0; i < d.length; i++) {
+      const t = i / r; let s = 0;
+      for (const [f, a, dec] of thud) s += a * Math.sin(TAU * f * t) * Math.exp(-t / dec);
+      for (const [f, at, a, dec] of bells) if (t > at) s += a * Math.sin(TAU * f * (t - at)) * Math.exp(-(t - at) / dec);
+      d[i] = s * Math.min(1, t / .001);
+    }
+  };
   function build() {
     bank = {
       na: render(.8, head(F, [[1,.12,.14],[2,.8,.17],[3,.75,.14],[4,.42,.085],[5,.3,.05],[6,.22,.03],[7,.18,.018],[9,.24,.012],[11.2,.22,.008],[14.3,.18,.006],[18,.12,.004]])),
@@ -34,28 +44,29 @@ window.Sound = (() => {
         p += TAU * f / r;
         d[i] = ((Math.sin(p) + .38 * Math.sin(2 * p) + .14 * Math.sin(3 * p)) * Math.exp(-t / .27) + .16 * Math.sin(TAU * 610 * t) * Math.exp(-t / .008) + .1 * Math.sin(TAU * 1130 * t) * Math.exp(-t / .005)) * Math.min(1, t / .002);
       } }),
-      foot: render(.4, (d, r) => {                        // flat foot plus ghungroo
-        const bells = Array.from({length: 26}, () => [3200 + Math.random() * 5200, Math.random() * .045, .1 + Math.random() * .16]);
-        let lp = 0;
-        for (let i = 0; i < d.length; i++) {
-          const t = i / r; lp += (Math.random() * 2 - 1 - lp) * .12;
-          let s = lp * 2.2 * Math.exp(-t / .016) + .9 * Math.sin(TAU * 105 * t) * Math.exp(-t / .035);
-          for (const [f, at, a] of bells) if (t > at) s += a * Math.sin(TAU * f * (t - at)) * Math.exp(-(t - at) / .06);
-          d[i] = s;
-        }
-      }),
+      foot: render(.5, step([[72,1,.05],[128,.8,.04],[215,.5,.022],[390,.32,.012],[640,.2,.007]], 30, .13)),      // the whole sole, with ghungroo
+      heel: render(.4, step([[165,.8,.03],[310,.75,.02],[560,.5,.012],[930,.35,.008],[1500,.2,.005]], 18, .07)),     // the heel alone: higher and lighter
       click: render(.06, (d, r) => { for (let i = 0; i < d.length; i++) d[i] = Math.sin(TAU * 1100 * i / r) * Math.exp(-i / r / .012); })
     };
   }
   const STROKES = {D:['ge','na'], H:['ge','tin'], N:['na'], I:['tin'], U:['tu'], G:['ge'], K:['ke'], T:['te'], R:['re'], _:[]};
-  const LEVEL = {ge:.75, na:.5, tin:.5, tu:.55, te:.3, re:.28, ke:.4, foot:.6, click:.4};
+  const LEVEL = {ge:.75, na:.5, tin:.5, tu:.55, te:.3, re:.28, ke:.4, foot:.42, heel:.34, click:.4};
   const DRUM = {na:0, tin:0, tu:0, te:0, re:0, ge:1, ke:1};   // right drum, left drum
-  let ring = [];                                         // the stroke still sounding on each
+  let kit, out, ring = [];                                         // the stroke still sounding on each
   function hit(name, t, g = 1, rate = 1) {
     const s = ctx.createBufferSource(), v = ctx.createGain(), drum = DRUM[name];
     if (drum !== undefined) { ring[drum]?.setTargetAtTime(0, t, .006); ring[drum] = v.gain; }   // the hand that strikes stills the last stroke
     s.buffer = bank[name]; s.playbackRate.value = rate; v.gain.value = LEVEL[name] * g;
-    s.connect(v).connect(bus); s.start(t);
+    s.connect(v).connect(kit); s.start(t);
+  }
+  // Strokes, steps and clicks have their own way out, so they never touch the recording. When many land together the
+  // loudest peaks are rounded off, because a peak cut flat at full scale is heard as a scratch.
+  function drums(out) {
+    const g = ctx.createGain(), comp = ctx.createDynamicsCompressor(), half = ctx.createGain(), round = ctx.createWaveShaper(), n = 4097, c = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const x = (i / (n - 1) * 2 - 1) * 2, a = Math.abs(x), k = .7, top = .97; c[i] = a < k ? x : Math.sign(x) * (k + (top - k) * Math.tanh((a - k) / (top - k))); }
+    g.gain.value = .85; comp.threshold.value = -12; comp.ratio.value = 6; comp.attack.value = .001; half.gain.value = .5; round.curve = c;
+    g.connect(comp).connect(half).connect(round).connect(out);
+    return g;
   }
 
   // Recordings. One beat at a time is cut out and stretched to the length the metronome gives it, without changing
@@ -109,12 +120,18 @@ window.Sound = (() => {
       ticker.onerror = () => { ticker = null; clearInterval(timer); timer = setInterval(fn, 25); };
     } catch { timer = setInterval(fn, 25); }
   }
-  function halt() { ring = []; ticker?.terminate(); ticker = null; clearInterval(timer); if (bus) { const b = bus; b.gain.setTargetAtTime(0, ctx.currentTime, .015); setTimeout(() => b.disconnect(), 150); bus = null; } }
+  function halt() { ring = []; ticker?.terminate(); ticker = null; clearInterval(timer); if (bus) { const b = bus; b.gain.setTargetAtTime(0, ctx.currentTime, .015); out.gain.setTargetAtTime(0, ctx.currentTime, .015); const k = out; setTimeout(() => { b.disconnect(); k.disconnect(); }, 150); bus = null; } }
+
+  // what falls inside beat number `all` at this speed (bols or steps a beat): [which one, where it starts in the beat, how long it lasts], in beats
+  function parts(all, speed) {
+    if (speed < 1) { const w = Math.floor(all * speed + 1e-6); return [[w, w / speed - all, 1 / speed]]; }
+    return Array.from({length:speed}, (_, k) => [all * speed + k, k / speed, 1 / speed]);
+  }
 
   function make() { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)({latencyHint:'interactive'}); build(); } }
 
   return {
-    load,
+    load, parts,
     get running() { return !!bus; },
     // what the ear hears now, on the audio clock
     now() { return ctx ? ctx.currentTime - Math.min(.3, ctx.outputLatency || ctx.baseLatency || 0) : 0; },
@@ -128,6 +145,7 @@ window.Sound = (() => {
       const ready = ctx.resume();
       const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -10; comp.ratio.value = 4;
       bus = ctx.createGain(); bus.gain.value = .9; bus.connect(comp).connect(ctx.destination);
+      out = ctx.createGain(); kit = drums(out); out.connect(ctx.destination); if (o.rec) out.gain.value = .7;
       const mine = bus;
       let next = 0, i = o.from || 0, cycle = o.cycle || 0, round = 0, left = o.countIn, run = {at:null};
       const rec = o.rec;
@@ -143,8 +161,13 @@ window.Sound = (() => {
           const acc = i === 0 ? 1.15 : b.j === 0 ? 1 : .82;
           if (!quiet) {
             if (rec && !over) voice(rec, beat, next, dur, run, fast ? .5 : 1);
-            if (s.tabla || over) [...b.bol[2]].forEach((c, k, a) => STROKES[c].forEach(n => hit(n, next + k * dur / a.length, acc * (k ? .8 : 1))));
-            if (s.feet) for (let k = 0; k < s.laya; k++) hit('foot', next + k * dur / s.laya, k ? .55 : acc, 1 + ((i * s.laya + k) % 2 ? .05 : 0));
+            if (s.tabla || over) for (const [w, at, len] of parts(all, rec ? 1 : s.speed)) {
+              const q = o.taal.beats[w % o.taal.n], loud = w % o.taal.n === 0 ? (i || at ? 1 : 1.15) : q.j === 0 ? 1 : .82, a = [...q.bol[2]];
+              a.forEach((c, k) => { const x = at + k * len / a.length; if (x > -1e-6 && x < 1 - 1e-6) STROKES[c].forEach(n => hit(n, next + x * dur, loud * (k ? .8 : 1))); });
+            }
+            if (s.feet) for (const [w, at] of parts(all, s.steps)) {
+              const f = o.taal.steps[w % o.taal.n]; if (f !== '-' && at > -1e-6) hit(f[1] ? 'heel' : 'foot', next + at * dur, w % o.taal.n === 0 ? 1.1 : at ? .7 : .85, f[0] === 'R' ? 1 : 1.05);
+            }
             if (s.click) hit('click', next, acc, i === 0 ? 1.6 : b.j === 0 ? 1.25 : 1);
           }
           if (quiet || over) run.at = null;

@@ -17,9 +17,21 @@ window.BOLS = {
 // marks: one per vibhag. X = sam clap, 0 = khali, palm up, a number = that clap.
 // signs: for a taal whose claps and khalis also fall inside a vibhag. mark@beat, in place of marks.
 // theka2: a second theka that some schools use, with the same claps.
+// steps: the tatkar, one step a beat. R, L = that foot flat, Rh, Lh = its heel alone, - = hold.
+// Where a taal has no steps of its own here, the feet simply take turns, and a taal of two equal halves starts its second half on the left.
+const TATKAR = {
+  8:'R L R Lh L R L Rh',
+  12:'R L R Lh L R L Rh R L R Lh',
+  16:'R L R Lh L R L Rh R L R Lh L R L Rh'
+}, SYL = 'ta thei thei tat aa thei thei tat ta thei thei tat aa thei thei tat'.split(' ');
+const OWN = {jhaptaal:['R L R Lh - L R L Rh -', 'ta thei thei tat – aa thei thei tat –']};
+function tatkar(t, n) {
+  const own = OWN[t.id]; if (own) return {steps:own[0].split(' '), syl:own[1].split(' ')};
+  if (TATKAR[n]) return {steps:TATKAR[n].split(' '), syl:SYL.slice(0, n)};
+  const half = n % 2 ? n : n / 2; return {steps:Array.from({length:n}, (_, i) => (i % half + Math.floor(i / half)) % 2 ? 'L' : 'R')};
+}
 window.TAALS = [
   {id:'teentaal', name:'Teentaal', hi:'तीनताल', marks:'X 2 0 3', theka:'Dha Dhin Dhin Dha | Dha Dhin Dhin Dha | Dha Tin Tin Ta | Ta Dhin Dhin Dha', bpm:80,
-   feet:'R L R L L R L R R L R L L R L R', syl:'ta thei thei tat aa thei thei tat ta thei thei tat aa thei thei tat',
    note:'The home taal of Kathak. The bass drops out from beat 10 to 13, which is how you hear khali coming and going.'},
   {id:'jhaptaal', name:'Jhaptaal', hi:'झपताल', marks:'X 2 0 3', theka:'Dhi Na | Dhi Dhi Na | Ti Na | Dhi Dhi Na', bpm:80,
    note:'The vibhags alternate 2 and 3 beats, so the claps are not evenly spaced.'},
@@ -58,7 +70,7 @@ window.TAALS = [
     const beats = vib.flatMap((v, vi) => v.map(k => ({key:k, bol:BOLS[k], v:vi})));
     // j counts from the last clap or khali, which is where the finger count starts again
     beats.forEach((b, i) => { const s = starts.findLastIndex(x => x <= i); b.j = i - starts[s]; b.mark = marks[s]; });
-    return {...t, vib, marks, beats, n:beats.length, feet:t.feet?.split(' '), syl:t.syl?.split(' ')};
+    return {...t, vib, marks, beats, n:beats.length, ...tatkar(t, beats.length)};
   };
   const taal = build(t.theka); if (t.theka2) taal.other = build(t.theka2);
   return taal;

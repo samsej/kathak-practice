@@ -67,6 +67,7 @@ window.Stage = (() => {
     cam.aspect = w / h; cam.fov = Math.min(58, Math.max(30, 2 * Math.atan(Math.tan(17 * D) * Math.max(1, 1.45 / cam.aspect)) / D)); cam.updateProjectionMatrix(); dirty = true;
   }
   return {
+    get canvas() { return ren?.domElement; },
     async init(el) {
       box = el;
       ren = new T.WebGLRenderer({antialias:true, alpha:true}); ren.outputEncoding = T.sRGBEncoding; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1;

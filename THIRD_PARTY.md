@@ -100,3 +100,9 @@ Photographs and paintings load from Wikimedia Commons and stay under their own l
 - [Kathak by Hari and Chethana group (16)](https://commons.wikimedia.org/wiki/File:Kathak_by_Hari_and_Chethana_group_%2816%29.jpg), Shagil Kannur, CC BY-SA 4.0
 - [Kathak Dancer Namrata Rai, clicked by famous photographer (Padma Shri) Shri Avinash Pasricha](https://commons.wikimedia.org/wiki/File:Kathak_Dancer_Namrata_Rai%2C_clicked_by_famous_photographer_%28Padma_Shri%29_Shri_Avinash_Pasricha.jpg), Nishasinghrai, CC BY-SA 4.0
 - [Indian Classical Dance Kathak at Kamani Auditorium 04](https://commons.wikimedia.org/wiki/File:Indian_Classical_Dance_Kathak_at_Kamani_Auditorium_04.jpg), Goutam1962, CC BY-SA 4.0
+
+## Foot model
+
+`feet.js` contains a right foot and ankle cut from the MakeHuman base mesh, as shipped in
+[MPFB2](https://github.com/makehumancommunity/mpfb2), and smoothed. The mesh is released under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The ghungroo, alta and churidar are our own.

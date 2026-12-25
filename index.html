@@ -69,7 +69,7 @@ button:hover{border-color:var(--ink)}
 #side details:not(.in)>summary{color:var(--soft)}#side details:not(.in):is(:hover,[open])>summary{color:var(--ink)}
 /* where you are: teal is the section, red the sub-chapter, grey everything else */
 #side details.in{border:0;border-radius:10px;background:var(--panel);margin-block:8px;overflow:hidden}#side details.in>summary{background:var(--stage);color:#fff;font:400 21px/1.2 var(--big);padding:11px 8px 11px 14px}#side details.in>summary::after{border-color:#fff}
-#side summary small{font:500 14px/1 Mukta,sans-serif;margin-left:auto;white-space:nowrap}#side summary small+*,#side summary:has(small)::after{margin-left:0}
+#side summary small{font:500 14px/1 Mukta,sans-serif;margin-left:auto;white-space:nowrap;flex:none}#side summary small+*,#side summary:has(small)::after{margin-left:0}
 #side ol{list-style:none;margin:0 0 10px 12px;padding:0 0 0 6px;border-left:2px solid var(--line);display:grid;gap:2px}#side .in ol{margin:0;padding:8px;border:0}
 #side li a{display:flex;gap:10px;align-items:center;min-height:40px;padding:5px 12px;border-radius:8px;color:var(--soft);font-size:16px;text-decoration:none;line-height:1.25}#side .in li a{color:var(--ink)}
 #side li a:hover{color:var(--ink);background:var(--panel)}#side .in li a:hover{background:var(--line)}

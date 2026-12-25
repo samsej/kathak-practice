@@ -11,4 +11,16 @@ window.CLIPS = {
 'dhyana':'Palms joined, eyes lifted to the light, head bowed.',
 'four-kinds':'Jewellery and costume are aharya, the outer part. Then the feeling rises in her face from within.',
 'styles':'Drinking water that is not there. The cupped hands and the eyes make you see it.',
-'three-dimensions':'A clean turn and a sharp stop, then a tender smile. Pure dance gives way to feeling.'};
+'three-dimensions':'A clean turn and a sharp stop, then a tender smile. Pure dance gives way to feeling.',
+'nayika-types':'Two sisters, two kinds of heroine: one shy and new to love, one sure of herself.',
+'nayaka':'A hero in a story. His thoughts turn to someone, he hears a step, and his face softens.',
+'gods':'Krishna, shown by the dancer alone: two hands hold a flute that is not there.',
+'deities':'A flower for the shrine, joined palms and a bowed head.',
+'laya':'Slow, then faster, then still. Watch the skirt open as the speed grows.',
+'padhant':'A dancer and a tabla player share one rhythm. She keeps time with her hands and does not speak here.',
+'order':'The first moment of a recital: a breath in the dark, a walk into the light, joined palms.',
+'history':'A storyteller and his listeners, long ago. This is an imagined scene, not a record of a real one.',
+'what-makes-kathak':'Flat feet and ankle bells, upright turns, and a sudden, still finish.',
+'lucknow':'A slow, courteous greeting and a delicate smile, in the Lucknow mood.',
+'jaipur':'Strong flat footwork, one turn and a firm finish, in the Jaipur mood.',
+'banaras':'Sunrise on the river at Varanasi, the home of the Banaras gharana.'};

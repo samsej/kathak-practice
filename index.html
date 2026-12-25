@@ -94,7 +94,7 @@ figcaption{margin-top:8px;line-height:1.45}figcaption small{display:block;font-s
 .ear{margin-top:14px}.ear::before{content:"";width:12px;height:14px;margin-right:10px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.ear[data-on]::before{clip-path:none;height:12px}
 .voice{font-size:14px;color:var(--soft)}
 /* the original term leads, its meaning in English is quieter */
-article h2{font-size:29px;margin:44px 0 14px}article h2+h3{margin-top:0}
+article h2{font-size:29px;margin:0 0 14px}.deck{margin-top:44px}.deck+.src{margin-top:0}
 article h1 span,article h1 small{display:block}article h1 span{font:500 24px/1.3 Mukta,"Noto Sans Devanagari",sans-serif;color:var(--soft);margin-top:8px}article h1 small{font:400 20px/1.35 Mukta,sans-serif;color:var(--soft)}
 .def{font-size:20px;line-height:1.6;margin:0 0 24px;max-width:66ch}.def p{margin:0 0 10px}.def p+p{font-size:17px;color:var(--soft)}.def b{color:var(--alta)}
 .tabs{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:2px 2px 10px;margin:0 -2px}.tabs a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500}.tabs a:hover{border-color:var(--ink)}.tabs a[aria-current]{background:var(--stage);border-color:var(--stage);color:#fff}
@@ -119,7 +119,9 @@ article thead th{color:var(--alta);border-bottom-width:2px}article td small{colo
 .tree ul ul::before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:2px solid var(--soft)}
 .tree span{display:inline-block;padding:7px 10px;border-radius:8px;background:var(--bg);border:1.5px solid var(--soft);line-height:1.2;max-width:170px}.tree span b{display:block;font-size:16px}.tree span small{font-size:13px;color:var(--soft)}
 .tree .main{background:var(--fill);border-color:var(--fill);color:#fff}.tree .main small{color:#ffe0ee}.tree .pupil>span{border-style:dashed}.tree .pupil>.main{border-color:#ffd3e7}.tree figcaption{font-size:15px;color:var(--soft);margin-top:14px}
-.back{margin:36px 0 0;border:1px solid var(--line);border-radius:12px;color:var(--soft)}.back summary{cursor:pointer;padding:12px 18px;font-weight:500;min-height:44px}.back>div{padding:0 18px 12px;font-size:16px}.back p{max-width:68ch}.back h3{font-size:18px;margin:20px 0 4px}
+/* a section or a part of the lesson as a slide */
+.told .say>h3{margin-bottom:14px}.told .say>:last-child{margin-bottom:0}.told p{max-width:68ch}.told:not(.no) .terms>div,.told:not(.no) .who2>div{grid-template-columns:minmax(0,1fr)}.told .tree{background:none;padding-inline:0}.told .note+*{margin-top:14px}
+.see .pic{position:absolute;inset:0}.see .pic img{border-radius:0;max-width:none!important;width:100%!important;height:100%!important}.see .pic figcaption{position:absolute;inset:auto 0 0;margin:0;padding:40px 16px 12px;background:linear-gradient(#0000,#000c 45%);line-height:1.35;font-size:15px}.see .pic figcaption small{position:static;padding:2px 0 0;background:none;color:#e6d8ec}
 .recap{margin:34px 0 0;padding:22px 26px;border-radius:20px 20px 4px 20px;background:#f3b73f;color:#2b1a35}.recap h2{font-size:26px;margin:0 0 8px}.recap ul{margin:0}.recap li:last-child{margin:0}
 /* progress */
 #prog{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}#prog h2{font-size:22px;margin:0 0 2px}#prog>p{margin:0 0 16px;color:var(--soft)}
@@ -146,10 +148,10 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 @media(max-width:799px){
  #top{gap:4px 16px;padding-block:2px}#top a:first-child{font-size:23px}.big{display:none}html{scroll-padding-top:58px}
 #sec{padding-top:2px}.crumb{font-size:15px}
- article h2{font-size:25px;margin-top:32px}
+ article h2{font-size:25px}.deck{margin-top:34px}
 }
 @media(max-width:699px){
- .it{grid-template-columns:minmax(0,1fr)}.see{min-height:0}.see:has(>svg){height:250px}.see figure{height:300px}.see figure img{min-height:0}.both{min-height:0}.both img{width:auto;height:150px}.see>img{height:220px;width:auto;max-width:none}.say{padding:14px 16px 16px}
+ .it{grid-template-columns:minmax(0,1fr)}.see{min-height:0}.see:has(>svg){height:250px}.see figure,.told .see{height:300px}.told .see .pic{height:auto}.see figure img{min-height:0}.both{min-height:0}.both img{width:auto;height:150px}.see>img{height:220px;width:auto;max-width:none}.say{padding:14px 16px 16px}
  .def{font-size:18px}.say{padding:18px 18px 20px}.say>h3{font-size:30px}.tabs{margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
  .terms>div,.who2>div{grid-template-columns:minmax(0,1fr)}
  .tree ul{display:block;padding:0 0 0 8px}.tree>ul{padding:0}.tree li{display:block;text-align:left;padding:10px 0 0 13px}.tree>ul>li{padding-left:0}.tree span{max-width:none}.tree span b{display:inline}.tree span small{display:inline;margin-left:8px}
@@ -187,11 +189,11 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <script src="reading1.js?v=2"></script>
 <script src="reading2.js?v=2"></script>
 <script src="reading3.js?v=2"></script>
-<script src="syllabus1.js?v=2"></script>
-<script src="syllabus2.js?v=2"></script>
+<script src="syllabus1.js?v=3"></script>
+<script src="syllabus2.js?v=3"></script>
 <script src="syllabus3.js?v=2"></script>
-<script src="read.js?v=5"></script>
-<script src="find.js?v=22"></script>
+<script src="read.js?v=6"></script>
+<script src="find.js?v=23"></script>
 <script src="app.js?v=1"></script>
 <script>
 {
@@ -249,23 +251,27 @@ function watch(c) {
   return `<section id="watch" aria-labelledby="wh"><h2 id="wh">Watch</h2>${CLIPS[c.id] ? clip(c) : ''}<div class="vids${c.videos.length > 1 ? ' many' : ''}">${c.videos.map(([v, t, who, len, see]) => `<div class="vid"><button data-v="${v}" data-t="${t}" aria-label="Play ${t}, ${len}"><img src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt="" loading="lazy"><span>${len}</span></button>
     <h3>${t}</h3><p>${see}</p><p class="who">${who}. <a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">Open on YouTube</a></p></div>`).join('')}</div></section>`;
 }
-// the long lesson, from reading1.js to reading3.js, closed at the end of the page: one paragraph a line, "# " starts a heading, *word* is italic
-function lesson(c) {
-  const text = READING[c.id]; if (!text) return '';
-  return `<details class="back"><summary>Background reading, about ${Math.round(text.split(/\s+/).length / 180)} minutes</summary><div>${
-    text.split('\n').map(l => l.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*([^*]+)\*/g, '<i>$1</i>')).map(l => l.startsWith('# ') ? `<h3>${l.slice(2)}</h3>` : `<p>${l}</p>`).join('')}</div></details>`;
+// The sections of a page and the long lesson are slides too, so that every chapter is used in the same way.
+// A slide is {id, name, html}. One picture of its own stands beside the words, as with the items; tables and trees keep the full width.
+function told(l) {
+  return l.map((x, i) => {
+    const d = document.createElement('div'); d.innerHTML = fill(x.html);
+    const f = d.querySelectorAll('.pic').length === 1 && !d.querySelector('table,.tree,.bars') && d.querySelector(':scope>.pic'); if (f) f.remove();
+    return `<section${i ? ' hidden' : ''} class="it told${f ? '' : ' no'}" id="it-${x.id}" data-id="${x.id}">${f ? `<div class="see">${f.outerHTML}</div>` : ''}<div class="say"><h3>${x.name}</h3>${d.innerHTML}</div></section>`;
+  }).join('');
 }
-// Every page keeps one order: the term, what it is, the verse, the items as slides, a table to compare them, what to remember, then videos, quiz and the way on.
+const deck = (at, title, names, slides, first) => `<div class="deck"><h2${first ? ' id="list"' : ''}>${title}</h2><nav class="tabs" aria-label="${title.replace(/<.*?>/g, '')}">${names.map(([k, n]) => `<a href="#${at}--${k}">${n}</a>`).join('')}</nav><div class="turn"><button data-by="-1" aria-label="Previous">←</button><button data-by="1" aria-label="Next">→</button><p role="status"></p></div><div class="slides">${slides}</div></div>`;
+// Every page keeps one order: the term, what it is, the verse, the items as slides, the sections as slides, what to remember, the lesson as slides, then videos, quiz and the way on.
 let open = null;
 function chapter(s, c) {
   open = c; document.title = c.title + ' · Kathak practice';
-  const m = MORE[c.id] || {}, y = SYLLABUS[c.id], steps = c.mudras ? hands() : STEPS[c.id], at = id(s, c), t = y.table, table = t ? `<h2>${t.title}</h2>${LAYOUT.table(t.head, t.rows)}` : '';
+  const m = MORE[c.id] || {}, y = SYLLABUS[c.id], steps = c.mudras ? hands() : STEPS[c.id], at = id(s, c), parts = LAYOUT.parts(c), read = LAYOUT.lesson(c), tabs = l => l.map(x => [x.id, x.name]);
   app.innerHTML = `<div id="sec" class="band">${crumb(`<a href="#${s.id}">${s.name}</a>`)}<article data-at="${at}"><p class="nth">Chapter ${s.chapters.indexOf(c) + 1} of ${s.chapters.length}</p><h1>${y.term}<span lang="hi">${y.hi}</span><small>${y.en}</small></h1><section class="def">${y.def}</section>
-    ${verses(c)}${steps ? items(c, steps, at) : ''}${table}${fill(y.html || m.html || '')}
-    ${m.recap ? `<section class="recap"><h2>Remember</h2><ul>${m.recap.map(x => `<li>${x}</li>`).join('')}</ul></section>` : ''}${watch(c)}
-    <section id="quiz" aria-labelledby="qh"></section>${lesson(c)}<section id="prog" aria-labelledby="ph"></section>
+    ${verses(c)}${steps ? items(c, steps, at) : ''}${parts.length ? deck(at, steps ? 'More about ' + y.term : 'The chapter, part by part', tabs(parts), told(parts), !steps) : ''}
+    ${m.recap ? `<section class="recap"><h2>Remember</h2><ul>${m.recap.map(x => `<li>${x}</li>`).join('')}</ul></section>` : ''}${read.length ? deck(at, 'Read in depth', tabs(read), told(read)) : ''}${watch(c)}
+    <section id="quiz" aria-labelledby="qh"></section><section id="prog" aria-labelledby="ph"></section>
     <p class="src">Read more: ${s.sources.map(x => `<a href="${x[1]}">${x[0]}</a>`).join(', ')}.</p></article></div>`;
-  progress(s, c); if (steps) startItems(steps, at);
+  progress(s, c); startSlides(at);
   $('#quiz').innerHTML = `<h2 id="qh">Quiz</h2><p>${c.quiz.length} questions on this chapter.</p><button id="ask">Start the quiz</button>`; $('#ask').onclick = () => quiz(s, c);
   app.querySelectorAll('.vid button').forEach(b => b.onclick = () => {
     app.querySelectorAll('.vid iframe').forEach(f => f.replaceWith(f.still));      // one video at a time
@@ -308,7 +314,7 @@ for (const k in STEPS) STEPS[k].key = k;
 const image = m => `<img src="img/${m}.webp?v=2" width="242" height="267" loading="lazy" alt="">`;
 const LABEL = {how:'How to do it', use:'What it is for', kat:'In Kathak', base:'What it is'};
 // chapters whose slides have photo-style pictures of our own, made with Google Flow: img/<name>-<item>.webp
-const OWN = {ashtanayika:'nayika', 'nine-rasas':'rasa'};
+const OWN = {ashtanayika:'nayika', 'nine-rasas':'rasa', 'nayika-types':'kind', sattvika:'sattvika', 'passing-moods':'mood', order:'order'};
 function look(c, x) {
   if (c.kind === 'hand') return `${image(x[0])}<button data-turn="${x[0]}" aria-pressed="false">Turn it in 3D</button>`;
   const p = c.pairs?.[x[0]], f = c.face ? [c.key, x[0]] : Array.isArray(x[6]) ? x[6] : null;
@@ -330,32 +336,39 @@ function items(c, steps, at) {
       parts(x).map(([k, h, t]) => { h ||= LABEL[k]; return `<div class="part ${k}"><h4>${h}</h4>${text(t)}</div>`; }).join('')}${
       v ? `<div class="ver"><h4>The verse</h4>${lines(v.flat())}${o.m ? `<p>${o.m}</p>` : ''}${o.w ? `<p>${o.w.split('|').map(w => { const [a, b] = w.split('='); return `<i>${Sanskrit.roman(a)}</i>, ${b}`; }).join('; ')}</p>` : ''}</div>` : ''}</div></section>`;
   }).join('');
-  const auto = y.auto || !y.table ? `<h2>At a glance</h2>${LAYOUT.table(['Name', 'Meaning', ...(y.auto ? ['Used for'] : [])], steps.items.map(x => [`${x[1]} <small lang="hi">${x[2]}</small>`, x[3], ...(y.auto ? [(y.it[x[0]].u || []).slice(0, 3).join(', ')] : [])]))}` : '';
-  return `<h2 id="list">${y.list}</h2><nav class="tabs" aria-label="Choose one">${steps.items.map(x => `<a href="#${at}--${x[0]}">${x[1]}</a>`).join('')}</nav><div class="turn"><button data-by="-1" aria-label="Previous">←</button><button data-by="1" aria-label="Next">→</button><p role="status"></p></div><div id="slides">${cards}</div>${OWN[c.id] ? '<p class="src">These pictures were made with AI for this site. Nobody in them is a real person.</p>' : ''}${auto}`;
+  return deck(at, y.list, steps.items.map(x => [x[0], x[1]]), cards, true) + (OWN[c.id] ? '<p class="src">These pictures were made with AI for this site. Nobody in them is a real person.</p>' : '');
 }
 let slide = null;
-function startItems(c, at) {
-  const me = live, all = [...app.querySelectorAll('.it')], tabs = [...app.querySelectorAll('.tabs a')], [back, next] = app.querySelectorAll('.turn button'), bar = $('.tabs');
-  let now = 0;
+function startSlides(at) {
+  const me = live; let go = null;
   app.querySelectorAll('[data-face]').forEach(e => { const box = e.parentNode, [g, k] = e.dataset.face.split(','), name = e.dataset.name; Face.make(box)(g, k, `A dancer's face showing ${name}`); });
-  // show one slide; the address follows, so that a slide can be shared
-  slide = (k, quiet) => {
-    const i = typeof k === 'number' ? Math.max(0, Math.min(all.length - 1, k)) : all.findIndex(x => x.dataset.id === k); if (i < 0) return false;
-    if (go?.at && i !== now) go(null); Sanskrit.stop(); now = i;
-    all.forEach((x, j) => x.hidden = j !== i); for (const x of [all[i], all[i + 1]]) x?.querySelectorAll('.see img').forEach(m => m.loading = 'eager'); tabs.forEach((x, j) => j === i ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'));
-    bar.scrollLeft = tabs[i].offsetLeft - bar.offsetLeft - (bar.clientWidth - tabs[i].offsetWidth) / 2;
-    back.disabled = !i; next.disabled = i === all.length - 1; const g = all[i].dataset.group; $('.turn p').innerHTML = `${i + 1} of ${all.length}${g ? `, <b>${g}</b>` : ''}`;
-    if (!quiet) history.replaceState(null, '', `#${at}--${all[i].dataset.id}`);
-    return true;
-  };
-  slide.by = d => slide(now + d); window.openSlide = k => me === live && slide(k);
-  back.onclick = () => slide.by(-1); next.onclick = () => slide.by(1);
-  tabs.forEach((t, i) => t.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); slide(i); });
-  let x0 = null, y0; const box = $('#slides');
-  box.addEventListener('touchstart', e => { x0 = e.touches.length > 1 || e.target.closest('canvas') ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
-  box.addEventListener('touchend', e => { if (x0 == null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) slide.by(dx < 0 ? 1 : -1); }, {passive:true});
+  const decks = [...app.querySelectorAll('.deck')].map(d => {
+    const all = [...d.querySelectorAll('.it')], tabs = [...d.querySelectorAll('.tabs a')], [back, next] = d.querySelectorAll('.turn button'), bar = d.querySelector('.tabs'), says = d.querySelector('.turn p'), box = d.querySelector('.slides');
+    let now = 0;
+    // show one slide; the address follows, so that a slide can be shared
+    const show = (k, quiet) => {
+      const i = typeof k === 'number' ? Math.max(0, Math.min(all.length - 1, k)) : all.findIndex(x => x.dataset.id === k); if (i < 0) return false;
+      if (go?.at && i !== now && all[now].contains(go.at)) go(null); if (!quiet) Sanskrit.stop(); now = i;
+      all.forEach((x, j) => x.hidden = j !== i); for (const x of [all[i], all[i + 1]]) x?.querySelectorAll('img').forEach(m => m.loading = 'eager'); tabs.forEach((x, j) => j === i ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'));
+      bar.scrollLeft = tabs[i].offsetLeft - bar.offsetLeft - (bar.clientWidth - tabs[i].offsetWidth) / 2;
+      back.disabled = !i; next.disabled = i === all.length - 1; const g = all[i].dataset.group; says.innerHTML = `${i + 1} of ${all.length}${g ? `, <b>${g}</b>` : ''}`;
+      if (!quiet) history.replaceState(null, '', `#${at}--${all[i].dataset.id}`);
+      return true;
+    };
+    const by = n => show(now + n);
+    back.onclick = () => by(-1); next.onclick = () => by(1);
+    tabs.forEach((t, i) => t.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); show(i); });
+    let x0 = null, y0;
+    box.addEventListener('touchstart', e => { x0 = e.touches.length > 1 || e.target.closest('canvas') ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+    box.addEventListener('touchend', e => { if (x0 == null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) by(dx < 0 ? 1 : -1); }, {passive:true});
+    show(0, true);
+    return {d, show, by};
+  });
+  slide = (k, quiet) => { const x = decks.find(x => x.show(k, quiet)); return x && x.d; };
+  // the arrow keys turn the slides in the middle of the screen, or the first ones above them
+  slide.by = n => { const y = innerHeight / 2; (decks.find(x => { const r = x.d.getBoundingClientRect(); return r.top < y && r.bottom > y; }) || (decks[0]?.d.getBoundingClientRect().top > 0 ? decks[0] : null))?.by(n); };
+  window.openSlide = k => me === live && slide(k);
   // one 3D hand for the page: it moves to the card where it is asked for, and the picture comes back when it leaves
-  let go = null; slide(0, true);
   app.querySelectorAll('[data-turn]').forEach(b => b.onclick = async () => {
     const box = b.parentNode, m = MUDRAS.find(m => m.id === b.dataset.turn);
     if (go?.at === box) return go(null);
@@ -401,7 +414,7 @@ async function hand3d(me) {
 
 function route() {
   const [a, b, item] = decodeURIComponent(location.hash.slice(1)).split('--'), s = LIBRARY.find(x => x.id === a);
-  const to = quick => { if (item && slide?.(item, true)) $('#list').scrollIntoView({behavior:quick ? 'instant' : 'auto'}); };
+  const to = quick => { const d = item && slide?.(item, true); if (d) d.scrollIntoView({behavior:quick ? 'instant' : 'auto'}); };
   // another item of the page that is already open: turn to it and keep the page
   if (s && item && open?.id === b && $('article')) return to();
   live++; Sanskrit.stop(); open = slide = null; const c = s?.chapters.find(c => c.id === b);

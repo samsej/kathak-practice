@@ -1,5 +1,5 @@
 // Read page: reads the open page aloud with the device's own voice, one part at a time, and marks the part being read.
-// Library pages: the definition, the verse and each item in turn. Menus, credits, videos, quizzes, family trees and closed background reading are left out.
+// Library pages: the definition, the verse and each item in turn. Menus, credits, videos, quizzes, and family trees are left out.
 // A page that is a tool, not a text, tells its own story: window.pageStory() returns the parts (taal.html).
 // A part is {el: what to mark, say: [text or {sa: Devanagari, or: text for a device without such a voice}], act: done first}.
 (() => {
@@ -47,7 +47,7 @@ const end = s => /[.!?:]$/.test(s) ? s : s + '.';
 function lesson(root) {
   const out = [], put = (el, ...say) => { say = say.filter(x => x && (x.sa || x.length > 1)); if (say.length) out.push({el, say, act:() => { const it = el.closest('.it'); if (it?.hidden) window.openSlide?.(it.dataset.id); }}); };
   for (const el of root.querySelectorAll('h1,h2,h3,h4,p,li,dt,tr,blockquote,figcaption,.lines')) {
-    if (el.closest('.crumb,.nth,.src,.who,.from,.tabs,.turn,#watch,#quiz,#prog,.tree,.key,.see,nav,button,thead,details:not([open])') || el.parentElement.closest('blockquote,.lines,li,dt,tr')) continue;
+    if (el.closest('.crumb,.nth,.src,.who,.from,.tabs,.turn,#watch,#quiz,#prog,.tree,.key,.see,nav,button,thead') || el.parentElement.closest('blockquote,.lines,li,dt,tr')) continue;
     if (el.matches('figcaption')) { if (!el.parentElement.querySelector('video')) { const t = words(el); if (t) put(el, 'Picture: ' + end(t)); } continue; }
     if (el.matches('.lines')) { const sa = [...el.querySelectorAll('.sa span')]; if (Sanskrit.ready()) out.push({el, say:sa.map(x => ({sa:x.textContent}))}); continue; }
     if (el.matches('dt')) { const dd = el.nextElementSibling; put(el, end(words(el)), dd?.matches('dd') && end(words(dd))); continue; }

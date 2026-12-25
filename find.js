@@ -70,6 +70,7 @@ function build() {
     for (const c of s.chapters) {
       const at = `${s.id}--${c.id}`, steps = (window.STEPS || {})[c.id], verse = (window.VERSES || {})[c.id] || [], y = SYLLABUS[c.id];
       put(2, c.title, s.name, lib(at), `${y.hi} ${y.also || ''}`, plain([y.def, y.html || (MORE[c.id] || {}).html || '', y.table ? y.table.rows.flat().join('. ') : '', ((MORE[c.id] || {}).recap || []).join(' '), ...verse.map(v => v.title + ' ' + v.en), ((window.READING || {})[c.id] || '').replace(/^# (.*)$/gm, '$1.').replace(/\*/g, '')].join(' ')));
+      for (const x of [...LAYOUT.parts(c), ...LAYOUT.lesson(c)]) if (!/^(Try it|At a glance|Introduction)\b/.test(x.name)) put(0, plain(x.name), c.term, lib(`${at}--${x.id}`), '', plain(x.html));
       const items = c.mudras ? MUDRAS.map(m => [m.id, m.name, m.hi, m.means, m.form, USES[m.id]]) : steps ? steps.items : [];
       for (const x of items) { const o = y.it?.[x[0]] || {}; put(1, plain(x[1]), c.term, lib(`${at}--${x[0]}`), x[2] + ' ' + x[3], plain([x[3], ...(o.p ? o.p.map(p => p[2]) : [x[4], [].concat(o.u || x[5]).join('. ')]), o.k || ''].join('. ').replace(/\.\. /g, '. '))); }
     }

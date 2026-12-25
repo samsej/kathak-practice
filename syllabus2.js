@@ -183,11 +183,46 @@ SYLLABUS.sattvika = {term:'Sattvika bhava', hi:'सात्त्विक भ�
 <h2>Try it, gently</h2><p>Sit quietly. Remember a time you were very cold. Do not act it. Wait and see what your shoulders and breath do by themselves. That is the start of vepathu. Stop whenever you like, and shake it off when you finish.</p>`};
 
 const moods = [['Nirveda','निर्वेद','despondency','a sigh, a lowered head'],['Glani','ग्लानि','weakness','slow, limp steps'],['Shanka','शङ्का','suspicion','a glance over the shoulder'],['Asuya','असूया','envy','a sour look, a turned lip'],['Mada','मद','intoxication','swaying, half-closed eyes'],['Shrama','श्रम','tiredness','wiping the brow, sitting down'],['Alasya','आलस्य','laziness','a yawn, a slow stretch'],['Dainya','दैन्य','misery','bent shoulders, open hands'],['Chinta','चिन्ता','worry','chin on the hand'],['Moha','मोह','confusion','turning one way, then the other'],['Smriti','स्मृति','remembering','a far look and a small smile'],['Dhriti','धृति','contentment','an easy breath'],['Vrida','व्रीडा','shyness','eyes down, veil drawn'],['Chapalata','चपलता','restlessness','hands that cannot keep still'],['Harsha','हर्ष','joy','bright eyes, a light step'],['Avega','आवेग','agitation','sudden, hurried movement'],['Jadata','जडता','numbness','no answer, an empty gaze'],['Garva','गर्व','pride','a lifted chin, a slow look down'],['Vishada','विषाद','despair','sinking to the floor'],['Autsukya','औत्सुक्य','longing','leaning toward the door'],['Nidra','निद्रा','sleep','a nodding head'],['Apasmara','अपस्मार','a seizure','shaking, then stillness'],['Supta','सुप्त','dreaming','a murmur with closed eyes'],['Vibodha','विबोध','waking','rubbing the eyes, looking round'],['Amarsha','अमर्ष','indignation','a sharp turn of the head'],['Avahittha','अवहित्था','hiding a feeling','a smile that comes too quickly'],['Ugrata','उग्रता','fierceness','a raised hand, hard eyes'],['Mati','मति','certainty','a firm nod'],['Vyadhi','व्याधि','illness','a hand on the forehead'],['Unmada','उन्माद','madness','laughing and crying at once'],['Marana','मरण','death','a slow fall, no breath'],['Trasa','त्रास','fright','a sudden start'],['Vitarka','वितर्क','wondering','raised brows, a tilted head']];
+// one scene for each mood, in the same order
+const scenes = ["Radha sits among her untouched ornaments and no longer cares for them.",
+ "A long night without sleep leaves the nayika too tired to lift her veil.",
+ "Radha hears a step on the path to the Yamuna and stops.",
+ "A gopi sees Krishna's flower garland on another girl.",
+ "Balarama sways after drinking honey wine.",
+ "Panihari, the water carrier, sets down her pot after the climb.",
+ "She is told to rise and churn the butter, and she turns over instead.",
+ "Sudama stands at the palace gate in his torn cloth.",
+ "Yashoda looks at the empty doorway. Krishna is late.",
+ "Kaliya's coils close around Krishna, and the cowherds do not know where to run.",
+ "The first cloud of the rains reminds her of the day he left.",
+ "Sudama goes home with empty hands and is at peace.",
+ "Krishna lifts the edge of her veil, and she turns away.",
+ "Little Krishna reaches for one butter pot, then the next.",
+ "The flute is heard from the grove, and she runs.",
+ "Rain breaks over Braj, and everyone hurries under Govardhan.",
+ "The messenger speaks, and she does not seem to hear.",
+ "Ravana walks into his court.",
+ "Virahotkanthita understands that he will not come tonight.",
+ "Vasakasajja goes to the door once more.",
+ "The lamp burns low while she waits, and her head drops.",
+ "A person falls, trembles and lies still. Show it with respect, and only when the story needs it.",
+ "She smiles in her sleep, because Krishna is there in the dream.",
+ "The morning song reaches her, and she remembers where she is.",
+ "Draupadi lifts her head in the court that insulted her.",
+ "Her friend asks why she is blushing. It is only the heat, she says.",
+ "Durga faces Mahishasura.",
+ "Arjuna has listened to Krishna, and he picks up his bow.",
+ "Separation burns like a fever, and sandal paste does not cool it.",
+ "A gopi speaks to the trees and asks them where Krishna has gone.",
+ "Jatayu falls after fighting Ravana. On stage the death itself is usually only suggested.",
+ "Lightning strikes, and Abhisarika catches hold of a tree.",
+ "Who left these footprints beside Krishna's?"];
 SYLLABUS['passing-moods'] = {term:'Vyabhichari bhava', hi:'व्यभिचारी भाव', en:'the 33 passing moods',
  def:`<p>The <b>vyabhichari bhavas</b>, also called <b>sanchari bhavas</b>, are 33 moods that rise and fall like waves on one lasting emotion. They give colour and change to a scene.</p>`,
- html:`<h2>The thirty-three</h2>
-${table(['Bhava','Meaning','One way to show it'], moods.map(([t, h, m, w], i) => [`<small>${i + 1}</small> ${t} <span lang="hi">${h}</span>`, m, w]))}
-<p class="note">The names and their order follow chapter 6 of the Natyashastra. The ways to show them are our suggestions.</p>
+ list:'The thirty-three, one by one', kinds:['how','kat'], labels:['One way to show it','A scene in Kathak'],
+ steps:{items:moods.map(([t, h, m, w], i) => [t.toLowerCase(), t, h, m, w[0].toUpperCase() + w.slice(1) + '.', scenes[i]])},
+ table:{title:'At a glance', head:['Bhava','Meaning','One way to show it'], rows:moods.map(([t, h, m, w], i) => [`<small>${i + 1}</small> ${t} <span lang="hi">${h}</span>`, m, w])},
+ html:`<p class="note">The names and their order follow chapter 6 of the Natyashastra. The ways to show them and the scenes are our suggestions.</p>
 <h2>Six moods in one minute</h2>
 ${steps(['Radha hears the flute: <b>harsha</b>, joy.','She starts to go: <b>autsukya</b>, longing.','What will people say? <b>Vrida</b>, shyness.','She waits and he does not come: <b>chinta</b>, worry.','Perhaps he is with someone else: <b>asuya</b>, envy.','She hides it from her friend: <b>avahittha</b>.'])}
 <p>Six moods, and one sthayi bhava beneath them: <b>rati</b>, love.</p>

@@ -19,6 +19,22 @@ window.LAYOUT = {
   table: (head, rows) => `<table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`,
   steps: rows => `<ol class="steps">${rows.map(r => `<li>${r}</li>`).join('')}</ol>`,
   list: rows => `<ul>${rows.map(r => `<li>${r}</li>`).join('')}</ul>`,
+  // the sections of a chapter as slides, [{id, name, html}]: its table first, then one for each heading of the text
+  parts: c => {
+    const y = SYLLABUS[c.id], l = c.mudras ? MUDRAS.map(m => [m.id, m.name, m.hi, m.means]) : STEPS[c.id]?.items, out = [], t = y.table;
+    if (l && (y.auto || !t)) out.push({name:'At a glance', html:LAYOUT.table(['Name', 'Meaning', ...(y.auto ? ['Used for'] : [])], l.map(x => [`${x[1]} <small lang="hi">${x[2]}</small>`, x[3], ...(y.auto ? [(y.it[x[0]].u || []).slice(0, 3).join(', ')] : [])]))});
+    if (t) out.push({name:t.title, html:LAYOUT.table(t.head, t.rows)});
+    const [lead, ...rest] = (y.html || (MORE[c.id] || {}).html || '').split(/<h[23]>/);
+    rest.forEach(x => { const [name, html] = x.split(/<\/h[23]>/); out.push({name, html}); });
+    if (lead.trim() && out[0]) out[0].html = l || t ? out[0].html + lead : lead + out[0].html;
+    return LAYOUT.named(out, '');
+  },
+  // the lesson from reading1.js to reading3.js: one paragraph a line, "# " starts a heading, *word* is italic
+  lesson: c => LAYOUT.named((READING[c.id] || '').trim().split(/^# /m).filter(x => x.trim()).map((x, i) => {
+    const l = x.trim().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*([^*]+)\*/g, '<i>$1</i>').split('\n'), name = READING[c.id].trim().startsWith('# ') || i ? l.shift() : 'To begin';
+    return {name, html:l.filter(Boolean).map(p => `<p>${p}</p>`).join('')};
+  }), 'read-'),
+  named: (l, pre) => l.map(x => ({...x, id:pre + x.name.replace(/<.*?>/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')})),
   // a family tree: [name, note, [children]]. A name that starts with * is one to remember. ~ marks a pupil who is not a child.
   tree: (root, says) => { const f = ([n, note, kids = []]) => { const key = n[0] === '*', pupil = n.startsWith('~') || n.startsWith('*~'); n = n.replace(/^[*~]+/, '');
     return `<li class="${pupil ? 'pupil' : ''}"><span class="${key ? 'main' : ''}"><b>${n}</b>${note ? `<small>${note}</small>` : ''}</span>${kids.length ? `<ul>${kids.map(f).join('')}</ul>` : ''}</li>`; };

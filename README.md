@@ -7,8 +7,8 @@ A practice site for Kathak students: https://samsej.github.io/kathak-practice/
 
 Plain HTML and JavaScript with no build step. To run it locally: `python3 -m http.server`, then open http://localhost:8000.
 
-- `index.html`: the home page (`#home`), the library (`#library`), a page for each section (`#nayika`) and the chapters (`#nayika--ashtanayika`, with one slide open: `#nayika--ashtanayika--khandita`). Chapters with a set of items show them as slides
-- `img/cover-*.webp`: the picture of each section. `img/nayika-*.webp`, `img/rasa-*.webp`: the slides of the eight nayikas and nine rasas (`OWN` in `index.html`). All were made with AI for this site
+- `index.html`: the home page (`#home`), the library (`#library`), a page for each section (`#nayika`) and the chapters (`#nayika--ashtanayika`, with one slide open: `#nayika--ashtanayika--khandita`). Every chapter uses the same slides: its set of items if it has one, its sections (`LAYOUT.parts` in `syllabus1.js` makes one slide for each `<h2>`), and the lesson. Chapters with a set of items show them first
+- `img/cover-*.webp`: the picture of each section. `img/nayika-*.webp`, `img/rasa-*.webp`: the slides of the eight nayikas and nine rasas; `img/kind-*`, `mood-*`, `sattvika-*`, `order-*`: the kinds of nayika, the passing moods, the involuntary signs and the pieces of a recital (`OWN` in `index.html`). All were made with AI for this site
 - `library1.js`, `library2.js`: the chapters
 - `quizzes.js`: three questions for each chapter
 - `videos.js`: YouTube videos for each chapter. To add one, copy a line and change the video id, title, credit, length and note
@@ -19,7 +19,7 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `pictures.js`: photographs and paintings on Wikimedia Commons, with credits
 - `face.js`: the drawn face that shows head, eye, brow and neck movements
 - `clips.js`, `clips/`: short AI-made scenes, labelled as such on the page
-- `reading1.js`, `reading2.js`, `reading3.js`: the background reading at the end of each chapter, by chapter id (one paragraph a line, `# ` starts a heading, `*word*` is italic)
+- `reading1.js`, `reading2.js`, `reading3.js`: the lesson "Read in depth" of each chapter, one slide for each heading, by chapter id (one paragraph a line, `# ` starts a heading, `*word*` is italic)
 - `library3.js`: chapters added later, each kept in one piece with its verses and quiz
 - `mudras.js`: finger positions for the 28 mudras
 - `taal.html`: the practice page
@@ -35,7 +35,7 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `foot.js`: the two feet for tatkar, drawn from six photo-real pictures `img/feet-*.webp` (front and behind; flat, on the heel, lifted). Each shows the left foot of the picture, the other is its mirror image. `AT` holds the heights at which the pictures are matched, so new pictures need new numbers there. The list of files, with their `?v=`, is `FEET` in `taal.html`
 - `hands.js`: the skin of the two hands from the MakeHuman base mesh in MPFB2 (CC0), fitted to the joints of the hands in `@webxr-input-profiles/assets` (MIT, © 2019 Amazon)
 
-- `read.js`: the Read page button. It reads a lesson from the page itself (new chapters need nothing), closed parts and family trees are left out. On the taal page `pageStory()` in `taal.html` says what is being shown. It uses the voices of the device: an Indian English one if there is one, and the verse voice of `speak.js` for Sanskrit and bols
+- `read.js`: the Read page button. It reads a lesson from the page itself (new chapters need nothing), family trees are left out. On the taal page `pageStory()` in `taal.html` says what is being shown. It uses the voices of the device: an Indian English one if there is one, and the verse voice of `speak.js` for Sanskrit and bols
 - `app.js`, `sw.js`, `manifest.webmanifest`, `img/icon-*.png`: the site as an installed app. `sw.js` saves both pages and every script they name, so it needs no list to keep up; a changed page is noticed and saved the next time the site opens with internet. In the installed app `app.js` also saves the padhants (about 15 MB). Saved recordings are never fetched again: if an mp3 changes, give it a new name, or raise the number in `AUDIO` in `sw.js`
 
 ## Adding a padhant

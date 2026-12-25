@@ -10,16 +10,16 @@ css.textContent = `
 [data-find=search] svg{flex:none;width:20px;height:20px}
 html:has(#find[open]){overflow:hidden}
 #find{border:0;padding:0;margin:24px auto auto;width:min(1040px,calc(100vw - 48px));max-width:none;height:fit-content;max-height:calc(100dvh - 48px);border-radius:12px;background:var(--bg);color:var(--ink);overflow:hidden;overscroll-behavior:contain}
-#find[open]{display:flex;flex-direction:column}#find::backdrop{background:#02191bb0}
+#find[open]{display:flex;flex-direction:column}#find::backdrop{background:#160a1fb0}
 #find form{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);margin:0}
 #find input{flex:1;min-width:0;font:inherit;font-size:18px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);color:inherit}
 #find form button{font:inherit;font-weight:500;min-height:44px;padding:0 14px;border:0;border-radius:8px;background:none;color:inherit;cursor:pointer}#find form button:hover{background:var(--panel)}
 #find .out{overflow-y:auto;overscroll-behavior:contain;padding:12px 24px 24px}
 #find a{color:inherit;text-decoration:none;display:block;border-radius:8px}#find a:hover,#find a:focus-visible{background:var(--panel)}
 #find .toc{columns:3 260px;column-gap:28px}#find details{break-inside:avoid;margin-bottom:14px}
-#find summary{font:400 21px/1.2 var(--big);color:light-dark(#0b5c60,#f3cf86);padding:8px;list-style:none}#find summary::-webkit-details-marker{display:none}
+#find summary{font:400 21px/1.2 var(--big);color:light-dark(#3b1d52,#f3b73f);padding:8px;list-style:none}#find summary::-webkit-details-marker{display:none}
 #find .toc a{padding:4px 10px;margin-left:8px;font-size:16px;line-height:1.35;color:var(--soft)}#find .toc a:hover,#find .toc a:focus-visible{color:var(--ink)}
-#find .in{background:var(--panel);border-radius:10px;overflow:hidden;padding-bottom:8px}#find .in summary{background:#0b5c60;color:#fff;padding:10px 14px;margin-bottom:6px}#find .in a{margin-inline:8px;color:var(--ink)}#find .in a:hover,#find .in a:focus-visible{background:var(--line)}
+#find .in{background:var(--panel);border-radius:10px;overflow:hidden;padding-bottom:8px}#find .in summary{background:#3b1d52;color:#fff;padding:10px 14px;margin-bottom:6px}#find .in a{margin-inline:8px;color:var(--ink)}#find .in a:hover,#find .in a:focus-visible{background:var(--line)}
 #find .toc a b{color:var(--ink);font-weight:700}#find .toc a[aria-current] b{color:#fff}#find .toc a[aria-current]:has(b){font-weight:400}
 #find .toc a[aria-current]{background:var(--fill);color:#fff;font-weight:700;font-size:17px}
 #find .you{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin:0 -24px 8px;padding:6px 24px;position:sticky;top:-12px;z-index:1;background:var(--bg);border-bottom:1px solid var(--line)}#find .you p{margin:0;padding:4px 8px;color:var(--soft)}#find .you b{color:var(--ink)}
@@ -66,10 +66,10 @@ function build() {
     for (const p of PADHANTS[t.id] || []) put(2, `${p.name}, ${t.name}`, 'Nrutya recording', beat(`${t.id}--${p.id}`), 'nrutya nritya padhant');
   }
   for (const s of LIBRARY) {
-    put(3, s.name, 'Library section', lib(s.id), s.hi, s.blurb);
+    put(3, s.name, 'Library section', lib(s.id), `${s.hi} ${s.en} ${s.also || ''}`, s.blurb);
     for (const c of s.chapters) {
       const at = `${s.id}--${c.id}`, steps = (window.STEPS || {})[c.id], verse = (window.VERSES || {})[c.id] || [], y = SYLLABUS[c.id];
-      put(2, c.title, s.name, lib(at), y.hi, plain([y.def, y.html || (MORE[c.id] || {}).html || '', y.table ? y.table.rows.flat().join('. ') : '', ((MORE[c.id] || {}).recap || []).join(' '), ...verse.map(v => v.title + ' ' + v.en), ((window.READING || {})[c.id] || '').replace(/^# (.*)$/gm, '$1.').replace(/\*/g, '')].join(' ')));
+      put(2, c.title, s.name, lib(at), `${y.hi} ${y.also || ''}`, plain([y.def, y.html || (MORE[c.id] || {}).html || '', y.table ? y.table.rows.flat().join('. ') : '', ((MORE[c.id] || {}).recap || []).join(' '), ...verse.map(v => v.title + ' ' + v.en), ((window.READING || {})[c.id] || '').replace(/^# (.*)$/gm, '$1.').replace(/\*/g, '')].join(' ')));
       const items = c.mudras ? MUDRAS.map(m => [m.id, m.name, m.hi, m.means, m.form, USES[m.id]]) : steps ? steps.items : [];
       for (const x of items) { const o = y.it?.[x[0]] || {}; put(1, plain(x[1]), c.term, lib(`${at}--${x[0]}`), x[2] + ' ' + x[3], plain([x[3], ...(o.p ? o.p.map(p => p[2]) : [x[4], [].concat(o.u || x[5]).join('. ')]), o.k || ''].join('. ').replace(/\.\. /g, '. '))); }
     }
@@ -103,10 +103,10 @@ function contents() {
   const [s0, c0] = page === 'library' ? decodeURIComponent(location.hash.slice(1)).split('--') : [], now = page === 'taal' ? document.getElementById('taal').value : '';
   const block = (name, open, links) => `<details name="toc"${open ? ' class="in"' : ''}${wide.matches || open ? ' open' : ''}><summary>${name}</summary>${links.map(([h, t, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</details>`;
   const sec = LIBRARY.find(s => s.id === s0), at = sec ? [sec.name, sec.chapters.find(c => c.id === shown())?.term] : now ? ['Taal practice', TAALS.find(t => t.id === now)?.name] : null;
-  out.innerHTML = `<div class="you">${at ? `<p>You are in <b>${at.filter(Boolean).join(', ')}</b></p>` : ''}<a class="all" href="${lib('library')}">All sections, with pictures</a></div><div class="toc">` + LIBRARY.map(s => block(s.name, s.id === s0, s.chapters.map(c => [lib(`${s.id}--${c.id}`), `<span><b>${c.term}</b> ${c.en}</span>`, s.id === s0 && c.id === shown()]))).join('')
+  out.innerHTML = `<div class="you">${at ? `<p>You are in <b>${at.filter(Boolean).join(', ')}</b></p>` : ''}<a class="all" href="${lib('library')}">Library, with pictures</a></div><div class="toc">` + LIBRARY.map(s => block(s.name, s.id === s0, s.chapters.map(c => [lib(`${s.id}--${c.id}`), `<span><b>${c.term}</b> ${c.en}</span>`, s.id === s0 && c.id === shown()]))).join('')
     + block('Taal practice', !!now, TAALS.map(t => [beat(t.id), `${t.name}, ${t.n}`, t.id === now])) + '</div>';
   if (wide.matches) out.querySelectorAll('details').forEach(d => { d.removeAttribute('name'); d.open = true; });
-  function shown() { return document.querySelector('#side [aria-current]')?.getAttribute('href').split('--')[1] || c0; }
+  function shown() { return c0; }
 }
 function show() {
   if (!index) return;

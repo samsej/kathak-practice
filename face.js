@@ -56,7 +56,9 @@ window.Face = (() => {
   // rasa colours come from the Natyashastra; shanta has none, so it keeps the stage colour
   const BACK = {shringara:'#1d3b36', hasya:'#f4f1e8', karuna:'#8d9197', raudra:'#5e0a16', vira:'#e8c98f', bhayanaka:'#15171a', bibhatsa:'#1f4fa3', adbhuta:'#f0c21c'};
   function make(box) {
-    box.innerHTML = `<svg viewBox="-16 26 352 318" role="img" preserveAspectRatio="xMidYMax meet"><defs><radialGradient id="skin" cx=".45" cy=".4" r=".75"><stop offset="0" stop-color="#e0a578"/><stop offset=".7" stop-color="#d0905f"/><stop offset="1" stop-color="#b0703f"/></radialGradient></defs><g></g></svg>`;
+    // the colour of the skin stands once at the top of the page: a definition inside a hidden slide is not drawn
+    if (!document.getElementById('skin')) document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${SKIN}</defs></svg>`);
+    box.innerHTML = `<svg viewBox="-16 26 352 318" role="img" preserveAspectRatio="xMidYMax meet"><g></g></svg>`;
     const svg = box.firstChild, g = svg.lastChild, calm = matchMedia('(prefers-reduced-motion: reduce)');
     let fn = () => ({}), now = {...REST}, t0 = performance.now(), last = t0;
     const step = n => { const t = (n - t0) / 1000, to = {...REST, ...fn(calm.matches ? 1.1 : t)}, k = calm.matches ? 1 : 1 - Math.exp(-(n - last) / 90); last = n; for (const a in to) now[a] += (to[a] - now[a]) * k; g.innerHTML = draw(now, calm.matches ? 1.1 : t); };

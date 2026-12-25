@@ -112,7 +112,7 @@ walks:{group:'walks', title:"Let's understand each walk", items:[
 ['simhi','Simhi','सिंही','Lion','Stand on the toes and leap forward quickly with Shikhara in both hands.','A lion, or the lion that carries Durga.'],
 ['bhujangi','Bhujangi','भुजङ्गी','Snake','Hold Tripataka at both sides and move as in the lion\'s walk.','A snake. Think of Krishna and Kaliya.'],
 ['manduki','Manduki','मण्डूकी','Frog','Hold Shikhara in both hands and move rather like the lion.','A frog.'],
-['vira','Vira','वीरा','Hero','Come from a distance with Shikhara in the left hand and Pataka in the right.','A warrior or a king arriving.'],
+['vira','Vira','वीरा','Nayaka','Come from a distance with Shikhara in the left hand and Pataka in the right.','A warrior or a king arriving.'],
 ['manavi','Manavi','मानवी','Human','Walk round in circles, coming forward again and again, with the left hand on the hip and Katakamukha in the right.','An ordinary person. The heart of gat nikas.']]},
 
 gods:{group:'gods', title:"Let's meet the ten avatars", pairs:{matsya:['pataka','pataka'],kurma:0,varaha:['mrigashirsha','mrigashirsha'],narasimha:['simhamukha','tripataka'],vamana:['mushti','mushti'],parashurama:[0,'ardhapataka'],rama:['shikhara','kapittha'],balarama:['mushti','pataka'],krishna:['mrigashirsha','mrigashirsha'],kalki:['tripataka','pataka']}, items:[
@@ -122,7 +122,7 @@ gods:{group:'gods', title:"Let's meet the ten avatars", pairs:{matsya:['pataka',
 ['narasimha','Narasimha','नरसिंह','The man-lion','Hold Simhamukha in the left hand and Tripataka in the right.','He bursts from a pillar to protect the child Prahlada.'],
 ['vamana','Vamana','वामन','The dwarf','Hold two Mushtis, one above the other, as if carrying an umbrella.','He asks King Bali for three steps of land and covers the universe.'],
 ['parashurama','Parashurama','परशुराम','Rama with the axe','Rest the left hand on the hip and hold Ardhapataka in the right.','The warrior sage whose weapon is an axe.'],
-['rama','Rama','राम','The prince of Ayodhya','Hold Kapittha in the right hand and Shikhara in the left, raised. The left hand holds the bow.','The hero of the Ramayana.'],
+['rama','Rama','राम','The prince of Ayodhya','Hold Kapittha in the right hand and Shikhara in the left, raised. The left hand holds the bow.','The nayaka of the Ramayana.'],
 ['balarama','Balarama','बलराम','Krishna\'s elder brother','Hold Pataka in the right hand and Mushti in the left.','Strong and fair, he carries a plough.'],
 ['krishna','Krishna','कृष्ण','The flute player','Hold two Mrigashirshas facing each other near the mouth.','The flute that calls Radha. You will use this one more than any other.'],
 ['kalki','Kalki','कल्कि','The one to come','Hold Pataka in the right hand and Tripataka in the left.','He will ride a white horse and carry a sword at the end of this age.']]},

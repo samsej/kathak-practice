@@ -11,13 +11,13 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Kathak">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#062a2d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fffaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1027" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Rozha+One&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#062a2d);--ink:light-dark(#10292b,#eef6f3);--soft:light-dark(#4b6466,#a9c4c2);--line:light-dark(#c9d8d6,#24565a);--panel:light-dark(#eaf3f0,#0b393d);--alta:light-dark(#b8142b,#ff8d92);--fill:#b8142b;--stage:#0b5c60;--big:"Rozha One",Georgia,serif}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf8,#1d1027);--ink:light-dark(#2b1a35,#f7eef6);--soft:light-dark(#67556f,#c3b1ca);--line:light-dark(#e8d9e2,#4b3458);--panel:light-dark(#f8ecf1,#2b1a38);--alta:light-dark(#a8135a,#ff9cc8);--fill:#a8135a;--stage:#3b1d52;--big:"Rozha One",Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
@@ -31,24 +31,24 @@ button,select{min-height:44px;border:1.5px solid var(--line);border-radius:8px;b
 button:hover,select:hover{border-color:var(--ink)}
 :focus-visible{outline:3px solid #e2a72e;outline-offset:2px}
 label.f{display:flex;align-items:center;gap:10px;font-weight:500}
-#back{color:inherit;font-weight:500;min-height:44px;display:flex;align-items:center}header h1{margin-right:auto}
+#back,#back+a{color:inherit;font-weight:500;min-height:44px;display:flex;align-items:center}header h1{margin-right:auto}
 #taal{font-size:19px;font-weight:700;max-width:100%}
 #stage{background:var(--stage);color:#fff;display:grid;grid-template-columns:minmax(220px,3fr) 8fr;align-items:center;gap:0 16px;position:relative}
 #say{padding-block:24px}
 #bol{font:400 clamp(52px,7.6vw,104px)/1.1 var(--big);min-height:1.1em;white-space:nowrap}
 [lang=hi]{font-family:Mukta,"Noto Sans Devanagari",sans-serif!important;font-weight:700!important}
 #bol.long{font-size:clamp(38px,4.4vw,62px);line-height:1.85}
-#count{font-weight:500;color:#cfe8e3}
+#count{font-weight:500;color:#ecdcf1}
 #move{font-size:24px;font-weight:700;line-height:1.25;margin-top:6px}
-#how{color:#dcefeb;max-width:34ch;min-height:4.5em;margin-top:4px}
+#how{color:#ecdcf1;max-width:34ch;min-height:4.5em;margin-top:4px}
 #hands{height:min(50vh,470px);min-height:300px;position:relative;margin-right:calc(-1*max(16px,(100vw - 1240px)/2))}
 #hands canvas{display:block;width:100%;height:100%}
 #hands canvas.feet.feet{-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
 #wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-#mode{display:flex;gap:4px;width:fit-content;margin-bottom:14px;padding:4px;border-radius:10px;background:#07474a}#stage #mode button{border:0;min-height:40px;padding:4px 18px;font-weight:700;background:none}#stage #mode button[aria-pressed=true]{background:#fff}
+#mode{display:flex;gap:4px;width:fit-content;margin-bottom:14px;padding:4px;border-radius:10px;background:#2c123f}#stage #mode button{border:0;min-height:40px;padding:4px 18px;font-weight:700;background:none}#stage #mode button[aria-pressed=true]{background:#fff}
 #views{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-#stage button{background:#07474a;border-color:#4f8f90;color:#fff}
-#stage button[aria-pressed=true]{background:#fff;color:#0b3d40;border-color:#fff}
+#stage button{background:#2c123f;border-color:#9a78ad;color:#fff}
+#stage button[aria-pressed=true]{background:#fff;color:#3b1d52;border-color:#fff}
 #bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-block:16px;background:var(--panel)}
 #play{background:var(--fill);border-color:var(--fill);color:#fff;font-size:20px;font-weight:700;min-width:124px;min-height:54px}
 #play:hover{background:#98091f}
@@ -133,7 +133,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
   <h1>Kathak taal practice</h1>
   <label class="f" for="taal"><span>Taal</span><select id="taal" aria-label="Taal"></select></label>
   <a id="back" href="./">Home</a>
-  <button data-find="menu" aria-haspopup="dialog">Library</button><button data-read aria-label="Read this page aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Read page</span></button><button data-find="search" aria-haspopup="dialog" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg><span>Search</span></button>
+  <a href="./#library">Library</a><button data-read aria-label="Read this page aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Read page</span></button><button data-find="search" aria-haspopup="dialog" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg><span>Search</span></button>
 </header>
 <main>
   <section id="stage" aria-label="Hand and foot movement">
@@ -190,8 +190,8 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 <script src="stage.js?v=6"></script>
 <script src="foot.js?v=7"></script>
 <script src="speak.js?v=17"></script>
-<script src="read.js?v=4"></script>
-<script src="find.js?v=21"></script>
+<script src="read.js?v=5"></script>
+<script src="find.js?v=22"></script>
 <script src="app.js?v=1"></script>
 <script>
 {

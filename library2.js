@@ -60,15 +60,15 @@ LIBRARY.push(
 <p>A <i>gati</i> is a way of walking. An audience knows who you are from the way you enter, before your face or hands say anything. The <i>Abhinaya Darpana</i> describes ten.</p>`}],
  sources:[['The Mirror of Gesture, heads','https://www.wisdomlib.org/hinduism/book/the-mirror-of-gesture/d/doc143262.html'],['The Mirror of Gesture, glances','https://www.wisdomlib.org/hinduism/book/the-mirror-of-gesture/d/doc143264.html'],['The Mirror of Gesture, neck','https://www.wisdomlib.org/hinduism/book/the-mirror-of-gesture/d/doc143267.html'],['Abhinaya Darpana, Sanskrit text','https://sanskritdocuments.org/doc_z_misc_major_works/abhinayadarpaNam.html']]},
 
-{id:'nayika', name:'Heroes and heroines', hi:'नायक नायिका', blurb:'The characters behind thumri and gat bhav.', chapters:[
- {id:'ashtanayika', title:'The eight heroines', body:`
+{id:'nayika', name:'Nayaks and nayikas', hi:'नायक नायिका', blurb:'The characters behind thumri and gat bhav.', chapters:[
+ {id:'ashtanayika', title:'The eight nayikas', body:`
 <p>The <i>ashtanayika</i> are eight moments in a love story. Each is one situation with one clear feeling, which makes them wonderful abhinaya exercises.</p>
 <p>The <i>Natyashastra</i> describes these eight. Painters and poets returned to them for centuries.</p>`},
- {id:'nayika-types', title:'Other ways to describe a heroine', body:`
-<p>Old texts also sort heroines by experience. <b>Mugdha</b> is young and shy. <b>Madhya</b> is caught between shyness and desire. <b>Pragalbha</b> is confident.</p>
+ {id:'nayika-types', title:'Other ways to describe a nayika', body:`
+<p>Old texts also sort nayikas by experience. <b>Mugdha</b> is young and shy. <b>Madhya</b> is caught between shyness and desire. <b>Pragalbha</b> is confident.</p>
 <p>They describe her relationship too. <b>Svakiya</b> is a faithful wife, such as Sita. <b>Parakiya</b> loves someone outside her marriage, and poets place the gopis here. <b>Samanya</b> is a courtesan, tied to no one.</p>
 <p>These categories come from another age and reflect its ideas about women. Dancers use them as ways into a character, not as rules about real people.</p>`},
- {id:'nayaka', title:'Four kinds of hero', body:'<p>Every nayaka is called <i>dhira</i>, or steady. What differs is his temperament. The <i>Natyashastra</i> names the four and says who they suit: gods are uddhata, kings lalita, generals and ministers udatta, and brahmins and merchants prashanta. The examples below come from later books on drama.</p>'+cards([
+ {id:'nayaka', title:'Four kinds of nayaka', body:'<p>Every nayaka is called <i>dhira</i>, or steady. What differs is his temperament. The <i>Natyashastra</i> names the four and says who they suit: gods are uddhata, kings lalita, generals and ministers udatta, and brahmins and merchants prashanta. The examples below come from later books on drama.</p>'+cards([
  ['Dhirodatta','Noble, patient and firm. Rama.'],['Dhiroddhata','Proud and hot-tempered. Ravana, Parashurama.'],['Dhiralalita','Light-hearted and fond of the arts. King Udayana.'],['Dhiraprashanta','Calm and gentle. Madhava in the play Malatimadhava.']])+`
 <p>In love he may be <b>anukula</b>, faithful to one; <b>dakshina</b>, kind to several; <b>shatha</b>, a deceiver; or <b>dhrishta</b>, shameless about it.</p>`}],
  sources:[['Ashta Nayika, Wikipedia','https://en.wikipedia.org/wiki/Ashta_Nayika'],['Nayakas and nayikas, INFLIBNET','https://ebooks.inflibnet.ac.in/icp04/chapter/nayakas-and-nayikas-in-kavyas/']]}

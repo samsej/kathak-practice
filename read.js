@@ -9,13 +9,13 @@ if (!synth || !window.SpeechSynthesisUtterance) { opener.remove(); return; }
 const css = document.createElement('style');
 css.textContent = `
 [data-read]{font:inherit;font-weight:500;color:var(--soft);background:var(--panel);border:1.5px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;cursor:pointer}
-[data-read]:hover{border-color:var(--ink)}[data-read] svg,#reader svg{flex:none;width:20px;height:20px}[data-read][aria-pressed=true]{background:#0b5c60;border-color:#0b5c60;color:#fff}
-#reader{position:fixed;z-index:8;right:16px;bottom:16px;box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:8px;border-radius:12px;background:#0b5c60;color:#fff;box-shadow:0 4px 18px #0006;font-size:16px}
-#reader button,#reader select{font:inherit;font-weight:500;color:#fff;background:#07474a;border:1.5px solid #4f9391;border-radius:8px;min-height:44px;min-width:44px;padding:0 10px;margin:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;width:auto}
-#reader button:hover,#reader select:hover{border-color:#fff}#reader .go1{min-width:84px;background:#fff;color:#0b5c60;border-color:#fff;font-weight:700}
+[data-read]:hover{border-color:var(--ink)}[data-read] svg,#reader svg{flex:none;width:20px;height:20px}[data-read][aria-pressed=true]{background:#3b1d52;border-color:#3b1d52;color:#fff}
+#reader{position:fixed;z-index:8;right:16px;bottom:16px;box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:8px;border-radius:12px;background:#3b1d52;color:#fff;box-shadow:0 4px 18px #0006;font-size:16px}
+#reader button,#reader select{font:inherit;font-weight:500;color:#fff;background:#2c123f;border:1.5px solid #9a78ad;border-radius:8px;min-height:44px;min-width:44px;padding:0 10px;margin:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;width:auto}
+#reader button:hover,#reader select:hover{border-color:#fff}#reader .go1{min-width:84px;background:#fff;color:#3b1d52;border-color:#fff;font-weight:700}
 #reader p{margin:0;padding:0 6px;min-width:64px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
-.reading:not(.b){background:light-dark(#fdeec4,#4a3f14)!important;color:light-dark(#10292b,#fff)!important;box-shadow:0 0 0 6px light-dark(#fdeec4,#4a3f14);border-radius:2px}
-.reading b,.reading i,.reading small{color:inherit!important}tr.reading{box-shadow:none}#hero .reading{background:#07474a!important;color:#fff!important;box-shadow:0 0 0 6px #07474a}#cards a.reading,.b.reading{box-shadow:0 0 0 4px #e2a72e}
+.reading:not(.b){background:light-dark(#fdeec4,#4a3f14)!important;color:light-dark(#2b1a35,#fff)!important;box-shadow:0 0 0 6px light-dark(#fdeec4,#4a3f14);border-radius:2px}
+.reading b,.reading i,.reading small{color:inherit!important}tr.reading{box-shadow:none}#hero .reading{background:#2c123f!important;color:#fff!important;box-shadow:0 0 0 6px #2c123f}#cards a.reading,.b.reading{box-shadow:0 0 0 4px #e2a72e}
 @media(max-width:799px){[data-read]{padding:0;width:44px}[data-read] span{display:none}#reader{left:0;right:0;bottom:0;border-radius:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}#reader p{flex:1;min-width:0;padding:0}#reader .go1{min-width:72px;padding:0 4px}#reader select{appearance:none;padding:0;width:54px;min-width:0;text-align:center;text-align-last:center}#info:has([data-read]){position:relative;padding-right:54px}#info [data-read]{position:absolute;right:0;top:0}}
 @media(max-width:345px){#reader p{visibility:hidden}}
 @media(max-height:500px) and (orientation:landscape){[data-read]{padding:0;width:44px}[data-read] span{display:none}}`;
@@ -45,9 +45,9 @@ const words = (el, skip = 'small,button,svg,script') => { const c = el.cloneNode
 const end = s => /[.!?:]$/.test(s) ? s : s + '.';
 
 function lesson(root) {
-  const out = [], put = (el, ...say) => { say = say.filter(x => x && (x.sa || x.length > 1)); if (say.length) out.push({el, say}); };
+  const out = [], put = (el, ...say) => { say = say.filter(x => x && (x.sa || x.length > 1)); if (say.length) out.push({el, say, act:() => { const it = el.closest('.it'); if (it?.hidden) window.openSlide?.(it.dataset.id); }}); };
   for (const el of root.querySelectorAll('h1,h2,h3,h4,p,li,dt,tr,blockquote,figcaption,.lines')) {
-    if (el.closest('.path,.src,.who,.from,#side,#watch,#quiz,#prog,.tree,.key,.see,nav,button,thead,details:not([open])') || el.parentElement.closest('blockquote,.lines,li,dt,tr')) continue;
+    if (el.closest('.crumb,.nth,.src,.who,.from,.tabs,.turn,#watch,#quiz,#prog,.tree,.key,.see,nav,button,thead,details:not([open])') || el.parentElement.closest('blockquote,.lines,li,dt,tr')) continue;
     if (el.matches('figcaption')) { if (!el.parentElement.querySelector('video')) { const t = words(el); if (t) put(el, 'Picture: ' + end(t)); } continue; }
     if (el.matches('.lines')) { const sa = [...el.querySelectorAll('.sa span')]; if (Sanskrit.ready()) out.push({el, say:sa.map(x => ({sa:x.textContent}))}); continue; }
     if (el.matches('dt')) { const dd = el.nextElementSibling; put(el, end(words(el)), dd?.matches('dd') && end(words(dd))); continue; }
@@ -59,7 +59,7 @@ function lesson(root) {
   }
   return out;
 }
-const front = root => [...root.querySelectorAll('#hero h1,#hero p:not([data-app]),#lib>h2,#lib>p,#cards a')].map(el => ({el, say:el.matches('a') ? [end(words(el.querySelector('h3'))), words(el.querySelector('p'))] : [end(words(el))]}));
+const front = root => [...root.querySelectorAll('#hero h1,#hero p:not([data-app]),#lib>h1,#lib>p,#home2>h2,#home2>p,#open h1,#open p,#cards a,#chap a')].map(el => ({el, say:el.matches('a') ? [end(words(el.querySelector('h2,h3,b'))), words(el.querySelector('p,span span'))] : [end(words(el))]}));
 const parts = () => { const app = document.querySelector('#app'), art = app?.querySelector('article'); return window.pageStory ? pageStory() : art ? lesson(art) : front(app); };
 
 // long texts are handed over in sentences: some browsers fall silent in the middle of a long one

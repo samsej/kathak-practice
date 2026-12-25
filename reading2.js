@@ -125,7 +125,7 @@ In nritya the same trained body begins to speak. Hands name things, the eyes rea
 Notice the word suggests. In nritya you do not explain. You do not make a sign for every word as if you were translating for somebody. You let the situation appear. If the song says "the clouds have come", you need not draw a cloud. You may look up, feel the first drop, and think of the one who is still on the road.
 # Natya: a world on stage
 Natya is drama. There are people, they want things, something stands in the way, and it ends well or badly. In ancient India this was the largest of the three and included dance, music and speech. Modern dance dramas on the Ramayana or the life of Krishna belong here, with several dancers, costumes and scenes.
-Kathak has its own small natya in the gat bhav, with a cast of one. The dancer has to be director, narrator, hero, villain and scenery. This goes straight back to the storyteller for whom the dance is named.
+Kathak has its own small natya in the gat bhav, with a cast of one. The dancer has to be director, narrator, nayaka, villain and scenery. This goes straight back to the storyteller for whom the dance is named.
 # When may each be used?
 The Abhinaya Darpana gives a pleasant list. Natya and nritya should be seen especially at festivals. Nritta is fitting for coronations, celebrations, processions, weddings, the meeting of friends, the entry into a new town or house, and the birth of a child. In other words, when people want to share joy and there is no time for a plot, dance pure dance. You can still see this at any Indian wedding.
 # They overlap
@@ -194,7 +194,7 @@ Shringara is often called the king of the rasas, and Kathak would be poor withou
 *Hasya* has six degrees in the old book, from a smile that hardly shows the teeth to laughter that shakes the body. In Kathak it often belongs to Krishna's pranks. It should be kept light, and the audience should laugh before the dancer does.
 *Karuna* is sorrow and the pity it wakes: loss, separation without hope, ruin. It is slow. The breath leaves and is late in coming back. *Raudra* is rage, hot and forward-leaning, with the eyes wide and the jaw set. Beginners shout it with the face. Try holding it in, and it will become much more dangerous.
 # Vira, bhayanaka and bibhatsa
-*Vira* is the heroic. It is not anger. It is energy joined to clear judgement. The hero of generosity, the hero of duty and the hero of battle are all named in tradition, so a person who gives away the last bread may be as much a hero as an archer. The chest is open and the glance is steady.
+*Vira* is the heroic. It is not anger. It is energy joined to clear judgement. The nayaka of generosity, the nayaka of duty and the nayaka of battle are all named in tradition, so a person who gives away the last bread may be as much a nayaka as an archer. The chest is open and the glance is steady.
 *Bhayanaka* is fear. The body shrinks and the eyes search. *Bibhatsa* is disgust, a turning away, with the nose and mouth closing. These two are used sparingly in Kathak, but one sharp moment of them gives salt to a story, for example when Draupadi looks at the men who are gambling with her life.
 # Adbhuta and shanta
 *Adbhuta* is wonder. Yashoda looks into the mouth of her child and sees the universe there. Everything opens: the eyes, the hands, the breath. *Shanta* is peace. Nothing is wanted. Because it hardly moves, it is the most difficult of all, and many performances end in it, when the dancer stands with joined hands and the last sound of the bells has gone.

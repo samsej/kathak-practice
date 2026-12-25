@@ -7,7 +7,8 @@ A practice site for Kathak students: https://samsej.github.io/kathak-practice/
 
 Plain HTML and JavaScript with no build step. To run it locally: `python3 -m http.server`, then open http://localhost:8000.
 
-- `index.html`: the home page and library
+- `index.html`: the home page (`#home`), the library (`#library`), a page for each section (`#nayika`) and the chapters (`#nayika--ashtanayika`, with one slide open: `#nayika--ashtanayika--khandita`). Chapters with a set of items show them as slides
+- `img/cover-*.webp`: the picture of each section. `img/nayika-*.webp`, `img/rasa-*.webp`: the slides of the eight nayikas and nine rasas (`OWN` in `index.html`). All were made with AI for this site
 - `library1.js`, `library2.js`: the chapters
 - `quizzes.js`: three questions for each chapter
 - `videos.js`: YouTube videos for each chapter. To add one, copy a line and change the video id, title, credit, length and note
@@ -16,7 +17,7 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `verses.js`: the Sanskrit verses and their meanings. The transliteration is worked out by `speak.js`, which also reads verses aloud with the device's voice
 - `steps.js`, `sanskrit.js`: the items of a page (head movements, turns, heroines) and the verse for each
 - `pictures.js`: photographs and paintings on Wikimedia Commons, with credits
-- `face.js`: the drawn face that shows head, eye and neck movements and the nine rasas
+- `face.js`: the drawn face that shows head, eye, brow and neck movements
 - `clips.js`, `clips/`: short AI-made scenes, labelled as such on the page
 - `reading1.js`, `reading2.js`, `reading3.js`: the background reading at the end of each chapter, by chapter id (one paragraph a line, `# ` starts a heading, `*word*` is italic)
 - `library3.js`: chapters added later, each kept in one piece with its verses and quiz

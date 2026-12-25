@@ -1,4 +1,4 @@
-// The syllabus order for hands, the body, and heroes and heroines. The format is explained at the top of syllabus1.js.
+// The syllabus order for hands, the body, and nayakas and nayikas. The format is explained at the top of syllabus1.js.
 {
 const {terms, people, table, steps, list} = LAYOUT;
 const k = o => Object.fromEntries(Object.entries(o).map(([id, t]) => [id, {k:t}]));
@@ -7,7 +7,7 @@ const k = o => Object.fromEntries(Object.entries(o).map(([id, t]) => [id, {k:t}]
 SYLLABUS['single-hand'] = {term:'Asamyukta hasta', hi:'असंयुक्त हस्त', en:'the 28 single-hand gestures',
  def:`<p><b>Asamyukta hastas</b> are gestures made with <b>one hand</b>. The <i>Abhinaya Darpana</i> names 28. Each has a fixed shape, and a list of uses called its <b>viniyoga</b>.</p><p>Schools shape a few of them differently, so match yours to your guru's.</p>`,
  list:'The 28 hastas, one by one', labels:['How to make it','What it is used for (viniyoga)'],
- it:k({pataka:'A blessing, the rain clouds of a Malhar piece, or Yashoda telling Krishna to stop.',tripataka:'Krishna\'s crown, or the flame of the lamp in a vandana.',ardhapataka:'The river bank in a panghat ki gat.',kartarimukha:'Lightning in a storm, or two lovers parted in a thumri.',mayura:'Placing the tilak on the forehead, or a peacock.',ardhachandra:'The hand at the waist, or the half moon in Shiva\'s hair.',arala:'Shiva or Mirabai drinks the poison.',shukatunda:'Rama lets the arrow go.',mushti:'Holding a sword, or Krishna wrestling at Mathura.',shikhara:'Rama\'s bow, or a firm yes in the story.',kapittha:'Holding the edge of the veil in ghunghat.',katakamukha:'Picking flowers and threading a garland for Krishna. Many dancers also hold it at the chest between movements.',suchi:'Pointing, counting one, or scolding little Krishna.',chandrakala:'The crescent moon of Shiva.',padmakosha:'The ball that falls into the river in the Kaliya story.',sarpashirsha:'The hood of the serpent Kaliya.',mrigashirsha:'Both hands together hold Krishna\'s flute.',simhamukha:'Durga\'s lion.',kangula:'The little bells on the waist of the child Krishna.',alapadma:'A lotus in bloom, or beauty itself. A favourite flourish at the end of a tukra.',chatura:'Talking about the eyes, or a little sadness.',bhramara:'The bee that will not leave the heroine alone.',hamsasya:'Putting on kajal, holding a pearl, or explaining a point.',hamsapaksha:'Building the bridge to Lanka.',sandamsha:'Offering a flower in the vandana.',mukula:'Feeding little Krishna.',tamrachuda:'The rooster that ends the night too soon.',trishula:'Shiva\'s trident, or the bel leaf offered to him.'}),
+ it:k({pataka:'A blessing, the rain clouds of a Malhar piece, or Yashoda telling Krishna to stop.',tripataka:'Krishna\'s crown, or the flame of the lamp in a vandana.',ardhapataka:'The river bank in a panghat ki gat.',kartarimukha:'Lightning in a storm, or two lovers parted in a thumri.',mayura:'Placing the tilak on the forehead, or a peacock.',ardhachandra:'The hand at the waist, or the half moon in Shiva\'s hair.',arala:'Shiva or Mirabai drinks the poison.',shukatunda:'Rama lets the arrow go.',mushti:'Holding a sword, or Krishna wrestling at Mathura.',shikhara:'Rama\'s bow, or a firm yes in the story.',kapittha:'Holding the edge of the veil in ghunghat.',katakamukha:'Picking flowers and threading a garland for Krishna. Many dancers also hold it at the chest between movements.',suchi:'Pointing, counting one, or scolding little Krishna.',chandrakala:'The crescent moon of Shiva.',padmakosha:'The ball that falls into the river in the Kaliya story.',sarpashirsha:'The hood of the serpent Kaliya.',mrigashirsha:'Both hands together hold Krishna\'s flute.',simhamukha:'Durga\'s lion.',kangula:'The little bells on the waist of the child Krishna.',alapadma:'A lotus in bloom, or beauty itself. A favourite flourish at the end of a tukra.',chatura:'Talking about the eyes, or a little sadness.',bhramara:'The bee that will not leave the nayika alone.',hamsasya:'Putting on kajal, holding a pearl, or explaining a point.',hamsapaksha:'Building the bridge to Lanka.',sandamsha:'Offering a flower in the vandana.',mukula:'Feeding little Krishna.',tamrachuda:'The rooster that ends the night too soon.',trishula:'Shiva\'s trident, or the bel leaf offered to him.'}),
  html:`<h2>Families of hastas</h2><p>The verse is cleverly ordered. Learn the family and you will not mix up the members.</p>
 ${table(['Start from','Change','You have'],[['Pataka','Bend the ring finger','Tripataka'],['Tripataka','Bend the little finger too','Ardhapataka'],['Mushti','Raise the thumb','Shikhara'],['Shikhara','Bend the forefinger over the thumb','Kapittha'],['Mushti','Stretch the forefinger','Suchi'],['Suchi','Open the thumb','Chandrakala']])}
 <h2>How to practise</h2>
@@ -150,7 +150,7 @@ SYLLABUS.walks = {term:'Gati', hi:'गति', en:'the ten walks',
  html:`[[purple|A gat begins with a stance. Even before the first step you can see a character.]]
 <h2>Try it</h2><p>Set Teentaal to a medium speed. Walk one cycle as <b>hamsi</b>, turn, one cycle as <b>mrigi</b>, turn, one cycle as <b>vira</b>. Arrive on sam each time.</p>`};
 
-// ---------- Heroes and heroines ----------
+// ---------- Nayaks and nayikas ----------
 SANSKRIT.ashtanayika = {
  vasaka:['उचिते वासके या तु रतिसंभोगलालसा ।','मण्डनं कुरुते हृष्टा सा वै वासकसज्जिका ॥'], viraha:['अनेककार्यव्यासङ्गाद्यस्या नागच्छति प्रियः ।','तदनागतदुःखार्ता विरहोत्कण्ठिता तु सा ॥'],
  svadhina:['सुरतातिरसैर्बद्धो यस्याः पार्श्वे तु नायकः ।','सान्द्रामोदगुणप्राप्ता भवेत् स्वाधीनभर्तृका ॥'], kalaha:['ईर्ष्याकलहनिष्क्रान्तो यस्या नागच्छति प्रियः ।','सामर्षवशसम्प्राप्ता कलहान्तरिता भवेत् ॥'],
@@ -158,13 +158,13 @@ SANSKRIT.ashtanayika = {
  proshita:['नानाकार्याणि सन्धाय यस्या वै प्रोषितः प्रियः ।','सा रूढालककेशान्ता भवेत् प्रोषितभर्तृका ॥'], abhisar:['हित्वा लज्जां तु या श्लिष्टा मदेन मदनेन च ।','अभिसारयते कान्तं सा भवेदभिसारिका ॥']};
 STEPS.ashtanayika.group = 'ashtanayika';
 const nay = (now, does, how, out, m) => ({m, p:[['base','Her situation',now],['how','What she does, and how to show it',`${does} ${how}`],['use','Purpose: what the audience should feel',out]]});
-SYLLABUS.ashtanayika = {term:'Ashtanayika', hi:'अष्टनायिका', en:'the eight heroines',
+SYLLABUS.ashtanayika = {term:'Ashtanayika', hi:'अष्टनायिका', en:'the eight nayikas',
  def:`<p>The <b>ashtanayika</b>, <i>ashta</i>, eight, and <i>nayika</i>, heroine, are eight states of a woman in love. They come from the <i>Natyashastra</i>.</p><p>Each is <b>one situation with one clear feeling</b>. The names tell you where he is and what she knows. Dancers learn them because they train abhinaya better than anything else.</p>`,
  list:'The eight nayikas, one by one', labels:['Her situation','What she does, and how to show it','Purpose: what the audience should feel'], key:['base','how','use'],
  it:{
  vasaka:nay('He is coming tonight. She has dressed with care, made the bed and lit the lamp.','She prepares and she listens.','Look in a mirror, thread a garland, straighten the bedspread, turn at every footstep. Bright eyes, light hands.','<b>Happy expectation.</b> We smile with her and hope that he comes. Shringara with <i>harsha</i>, joy, and <i>autsukya</i>, eagerness.','When it is her night, she adorns herself gladly, eager to be with him. She is Vasakasajja.'),
  viraha:nay('He is late. Many tasks have kept him, and he has done nothing wrong.','She aches for him and time drags.','Look at the moon and turn from it, push away the cool sandal paste, sigh, lie down and get up again. Slow movements.','<b>Longing.</b> We feel how long one night can be. Vipralambha shringara with <i>chinta</i>, worry.','Her beloved does not come, held back by many tasks. She who suffers from his absence is Virahotkanthita.'),
- svadhina:nay('He stays by her side and is happy to do as she asks.','She enjoys being loved, and gives small commands.','Hold out a foot for him to paint with alta. Point to where the flower should go. A proud, playful smile and an easy body.','<b>Delight and confidence.</b> We enjoy her happiness. Sambhoga shringara with <i>garva</i>, pride.','Her hero, bound by love, stays at her side. She who is filled with deep joy is Svadhinabhartrika.'),
+ svadhina:nay('He stays by her side and is happy to do as she asks.','She enjoys being loved, and gives small commands.','Hold out a foot for him to paint with alta. Point to where the flower should go. A proud, playful smile and an easy body.','<b>Delight and confidence.</b> We enjoy her happiness. Sambhoga shringara with <i>garva</i>, pride.','Her nayaka, bound by love, stays at her side. She who is filled with deep joy is Svadhinabhartrika.'),
  kalaha:nay('They quarrelled out of jealousy, and he left. Now she wishes that she had not sent him away.','She is angry first, and sorry after.','Turn away with a sharp hand. Then turn back to say one more thing, and find that he is gone. Reach out, stop, and sink down.','<b>Regret.</b> We want to tell her to call him back. <i>Amarsha</i>, indignation, melts into <i>vishada</i>, despair.','He leaves because of a jealous quarrel and does not return. She who is held by anger is Kalahantarita.'),
  khandita:nay('He promised her the night, and did not come because of someone else. He arrives in the morning.','She sees the signs and confronts him.','Notice one small thing first: his tired eyes, a stain of colour. Then let the anger come. Bhrukuti brows, paravritta head, a finger that points to the door.','<b>Hurt pride.</b> We stand on her side. <i>Asuya</i>, jealousy, and <i>krodha</i>, anger.','It is her night, and he does not come because of another attachment. She who suffers from this is Khandita.'),
  vipra:nay('They agreed on a meeting place. She went, and he never came.','She waits, understands, and gives up.','Look down the path, listen, count the time. Take off the jewels one at a time. The last one is thrown.','<b>Disappointment.</b> We feel the insult of an empty place. <i>Nirveda</i>, despondency, and <i>vishada</i>, despair.','He sent a messenger, or named a meeting place, and still did not come. She is Vipralabdha.'),
@@ -176,8 +176,8 @@ ${steps(['Decide <b>where he is</b>: near, late, gone, or at the door.','Decide 
 <h2>One woman, one story</h2><p>The names describe moments, not different women. Read in order they can tell one tale. She dresses and waits. He is late. Anger comes, then a quarrel, then regret. Another night she goes to find him herself.</p>
 [[abhisar2|Abhisarika goes out through the dark to meet her beloved, while lightning flashes. Painted by the family of Nainsukh, late 18th century.]]`};
 
-SYLLABUS['nayika-types'] = {term:'Nayika bheda', hi:'नायिका भेद', en:'the kinds of heroine',
- def:`<p><b>Nayika bheda</b> sorts heroines in several ways: by <b>experience</b>, by <b>relationship</b> and by <b>nature</b>. The eight states of the ashtanayika can come to any of them.</p>`,
+SYLLABUS['nayika-types'] = {term:'Nayika bheda', hi:'नायिका भेद', en:'the kinds of nayika',
+ def:`<p><b>Nayika bheda</b> sorts nayikas in several ways: by <b>experience</b>, by <b>relationship</b> and by <b>nature</b>. The eight states of the ashtanayika can come to any of them.</p>`,
  list:'The kinds, one by one', labels:['Who she is','How to show her'], kinds:['base','how'], groups:{mugdha:'By experience', svakiya:'By relationship', uttama:'By nature'},
  steps:{items:[
  ['mugdha','Mugdha','मुग्धा','new to love','Young, shy and unsure of her own feelings.','Eyes down, a half-hidden smile, fingers that play with the veil.'],
@@ -195,7 +195,7 @@ SYLLABUS['nayika-types'] = {term:'Nayika bheda', hi:'नायिका भे�
 [[vasaka|Vasakasajja prepares a bed of flowers and waits. A painting in the National Museum, New Delhi.]]
 <h2>Try it</h2><p>Take one line of a thumri, such as <i>why did you come so late</i>. Say it as uttama, as madhyama and as adhama.</p>`};
 
-SYLLABUS.nayaka = {term:'Nayaka bheda', hi:'नायक भेद', en:'the kinds of hero',
+SYLLABUS.nayaka = {term:'Nayaka bheda', hi:'नायक भेद', en:'the kinds of nayaka',
  def:`<p>The <b>nayaka</b> is the hero. By <b>nature</b> there are four, and each is <b>dhira</b>, steady. By the way he <b>treats the nayika</b> there are four more.</p>`,
  list:'The kinds, one by one', labels:['Who he is','How to show him'], kinds:['base','how'], groups:{dhirodatta:'By nature', anukula:'In love'},
  steps:{items:[
@@ -208,13 +208,28 @@ SYLLABUS.nayaka = {term:'Nayaka bheda', hi:'नायक भेद', en:'the kin
  ['shatha','Shatha','शठ','the deceiver','He speaks sweetly and hides the truth.','Soft words, eyes that slide away.'],
  ['dhrishta','Dhrishta','धृष्ट','the shameless','He is caught and does not care.','He arrives late, laughs, and shows no regret.']]},
  table:{title:'The nayika and her nayaka', head:['She is','Because he is'], rows:[['Svadhinabhartrika','Anukula'],['Khandita','Shatha or dhrishta']]},
- html:`<h2>Two more sets of terms</h2>${terms([['Pati','the husband','He is married to the nayika.'],['Upapati','the secret lover','He is not.'],['Vaishika','a visitor of courtesans','A man of pleasure.'],['Pratinayaka','the opponent','The one who stands against the hero, as Ravana does against Rama.']])}
+ html:`<h2>Two more sets of terms</h2>${terms([['Pati','the husband','He is married to the nayika.'],['Upapati','the secret lover','He is not.'],['Vaishika','a visitor of courtesans','A man of pleasure.'],['Pratinayaka','the opponent','The one who stands against the nayaka, as Ravana does against Rama.']])}
 <h2>And Krishna?</h2><p>Krishna will not sit in one box. He is playful with the gopis, noble when he guides Arjuna, fierce with Kamsa and tender with Radha. In Kathak he is the nayaka you will dance most, so learn them all.</p>
 [[flute|Krishna plays the flute. Bundi, Rajasthan.]]
 <p class="note">The <i>Natyashastra</i> names the four natures and says whom they suit: gods are uddhata, kings lalita, generals and ministers udatta, and brahmins and merchants prashanta. The examples come from later books on drama.</p>
 <h2>Try it</h2><p>Walk one cycle of Teentaal as each of the four natures. Can a friend tell which is which?</p>`};
 
 // ---------- Put it in place ----------
+// [section, name, Devanagari, in English]
+for (const [k, name, hi, en] of [
+ ['kathak','Kathak aur Gharana','कथक और घराना','The history of Kathak and its four schools'],
+ ['performance','Kathak Prastuti','कथक प्रस्तुति','What a recital is made of'],
+ ['taal','Taal aur Laya','ताल और लय','Rhythm and tempo'],
+ ['foundations','Natya Utpatti','नाट्य उत्पत्ति','How dance and drama began'],
+ ['texts','Natya Granth','नाट्य ग्रंथ','The Natyashastra and the Abhinaya Darpana'],
+ ['abhinaya','Abhinaya','अभिनय','The art of expression'],
+ ['rasa','Rasa aur Bhava','रस और भाव','Feeling, and how it reaches the audience'],
+ ['mudras','Hasta Mudra','हस्त मुद्रा','The hand gestures and their uses'],
+ ['anga','Anga Bheda','अंग भेद','Head, eyes, neck, stances and steps'],
+ ['nayika','Nayak aur Nayika','नायक और नायिका','The characters of a love story']]) Object.assign(LIBRARY.find(s => s.id === k), {name, hi, en});
+// everyday words that people may search for
+LIBRARY.find(s => s.id === 'nayika').also = 'heroes and heroines';
+SYLLABUS.ashtanayika.also = 'eight heroines'; SYLLABUS['nayika-types'].also = 'heroines'; SYLLABUS.nayaka.also = 'heroes';
 for (const s of LIBRARY) for (const c of s.chapters) {
   const y = SYLLABUS[c.id]; if (!y) continue;
   c.term = y.term; c.en = y.en; c.title = `${y.term}: ${y.en}`;

@@ -77,7 +77,7 @@ ${steps(['<b>Ishwari Prasad</b> of Handia, near Allahabad, is remembered as the 
 'Kalka Prasad\'s three sons, <b>Achchan</b>, <b>Lachhu</b> and <b>Shambhu Maharaj</b>, took it to courts, films and schools.',
 'Achchan Maharaj\'s son <b>Birju Maharaj</b> made it known all over the world.'])}
 <h2>The lineage</h2>
-${tree(['Ishwari Prasad','of Handia, founder',[['Adguji','his brothers were Khadguji and Tularamji',[['Prakashji','his brothers were Dayalji and Harilalji',[['Thakur Prasad','guru of Wajid Ali Shah'],['Durga Prasad','court of Awadh',[['*Bindadin Maharaj','thumri and bhav'],['*Kalka Prasad','laya and taal',[['*Achchan Maharaj','grace and command',[['*Birju Maharaj','1938 to 2022',[['Jaikishan, Deepak and Mamta Maharaj','today']]]]],['*Lachhu Maharaj','lasya, cinema'],['*Shambhu Maharaj','abhinaya',[['Krishna Mohan and Ram Mohan','']]]]]]]]]]]]],'The Lucknow family from father to son. The names in red are the ones to remember first.')}
+${tree(['Ishwari Prasad','of Handia, founder',[['Adguji','his brothers were Khadguji and Tularamji',[['Prakashji','his brothers were Dayalji and Harilalji',[['Thakur Prasad','guru of Wajid Ali Shah'],['Durga Prasad','court of Awadh',[['*Bindadin Maharaj','thumri and bhav'],['*Kalka Prasad','laya and taal',[['*Achchan Maharaj','grace and command',[['*Birju Maharaj','1938 to 2022',[['Jaikishan, Deepak and Mamta Maharaj','today']]]]],['*Lachhu Maharaj','lasya, cinema'],['*Shambhu Maharaj','abhinaya',[['Krishna Mohan and Ram Mohan','']]]]]]]]]]]]],'The Lucknow family from father to son. The filled boxes are the names to remember first.')}
 <h2>What makes the style distinctive?</h2>
 ${terms([['Nazakat','delicacy','Soft wrists, curved lines and movements that suggest and never push.'],
 ['Bhav and abhinaya','expression','Feeling comes first. One line of a song is shown in many ways.'],
@@ -151,7 +151,7 @@ ${people([['Janki Prasad','founder','Compositions in natwari bols.'],['Hanuman P
 <h2>A second Banaras family</h2>
 <p>The city has another famous family, with a bolder style. <b>Sukhdev Maharaj</b> taught his daughters when many people thought that respectable girls should not dance.</p>
 ${people([['Sitara Devi','1920 to 2014','Tireless energy and forceful parans. Tagore is said to have called her <i>Nritya Samragni</i>, empress of dance.'],['Gopi Krishna','died 1994','Her nephew, a dancer of great speed and stamina.']])}
-${films(table(['Film','Year','Link'],[['Jhanak Jhanak Payal Baaje','1955','Gopi Krishna dances the hero, a Kathak student'],['Mother India','1957','Sitara Devi dances in the Holi scene']]))}
+${films(table(['Film','Year','Link'],[['Jhanak Jhanak Payal Baaje','1955','Gopi Krishna dances the nayaka, a Kathak student'],['Mother India','1957','Sitara Devi dances in the Holi scene']]))}
 <h2>What to look and listen for</h2>
 ${list(['Pieces recited in dance bols and hardly any drum bols.','The same phrase shown to the right and then to the left.','Slow, even chakkars.','A quiet, devotional opening.'])}
 <h2>Try it</h2><p>Do four slow turns to the right, then four to the left. The second side feels strange. That is why it is worth your time.</p>`};

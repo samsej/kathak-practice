@@ -10,4 +10,20 @@ window.PADHANTS = {raas: [
   {id:'sada-toda', name:'Sada Toda', bpm:95, cycles:4},
   {id:'tatkaar', name:'Tatkaar', bpm:75, cycles:12},
   {id:'thaat', name:'Thaat', bpm:75, cycles:8}
+], dhamaar: [
+  {id:'dhamaar-aamad', name:'Aamad', bpm:85, cycles:4},
+  {id:'dhamaar-ekgun-dugun-tihaai', name:'Ekgun Dugun Tihaai', bpm:80, cycles:9, music:117},
+  {id:'dhamaar-kavitta', name:'Kavitta', bpm:105, cycles:7},
+  {id:'dhamaar-paran', name:'Paran', bpm:105, cycles:6},
+  {id:'dhamaar-sada-toda-1', name:'Sada Toda 1', bpm:95, cycles:4},
+  {id:'dhamaar-sada-toda-2', name:'Sada Toda 2', bpm:95, cycles:5},
+  {id:'dhamaar-thaat', name:'Thaat', bpm:85, cycles:7}
+], 'pancham-sawari': [
+  {id:'pancham-sawari-aamad', name:'Aamad', bpm:80, cycles:4},
+  {id:'pancham-sawari-chakradaar-toda', name:'Chakradaar Toda', bpm:90, cycles:5},
+  {id:'pancham-sawari-kavitta', name:'Kavitta', bpm:100, cycles:4},
+  {id:'pancham-sawari-paran', name:'Paran', bpm:100, cycles:4},
+  {id:'pancham-sawari-sada-toda', name:'Sada Toda', bpm:85, cycles:4},
+  {id:'pancham-sawari-thaat', name:'Thaat', bpm:75, cycles:7},
+  {id:'pancham-sawari-tihaai', name:'Tihaai', bpm:110, cycles:15}
 ]};

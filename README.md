@@ -21,7 +21,7 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `mudras.js`: finger positions for the 28 mudras
 - `taal.html`: the practice page
 - `taals.js`: thekas, claps and khali for each taal
-- `padhants.js`, `padhants/`: recorded padhants that can lead a taal (Raas Taal has 8), with their tempo and length
+- `padhants.js`, `padhants/`: recorded padhants that can lead a taal (Raas Taal has 8, Dhamaar 7, Pancham Sawari 7), with their tempo and length
 - `sound.js`: synthesised tabla, ghungroo and click, the beat clock, and the pitch-true stretching that keeps a recording on the beat at any tempo
 - `hand.js`: the posable 3D hand
 - `stage.js`: the clap, khali and count animation

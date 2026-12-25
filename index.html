@@ -224,7 +224,7 @@ Sanskrit.onVoices(() => app.querySelectorAll('.ear').forEach(b => b.hidden = !Sa
 
 const cover = s => `img/cover-${s.id}.webp?v=1`;
 const tiles = h => `<div id="cards">${LIBRARY.map(s => { const n = s.chapters.length, r = s.chapters.filter(c => st.read[id(s, c)]).length;
-  return `<a href="#${s.id}"><figure><img src="${cover(s)}" loading="lazy" width="800" height="500" alt=""></figure><${h}>${s.name}</${h}><span lang="hi">${s.hi}</span><p>${s.en}. ${r === n ? '<b class="done">All read</b>' : r ? `${r} of ${n} read` : `${n} chapters`}</p></a>`; }).join('')}</div>`;
+  return `<a href="#${s.id}"><figure><img src="${cover(s)}" width="800" height="500" alt=""></figure><${h}>${s.name}</${h}><span lang="hi">${s.hi}</span><p>${s.en}. ${r === n ? '<b class="done">All read</b>' : r ? `${r} of ${n} read` : `${n} chapters`}</p></a>`; }).join('')}</div>`;
 function home() {
   document.title = 'Kathak practice';
   app.innerHTML = `<section id="hero" class="band"><div><h1>Kathak practice</h1><p>Keep taal with your hands, and learn the stories and ideas behind the dance.</p>
@@ -342,7 +342,7 @@ function startItems(c, at) {
   slide = (k, quiet) => {
     const i = typeof k === 'number' ? Math.max(0, Math.min(all.length - 1, k)) : all.findIndex(x => x.dataset.id === k); if (i < 0) return false;
     if (go?.at && i !== now) go(null); Sanskrit.stop(); now = i;
-    all.forEach((x, j) => x.hidden = j !== i); tabs.forEach((x, j) => j === i ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'));
+    all.forEach((x, j) => x.hidden = j !== i); for (const x of [all[i], all[i + 1]]) x?.querySelectorAll('.see img').forEach(m => m.loading = 'eager'); tabs.forEach((x, j) => j === i ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'));
     bar.scrollLeft = tabs[i].offsetLeft - bar.offsetLeft - (bar.clientWidth - tabs[i].offsetWidth) / 2;
     back.disabled = !i; next.disabled = i === all.length - 1; const g = all[i].dataset.group; $('.turn p').innerHTML = `${i + 1} of ${all.length}${g ? `, <b>${g}</b>` : ''}`;
     if (!quiet) history.replaceState(null, '', `#${at}--${all[i].dataset.id}`);

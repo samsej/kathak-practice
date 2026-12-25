@@ -17,6 +17,7 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `pictures.js`: photographs and paintings on Wikimedia Commons, with credits
 - `face.js`: the drawn face that shows head, eye and neck movements and the nine rasas
 - `clips.js`, `clips/`: short AI-made scenes, labelled as such on the page
+- `reading1.js`, `reading2.js`, `reading3.js`: the full lesson of each chapter, by chapter id (one paragraph a line, `# ` starts a heading, `*word*` is italic)
 - `library3.js`: chapters added later, each kept in one piece with its verses and quiz
 - `mudras.js`: finger positions for the 28 mudras
 - `taal.html`: the practice page

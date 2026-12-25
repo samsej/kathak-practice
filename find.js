@@ -36,7 +36,7 @@ html:has(#find[open]){overflow:hidden}
 @media(max-height:500px) and (orientation:landscape){[data-find=search]{padding:0;width:44px}[data-find=search] span{display:none}}`;
 document.head.append(css);
 
-const PARTS = ['library1', 'library2', 'quizzes', 'videos', 'mudras', 'sanskrit', 'verses', 'steps', 'pictures', 'more', 'clips', 'library3', 'taals', 'padhants'];
+const PARTS = ['library1', 'library2', 'quizzes', 'videos', 'mudras', 'sanskrit', 'verses', 'steps', 'pictures', 'more', 'clips', 'library3', 'reading1', 'reading2', 'reading3', 'taals', 'padhants'];
 const has = {library1:() => window.LIBRARY, taals:() => window.TAALS, padhants:() => window.PADHANTS};
 const version = document.currentScript.src.split('?')[1] || '';
 let ready, index;
@@ -68,7 +68,7 @@ function build() {
     put(3, s.name, 'Library section', lib(s.id), s.hi, s.blurb);
     for (const c of s.chapters) {
       const at = `${s.id}--${c.id}`, steps = (window.STEPS || {})[c.id], verse = (window.VERSES || {})[c.id] || [];
-      put(2, c.title, s.name, lib(at), '', plain([c.body, (MORE[c.id] || {}).html || '', ((MORE[c.id] || {}).recap || []).join(' '), ...verse.map(v => v.title + ' ' + v.en)].join(' ')));
+      put(2, c.title, s.name, lib(at), '', plain([c.body, (MORE[c.id] || {}).html || '', ((MORE[c.id] || {}).recap || []).join(' '), ...verse.map(v => v.title + ' ' + v.en), ((window.READING || {})[c.id] || '').replace(/^# (.*)$/gm, '$1.').replace(/\*/g, '')].join(' ')));
       const items = c.mudras ? MUDRAS.map(m => [m.id, m.name, m.hi, m.means, m.form, USES[m.id]]) : steps ? steps.items : [];
       for (const x of items) put(1, plain(x[1]), c.title, lib(`${at}--${x[0]}`), x[2] + ' ' + x[3], plain([x[3], x[4], [].concat(x[5]).join('. ')].join('. ').replace(/\.\. /g, '. ')));
     }

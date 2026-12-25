@@ -117,6 +117,7 @@ figcaption{margin-top:8px;line-height:1.45}figcaption small{display:block;font-s
 .ear{margin-top:14px}.ear::before{content:"";width:12px;height:14px;margin-right:10px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.ear[data-on]::before{clip-path:none;height:12px}
 .voice{font-size:14px;color:var(--soft)}
 /* one at a time */
+.full{margin:34px 0 0;padding-top:26px;border-top:1px solid var(--line)}.full p{max-width:68ch}.full .len{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:6px 0 0;font-size:16px;color:var(--soft)}.full .len button{font:inherit;min-height:44px;padding:0;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer}.full h3{font:400 24px/1.2 var(--big)}
 .stp{margin:34px 0}.stp>h2{margin-bottom:16px}
 .mud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--stage);color:#fff;border-radius:12px 12px 0 0;overflow:hidden}
 .view{min-height:400px;height:100%;position:relative;overflow:hidden;transition:background .5s}.view>p{position:absolute;inset:0;display:grid;place-content:center;margin:0;padding:20px;text-align:center}
@@ -201,8 +202,11 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <script src="face.js?v=16"></script>
 <script src="clips.js?v=16"></script>
 <script src="library3.js?v=16"></script>
+<script src="reading1.js?v=1"></script>
+<script src="reading2.js?v=1"></script>
+<script src="reading3.js?v=1"></script>
 <script src="read.js?v=2"></script>
-<script src="find.js?v=18"></script>
+<script src="find.js?v=19"></script>
 <script src="app.js?v=1"></script>
 <script>
 {
@@ -259,16 +263,24 @@ function watch(c) {
   return `<section id="watch" aria-labelledby="wh"><h2 id="wh">Watch</h2><div class="vids${c.videos.length > 1 ? ' many' : ''}">${c.videos.map(([v, t, who, len, see]) => `<div class="vid"><button data-v="${v}" data-t="${t}" aria-label="Play ${t}, ${len}"><img src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt="" loading="lazy"><span>${len}</span></button>
     <h3>${t}</h3><p>${see}</p><p class="who">${who}. <a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">Open on YouTube</a></p></div>`).join('')}</div></section>`;
 }
+// the lesson to read, from reading1.js to reading3.js: one paragraph a line, "# " starts a heading, *word* is italic
+function lesson(c, steps) {
+  const text = READING[c.id]; if (!text) return '';
+  const min = Math.round(text.split(/\s+/).length / 180);
+  return `<section class="full" aria-labelledby="fh"><h2 id="fh">The full lesson</h2><div class="len"><span>About ${min} minutes to read</span>${steps ? '<button type="button" data-skip>Skip to the items, one by one</button>' : ''}</div>${
+    text.split('\n').map(l => l.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*([^*]+)\*/g, '<i>$1</i>')).map(l => l.startsWith('# ') ? `<h3>${l.slice(2)}</h3>` : `<p>${l}</p>`).join('')}</section>`;
+}
 function chapter(s, c, item) {
   document.title = c.title + ' · Kathak practice';
   const m = MORE[c.id] || {}, steps = c.mudras ? hands() : STEPS[c.id];
-  app.innerHTML = `<div id="sec" class="band">${side(s, c)}<article><p class="path"><a href="#${s.id}--${s.chapters[0].id}">${s.name}</a>, ${s.chapters.indexOf(c) + 1} of ${s.chapters.length}</p><h1>${c.title}</h1>${CLIPS[c.id] ? clip(c) : m.hero ? pic(...m.hero, 'hero') : ''}${c.body}${CLIPS[c.id] && m.hero ? pic(...m.hero) : ''}${verses(c)}${steps ? stepper(steps) : ''}${fill(m.html || '')}${watch(c)}
+  app.innerHTML = `<div id="sec" class="band">${side(s, c)}<article><p class="path"><a href="#${s.id}--${s.chapters[0].id}">${s.name}</a>, ${s.chapters.indexOf(c) + 1} of ${s.chapters.length}</p><h1>${c.title}</h1>${CLIPS[c.id] ? clip(c) : m.hero ? pic(...m.hero, 'hero') : ''}${c.body}${CLIPS[c.id] && m.hero ? pic(...m.hero) : ''}${lesson(c, steps)}${verses(c)}${steps ? stepper(steps) : ''}${fill(m.html || '')}${watch(c)}
     ${m.recap ? `<section class="recap"><h2>Quick recap</h2><ul>${m.recap.map(x => `<li>${x}</li>`).join('')}</ul></section>` : ''}
     <section id="quiz" aria-labelledby="qh"></section><section id="prog" aria-labelledby="ph"></section>
     ${VERSES[c.id] ? '<p class="src">The verses are read by the voice built into your device, so the sound varies. A teacher’s chanting is always better.</p>' : ''}
     <p class="src">Read more: ${s.sources.map(x => `<a href="${x[1]}">${x[0]}</a>`).join(', ')}.</p></article></div>`;
   progress(s, c); if (steps) startSteps(steps, () => progress(s, c), item);
   quiz(s, c);
+  app.querySelector('[data-skip]')?.addEventListener('click', () => app.querySelector('.stp').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}));
   app.querySelectorAll('.vid button').forEach(b => b.onclick = () => {
     app.querySelectorAll('.vid iframe').forEach(f => f.replaceWith(f.still));      // one video at a time
     const f = document.createElement('iframe'); f.still = b; f.title = b.dataset.t; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin';

@@ -81,7 +81,10 @@ function read(i, from = 0) {
     if (k >= say.length) { bit = 0; if (at + 1 < list.length) timer = setTimeout(() => me === run && read(at + 1), 350); else shut(); return; }
     const x = say[k], u = x.sa ? Sanskrit.utter(x.sa) : new SpeechSynthesisUtterance(x);
     if (!x.sa) { const v = voice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-IN'; u.rate = speed; }
-    let gone = false; const done = () => { if (!gone && me === run) { gone = true; next(k + 1); } };
+    const t0 = performance.now(), long = (x.sa || x).length > 12;
+    let gone = false; const done = () => { if (gone || me !== run) return; gone = true;
+      if (long && performance.now() - t0 < 40) { pause(); return note('No voice here'); }    // some built-in browsers stay silent and say at once that they have finished
+      next(k + 1); };
     u.onend = done;
     u.onerror = e => { if (me !== run || gone) return; gone = true; pause(); note(e.error === 'network' ? 'Needs internet' : 'No voice here'); };
     timer = setTimeout(done, 8000 + (x.sa || x).length * 220 / (x.sa ? .5 : speed));         // a browser that forgets to say it has finished

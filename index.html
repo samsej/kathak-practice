@@ -11,7 +11,12 @@
 <meta property="og:url" content="https://samsej.github.io/kathak-practice/">
 <meta property="og:image" content="https://samsej.github.io/kathak-practice/img/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/mayura.webp">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Kathak">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#062a2d" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Rozha+One&display=swap">
 <style>
@@ -179,7 +184,7 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <body>
 <nav id="top" aria-label="Main"><a href="#home" aria-label="Kathak practice, home">Kathak<span class="big">&nbsp;practice</span></a><a href="taal.html" aria-label="Taal practice">Taal<span class="big">&nbsp;practice</span></a><button data-find="menu" aria-haspopup="dialog">Library</button><button data-find="search" aria-haspopup="dialog" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg><span>Search</span></button></nav>
 <main id="app"></main>
-<footer><p>Your reading progress and quiz scores stay in this browser. There is no login. Videos belong to the dancers and channels named beside them, and play from YouTube. Photographs and paintings come from Wikimedia Commons, with the maker and licence under each one.</p>
+<footer><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p><p>Your reading progress and quiz scores stay in this browser. There is no login. Videos belong to the dancers and channels named beside them, and play from YouTube. Photographs and paintings come from Wikimedia Commons, with the maker and licence under each one.</p>
 <p>Verses follow the texts at <a href="https://sanskritdocuments.org">sanskritdocuments.org</a>. The meanings, drawings and lessons are our own.</p>
 <p>The dance has many schools. Where this site and your teacher differ, follow your teacher. Hand model: MakeHuman, CC0, on the joints of the WebXR generic hand, © 2019 Amazon, MIT licence.</p></footer>
 <script src="library1.js?v=16"></script>
@@ -197,6 +202,7 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <script src="clips.js?v=16"></script>
 <script src="library3.js?v=16"></script>
 <script src="find.js?v=18"></script>
+<script src="app.js?v=1"></script>
 <script>
 {
 const app = document.getElementById('app'), $ = s => app.querySelector(s), KEY = 'kathak-library';
@@ -230,7 +236,7 @@ Sanskrit.onVoices(() => app.querySelectorAll('.ear').forEach(b => b.hidden = !Sa
 function home() {
   document.title = 'Kathak practice';
   app.innerHTML = `<section id="hero" class="band"><div><h1>Kathak practice</h1><p>Keep taal with your hands, and learn the stories and ideas behind the dance.</p>
-    <div class="o"><a class="go" href="taal.html">Practise a taal</a><a class="go alt" href="#library">Open the library</a></div></div><figure><img src="${shot('ghat', 1280)}" alt="A Kathak dancer in a green and blue dress on the ghats of the Ganga in Varanasi"><small>${credit('ghat')}</small></figure></section>
+    <div class="o"><a class="go" href="taal.html">Practise a taal</a><a class="go alt" href="#library">Open the library</a></div><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p></div><figure><img src="${shot('ghat', 1280)}" alt="A Kathak dancer in a green and blue dress on the ghats of the Ganga in Varanasi"><small>${credit('ghat')}</small></figure></section>
   <section id="lib" class="band"><h2>Library</h2><p>${LIBRARY.length} sections, ${total} short chapters, each with a quiz. You have read ${Object.keys(st.read).length}.</p>
   <div id="cards">${LIBRARY.map(s => { const r = s.chapters.filter(c => st.read[id(s, c)]).length, n = s.chapters.length, b = s.chapters.reduce((a, c) => a + (st.best[id(s, c)] || 0), 0);
     return `<a href="#${s.id}"><figure><img src="${shot(CARD[s.id], 500)}" loading="lazy" alt=""></figure><div><h3>${s.name}</h3><span lang="hi">${s.hi}</span><p>${s.blurb}</p><small>${r === n ? `<b class="done">All ${n} read</b>` : `${r} of ${n} chapters read`}${b ? `. ${b} of ${3 * n} quiz points` : ''}</small></div></a>`; }).join('')}</div></section>`;

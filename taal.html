@@ -7,7 +7,12 @@
 <meta property="og:title" content="Kathak taal practice">
 <meta property="og:description" content="16 Hindustani taals with hands that show every clap, khali and finger count.">
 <meta property="og:image" content="https://samsej.github.io/kathak-practice/img/share.png">
-<link rel="icon" href="img/mayura.webp">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Kathak">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#062a2d" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Rozha+One&display=swap">
@@ -177,7 +182,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
       <p>Silent test mutes every second cycle. Keep going, and see if you land on sam together.</p></div>
   </section>
 </main>
-<footer><p>Space plays and stops, the arrow keys step one beat. Thekas follow common Hindustani teaching and can vary by gharana. Tabla and ghungroo sounds are synthesised, padhants are recordings. Hand and foot models: MakeHuman, CC0. Hand joints: WebXR generic hand, © 2019 Amazon, MIT licence.</p></footer>
+<footer><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p><p>Space plays and stops, the arrow keys step one beat. Thekas follow common Hindustani teaching and can vary by gharana. Tabla and ghungroo sounds are synthesised, padhants are recordings. Hand and foot models: MakeHuman, CC0. Hand joints: WebXR generic hand, © 2019 Amazon, MIT licence.</p></footer>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script src="hands.js?v=2"></script>
@@ -189,6 +194,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 <script src="stage.js?v=3"></script>
 <script src="foot.js?v=4"></script>
 <script src="find.js?v=18"></script>
+<script src="app.js?v=1"></script>
 <script>
 {
 const $ = id => document.getElementById(id), KEY = 'kathak-taal';

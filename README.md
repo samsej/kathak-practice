@@ -33,6 +33,8 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `feet.js`: the foot model, cut from the MakeHuman base mesh in MPFB2 (CC0). It loads the first time Tatkar is opened
 - `hands.js`: the skin of the two hands from the MakeHuman base mesh in MPFB2 (CC0), fitted to the joints of the hands in `@webxr-input-profiles/assets` (MIT, © 2019 Amazon)
 
+- `app.js`, `sw.js`, `manifest.webmanifest`, `img/icon-*.png`: the site as an installed app. `sw.js` saves both pages and every script they name, so it needs no list to keep up; a changed page is noticed and saved the next time the site opens with internet. In the installed app `app.js` also saves the padhants (about 15 MB). Saved recordings are never fetched again: if an mp3 changes, give it a new name, or raise the number in `AUDIO` in `sw.js`
+
 ## Adding a padhant
 
 1. `python3 tools/prepare_padhant.py look "Aamad.m4a" --beats 14` prints the tempo, how strongly the music repeats at each cycle length, and the loudness of every beat. The cycle length must match the taal. The voice normally starts on a sam and lands on a sam.

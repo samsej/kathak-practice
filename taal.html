@@ -174,7 +174,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 <script src="hands.js"></script>
 <script src="taals.js?v=2"></script>
 <script src="padhants.js?v=2"></script>
-<script src="notation.js?v=1"></script>
+<script src="notation.js?v=2"></script>
 <script src="sound.js?v=2"></script>
 <script src="hand.js"></script>
 <script src="stage.js"></script>
@@ -196,7 +196,7 @@ function read() {
   const rows = pad && NOTATION[pad.id]; if (!rows) return null;
   return Array.from({length:pad.cycles}, (_, c) => {
     if (rows[c] === 'theka') return taal.beats.map(b => [b.bol[0], b.bol[1]]);
-    const said = (rows[c] || '').split(/[,|]/).map(x => x.trim()).filter(Boolean);
+    const said = (rows[c] || '').replace(/^[^:]*:/, '').split(/[,|]/).map(x => x.trim()).filter(Boolean);
     return taal.beats.map((_, i) => said[i] ? [said[i].split(/\s+/).map(x => SAY[x] || x).join(' '), said[i]] : null);
   });
 }
@@ -274,7 +274,7 @@ function layout() {
   $('grid').className = sheet ? 'sheet' : '';
   if (sheet) $('grid').innerHTML = sheet.map((row, c) => {
     let i = 0;
-    const last = c === pad.cycles - 1, title = NOTATION[pad.id][c] === 'theka' ? ', theka' : last ? ', landing on sam' : '';
+    const last = c === pad.cycles - 1, text = NOTATION[pad.id][c] || '', title = text === 'theka' ? ', theka' : text.includes(':') ? ', ' + text.split(':')[0].toLowerCase() : last ? ', landing on sam' : '';
     return `<div class="av"><h3>Avartan ${c + 1}${title}</h3><div>` + taal.vib.map(v => `<div class="v" style="flex:${v.length} 1 ${v.length * 62}px"><div>` + v.map(() => {
       const b = taal.beats[i], t = row[i], k = script(), sign = b.j ? '' : b.mark === '0' ? '0' : last ? (i ? '' : '×') : '×' + (i ? b.mark : 1);
       return `<button class="b${t ? '' : ' mute'}" data-c="${c}" data-i="${i}" aria-label="Avartan ${c + 1}, beat ${++i}, ${t ? t[0] : 'music'}"><small>${i}</small>${t ? `<b${k ? ' lang="hi"' : ''}${t[k].length > 8 ? ' class="l"' : ''}>${t[k]}</b><small${k ? '' : ' lang="hi"'}>${t[1 - k]}</small><i></i>` : '<b>·</b><small></small><span></span>'}<u>${sign}</u></button>`;

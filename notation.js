@@ -1,6 +1,7 @@
 // The recited bols of a padhant, one line for each avartan, in Bhatkhande notation.
 // A comma ends a beat, a space parts the bols inside one beat (they share one arc), and | ends a vibhag.
 // 'theka' means the recording speaks the taal's own theka in that avartan. Beats left out at the end have music only.
+// A name and a colon at the start of a line, such as 'Dugun: ', becomes the heading of that avartan.
 // The key is the padhant's id in padhants.js. Every new bol needs a line in SAY, for the Roman spelling.
 window.NOTATION = {
   'dhamaar-aamad': [
@@ -8,6 +9,21 @@ window.NOTATION = {
     'ता थै, ता थै, तत थै, आ थै, तत थै | थै त ऽ, थै त थै | थै थै, तत तत, ता | तत तत, ता, तत तत, ता',
     'ता थै, तत तत, ता, तत तत, ता | तत तत, ता | ता थै, तत तत, ता | तत तत, ता, तत तत, ता',
     'ता थै'
+  ],
+  'dhamaar-ekgun-dugun-tihaai': [
+    'Ekgun: कत, धि, ट, धि, ट | धा, ऽ | ग, ति, ट | ति, ट, ता, ऽ',
+    'Ekgun: कत, धि, ट, धि, ट | धा, ऽ | ग, ति, ट | ति, ट, ता, ऽ',
+    'Dugun: काधि, टाधि, टधा, ऽग, तिट | तिट, ताऽ | काधि, टाधि, टधा | ऽग, तिट, तिट, ताऽ',
+    'Dugun: काधि, टाधि, टधा, ऽग, तिट | तिट, ताऽ | काधि, टाधि, टधा | ऽग, तिट, तिट, ताऽ',
+    'Tihaai: काधि, टाधि, टधा, ऽग, तिट | तिट, ताऽ | धाऽ, नधा, ऽन | धा, धाऽ, नधा, ऽन',
+    'Tihaai: धा, धाऽ, नधा, ऽन, धा | काधि, टाधि | टधा, ऽग, तिट | तिट, ताऽ, धाऽ, नधा',
+    'Tihaai: ऽन, धा, धाऽ, नधा, ऽन | धा, धाऽ | नधा, ऽन, धा | काधि, टाधि, टधा, ऽग',
+    'Tihaai: तिट, तिट, ताऽ, धाऽ, नधा | ऽन, धा | धाऽ, नधा, ऽन | धा, धाऽ, नधा, ऽन',
+    'धा'
   ]
 };
-window.SAY = {'ता':'Ta', 'थै':'Thei', 'तत':'Tat', 'त':'Ta', 'आ':'Aa', 'ऽ':'–'};
+window.SAY = {
+  'ता':'Ta', 'थै':'Thei', 'तत':'Tat', 'त':'Ta', 'आ':'Aa', 'ऽ':'–',
+  'कत':'Kat', 'धि':'Dhi', 'ट':'Ta', 'धा':'Dha', 'ग':'Ga', 'ति':'Ti',
+  'काधि':'KaDhi', 'टाधि':'TaDhi', 'टधा':'TaDha', 'ऽग':'–Ga', 'तिट':'TiTa', 'ताऽ':'Ta–', 'धाऽ':'Dha–', 'नधा':'NaDha', 'ऽन':'–Na'
+};

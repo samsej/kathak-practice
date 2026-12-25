@@ -17,9 +17,12 @@ html:has(#find[open]){overflow:hidden}
 #find .out{overflow-y:auto;overscroll-behavior:contain;padding:12px 24px 24px}
 #find a{color:inherit;text-decoration:none;display:block;border-radius:8px}#find a:hover,#find a:focus-visible{background:var(--panel)}
 #find .toc{columns:3 260px;column-gap:28px}#find details{break-inside:avoid;margin-bottom:14px}
-#find summary{font:400 20px/1.2 var(--big);padding:8px;list-style:none}#find summary::-webkit-details-marker{display:none}
-#find .toc a{padding:5px 8px;line-height:1.35}#find .toc a[aria-current]{background:var(--fill);color:#fff;font-weight:700}
-#find .all{font-weight:700;padding:8px;margin-bottom:6px;width:fit-content}
+#find summary{font:400 21px/1.2 var(--big);color:light-dark(#0b5c60,#f3cf86);padding:8px;list-style:none}#find summary::-webkit-details-marker{display:none}
+#find .toc a{padding:4px 10px;margin-left:8px;font-size:16px;line-height:1.35;color:var(--soft)}#find .toc a:hover,#find .toc a:focus-visible{color:var(--ink)}
+#find .in{background:var(--panel);border-radius:10px;overflow:hidden;padding-bottom:8px}#find .in summary{background:#0b5c60;color:#fff;padding:10px 14px;margin-bottom:6px}#find .in a{margin-inline:8px;color:var(--ink)}#find .in a:hover,#find .in a:focus-visible{background:var(--line)}
+#find .toc a[aria-current]{background:var(--fill);color:#fff;font-weight:700;font-size:17px}
+#find .you{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin:0 -24px 8px;padding:6px 24px;position:sticky;top:-12px;z-index:1;background:var(--bg);border-bottom:1px solid var(--line)}#find .you p{margin:0;padding:4px 8px;color:var(--soft)}#find .you b{color:var(--ink)}
+#find .all{font-weight:700;padding:8px;width:fit-content;text-decoration:underline;text-underline-offset:4px}
 #find .hit{padding:9px 12px;line-height:1.35}#find .hit b{font-size:18px}#find .hit small{font-size:14px;color:var(--soft);margin-left:8px}#find .hit p{margin:1px 0 0;font-size:15px;color:var(--soft)}
 #find mark{background:none;color:var(--alta);font-weight:700}
 #find .none{padding:16px 12px;margin:0}
@@ -27,7 +30,7 @@ html:has(#find[open]){overflow:hidden}
  #find{margin:0;width:100vw;height:100dvh;max-height:none;border-radius:0}#find .out{padding:4px 8px 24px}#find form{padding:6px 8px}
  #find .toc{columns:auto}#find details{margin:0;border-bottom:1px solid var(--line)}
  #find summary{min-height:48px;display:flex;align-items:center;cursor:pointer}#find summary::after{content:"";width:9px;height:9px;border:solid;border-width:0 2px 2px 0;rotate:45deg;margin:-4px 6px 0 auto}#find details[open] summary::after{rotate:225deg;margin-top:4px}
- #find .toc a{min-height:44px;display:flex;align-items:center;padding-left:18px}#find details[open]{padding-bottom:8px}
+ #find .toc a{min-height:44px;display:flex;align-items:center;padding-left:14px}#find details[open]{padding-bottom:8px}#find .in{margin-block:8px;border:0}#find .you{gap:0;margin:0 -8px 8px;padding:4px 8px;top:-4px}
  [data-find=search]{padding:0;width:44px}[data-find=search] span{display:none}
 }
 @media(max-height:500px) and (orientation:landscape){[data-find=search]{padding:0;width:44px}[data-find=search] span{display:none}}`;
@@ -97,8 +100,9 @@ document.body.append(box);
 const input = box.querySelector('input'), out = box.querySelector('.out'), wide = matchMedia('(min-width:800px)');
 function contents() {
   const [s0, c0] = page === 'library' ? decodeURIComponent(location.hash.slice(1)).split('--') : [], now = page === 'taal' ? document.getElementById('taal').value : '';
-  const block = (name, open, links) => `<details name="toc"${wide.matches || open ? ' open' : ''}><summary>${name}</summary>${links.map(([h, t, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</details>`;
-  out.innerHTML = `<a class="all" href="${lib('library')}">All sections, with pictures</a><div class="toc">` + LIBRARY.map(s => block(s.name, s.id === s0, s.chapters.map(c => [lib(`${s.id}--${c.id}`), c.title, s.id === s0 && c.id === shown()]))).join('')
+  const block = (name, open, links) => `<details name="toc"${open ? ' class="in"' : ''}${wide.matches || open ? ' open' : ''}><summary>${name}</summary>${links.map(([h, t, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</details>`;
+  const sec = LIBRARY.find(s => s.id === s0), at = sec ? [sec.name, sec.chapters.find(c => c.id === shown())?.title] : now ? ['Taal practice', TAALS.find(t => t.id === now)?.name] : null;
+  out.innerHTML = `<div class="you">${at ? `<p>You are in <b>${at.filter(Boolean).join(', ')}</b></p>` : ''}<a class="all" href="${lib('library')}">All sections, with pictures</a></div><div class="toc">` + LIBRARY.map(s => block(s.name, s.id === s0, s.chapters.map(c => [lib(`${s.id}--${c.id}`), c.title, s.id === s0 && c.id === shown()]))).join('')
     + block('Taal practice', !!now, TAALS.map(t => [beat(t.id), `${t.name}, ${t.n}`, t.id === now])) + '</div>';
   if (wide.matches) out.querySelectorAll('details').forEach(d => { d.removeAttribute('name'); d.open = true; });
   function shown() { return document.querySelector('#side [aria-current]')?.getAttribute('href').split('--')[1] || c0; }

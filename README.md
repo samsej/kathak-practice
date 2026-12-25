@@ -22,9 +22,21 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `taal.html`: the practice page
 - `taals.js`: thekas, claps and khali for each taal
 - `padhants.js`, `padhants/`: recorded padhants that can lead a taal (Raas Taal has 8, Dhamaar 7, Pancham Sawari 7), with their tempo and length
+- `notation.js`: the recited bols of a padhant, avartan by avartan, in Bhatkhande notation
+- `tools/prepare_padhant.py`: finds the beat in a new recording and makes the mp3 the site needs
 - `sound.js`: synthesised tabla, ghungroo and click, the beat clock, and the pitch-true stretching that keeps a recording on the beat at any tempo
 - `hand.js`: the posable 3D hand
 - `stage.js`: the clap, khali and count animation
 - `hands.js`: hand models from `@webxr-input-profiles/assets` (MIT, © 2019 Amazon)
+
+## Adding a padhant
+
+1. `python3 tools/prepare_padhant.py look "Aamad.m4a" --beats 14` prints the tempo, how strongly the music repeats at each cycle length, and the loudness of every beat. The cycle length must match the taal. The voice normally starts on a sam and lands on a sam.
+2. `python3 tools/prepare_padhant.py make "Aamad.m4a" --beats 14 --bpm 85 --sam 10.587 --cycles 4 --out padhants/dhamaar-aamad.mp3` writes the mp3. `--sam` is the time of the first sam in seconds. `--cycles` counts the landing cycle too.
+3. Add a line to `padhants.js` under the taal's id.
+4. To show the recited bols, add them to `notation.js` under the same id. Without that the page shows the theka. The format is explained at the top of the file.
+5. Raise the `?v=` number of each changed script in `taal.html`, and listen to check that beat 1 falls on sam.
+
+Each mp3 starts with a short pulse, and sam comes exactly one second after it. The page looks for the pulse because browsers add different delays when they decode a file. The beat in the mp3 is exactly 60 / bpm seconds, so at the recorded tempo the page plays it untouched.
 
 Thekas follow common Hindustani teaching and can vary by gharana. If your teacher does something differently, follow your teacher.

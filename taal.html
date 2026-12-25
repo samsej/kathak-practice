@@ -188,7 +188,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 <script src="sound.js?v=4"></script>
 <script src="hand.js"></script>
 <script src="stage.js?v=2"></script>
-<script src="foot.js?v=1"></script>
+<script src="foot.js?v=2"></script>
 <script src="find.js?v=17"></script>
 <script>
 {
@@ -457,7 +457,7 @@ async function showFeet() {
   if (FootStage.ok) return;
   wait('Loading the feet…');
   try {
-    await (coming ||= new Promise((ok, no) => { const e = document.createElement('script'); e.src = 'feet.js?v=1'; e.onload = ok; e.onerror = () => { e.remove(); no(Error('feet.js')); }; document.head.append(e); }));
+    await (coming ||= new Promise((ok, no) => { const e = document.createElement('script'); e.src = 'feet.js?v=2'; e.onload = ok; e.onerror = () => { e.remove(); no(Error('feet.js')); }; document.head.append(e); }));
     if (!FootStage.ok) FootStage.init($('hands')); wait('');
   } catch (e) { coming = null; console.error(e); wait('The 3D feet could not load here. The beats, sounds and written steps still work.'); }
 }

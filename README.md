@@ -29,7 +29,7 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `sound.js`: synthesised tabla, ghungroo and click, the beat clock, and the pitch-true stretching that keeps a recording on the beat at any tempo
 - `hand.js`: the posable 3D hand
 - `stage.js`: the clap, khali and count animation
-- `foot.js`: the two feet for tatkar, with ghungroo, alta and churidar, and their flat and heel strikes
+- `foot.js`: the two feet for tatkar, with ghungroo tied by a cord over leggings, and their flat and heel strikes
 - `feet.js`: the foot model, cut from the MakeHuman base mesh in MPFB2 (CC0). It loads the first time Tatkar is opened
 - `hands.js`: hand models from `@webxr-input-profiles/assets` (MIT, © 2019 Amazon)
 

@@ -25,5 +25,5 @@ window.PADHANTS = {raas: [
   {id:'pancham-sawari-paran', name:'Paran', bpm:100, cycles:4},
   {id:'pancham-sawari-sada-toda', name:'Sada Toda', bpm:85, cycles:4},
   {id:'pancham-sawari-thaat', name:'Thaat', bpm:75, cycles:7},
-  {id:'pancham-sawari-tihaai', name:'Tihaai', bpm:110, cycles:15}
+  {id:'pancham-sawari-tatkaar', name:'Tatkaar', bpm:55, cycles:8}
 ]};

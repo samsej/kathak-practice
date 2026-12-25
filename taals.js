@@ -10,6 +10,8 @@ window.BOLS = {
   TaKa:['TaKa','तक','TK'], DhiDhi:['DhiDhi','धीधी','HH'], NaDhi:['NaDhi','नाधी','NH'], DhiNa:['DhiNa','धीना','HN'],
   TiKra:['TiKra','तीक्र','IR'], TiNa:['TiNa','तिना','IN'], TuNa:['TuNa','तूना','UN'], KatTa:['KatTa','कत्ता','KN'],
   Dhet:['Dhet','धेत्','H'], Kita:['Kita','किट','KT'], Titi:['Titi','तिटि','TT'], Kata:['Kata','कत','KT'], Gadi:['Gadi','गदि','GU'], Gana:['Gana','गन','GN'],
+  Tikda:['Tikda','तिकड','T_KT'], TinTin:['TinTin','तींतीं','II'], NaTrak:['NaTrak','नात्रक','N_TK'], TrakDhi:['TrakDhi','त्रकधि','TKH_'],
+  DhinTa:['Dhin–Ta','धिंऽता','H__N'], SKaDhin:['–KaDhin','ऽकधिं','_KH_'], STaSKa:['–Ta–Ka','ऽताऽक','_N_K'],
   SDha:['–Dha','ऽधा','_D'], STa:['–Ta','ऽता','_N']
 };
 // marks: one per vibhag. X = sam clap, 0 = khali, palm up, a number = that clap.
@@ -35,8 +37,8 @@ window.TAALS = [
    note:'A pakhawaj taal with the same claps and khalis as Ektaal.'},
   {id:'deepchandi', name:'Deepchandi', hi:'दीपचंदी', marks:'X 2 0 3', theka:'Dha Dhin S | Dha Dha Tin S | Ta Tin S | Dha Dha Dhin S', bpm:100,
    note:'Every vibhag ends on a silent beat. Keep the fingers counting through it.'},
-  {id:'pancham-sawari', name:'Pancham Sawari', hi:'पंचम सवारी', marks:'X 2 0 3', theka:'Dhi Na DhiDhi | Kat DhiDhi NaDhi DhiNa | TiKra TiNa TRKT TuNa | KatTa DhiDhi NaDhi DhiNa', bpm:60,
-   note:'The theka differs between gharanas, and a few count it 4 + 4 + 4 + 3. This is the 3 + 4 + 4 + 4 form. Check it with your teacher.'},
+  {id:'pancham-sawari', name:'Pancham Sawari', hi:'पंचम सवारी', marks:'X 2 0 3 0 4', theka:'Dhi Na DhiNa | Kat Tikda | TinTin NaTrak | TuNa KatTa | TrakDhi NaDhi | DhiNa DhinTa SKaDhin STaSKa', bpm:60,
+   note:'Fifteen beats, with claps on 1, 4, 8 and 12 and khali on 6 and 10. The theka differs between gharanas. This is the one recited in the padhants here.'},
   {id:'tilwada', name:'Tilwada', hi:'तिलवाड़ा', marks:'X 2 0 3', theka:'Dha TRKT Dhin Dhin | Dha Dha Tin Tin | Ta TRKT Dhin Dhin | Dha Dha Dhin Dhin', bpm:50,
    note:'The same 16 beats and claps as Teentaal, for slow tempo.'},
   {id:'ada-chautaal', name:'Ada Chautaal', hi:'आड़ा चौताल', marks:'X 2 0 3 0 4 0', theka:'Dhin TRKT | Dhi Na | Tu Na | Kat Ta | TRKT Dhi | Na Dhi | Dhi Na', bpm:80,

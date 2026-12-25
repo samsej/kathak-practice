@@ -17,7 +17,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
 header,main>section,footer{padding-inline:max(16px,calc((100vw - 1240px)/2))}
-header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding-block:10px}
 h1{font:400 32px/1.05 var(--big);margin:0}
 h2{font:400 26px/1.1 var(--big);margin:0}
 p{margin:0}
@@ -91,7 +91,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 /* Phones: the hands stay on top, the player stays at the bottom, and the notation scrolls between them. */
 @media(max-width:699px),(max-height:500px) and (orientation:landscape){
  body{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
- header{padding-block:6px;gap:0 12px;flex-wrap:nowrap}h1{display:none}#back{order:2}label.f[for=taal]{flex:1;gap:8px}#taal{flex:1;font-size:17px}
+ header{padding-block:6px;gap:0 12px;flex-wrap:nowrap}h1{display:none}#back,label.f[for=taal]>span{display:none}label.f[for=taal]{flex:1}#taal{flex:1;font-size:17px}
  #stage{position:sticky;top:0;z-index:5;display:block;padding-inline:0;box-shadow:0 2px 10px #0005}
  #say{display:grid;grid-template-columns:minmax(76px,auto) 1fr;gap:0 14px;padding:6px 16px;align-items:center}
  #bol,#bol.long{grid-row:span 2;font-size:36px;line-height:1.25;min-height:0}#bol.long{font-size:27px}
@@ -104,7 +104,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
  #tempo{display:contents}#tempo label{display:none}#prev,#next{font-size:14px;white-space:nowrap}#bar #bpm{width:54px;font-size:18px;padding:0}#bar .grp button{min-width:42px}
  #slide{grid-column:1/6;min-height:40px}
  #cyc{padding-block:12px 8px}#info{gap:2px 12px;margin-bottom:10px}#info h2{font-size:21px}#shape{font-size:14px;color:var(--soft)}
- #lead{gap:6px;margin-top:4px}#lead label{flex:1 1 auto;gap:6px;margin:0;font-size:15px}#lead select{flex:1;min-width:0;padding-inline:8px}#own{font-size:15px;padding-inline:10px}
+ #lead{gap:6px;margin-top:4px}#lead label{flex:1 1 100%;gap:6px;margin:0;font-size:15px}#lead #rounds{flex:1 1 0}#own{white-space:nowrap}#lead select{flex:1;min-width:0;padding-inline:8px}#own{font-size:15px;padding-inline:10px}
  .b{min-height:76px}#grid{gap:12px 10px}#grid.sheet{gap:10px}.av>div{gap:6px 0}.av>h3{margin:0 0 1px;font-size:13px}
  .sheet .b{min-height:80px;padding:2px 1px;grid-template-rows:13px 25px 15px 7px 16px;gap:0}.sheet .b b{font-size:17px;line-height:25px}.sheet .b b:not([lang]){font-size:14px}.sheet .b b.l.l{font-size:12px}.sheet .b b.l.m{font-size:11px}
  .sheet .two .b{grid-template-rows:13px 42px 26px 7px 16px}.sheet .two .b b{line-height:21px}.sheet .two .b small{line-height:13px}
@@ -122,8 +122,9 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 <body>
 <header>
   <h1>Kathak taal practice</h1>
-  <a id="back" href="./">Library</a>
-  <label class="f" for="taal">Taal <select id="taal"></select></label>
+  <label class="f" for="taal"><span>Taal</span><select id="taal" aria-label="Taal"></select></label>
+  <a id="back" href="./">Home</a>
+  <button data-find="menu" aria-haspopup="dialog">Library</button><button data-find="search" aria-haspopup="dialog" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg><span>Search</span></button>
 </header>
 <main>
   <section id="stage" aria-label="Hand movement">
@@ -175,12 +176,13 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script src="hands.js"></script>
-<script src="taals.js?v=3"></script>
-<script src="padhants.js?v=3"></script>
-<script src="notation.js?v=9"></script>
-<script src="sound.js?v=2"></script>
+<script src="taals.js?v=4"></script>
+<script src="padhants.js?v=4"></script>
+<script src="notation.js?v=10"></script>
+<script src="sound.js?v=3"></script>
 <script src="hand.js"></script>
 <script src="stage.js"></script>
+<script src="find.js?v=16"></script>
 <script>
 {
 const $ = id => document.getElementById(id), KEY = 'kathak-taal';
@@ -280,8 +282,8 @@ function layout() {
   if (sheet) $('grid').innerHTML = sheet.map((row, c) => {
     let i = 0;
     const last = c === pad.cycles - 1, text = NOTATION[pad.id][c] || '', title = text === 'theka' ? ', theka' : text.includes(':') ? ', ' + text.split(':')[0].toLowerCase() : last ? ', landing on sam' : '';
-    // four or more long bols in a beat: each half of the beat gets its own line
-    const full = t => t && t[0].split(' ').length > 3, two = row.some(t => full(t) && t[0].length > 13);
+    // four or more bols in a beat, or three long ones: each half of the beat gets its own line
+    const full = t => t && (t[0].split(' ').length > 3 || t[0].split(' ').length === 3 && t[0].length > 12), two = row.some(t => full(t) && t[0].length > 12);
     const halves = (t, k) => { const w = t[k].split(' '), m = Math.ceil(w.length / 2); return two && full(t) ? w.slice(0, m).join(' ') + '<br>' + w.slice(m).join(' ') : t[k]; };
     const size = (t, k) => two && full(t) ? '' : t[k].length > 10 ? ' class="l m"' : t[k].length > 8 ? ' class="l"' : '';
     return `<div class="av${two ? ' two' : ''}"><h3>Avartan ${c + 1}${title}</h3><div>` + parts.map(v => `<div class="v" style="flex:${v.length} 1 ${v.length * 62}px"><div>` + v.map(() => {
@@ -355,6 +357,13 @@ let startAt = 0;
 $('taal').innerHTML = TAALS.map(t => `<option value="${t.id}">${t.name}, ${t.n} beats</option>`).join('');
 // a new taal or padhant starts from its first sam
 function lead() { chosen = false; pad = find2(); sheet = read(); cyc = at = 0; handsUp = false; $('padsay').textContent = ''; if (pad) Sound.load(`padhants/${pad.id}.mp3`).catch(() => {}); }
+// taal.html#raas opens a taal, taal.html#raas--aamad one of its padhants
+function linked() {
+  const [t, p = ''] = decodeURIComponent(location.hash.slice(1)).split('--'); if (!TAALS.some(x => x.id === t)) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  stop(); st.taal = t; st.pad = p; taal = find(t); lead(); tempo(st.tempos[key()] || home()); controls(); layout(); if (Stage.ok) Stage.pose('rest', 'rest', 0, 1, -1); scrollTo(0, 0);
+}
+addEventListener('hashchange', linked);
 $('pad').onchange = e => { const on = playing; stop(); st.pad = e.target.value; lead(); tempo(st.tempos[key()] || home()); controls(); layout(); if (Stage.ok) Stage.pose('rest', 'rest', 0, 1, -1); if (on) play(0); };
 let chosen = false;                                        // a cycle picked while stopped is where Play begins
 $('round').onchange = e => { const on = playing; cyc = +e.target.value; if (on) play(0, false); else { go(0); chosen = true; } };
@@ -377,7 +386,7 @@ addEventListener('keydown', e => {
   if (e.key === ' ' && !e.target.matches('button')) { e.preventDefault(); $('play').click(); }
   if (e.key === 'ArrowRight') go(at + 1); if (e.key === 'ArrowLeft') go(at - 1);
 });
-sheet = read(); controls(); layout(); frame();
+sheet = read(); controls(); layout(); linked(); frame();
 (async () => { try { await Stage.init($('hands')); $('wait').remove(); Stage.ok = true; Stage.pose('rest', 'rest', 0, 1, -1); } catch (e) { console.error(e); $('wait').textContent = 'The 3D hands could not load here. The beats, sounds and written hand moves still work.'; } })();
 }
 </script>

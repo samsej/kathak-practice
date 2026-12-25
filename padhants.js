@@ -1,6 +1,7 @@
 // Recordings that can lead a taal. Each mp3 holds a short sync pulse, then the music with sam exactly 1 second later.
 // bpm: the speed it was recorded at, exactly. cycles: how many cycles it lasts; the voice lands on the first beat of the last one.
 // music: beats that have sound, when the recording stops before its last cycle is over.
+// double: from this cycle on (counting from 0) the taal is counted twice as fast, so each of those cycles takes half the time.
 window.PADHANTS = {raas: [
   {id:'aamad', name:'Aamad', bpm:85, cycles:4, music:43},
   {id:'chakradaar-toda', name:'Chakradaar Toda', bpm:95, cycles:6},
@@ -25,5 +26,5 @@ window.PADHANTS = {raas: [
   {id:'pancham-sawari-paran', name:'Paran', bpm:100, cycles:4},
   {id:'pancham-sawari-sada-toda', name:'Sada Toda', bpm:85, cycles:4},
   {id:'pancham-sawari-thaat', name:'Thaat', bpm:75, cycles:7},
-  {id:'pancham-sawari-tatkaar', name:'Tatkaar', bpm:55, cycles:8}
+  {id:'pancham-sawari-tatkaar', name:'Tatkaar and Tihaai', bpm:55, cycles:11, double:4}
 ]};

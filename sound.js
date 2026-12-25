@@ -3,50 +3,42 @@
 window.Sound = (() => {
   let ctx, bank, bus;
   const TAU = Math.PI * 2, F = 293;                      // dayan tuned near D4
-  const noise = () => Math.random() * 2 - 1;
   function render(sec, fn) {
     const r = ctx.sampleRate, b = ctx.createBuffer(1, Math.ceil(sec * r), r), d = b.getChannelData(0);
     fn(d, r);
     let m = 0; for (const x of d) m = Math.max(m, Math.abs(x));
-    const fade = Math.floor(.01 * r);
-    for (let i = 0; i < d.length; i++) d[i] = d[i] / m * Math.min(1, (d.length - i) / fade);
+    const n = d.length, tail = n * .35;                   // every stroke dies away to nothing, so no end is ever cut
+    for (let i = 0; i < n; i++) d[i] = d[i] / m * (.5 - .5 * Math.cos(Math.PI * Math.min(1, (n - i) / tail)));
     return b;
   }
-  // struck head: harmonic partials (the tabla's black patch makes them harmonic) plus a short finger tick
-  const head = (parts, tick, tone) => (d, r) => {
-    let lp = 0;
+  // A struck head is a set of ringing tones and nothing else: noise in a stroke is heard as hiss or scratch.
+  // parts: [multiple of f, loudness, seconds to fade]. The black patch makes the dayan's open tones true harmonics;
+  // the damped strokes (te, re, ke) use the uneven tones of a head that is held still, each a few hundredths long.
+  const head = (f, parts) => (d, r) => {
     for (let i = 0; i < d.length; i++) {
       const t = i / r; let s = 0;
-      for (const [h, a, dec] of parts) s += a * Math.sin(TAU * F * h * t) * Math.exp(-t / dec);
-      lp += (noise() - lp) * tone;
-      d[i] = s * Math.min(1, t / .0008) + lp * tick * Math.exp(-t / .006);
-    }
-  };
-  const slap = (tone, dec, body, f) => (d, r) => {
-    let lp = 0;
-    for (let i = 0; i < d.length; i++) {
-      const t = i / r; lp += (noise() - lp) * tone;
-      d[i] = lp * Math.exp(-t / dec) + body * Math.sin(TAU * f * t) * Math.exp(-t / (dec * 1.6));
+      for (const [h, a, dec] of parts) s += a * Math.sin(TAU * f * h * t) * Math.exp(-t / dec);
+      d[i] = s * Math.min(1, t / .001);
     }
   };
   function build() {
     bank = {
-      na: render(.6, head([[1,.12,.12],[2,.8,.16],[3,.7,.13],[4,.3,.08],[5,.18,.05]], 1.1, .7)),
-      tin: render(.9, head([[1,.35,.28],[2,.9,.26],[3,.28,.14],[4,.08,.06]], .35, .5)),
-      tu: render(.9, head([[1,1,.3],[2,.25,.14],[3,.08,.08]], .25, .4)),
-      te: render(.14, slap(.45, .018, .35, 420)),
-      re: render(.14, slap(.35, .02, .4, 330)),
-      ke: render(.16, slap(.16, .028, .3, 150)),
-      ge: render(1, (d, r) => { let p = 0; for (let i = 0; i < d.length; i++) {
+      na: render(.8, head(F, [[1,.12,.14],[2,.8,.17],[3,.75,.14],[4,.42,.085],[5,.3,.05],[6,.22,.03],[7,.18,.018],[9,.24,.012],[11.2,.22,.008],[14.3,.18,.006],[18,.12,.004]])),
+      tin: render(1.1, head(F, [[1,.35,.28],[2,.9,.26],[3,.28,.14],[4,.1,.06],[5,.07,.025],[7,.07,.009],[9.3,.05,.005]])),
+      tu: render(1.2, head(F, [[1,1,.3],[2,.25,.14],[3,.09,.08],[4.1,.06,.02],[6.2,.05,.008]])),
+      te: render(.16, head(400, [[1,.55,.03],[1.59,.6,.024],[2.14,.55,.019],[2.92,.5,.014],[3.9,.42,.01],[5.3,.32,.007],[7.1,.28,.006],[9.7,.18,.004]])),
+      re: render(.17, head(330, [[1,.65,.034],[1.59,.6,.027],[2.14,.5,.021],[2.92,.42,.015],[3.9,.34,.01],[5.3,.24,.007],[7.1,.18,.006],[9.7,.1,.004]])),
+      ke: render(.22, head(135, [[1,.8,.045],[1.59,.65,.034],[2.14,.55,.027],[3.2,.45,.02],[4.8,.35,.014],[7.3,.26,.009],[11,.18,.006],[16.5,.1,.004]])),
+      ge: render(1.3, (d, r) => { let p = 0; for (let i = 0; i < d.length; i++) {
         const t = i / r, f = 78 + 26 * Math.exp(-t / .03) + 14 * Math.exp(-(((t - .16) / .09) ** 2));
         p += TAU * f / r;
-        d[i] = (Math.sin(p) + .38 * Math.sin(2 * p) + .14 * Math.sin(3 * p)) * Math.exp(-t / .27) * Math.min(1, t / .002) + noise() * .12 * Math.exp(-t / .005);
+        d[i] = ((Math.sin(p) + .38 * Math.sin(2 * p) + .14 * Math.sin(3 * p)) * Math.exp(-t / .27) + .16 * Math.sin(TAU * 610 * t) * Math.exp(-t / .008) + .1 * Math.sin(TAU * 1130 * t) * Math.exp(-t / .005)) * Math.min(1, t / .002);
       } }),
       foot: render(.4, (d, r) => {                        // flat foot plus ghungroo
         const bells = Array.from({length: 26}, () => [3200 + Math.random() * 5200, Math.random() * .045, .1 + Math.random() * .16]);
         let lp = 0;
         for (let i = 0; i < d.length; i++) {
-          const t = i / r; lp += (noise() - lp) * .12;
+          const t = i / r; lp += (Math.random() * 2 - 1 - lp) * .12;
           let s = lp * 2.2 * Math.exp(-t / .016) + .9 * Math.sin(TAU * 105 * t) * Math.exp(-t / .035);
           for (const [f, at, a] of bells) if (t > at) s += a * Math.sin(TAU * f * (t - at)) * Math.exp(-(t - at) / .06);
           d[i] = s;
@@ -57,8 +49,11 @@ window.Sound = (() => {
   }
   const STROKES = {D:['ge','na'], H:['ge','tin'], N:['na'], I:['tin'], U:['tu'], G:['ge'], K:['ke'], T:['te'], R:['re'], _:[]};
   const LEVEL = {ge:.75, na:.5, tin:.5, tu:.55, te:.3, re:.28, ke:.4, foot:.6, click:.4};
+  const DRUM = {na:0, tin:0, tu:0, te:0, re:0, ge:1, ke:1};   // right drum, left drum
+  let ring = [];                                         // the stroke still sounding on each
   function hit(name, t, g = 1, rate = 1) {
-    const s = ctx.createBufferSource(), v = ctx.createGain();
+    const s = ctx.createBufferSource(), v = ctx.createGain(), drum = DRUM[name];
+    if (drum !== undefined) { ring[drum]?.setTargetAtTime(0, t, .006); ring[drum] = v.gain; }   // the hand that strikes stills the last stroke
     s.buffer = bank[name]; s.playbackRate.value = rate; v.gain.value = LEVEL[name] * g;
     s.connect(v).connect(bus); s.start(t);
   }
@@ -99,9 +94,9 @@ window.Sound = (() => {
     }
     return out;
   }
-  function voice(rec, beat, t, dur, run) {                 // beat counts from the start of the recording
+  function voice(rec, beat, t, dur, run, size = 1) {       // beat counts from the start of the recording; size is how much of one it takes
     const r = ctx.sampleRate, a = Math.round(t * r), len = Math.round((t + dur) * r) - a, one = 60 / rec.bpm * r;
-    const d = stretch(rec.x, rec.sam + beat * one, rec.sam + (beat + 1) * one, len, run);
+    const d = stretch(rec.x, rec.sam + beat * one, rec.sam + (beat + size) * one, len, run);
     const b = ctx.createBuffer(1, len, r), s = ctx.createBufferSource(), v = ctx.createGain();
     b.copyToChannel(d, 0); s.buffer = b; v.gain.value = 1.6; s.connect(v).connect(bus); s.start(a / r);
   }
@@ -114,7 +109,7 @@ window.Sound = (() => {
       ticker.onerror = () => { ticker = null; clearInterval(timer); timer = setInterval(fn, 25); };
     } catch { timer = setInterval(fn, 25); }
   }
-  function halt() { ticker?.terminate(); ticker = null; clearInterval(timer); if (bus) { const b = bus; b.gain.setTargetAtTime(0, ctx.currentTime, .015); setTimeout(() => b.disconnect(), 150); bus = null; } }
+  function halt() { ring = []; ticker?.terminate(); ticker = null; clearInterval(timer); if (bus) { const b = bus; b.gain.setTargetAtTime(0, ctx.currentTime, .015); setTimeout(() => b.disconnect(), 150); bus = null; } }
 
   function make() { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)({latencyHint:'interactive'}); build(); } }
 
@@ -125,7 +120,8 @@ window.Sound = (() => {
     now() { return ctx ? ctx.currentTime - Math.min(.3, ctx.outputLatency || ctx.baseLatency || 0) : 0; },
     stop: halt,
     // o: taal, from, cycle, countIn, get() -> live settings, onBeat({i,t,dur,cycle}), onTempo(bpm)
-    // rec: a loaded recording {x, sam, bpm, cycles, music} to play along, which starts again after its last cycle
+    // rec: a loaded recording {x, sam, bpm, cycles, music} to play along, which starts again after its last cycle.
+    // rec.double: from this cycle on the taal is counted twice as fast (a cycle takes half the time)
     start(o) {
       halt();
       make();
@@ -140,13 +136,13 @@ window.Sound = (() => {
         if (!next) next = ctx.currentTime + .12;
         if (next < ctx.currentTime - .5) { next = ctx.currentTime + .05; run.at = null; }   // the computer slept: rejoin cleanly
         while (next < ctx.currentTime + .25) {
-          const s = o.get(), dur = 60 / s.bpm;
+          const s = o.get(), fast = rec && left <= 0 && cycle >= (rec.double || Infinity), dur = 60 / s.bpm / (fast ? 2 : 1);
           if (left > 0) { hit('click', next, 1); o.onBeat({i:-left, t:next, dur, cycle}); left--; next += dur; continue; }
           const b = o.taal.beats[i], quiet = s.test && round % 2 === 1;
-          const beat = cycle * o.taal.n + i, over = rec && beat >= (rec.music || rec.cycles * o.taal.n);
+          const all = cycle * o.taal.n + i, slow = fast ? rec.double * o.taal.n : 0, beat = fast ? slow + (all - slow) / 2 : all, over = rec && all >= (rec.music || rec.cycles * o.taal.n);
           const acc = i === 0 ? 1.15 : b.j === 0 ? 1 : .82;
           if (!quiet) {
-            if (rec && !over) voice(rec, beat, next, dur, run);
+            if (rec && !over) voice(rec, beat, next, dur, run, fast ? .5 : 1);
             if (s.tabla || over) [...b.bol[2]].forEach((c, k, a) => STROKES[c].forEach(n => hit(n, next + k * dur / a.length, acc * (k ? .8 : 1))));
             if (s.feet) for (let k = 0; k < s.laya; k++) hit('foot', next + k * dur / s.laya, k ? .55 : acc, 1 + ((i * s.laya + k) % 2 ? .05 : 0));
             if (s.click) hit('click', next, acc, i === 0 ? 1.6 : b.j === 0 ? 1.25 : 1);

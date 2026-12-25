@@ -21,16 +21,21 @@ window.Sanskrit = (() => {
   const script = (s, by) => by ? [...s].map(c => { const n = c.charCodeAt(0); return n >= 0x900 && n < 0x964 ? String.fromCharCode(n + by) : c; }).join('') : s;
   let run = 0, off = null;
   function stop() { run++; synth?.cancel(); off?.(); off = null; }
+  // one line, ready to be spoken; null when the device has no voice for it
+  function utter(line) {
+    const p = pick(); if (!p) return null;
+    const u = new SpeechSynthesisUtterance(script(line.replace(/[।॥]/g, '').trim(), p.by)); u.voice = p.v; u.lang = p.v.lang; u.rate = .68; u.pitch = 1; return u;
+  }
   // lines are read one by one; onLine(i) marks the line, onEnd clears it
   function say(lines, onLine, onEnd) {
-    stop(); const p = pick(), me = run; if (!p) return false; off = onEnd;
+    stop(); const me = run; if (!pick()) return false; off = onEnd;
     const next = i => {
       if (me !== run) return; if (i >= lines.length) { stop(); return; }
-      const u = new SpeechSynthesisUtterance(script(lines[i].replace(/[।॥]/g, '').trim(), p.by)); u.voice = p.v; u.lang = p.v.lang; u.rate = .68; u.pitch = 1;
+      const u = utter(lines[i]);
       u.onend = () => setTimeout(() => next(i + 1), 320); u.onerror = () => { if (me === run) stop(); };
       onLine?.(i); say.now = u; synth.speak(u);                    // kept on say.now, or some browsers drop it before it ends
     };
     next(0); return true;
   }
-  return {roman, say, stop, ready:() => !!pick(), onVoices:f => synth?.addEventListener?.('voiceschanged', f)};
+  return {roman, say, utter, stop, ready:() => !!pick(), onVoices:f => synth?.addEventListener?.('voiceschanged', f)};
 })();

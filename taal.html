@@ -86,14 +86,33 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 #more label{display:block;font-weight:500;margin-top:10px}
 footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-width:95ch}
 @media(min-width:700px){#hands{align-self:stretch;height:auto;min-height:min(50vh,470px)}#hands canvas{position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%);mask-image:linear-gradient(90deg,transparent,#000 16%)}}
-@media(max-width:699px){
- h1{font-size:25px}header{padding-block:10px;column-gap:12px}
- #stage{grid-template-columns:1fr}#say{display:grid;grid-template-columns:auto 1fr;gap:0 16px;padding-block:10px 0;align-items:center}
- #bol,#bol.long{grid-row:span 2;font-size:46px;line-height:1.2;min-width:2.2em}#bol.long{font-size:30px}
- #move{font-size:20px;margin:0}#how{grid-column:1/-1;font-size:15px;min-height:3.1em;max-width:none}
- #hands{height:270px;min-height:0}#hands{margin-inline:-16px}
- #views{position:absolute;right:16px;bottom:8px;margin:0;z-index:1}#views button{padding:4px 10px;font-size:15px}
- #play{flex:1 1 100%}#tempo label{display:none}.b{min-height:76px}#grid{gap:12px 10px}.sheet .b b{font-size:17px}.sheet .b b:not([lang]){font-size:14px}.sheet .b b.l.l{font-size:12px}.sheet .b small{font-size:11px}
+/* Phones: the hands stay on top, the player stays at the bottom, and the notation scrolls between them. */
+@media(max-width:699px),(max-height:500px) and (orientation:landscape){
+ body{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+ header{padding-block:6px;gap:0 12px;flex-wrap:nowrap}h1{display:none}#back{order:2}label.f[for=taal]{flex:1;gap:8px}#taal{flex:1;font-size:17px}
+ #stage{position:sticky;top:0;z-index:5;display:block;padding-inline:0;box-shadow:0 2px 10px #0005}
+ #say{display:grid;grid-template-columns:minmax(76px,auto) 1fr;gap:0 14px;padding:6px 16px;align-items:center}
+ #bol,#bol.long{grid-row:span 2;font-size:36px;line-height:1.25;min-height:0}#bol.long{font-size:27px}
+ #count{font-size:14px;line-height:1.3;order:2}#move{font-size:17px;line-height:1.25;margin:0;order:1}#how{display:none}
+ #hands{height:170px;height:clamp(140px,28svh,250px);min-height:0;margin:0}#hands canvas{position:absolute;inset:0;-webkit-mask-image:none;mask-image:none}
+ #views{position:absolute;inset:auto 8px 6px;margin:0;z-index:1;justify-content:space-between}
+ #stage #views button{padding:2px 10px;font-size:13px;min-height:36px;opacity:.88}
+ #bar{position:fixed;inset:auto 0 0;z-index:6;padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:4px 5px;display:grid;grid-template-columns:minmax(60px,1fr) repeat(3,auto) 54px auto;border-top:1px solid var(--line)}
+ #bar button{padding:4px}#bar .grp:first-of-type{display:contents}#play{min-width:0;min-height:46px;font-size:18px}
+ #tempo{display:contents}#tempo label{display:none}#prev,#next{font-size:14px;white-space:nowrap}#bar #bpm{width:54px;font-size:18px;padding:0}#bar .grp button{min-width:42px}
+ #slide{grid-column:1/6;min-height:40px}
+ #cyc{padding-block:12px 8px}#info{gap:2px 12px;margin-bottom:10px}#info h2{font-size:21px}#shape{font-size:14px;color:var(--soft)}
+ #lead{gap:6px;margin-top:4px}#lead label{flex:1 1 auto;gap:6px;margin:0;font-size:15px}#lead select{flex:1;min-width:0;padding-inline:8px}#own{font-size:15px;padding-inline:10px}
+ .b{min-height:76px}#grid{gap:12px 10px}#grid.sheet{gap:10px}.av>div{gap:6px 0}.av>h3{margin:0 0 1px;font-size:13px}
+ .sheet .b{min-height:80px;padding:2px 1px;grid-template-rows:13px 25px 15px 7px 16px;gap:0}.sheet .b b{font-size:17px;line-height:25px}.sheet .b b:not([lang]){font-size:14px}.sheet .b b.l.l{font-size:12px}
+ .sheet .b small{font-size:11px;line-height:1.2}.sheet .b i{height:6px}.sheet .b u{font-size:13px;line-height:1.2}
+}
+@media(max-width:345px){#bar{padding-inline:8px;gap:4px 3px;grid-template-columns:minmax(52px,1fr) repeat(3,auto) 46px auto}#bar .grp button{min-width:38px;padding:2px}#bar #bpm{width:46px;font-size:16px}#move{font-size:15px}}
+/* A phone on its side: the hands fill the left, the notation scrolls on the right. */
+@media(max-height:500px) and (orientation:landscape){
+ body{padding:0 0 0 44vw}header,main>section,footer{padding-inline:12px}
+ #stage{position:fixed;inset:0 56vw 108px 0;padding:0;display:flex;flex-direction:column;box-shadow:none}#hands{flex:1;height:auto}
+ #bar{inset:auto 56vw 0 0}
 }
 </style>
 </head>
@@ -219,8 +238,24 @@ function paint(i, extra) {
   $('bol').textContent = text; $('bol').lang = script() ? 'hi' : 'en'; $('bol').className = (sheet ? text.includes(' ') : b.bol[2].length > 1) ? 'long' : '';
   $('count').textContent = `Beat ${i + 1} of ${taal.n}` + (pad ? `, cycle ${cyc + 1} of ${pad.cycles}` : '') + (extra === 'q' ? ', silent cycle' : '');
   if (pad) $('round').value = cyc;
-  $('move').textContent = g === 'rest' ? 'Hold' : name(g) + (g === 'clap' ? ' (tali)' : b.mark === '0' && !b.j ? ' (khali)' : '');
+  $('move').textContent = g === 'rest' ? 'Hold' : g.startsWith('up-') ? `Palm up, ${name(g).toLowerCase()}` + (b.j ? '' : ' (khali)') : name(g) + (g === 'clap' ? ' (tali)' : b.mark === '0' && !b.j ? ' (khali)' : '');
   $('how').textContent = how(i);
+}
+// On a phone the notation moves up by itself, so the beat being played and the line after it stay in view.
+const phone = matchMedia('(max-width:699px),(max-height:500px) and (orientation:landscape)');
+let hold = 0;                                              // a finger on the page wins for a few seconds
+for (const e of ['touchstart', 'touchmove', 'wheel']) addEventListener(e, ev => { if (!ev.target.closest?.('#bar,#stage')) hold = performance.now() + 4000; }, {passive:true});
+for (const e of ['focusin', 'change']) addEventListener(e, ev => { if (ev.target.matches?.('select') && !ev.target.closest('#lead')) hold = performance.now() + 8000; });
+function follow(now) {
+  const cell = document.querySelector('.b.on'); if (!cell || !phone.matches || (!now && performance.now() < hold)) return;
+  const side = innerWidth > innerHeight, top = side ? 0 : $('stage').getBoundingClientRect().height, end = side ? innerHeight : $('bar').getBoundingClientRect().top;
+  const cells = [...$('grid').querySelectorAll('.b')], here = cell.getBoundingClientRect();
+  if (!now && $('grid').getBoundingClientRect().bottom < top) return;   // reading the settings below: leave the page alone
+  const after = cells.slice(cells.indexOf(cell)).find(c => c.getBoundingClientRect().top > here.top + 9);
+  const low = after ? after.getBoundingClientRect().bottom : here.bottom;
+  if (here.top >= top + 4 && low <= end - 4) return;
+  const by = here.top - top - 24;
+  scrollTo({top:scrollY + by, behavior:calm.matches || Math.abs(by) > innerHeight / 2 ? 'auto' : 'smooth'});
 }
 function layout() {
   shown = null; sheet = read();
@@ -276,7 +311,7 @@ async function play(from = at, count = st.countin) {
   }
   step = null; queue = [{i:from, t:-1, dur:1, idle:true}];
   Sound.start({taal, from, cycle: pad ? cyc : 0, rec: pad && rec, countIn: count ? 4 : 0, get: () => ({...st, tabla:sounds().tabla, feet:sounds().feet, click:sounds().click, bpm}), onTempo: v => { base ||= bpm; tempo(v); }, onBeat: b => queue.push(b)});
-  $('play').textContent = 'Stop';
+  $('play').textContent = 'Stop'; hold = 0; follow(true);
 }
 function stop() { turn++; playing = false; Sound.stop(); if (base) { tempo(base); base = 0; } queue = []; $('play').textContent = 'Play'; paint(at); if (Stage.ok && handsUp) Stage.pose(gesture(at), gesture(at), 0, 1, -1); }
 function go(i) {
@@ -295,7 +330,7 @@ function frame() {
     else {
       const next = c.i < 0 ? (c.i === -1 ? startAt : -1) : (c.i + 1) % taal.n;
       if (c.i >= 0) { at = c.i; if (pad) cyc = c.cycle; handsUp = true; } else startAt = at;
-      paint(c.i, c.quiet ? 'q' : '');
+      const before = shown; paint(c.i, c.quiet ? 'q' : ''); if (shown !== before && c.i >= 0) follow();
       const from = c.i < 0 ? 'rest' : gesture(c.i), to = c.i === -1 ? gesture(at) : next < 0 ? 'rest' : gesture(next);
       Stage.ok && Stage.pose(from, to, (now - c.t) / c.dur, c.dur, c.i < 0 ? -1 : now - c.t, calm.matches);
     }

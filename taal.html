@@ -187,7 +187,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 <script src="padhants.js?v=4"></script>
 <script src="notation.js?v=10"></script>
 <script src="sound.js?v=4"></script>
-<script src="stage.js?v=4"></script>
+<script src="stage.js?v=5"></script>
 <script src="foot.js?v=7"></script>
 <script src="speak.js?v=17"></script>
 <script src="read.js?v=3"></script>
@@ -484,8 +484,8 @@ function look() {
 }
 for (const k of ['mine', 'facing']) $(k).onclick = () => { views[feet() ? 'feet' : 'hands'] = k; look(); };
 function wait(text) { let w = $('wait'); if (!text) return w?.remove(); if (!w) { w = document.createElement('p'); w.id = 'wait'; $('hands').append(w); } w.textContent = text; }
-const HANDS = ['img/taalhand-left.webp?v=1', 'img/taalhand-open.webp?v=1', 'img/taalhand-open-little.webp?v=1', 'img/taalhand-open-ring.webp?v=1', 'img/taalhand-open-middle.webp?v=1', 'img/taalhand-open-index.webp?v=1', 'img/taalhand-up-open.webp?v=1', 'img/taalhand-up-ready.webp?v=1', 'img/taalhand-up-little.webp?v=1', 'img/taalhand-up-ring.webp?v=1', 'img/taalhand-up-middle.webp?v=1', 'img/taalhand-up-index.webp?v=1'];   // sw.js finds these and the next line too
-const FEET = ['img/feet-front-flat.webp?v=2', 'img/feet-front-heel.webp?v=2', 'img/feet-front-lift.webp?v=2', 'img/feet-back-flat.webp?v=2', 'img/feet-back-heel.webp?v=2', 'img/feet-back-lift.webp?v=2'];
+const HANDS = ['img/taalhand-left.webp?v=2', 'img/taalhand-open.webp?v=2', 'img/taalhand-up-open.webp?v=2', 'img/taalhand-up-ready.webp?v=2', 'img/taalhand-up-little.webp?v=2', 'img/taalhand-up-ring.webp?v=2', 'img/taalhand-up-middle.webp?v=2', 'img/taalhand-up-index.webp?v=2'];   // sw.js finds these and the next line too
+const FEET = ['img/feet-front-flat.webp?v=3', 'img/feet-front-heel.webp?v=3', 'img/feet-front-lift.webp?v=3', 'img/feet-back-flat.webp?v=3', 'img/feet-back-heel.webp?v=3', 'img/feet-back-lift.webp?v=3'];
 let arriving;
 async function showHands() {
   if (Stage.ok) return;

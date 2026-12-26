@@ -192,8 +192,8 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 <script src="read.js?v=9"></script>
 <script src="find.js?v=26"></script>
 <script src="app.js?v=3"></script>
-<script src="listen.js?v=1"></script>
-<script src="rehearse.js?v=1"></script>
+<script src="listen.js?v=2"></script>
+<script src="rehearse.js?v=2"></script>
 <script>
 {
 const $ = id => document.getElementById(id), KEY = 'kathak-taal';
@@ -360,16 +360,17 @@ function words(c, i) {
   const t = sheet[c]?.[i]; if (!t) return [];
   return NOTATION[pad.id][c] === 'theka' ? Rehearse.spoken(taal.beats[i].bol) : Rehearse.written(t[0]);
 }
+function lastSaid() { let n = pad.cycles * taal.n; while (n > 1 && !words(Math.floor((n - 1) / taal.n), (n - 1) % taal.n).length) n--; return n; }
 async function play(from = at, count = st.countin) {
   const me = ++turn; playing = true;
   if (pad && rec?.id !== pad.id) {
     Sound.stop(); $('play').textContent = 'Loading'; $('padsay').textContent = '';
     const p = pad;
     try { const got = await Sound.load(`padhants/${p.id}.mp3`); if (me !== turn) return; rec = {...got, ...p}; }
-    catch (e) { console.error(e); if (me === turn) { playing = false; $('play').textContent = 'Play'; $('padsay').textContent = 'This recording could not load. Check the connection and press Play again.'; } return; }
+    catch (e) { console.error(e); if (me === turn) { playing = false; Rehearse.finish(); $('play').textContent = 'Play'; $('padsay').textContent = 'This recording could not load. Check the connection and press Play again.'; } return; }
   }
   step = null; queue = [{i:from, t:-1, dur:1, idle:true}];
-  const mic = Rehearse.begin(), hush = mic && !Rehearse.phones;     // rehearsing through the speaker: only a click, so the microphone hears the student
+  const mic = Rehearse.begin(cyc, from), hush = mic && !Rehearse.phones;     // rehearsing through the speaker: only a click, so the microphone hears the student
   Sound.start({taal, from, cycle:cyc, rec: pad && rec, countIn: count || mic ? 4 : 0, get: () => ({...st, speed:speed(), steps:pace(), tabla:sounds().tabla, feet:!pad && sounds().feet && !hush, click:sounds().click || hush, hush, bpm}), onTempo: v => { base ||= bpm; tempo(v); }, onBeat: b => { queue.push(b); if (mic) Rehearse.beat(b, b.i < 0 ? [] : words(b.cycle, b.i)); }});
   $('play').textContent = 'Stop'; hold = 0; follow(true);
 }
@@ -520,11 +521,14 @@ addEventListener('keydown', e => {
 });
 Rehearse.start({
   net:'listen-net.js?v=1',                                 // sw.js finds this name here
-  stop: () => { if (playing) stop(); }, id: key, name: () => pad ? pad.name : taal.name, words,
+  stop: () => { if (playing) stop(); else Rehearse.finish(); }, id: key, bpm: () => bpm,
+  play: () => { at = 0; if (!chosen) cyc = 0; chosen = false; play(0); },
+  // how much is recited: a nrutya to its last written bol, a taal for so many rounds
+  whole: () => !!pad, beats: rounds => pad ? lastSaid() - (chosen || playing ? cyc : 0) * taal.n : rounds * taal.n,
+  where: (c, i, from, rounds) => pad ? `Avartan ${c + 1} of ${span()}, beat ${i + 1}` : `Round ${Math.min(rounds, c - from + 1)} of ${rounds}, beat ${i + 1} of ${taal.n}`, name: () => pad ? pad.name : taal.name, words,
   cell: (c, i) => $('grid').querySelector(`[data-c="${sheet || $('grid').className === 'pair' ? c % span() : 0}"][data-i="${i}"]`),
   bol: (c, i) => sheet ? bolAt(i, c) : bolsAt(c * taal.n + i).map(b => b[script()]).join(' '),
-  place: (c, i) => (sheet ? `Avartan ${c + 1}, beat ` : 'Beat ') + (i + 1),
-  last: (c, i) => !!pad && !Array.from({length:pad.cycles * taal.n - c * taal.n - i - 1}, (_, k) => c * taal.n + i + 1 + k).some(k => words(Math.floor(k / taal.n), k % taal.n).length)
+  place: (c, i) => (sheet ? `Avartan ${c + 1}, beat ` : 'Beat ') + (i + 1)
 });
 sheet = read(); controls(); layout(); linked(); frame();
 if (feet()) showFeet().then(look);

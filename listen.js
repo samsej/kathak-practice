@@ -100,8 +100,8 @@ window.Listen = (() => {
     stream = s;
     const url = URL.createObjectURL(new Blob([code], {type:'text/javascript'})); try { if (!ctx.earReady) { await ctx.audioWorklet.addModule(url); ctx.earReady = true; } } finally { URL.revokeObjectURL(url); }
     if (me !== mine) { stopAll(); throw Error('closed'); }
-    src = ctx.createMediaStreamSource(s); node = new AudioWorkletNode(ctx, 'ear', {numberOfInputs:1, numberOfOutputs:0});
-    node.port.onmessage = e => got(e.data[0], e.data[1]); src.connect(node);
+    src = ctx.createMediaStreamSource(s); node = new AudioWorkletNode(ctx, 'ear', {numberOfInputs:1, numberOfOutputs:1});
+    node.port.onmessage = e => got(e.data[0], e.data[1]); src.connect(node); node.connect(ctx.destination);   // it plays silence; Safari runs only what leads to the speakers
     const set = s.getAudioTracks()[0]?.getSettings?.() || {}; return {delay:set.latency > 0 && set.latency < .3 ? set.latency : .02, track:s.getAudioTracks()[0]};
   }
   function close() {

@@ -13,30 +13,42 @@ const WHY = {
   user_already_exists:'There is already an account with this email. Sign in instead.', email_exists:'There is already an account with this email. Sign in instead.',
   email_address_invalid:'This email address does not look right.', email_address_not_authorized:'We cannot send email to this address yet. New accounts open soon.',
   over_email_send_rate_limit:'Too many emails were sent just now. Please try again in an hour.', over_request_rate_limit:'Too many tries. Please wait a few minutes.',
-  captcha_failed:'The check that you are a person did not go through. Please try again.', otp_expired:'This link has been used already or is too old. Ask for a new one.', signup_disabled:'New accounts are closed at the moment.',
+  captcha_failed:'The check that you are a person was not accepted. If a box “Verify you are human” shows now, tick it, then press again.', captcha_tick:'Please tick the box “Verify you are human”, then press again.',
+  captcha_none:'The check that you are a person did not finish. If a box shows now, tick it, then press again.', captcha_blocked:'The check that you are a person could not load. An ad blocker, a privacy extension or a VPN may be stopping challenges.cloudflare.com. Switch it off for this page and reload.', otp_expired:'This link has been used already or is too old. Ask for a new one.', signup_disabled:'New accounts are closed at the moment.',
   session_not_found:'You have been signed out. Please sign in again.', reauthentication_needed:'Please sign out, sign in again, and then change the password.'};
-const why = e => WHY[e?.code] || (/fetch|network|offline|load failed/i.test(e?.message || '') || !navigator.onLine ? 'The account service cannot be reached. Check the internet and try again.' : 'That did not work. Please try again in a moment.');
+const why = e => WHY[e?.code] && WHY[e.code] + (e.more ? ` (Code ${e.more})` : '') || (/fetch|network|offline|load failed/i.test(e?.message || '') || !navigator.onLine ? 'The account service cannot be reached. Check the internet and try again.' : 'That did not work. Please try again in a moment.');
 
-// the captcha: made only if a key is set in cloud.js. Cloudflare shows it only to visitors it is not sure about
-let caps = null, cap = null;
-async function box(section) {
+// the captcha: made only if a key is set in cloud.js. Cloudflare shows it only to visitors it is not sure about;
+// when the quiet way gives nothing within 12 seconds, or Supabase refuses, the box is shown to everybody
+let caps = null, cap = null, ready = null, seen = false;
+const load = () => caps ||= new Promise((ok, no) => { const s = document.createElement('script'), t = setTimeout(() => s.onerror(), 15000); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.onload = () => { clearTimeout(t); window.turnstile ? ok() : s.onerror(); }; s.onerror = () => { clearTimeout(t); caps = null; s.remove(); no({code:'captcha_blocked'}); }; document.head.append(s); });
+function box(section) { ready = put(section); ready.catch(() => {}); return ready; }
+async function put(section) {
   const at = section.querySelector('form:not([hidden]) [data-cap], :scope > [data-cap]'); if (!Cloud.CAPTCHA || !at) return;
-  try { await (caps ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.onload = ok; s.onerror = () => { caps = null; s.remove(); no(); }; document.head.append(s); })); } catch { return; }
-  if (cap?.at === at) return turnstile.reset(cap.id);
-  if (cap) turnstile.remove(cap.id); cap = {at, token:null, wait:[]}; const me = cap;
-  const give = t => { me.token = t; me.wait.splice(0).forEach(f => f(t)); };
-  me.id = turnstile.render(at, {sitekey:Cloud.CAPTCHA, appearance:'interaction-only', callback:give, 'expired-callback':() => me.token = null, 'before-interactive-callback':() => me.ask = true, 'after-interactive-callback':() => me.ask = false, 'error-callback':() => { give(null); return true; }});
+  await load(); if (section.hidden || at.closest('form[hidden]')) return;
+  if (cap?.at === at && cap.seen === seen) { cap.token = null; return turnstile.reset(cap.id); }
+  if (cap) turnstile.remove(cap.id); at.replaceChildren(); const me = cap = {at, seen, token:null, wait:[], bad:''};
+  const give = t => { me.token = t; me.ask = false; me.wait.splice(0).forEach(f => f(t)); };
+  me.id = turnstile.render(at, {sitekey:Cloud.CAPTCHA, appearance:seen ? 'always' : 'interaction-only', callback:give, 'expired-callback':() => me.token = null, 'before-interactive-callback':() => { me.ask = true; me.wait.splice(0).forEach(f => f(null)); }, 'error-callback':x => { me.bad = x || 'error'; console.warn('Turnstile', x); me.wait.splice(0).forEach(f => f(null)); return true; }});
 }
-const token = async () => { if (!Cloud.CAPTCHA || !cap) return; const me = cap, t = me.token || await new Promise(ok => { me.wait.push(ok); setTimeout(ok, 30000, null); }); me.token = null; return t || undefined; };
-const tick = at => cap && cap.ask && !cap.token && at.contains(cap.at) && 'Please tick the box “Verify you are human” first.';
-const fresh = () => { if (cap) try { turnstile.reset(cap.id); } catch {} };
+async function token() {
+  if (!Cloud.CAPTCHA) return; const now = () => box($('#' + parts.find(p => !$('#' + p).hidden)));
+  await (ready || now()).catch(now); if (!cap) await now(); if (!cap) return;
+  const me = cap, t = me.token || (me.ask ? null : await new Promise(ok => { me.wait.push(ok); setTimeout(ok, 12000, null); })); me.token = null; if (t) return t;
+  if (me.ask) throw {code:'captcha_tick'}; throw {code:'captcha_none', more:me.bad};
+}
+// ready for the next press; after trouble with the captcha the box comes into view
+const fresh = e => { if (!cap) return; if (e?.code === 'captcha_tick') return; if (/^captcha_(none|failed)$/.test(e?.code)) seen = true; if (e?.code === 'captcha_blocked') return; box(cap.at.closest('section')).catch(() => {}); };
+const tick = at => cap && cap.ask && !cap.token && at.contains(cap.at) && WHY.captcha_tick;
 
 let c; const auth = async f => { try { c ||= await Cloud.client(); const r = await f(c.auth); if (r.error) throw r.error; return {data:r.data}; } catch (e) { return {bad:e}; } };
 // a form that sends once at a time and says what went wrong
 function form(id, f) {
   const el = $(id); el.onsubmit = async e => {
-    e.preventDefault(); const b = el.querySelector('button.go, .row button'); if (b.disabled) return; const t = tick(el); if (t) return say(el, t, true); b.disabled = true; say(el);
-    try { const bad = await f(el); if (bad) say(el, typeof bad === 'string' ? bad : why(bad), true); } finally { b.disabled = false; fresh(); }
+    e.preventDefault(); const b = el.querySelector('button.go, .row button'); if (b.disabled) return; const t = tick(el); if (t) return say(el, t, true); b.disabled = true; say(el); let bad; const W = 'One moment…', slow = setTimeout(say, 1200, el, W);
+    try { bad = await f(el); } catch (e) { bad = e; }
+    clearTimeout(slow); if (el.querySelector('.say').textContent === W) say(el);
+    if (bad) say(el, typeof bad === 'string' ? bad : why(bad), true); b.disabled = false; if (bad || !el.closest('section').hidden) fresh(bad);
   };
 }
 document.querySelectorAll('[data-show]').forEach(b => b.onclick = () => { const i = b.previousElementSibling, on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.textContent = on ? 'Hide' : 'Show'; b.setAttribute('aria-pressed', on); });
@@ -65,8 +77,8 @@ const lost = async email => { const t = await token(); return (await auth(a => a
 form('#flost', async () => { const email = $('#le').value.trim(), bad = await lost(email); if (bad) return bad; mailed('recovery', email); });
 $('#again').onclick = async e => {
   const t = tick($('#mail')); if (t) return say($('#mail'), t, true);
-  e.target.disabled = true; const bad = sent.kind === 'recovery' ? await lost(sent.email) : (await auth(async a => a.resend({type:'signup', email:sent.email, options:{emailRedirectTo:here, captchaToken:await token()}}))).bad;
-  say($('#mail'), bad ? why(bad) : 'Sent again.', !!bad); fresh(); setTimeout(() => e.target.disabled = false, bad ? 0 : 30000);
+  e.target.disabled = true; let bad; try { bad = sent.kind === 'recovery' ? await lost(sent.email) : (await auth(async a => a.resend({type:'signup', email:sent.email, options:{emailRedirectTo:here, captchaToken:await token()}}))).bad; } catch (x) { bad = x; }
+  say($('#mail'), bad ? why(bad) : 'Sent again.', !!bad); fresh(bad); setTimeout(() => e.target.disabled = false, bad ? 0 : 30000);
 };
 
 // --- a new password ---

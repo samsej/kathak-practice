@@ -87,26 +87,41 @@ window.Listen = (() => {
   const parts = p => { const v = [0, 0, 0, 0, 0], o = [0, 0, 0, 0, 0, 0]; for (let i = 0; i < 30; i++) { v[i % 5] += p[i + 1]; o[i / 5 | 0] += p[i + 1]; } return {v, o}; };
 
   // --- the microphone ---
-  let stream, node, src, mine;
+  let stream, node, src, own, mine;
   const code = `registerProcessor('ear', class extends AudioWorkletProcessor { constructor() { super(); this.b = new Float32Array(1024); this.n = 0; }
     process(i) { const x = i[0][0]; if (x) { if (!this.n) this.t = currentFrame; this.b.set(x, this.n); this.n += x.length; if (this.n >= 1024) { this.port.postMessage([this.b.slice(), this.t / sampleRate]); this.n = 0; } } return true; } })`;
-  async function open(ctx, got) {
+  // ctx: the clock of the beats. id: which microphone, '' for the browser's own choice. plain: let the browser clean the sound
+  // as it likes, and listen in a sound system of its own, which helps where the first way gives only silence
+  async function open(ctx, got, id = '', plain = false) {
     if (!navigator.mediaDevices?.getUserMedia || !ctx.audioWorklet) throw Object.assign(Error('no microphone here'), {name:'NotSupportedError'});
     close(); const me = mine = {};
     if (navigator.audioSession) navigator.audioSession.type = 'play-and-record';
-    const s = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false, channelCount:1}});
-    const stopAll = () => s.getTracks().forEach(t => t.stop());
-    if (me !== mine) { stopAll(); throw Error('closed'); }
-    stream = s;
-    const url = URL.createObjectURL(new Blob([code], {type:'text/javascript'})); try { if (!ctx.earReady) { await ctx.audioWorklet.addModule(url); ctx.earReady = true; } } finally { URL.revokeObjectURL(url); }
-    if (me !== mine) { stopAll(); throw Error('closed'); }
-    src = ctx.createMediaStreamSource(s); node = new AudioWorkletNode(ctx, 'ear', {numberOfInputs:1, numberOfOutputs:1});
-    node.port.onmessage = e => got(e.data[0], e.data[1]); src.connect(node); node.connect(ctx.destination);   // it plays silence; Safari runs only what leads to the speakers
-    const set = s.getAudioTracks()[0]?.getSettings?.() || {}; return {delay:set.latency > 0 && set.latency < .3 ? set.latency : .02, track:s.getAudioTracks()[0]};
+    const s = await navigator.mediaDevices.getUserMedia({audio:{...(plain ? {} : {echoCancellation:false, noiseSuppression:false, autoGainControl:false, channelCount:1}), ...(id && {deviceId:{exact:id}})}});
+    const still = () => { if (me !== mine) { s.getTracks().forEach(t => t.stop()); throw Error('closed'); } };
+    still(); stream = s; const c = plain ? own = new AudioContext() : ctx;
+    if (plain) await c.resume(); still();
+    const url = URL.createObjectURL(new Blob([code], {type:'text/javascript'})); try { if (!c.earReady) { await c.audioWorklet.addModule(url); c.earReady = true; } } finally { URL.revokeObjectURL(url); }
+    still(); let off = ctx.currentTime - c.currentTime;     // from the clock of c to the clock of the beats
+    src = c.createMediaStreamSource(s); node = new AudioWorkletNode(c, 'ear', {numberOfInputs:1, numberOfOutputs:1});
+    node.port.onmessage = e => { if (plain) off += .05 * (ctx.currentTime - c.currentTime - off); got(e.data[0], e.data[1] + off, c.sampleRate); };
+    src.connect(node); node.connect(c.destination);         // it plays silence; Safari runs only what leads to the speakers
+    const track = s.getAudioTracks()[0], set = track?.getSettings?.() || {}; return {delay:set.latency > 0 && set.latency < .3 ? set.latency : .02, track, rate:c.sampleRate, id:id || set.deviceId || '', name:track?.label || ''};
   }
+  // A microphone that is open can still give pure silence: an unused one set up by a meeting app, a closed laptop, a muted
+  // headset. So try the chosen one, then a plainer way, then every other one, until real sound comes. dead: none gave any
+  async function find(ctx, got, id = '') {
+    let alive, first, wake; const hear = (d, t, r) => { if (!alive && d.some(x => Math.abs(x) > 1e-6)) { alive = true; wake?.(); } got(d, t, r); };
+    const attempt = async (...how) => { alive = false; const m = await open(ctx, hear, ...how), me = mine; await new Promise(ok => { wake = ok; if (alive) ok(); setTimeout(ok, 1800); }); if (me !== mine) throw Error('closed'); return m; };
+    const soft = f => f.catch(e => { if (e.message === 'closed' || e.name === 'NotAllowedError') throw e; return null; });
+    let m = await (id ? soft(attempt(id)) : attempt()); if (!m) m = await attempt(id = ''); if (alive) return m; first = m;
+    m = await soft(attempt(id, true)); if (m && alive) return m;
+    for (const d of await list()) if (d.id !== first.id && d.id !== 'default' && d.id !== 'communications') { m = await soft(attempt(d.id)); if (m && alive) return m; }
+    close(); return {...first, dead:true};
+  }
+  const list = async () => (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput' && d.deviceId).map(d => ({id:d.deviceId, name:d.label || 'Microphone'}));
   function close() {
-    mine = null; src?.disconnect(); if (node) { node.port.onmessage = null; node.disconnect(); } stream?.getTracks().forEach(t => t.stop()); stream = node = src = null;
+    mine = null; src?.disconnect(); if (node) { node.port.onmessage = null; node.disconnect(); } stream?.getTracks().forEach(t => t.stop()); own?.close(); stream = node = src = own = null;
     if (navigator.audioSession) navigator.audioSession.type = 'auto';
   }
-  return {ear, bands, judge, parts, open, close, ON, VO, get isOpen() { return !!stream; }};
+  return {ear, bands, judge, parts, open, find, list, close, ON, VO, get isOpen() { return !!stream; }};
 })();

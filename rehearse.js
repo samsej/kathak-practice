@@ -84,6 +84,7 @@ window.Rehearse = (() => {
 #reh .num{font:400 60px/1 var(--big);color:var(--title);min-width:1.6em}#reh .num small{font:500 16px Mukta,sans-serif;color:var(--soft)}
 #reh .mid{flex:1 1 200px}#reh .last{font-size:22px;font-weight:700;line-height:1.3}#reh .far{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;font-size:16px}#reh .track{height:12px;border-radius:6px;background:var(--panel);border:1px solid var(--edge);overflow:hidden;margin-top:4px}#reh .track i,#reh .lvl i{display:block;height:100%;width:0;background:var(--accent)}
 #reh .hear{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--soft)}#reh .lvl{width:90px;height:10px;border-radius:5px;background:var(--panel);overflow:hidden;border:1px solid var(--edge)}#reh .warn{flex-basis:100%;font-weight:500;background:var(--wrong);color:var(--on);border-radius:8px;padding:6px 12px}
+#reh .mic{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:4px 0}#reh .mic select{max-width:100%}
 #reh .res{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;align-items:center;margin-bottom:12px}#reh .res h3{font-size:20px;margin:0}
 #reh dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0 4px}#reh dl div{background:var(--row);border-radius:10px;padding:8px 12px}#reh dt{font-size:14px;color:var(--soft)}#reh dd{margin:0;font-weight:700;font-size:19px}
 #reh .work{grid-column:1/-1}#reh ul{margin:4px 0 0;padding-left:20px}
@@ -92,7 +93,7 @@ window.Rehearse = (() => {
 .b[data-r=ok]::after{content:"✓";background:var(--right)}.b[data-r=early]::after{content:"‹";background:var(--read)}.b[data-r=late]::after{content:"›";background:var(--read)}.b[data-r=off]::after{content:"≠";background:var(--wrong)}.b[data-r=miss]::after{content:"–";background:var(--wrong)}
 @media(max-width:699px),(max-height:500px) and (orientation:landscape){#live{top:8px;right:8px;padding:4px 10px;min-width:84px}#live b{font-size:26px}#live span{font-size:13px}#reh{padding:12px}#reh .num{font-size:46px}.b[data-r]::after{top:1px;right:1px;min-width:15px;height:15px;font-size:11px;line-height:15px}}`;
   document.head.append(css);
-  const $ = s => document.querySelector(s), KEY = 'kathak-rehearse'; let mem = {phones:false, rounds:2, best:{}, shift:{}}; try { Object.assign(mem, JSON.parse(localStorage.getItem(KEY))); } catch {}
+  const $ = s => document.querySelector(s), KEY = 'kathak-rehearse'; let mem = {phones:false, rounds:2, mic:'', best:{}, shift:{}}; try { Object.assign(mem, JSON.parse(localStorage.getItem(KEY))); } catch {}
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch {} };
   // on: the microphone is open for a rehearsal. run: the rehearsal itself, from the first click to the score
   let page, on = false, run = null, delay = .02, peak = 1e-7, clock = 0, ended = -1e4;
@@ -102,41 +103,58 @@ window.Rehearse = (() => {
   panel.id = 'reh'; panel.hidden = true; live.id = 'live'; live.hidden = true;
   panel.innerHTML = `<div class="res" hidden></div><p class="say" role="status"></p>
 <div class="now" hidden><p class="num"></p><div class="mid"><p class="last"></p><p class="far"><span></span><span></span></p><div class="track"><i></i></div></div><span class="hear">Microphone <span class="lvl"><i></i></span></span><button class="go">Stop and see my score</button><p class="warn" role="alert" hidden></p></div>
-<div class="set"><button class="go">Start</button><label class="len">Length <select><option value="1">1 round</option><option value="2">2 rounds</option><option value="4">4 rounds</option><option value="8">8 rounds</option></select></label><label><input type="checkbox"> I am wearing headphones</label><button class="shut">Close</button></div><p class="fine"></p>`;
+<div class="set"><button class="go">Start</button><label class="len">Length <select><option value="1">1 round</option><option value="2">2 rounds</option><option value="4">4 rounds</option><option value="8">8 rounds</option></select></label><label><input type="checkbox"> I am wearing headphones</label><button class="shut">Close</button></div><div class="mic"><span class="hear"><span class="lvl"><i></i></span></span><span class="which" role="status"></span><select aria-label="Which microphone" hidden></select><button class="check" hidden>Check again</button></div><p class="fine"></p>`;
   live.innerHTML = '<b></b><span></span><span></span>'; live.setAttribute('aria-hidden', true);
   const q = s => panel.querySelector(s), tell = t => { q('.say').textContent = t; q('.say').hidden = !t; };
   const fine = () => { q('.fine').textContent = (mem.phones ? 'With headphones you hear everything as usual, and only your voice reaches the microphone.' : 'Without headphones you hear only a soft click, so that the microphone hears you and not the tabla or the recording. With headphones you can recite along with them.') + ' It judges your timing and the vowels of the bols. It cannot reliably tell close pairs such as Dha and Ta apart. Your voice is checked on this device and is not recorded or sent anywhere.'; };
   const long = () => { const s = page.beats(mem.rounds) * 60 / page.bpm(); return s < 100 ? `about ${Math.max(5, Math.round(s / 5) * 5)} seconds` : `about ${Math.round(s / 60)} minutes`; };
-  const ready = () => { q('.len').hidden = page.whole(); q('select').value = mem.rounds; q('input').checked = mem.phones; tell(`Press Start. After a count of four, say each bol as its box lights up. ${page.whole() ? 'It ends with the nrutya' : `It ends by itself after ${mem.rounds === 1 ? '1 round' : mem.rounds + ' rounds'}`}, ${long()}. Your score shows as you go and at the end.`); };
-  const why = e => ({NotAllowedError:'The microphone is blocked. Allow it for this site in the browser, then press Start again. On a Mac, also check System Settings, Privacy & Security, Microphone.', NotFoundError:'No microphone was found on this device.', NotReadableError:'Another app is using the microphone. Close it, then try again.', NotSupportedError:'This browser cannot use the microphone here. Open the page in Chrome, Edge or Safari.'}[e.name] || 'The microphone could not start. Press Start to try again.');
+  const ready = () => { q('.len').hidden = page.whole(); q('.len select').value = mem.rounds; q('input').checked = mem.phones; tell(`Press Start. After a count of four, say each bol as its box lights up. ${page.whole() ? 'It ends with the nrutya' : `It ends by itself after ${mem.rounds === 1 ? '1 round' : mem.rounds + ' rounds'}`}, ${long()}. Your score shows as you go and at the end.`); };
+  const why = e => ({NotAllowedError:/ Claude\//.test(navigator.userAgent) ? 'The browser window inside the Claude app cannot use the microphone. Open this page in Chrome or Safari to rehearse.' : 'The microphone is blocked. Allow it for this site in the browser, then press Start again. On a Mac, also check System Settings, Privacy & Security, Microphone.', NotFoundError:'No microphone was found on this device.', NotReadableError:'Another app is using the microphone. Close it, then try again.', NotSupportedError:'This browser cannot use the microphone here. Open the page in Chrome, Edge or Safari.'}[e.name] || 'The microphone could not start. Press Start to try again.');
   // three faces of the panel: 'set' before a rehearsal, 'now' during one, 'done' with the score
   function face(f) {
-    panel.hidden = false; button.setAttribute('aria-expanded', true); q('.now').hidden = f !== 'now'; q('.set').hidden = f === 'now'; q('.fine').hidden = f !== 'set'; if (f !== 'done') q('.res').hidden = true;
+    panel.hidden = false; button.setAttribute('aria-expanded', true); q('.now').hidden = f !== 'now'; q('.set').hidden = f === 'now'; q('.fine').hidden = f !== 'set'; q('.mic').hidden = f !== 'set'; if (f !== 'done') q('.res').hidden = true;
     q('.set .go').textContent = f === 'done' ? 'Try again' : 'Start'; label(f === 'now' ? 'Stop and see my score' : 'Rehearse with the mic'); live.hidden = f !== 'now';
   }
   const clear = () => document.querySelectorAll('.b[data-r]').forEach(b => b.removeAttribute('data-r'));
-  const rest = () => { on = false; run = null; clearInterval(clock); Listen.close(); };
+  const rest = () => { on = false; run = null; clearInterval(clock); Listen.close(); mic = null; };
   function shut() { rest(); clear(); panel.hidden = live.hidden = true; label('Rehearse with the mic'); button.setAttribute('aria-expanded', false); }
   // bring the panel into view, below the picture where that stays pinned on a phone
   const look = () => { const s = $('#stage'); panel.style.scrollMarginTop = (getComputedStyle(s).position === 'sticky' ? s.offsetHeight + (parseFloat(getComputedStyle(s).top) || 0) : 0) + 16 + 'px'; panel.scrollIntoView({block:innerWidth < 700 ? 'start' : 'nearest', behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); };
   button.onclick = () => { if (on) return page.stop(); if (performance.now() - ended < 1500) return; page.stop();   // a press meant as Stop, just after the end, must not hide the score
-    clear(); face('set'); fine(); ready(); look(); };
+    clear(); face('set'); fine(); ready(); look(); ensure().catch(() => {}); };
   q('.shut').onclick = () => { shut(); button.focus(); };
   q('.now .go').onclick = () => page.stop();
   q('.set .go').onclick = async () => {
-    if (on) return; page.stop(); on = true; q('.res').hidden = true; tell('Your browser may ask to use the microphone. Choose Allow.');
-    try {
-      const ctx = Sound.ctx; await Promise.all([ctx.resume(), net()]);
-      const got = await Listen.open(ctx, take); delay = got.delay; got.track.onended = () => { if (on) page.stop(); }; page.play();
-    } catch (e) { if (e.message === 'closed') return; console.error(e); rest(); face('set'); tell(why(e)); }
+    if (on) return; page.stop(); on = true; q('.res').hidden = true;
+    try { const m = await ensure(); if (!on) return; if (m.dead) { on = false; return; } delay = m.delay; page.play(); }
+    catch (e) { if (e.message !== 'closed') on = false; }
   };
+  // open the microphone and make sure that it really gives sound, before anyone starts to recite
+  let mic = null, trying = null;
+  const which = t => { q('.which').textContent = t; };
+  function ensure(id = mem.mic) {
+    if (mic) return Promise.resolve(mic); if (trying) return trying;
+    if (q('.set').hidden || !q('.res').hidden || q('.mic').hidden) face('set');
+    which('Checking the microphone. Your browser may ask to use it: choose Allow.'); q('.check').hidden = q('.mic select').hidden = true;
+    return trying = (async () => {
+      try {
+        const ctx = Sound.ctx; await Promise.all([ctx.resume(), net()]); const m = await Listen.find(ctx, take, id), all = await Listen.list().catch(() => []), pick = q('.mic select');
+        pick.replaceChildren(...all.map(d => new Option(d.name, d.id))); pick.hidden = all.length < 2; pick.value = m.id;
+        if (m.dead) { which(`${m.name ? `“${m.name}”` : 'The microphone'} is open but gives only silence${all.length > 1 ? ', and so do the others here' : ''}. In System Settings, Sound, Input, check that the level bar moves when you speak. If it does, close and reopen this browser, or try another one.`); q('.check').hidden = false; return m; }
+        mem.mic = m.id; keep(); m.track.onended = () => { mic = null; if (on) page.stop(); }; which(`${pick.hidden && m.name ? m.name + ' is' : 'The microphone is'} working. Say a bol: the bar moves.`); return mic = m;
+      } catch (e) { if (e.message !== 'closed') { console.error(e); which(why(e)); q('.check').hidden = false; Listen.close(); } throw e; }
+      finally { trying = null; }
+    })();
+  }
+  q('.check').onclick = () => ensure().catch(() => {});
+  q('.mic select').onchange = e => { const id = e.target.value; Listen.close(); mic = trying = null; ensure(id).catch(() => {}); };
   let coming;                                               // the trained ear is fetched at the first rehearsal
   const net = () => coming ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = page.net; s.onload = ok; s.onerror = () => { coming = null; no(Error('net')); }; document.head.append(s); });
   q('input').onchange = e => { mem.phones = e.target.checked; keep(); fine(); };
-  q('select').onchange = e => { mem.rounds = +e.target.value; keep(); ready(); };
+  q('.len select').onchange = e => { mem.rounds = +e.target.value; keep(); ready(); };
 
   function take(d, t) {                                     // sound from the microphone, with the time of its first sample
-    let s = 0; for (let i = 0; i < d.length; i += 4) s = Math.max(s, Math.abs(d[i])); peak = Math.max(s, peak * .85); q('.lvl i').style.width = Math.min(100, Math.max(0, 100 + 28 * Math.log10(peak + 1e-6))) + '%';
+    let s = 0; for (let i = 0; i < d.length; i += 4) s = Math.max(s, Math.abs(d[i])); peak = Math.max(s, peak * .85); panel.querySelectorAll('.lvl i').forEach(i => i.style.width = Math.min(100, Math.max(0, 100 + 28 * Math.log10(peak + 1e-6))) + '%');
     if (!run) return;
     run.came = t; run.top = Math.max(run.top, s);
     if (run.clicks) { run.raw.push([t, d]); }
@@ -159,8 +177,8 @@ window.Rehearse = (() => {
       const n = run.beats.filter(x => x.i >= 0 && x.t <= now).length; if (!run.done) { q('.num').textContent = live.children[0].textContent = '…'; q('.last').textContent = live.children[1].textContent = 'Say it now'; }
       far.textContent = page.where(b.cycle, b.i, run.from, mem.rounds); left.textContent = `${Math.max(0, Math.round((run.all - n) * b.dur))} s left`; live.children[2].textContent = `${n} of ${run.all} beats`; q('.track i').style.width = 100 * n / run.all + '%';
     }
-    const late = run.zero && now - run.zero > 3.5, deaf = now - (run.came || run.begun) > 2 || run.top < 3e-5 && now - run.begun > 3, w = q('.warn');
-    const say = deaf ? 'No sound is coming from the microphone. Check that the right one is chosen in the browser, and that it is not muted. On a Mac, also check System Settings, Privacy & Security, Microphone.' : late && !run.heard.some(e => e.t > now - 6) ? 'I cannot hear your bols. Speak louder, or come closer to the microphone.' : '';
+    const late = run.zero && now - run.zero > 3.5, deaf = now - (run.came || run.begun) > 2 || run.top < 1e-6 && now - run.begun > 3, w = q('.warn');
+    const say = deaf ? 'The microphone has gone silent. Press Stop, then choose another one.' : late && !run.heard.some(e => e.t > now - 6) ? 'I cannot hear your bols. Speak louder, or come closer to the microphone.' : '';
     if (w.textContent !== say) { w.textContent = say; w.hidden = !say; }
     if (now - (run.came || run.begun) > 1) judge(now);      // the microphone went quiet for good: the marks still have to move on
     if (run && run.end && now > run.end + 1.5) page.stop();
@@ -168,7 +186,7 @@ window.Rehearse = (() => {
   function judge(now) {
     if (run.clicks && run.zero && now > run.zero - .02) {   // the four clicks are over: how late did they reach the microphone?
       if (!mem.phones) {
-        const rate = Sound.ctx.sampleRate, t0 = run.raw[0]?.[0] ?? 0, all = new Float32Array(run.raw.reduce((n, r) => n + r[1].length, 0)); let k = 0; for (const [, d] of run.raw) { all.set(d, k); k += d.length; }
+        const rate = run.rate, t0 = run.raw[0]?.[0] ?? 0, all = new Float32Array(run.raw.reduce((n, r) => n + r[1].length, 0)); let k = 0; for (const [, d] of run.raw) { all.set(d, k); k += d.length; }
         const found = run.clicks.map(t => { const a = Math.max(0, Math.round((t - t0) * rate)), x = findClick(all.subarray(a, a + Math.round(.38 * rate)), rate); return x === null ? null : x; }).filter(x => x !== null);
         if (found.length >= 3) { const m = middle(found), close = d => found.filter(x => Math.abs(x - m) < d).length >= 3; if (close(.04)) { run.shift = m; run.sure = close(.012); } }
       }
@@ -190,20 +208,20 @@ window.Rehearse = (() => {
   }
   // before the sound starts. from: the first cycle, at: the first beat
   function begin(from, at) {
-    if (!on || !Listen.isOpen) return false;
+    if (!on || !mic) return false;
     clear(); face('now'); tell(''); q('.track i').style.width = 0; q('.far').lastChild.textContent = live.children[2].textContent = ''; q('.warn').hidden = true; q('.warn').textContent = ''; look();
     const out = Sound.ctx.outputLatency || Sound.ctx.baseLatency || .02;
-    run = {wants:[], heard:[], beats:[], n:0, all:page.beats(mem.rounds) - at, from, done:0, clicks:[], raw:[], begun:Sound.now(), came:0, top:0, shift:mem.phones && mem.shift.phones || out + delay, sure:false, id:page.id(), name:page.name()};
-    const me = run; run.ear = Listen.ear(Sound.ctx.sampleRate, e => me.heard.push(e)); clearInterval(clock); clock = setInterval(tick, 80); tick(); return true;
+    run = {wants:[], heard:[], beats:[], n:0, all:page.beats(mem.rounds) - at, from, done:0, clicks:[], raw:[], begun:Sound.now(), came:0, top:0, shift:mem.phones && mem.shift.phones || out + delay, sure:false, id:page.id(), name:page.name(), rate:mic.rate, mic:mic.name};
+    const me = run; run.ear = Listen.ear(mic.rate, e => me.heard.push(e)); clearInterval(clock); clock = setInterval(tick, 80); tick(); return true;
   }
   function finish() {
-    if (!run) { if (on) { rest(); face('set'); ready(); } return; }
+    if (!run) { if (on) { rest(); face('set'); ready(); ensure().catch(() => {}); } return; }
     const r = run, list = r.wants.slice(0, r.done); rest(); ended = performance.now(); face('done'); setTimeout(look);
     if (list.length < 4) { tell('It stopped before there was enough to score. Press Try again, and keep saying the bols until it ends or for at least 4 bols.'); return; }
     if (!r.sure) r.shift = lineUp(list, r.heard, r.shift); if (mem.phones && !r.sure) mem.shift.phones = r.shift;
     const got = pair(list, r.heard, r.shift); list.forEach((w, k) => { w.m = mark(w, got[k], r.shift); });
     const said = list.filter(w => w.m.kind !== 'miss');
-    if (said.length < list.length * .15) { clear(); tell(`No score: I heard only ${said.length} of ${list.length} bols. ` + (r.top < 3e-5 ? 'No sound came from the microphone. Check that the right one is chosen in the browser. On a Mac, also check System Settings, Privacy & Security, Microphone.' : 'Come closer to the microphone, speak up, and press Try again.')); return; }
+    if (said.length < list.length * .15) { clear(); tell(`No score: I heard only ${said.length} of ${list.length} bols. ` + (r.top < 1e-6 ? `No sound came from ${r.mic ? `“${r.mic}”` : 'the microphone'}. Press Close, then Rehearse with the mic, to check it.` : 'Come closer to the microphone, speak up, and press Try again.')); return; }
     const score = total(list), pc = (a, b) => b ? Math.round(100 * a / b) + '%' : '–', firm = said.filter(w => !w.soft), lean = firm.length ? middle(firm.map(w => w.m.dt)) * 1000 : 0, res = q('.res'), before = mem.best[r.id] || 0; res.hidden = false;
     mem.best[r.id] = Math.max(before, score); keep();
     const groups = new Map(); for (const w of list) { const k = page.place(w.c, w.i); if (!groups.has(k)) groups.set(k, {k, say:page.bol(w.c, w.i), all:[]}); groups.get(k).all.push(w); }

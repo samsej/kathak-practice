@@ -1,6 +1,6 @@
 # Kathak practice
 
-A practice site for Kathak students: https://samsej.github.io/kathak-practice/
+A practice site for Kathak students: https://kathak.samsej.com/
 
 - A practice metronome for 16 Hindustani taals, with photo-real hands that show the clap, khali and finger count on every beat.
 - A library of 79 chapters in 11 sections: foundations, ancient texts, the classical dances of India, nritta, nritya and natya, abhinaya, hasta mudras, anga bheda, rasa, the Kathak gharanas, nayak and nayika, and the ten pranas of taal. Beside them stands "Kathak in Practice" with 11 more chapters. Chapters have verses with transliteration, meaning and a Listen button, pictures, slides, tables and videos, and each section has a quiz.
@@ -35,6 +35,7 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `sound.js`: synthesised tabla, ghungroo and click, the beat clock, and the pitch-true stretching that keeps a recording on the beat at any tempo
 - `listen.js`, `listen-net.js`, `rehearse.js`: Rehearse with the mic. `listen.js` finds each spoken syllable in the microphone sound, on the same clock as the beats, and names its first sound and vowel with a small trained network (`listen-net.js`, fetched only when the button is pressed). `rehearse.js` turns the bols of a taal or a nrutya into expected syllables, pairs them with what was heard, marks the boxes and works out the score. The voice stays in the page's memory, so the student can hear it back, and is never saved or sent
 - `log.js`: the student's history (recitations, practice, chapters, quizzes, videos, verses), kept in the browser, and the page My progress (`index.html#progress`) with its export and clear buttons
+- `move.js`: the earlier addresses (GitHub Pages, pages.dev) lead to kathak.samsej.com and hand over the browser's history once
 - `account.html`, `account.js`, `cloud.js`, `tools/accounts.sql`, `privacy.html`, `plain.css`: accounts. `cloud.js` copies the log and the library marks to and from Supabase for a signed-in student; `accounts.sql` makes the tables and the rules about who may read what. The address and key in `cloud.js` are public by design. Switched off on github.io, where passwords are not allowed. `_headers` is read by Cloudflare Pages
 - `hand.js`: the posable 3D hand, for the gestures in the library
 - `stage.js`: the clap, khali and count on the taal page, drawn from twelve photo-real cut-outs `img/taalhand-*.webp`: the left palm, the open right hand palm down, and palm up (open, ready, or the thumb on one finger). To count, the open hand turns so that one finger lands on the marked spot of the left palm. To turn the palm over, four photos of the hand on the way (`turn-1` to `turn-4`) follow each other, one at a time. The counting finger is gold (`GOLD`, and `BENT` for khali). `AT` says where each cut-out lies, so new pictures need new numbers there. The list of files, with their `?v=`, is `HANDS` in `taal.html`

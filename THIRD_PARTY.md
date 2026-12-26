@@ -108,3 +108,7 @@ Photographs and paintings load from Wikimedia Commons and stay under their own l
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 `img/taalhand-*.webp` and `img/feet-*.webp` are AI-generated: made for this site with Google Flow, then cut out, with the sleeves lengthened and the toes adjusted and the colours changed. They show no real person.
+
+## Trained listener
+
+`listen-net.js` was trained here on single syllables spoken by the Kokoro text-to-speech voices (hexgrad/Kokoro-82M, Apache License 2.0) and by eSpeak NG. No voice data is included in this repository.

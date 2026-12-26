@@ -132,11 +132,12 @@ window.Sound = (() => {
 
   return {
     load, parts,
+    get ctx() { make(); return ctx; },                      // listen.js hears on the same clock
     get running() { return !!bus; },
     // what the ear hears now, on the audio clock
     now() { return ctx ? ctx.currentTime - Math.min(.3, ctx.outputLatency || ctx.baseLatency || 0) : 0; },
     stop: halt,
-    // o: taal, from, cycle, countIn, get() -> live settings, onBeat({i,t,dur,cycle}), onTempo(bpm)
+    // o: taal, from, cycle, countIn, get() -> live settings (hush: no tabla and no recording), onBeat({i,t,dur,cycle}), onTempo(bpm)
     // rec: a loaded recording {x, sam, bpm, cycles, music} to play along, which starts again after its last cycle.
     // rec.double: from this cycle on the taal is counted twice as fast (a cycle takes half the time)
     start(o) {
@@ -160,8 +161,8 @@ window.Sound = (() => {
           const all = cycle * o.taal.n + i, slow = fast ? rec.double * o.taal.n : 0, beat = fast ? slow + (all - slow) / 2 : all, over = rec && all >= (rec.music || rec.cycles * o.taal.n);
           const acc = i === 0 ? 1.15 : b.j === 0 ? 1 : .82;
           if (!quiet) {
-            if (rec && !over) voice(rec, beat, next, dur, run, fast ? .5 : 1);
-            if (s.tabla || over) for (const [w, at, len] of parts(all, rec ? 1 : s.speed)) {
+            if (rec && !over && !s.hush) voice(rec, beat, next, dur, run, fast ? .5 : 1);
+            if ((s.tabla || over) && !s.hush) for (const [w, at, len] of parts(all, rec ? 1 : s.speed)) {
               const q = o.taal.beats[w % o.taal.n], loud = w % o.taal.n === 0 ? (i || at ? 1 : 1.15) : q.j === 0 ? 1 : .82, a = [...q.bol[2]];
               a.forEach((c, k) => { const x = at + k * len / a.length; if (x > -1e-6 && x < 1 - 1e-6) STROKES[c].forEach(n => hit(n, next + x * dur, loud * (k ? .8 : 1))); });
             }
@@ -170,7 +171,7 @@ window.Sound = (() => {
             }
             if (s.click) hit('click', next, acc, i === 0 ? 1.6 : b.j === 0 ? 1.25 : 1);
           }
-          if (quiet || over) run.at = null;
+          if (quiet || over || s.hush) run.at = null;
           o.onBeat({i, t:next, dur, cycle, quiet});
           next += dur;
           if (++i === o.taal.n) { i = 0; round++; cycle++; if (rec) cycle %= rec.cycles; if (s.ramp) o.onTempo(s.bpm + s.ramp); }

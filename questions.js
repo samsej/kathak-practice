@@ -963,7 +963,7 @@ window.QUESTIONS = String.raw`
 2 | Which bols does the second vibhag of Teentaal have? | Dha dhin dhin dha | Dha tin tin ta | Ta dhin dhin dha | It is the same as the first vibhag.
 2 | How many matras has a tihaai with a phrase of 2 and a pause of 1? | 8 | 6 | 9 | 2 + 1 + 2 + 1 + 2.
 2 | Which is the best answer to "What is Kathak"? | A classical dance of North India that tells stories | A folk dance for the harvest | A song of the rainy season | The name comes from katha, a story.
-2 | What does the next sam after beat 16 of Teentaal show? | The cycle ends and begins again | The dance is over | The laya must change | Sam is the end and the beginning.
+2 | After beat 16 of Teentaal comes sam again. What does it mean? | The cycle ends and begins again | The dance is over | The laya must change | Sam is the end and the beginning.
 3 | Which bol falls on beat 13 of Teentaal? | Ta | Dha | Dhin | The fourth line is ta dhin dhin dha.
 3 | A dancer claps on 1, 5 and 9. What is wrong in Teentaal? | Beat 9 is khaali, not a clap | Beat 5 has no clap | Beat 1 is silent | The claps are on 1, 5 and 13.
 3 | You dance tatkar of 8 bols in barabar laya. How often does it fit into Teentaal? | Twice | Once | Four times | 8 + 8 make 16.

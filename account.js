@@ -25,16 +25,17 @@ async function box(section) {
   if (cap?.at === at) return turnstile.reset(cap.id);
   if (cap) turnstile.remove(cap.id); cap = {at, token:null, wait:[]}; const me = cap;
   const give = t => { me.token = t; me.wait.splice(0).forEach(f => f(t)); };
-  me.id = turnstile.render(at, {sitekey:Cloud.CAPTCHA, appearance:'interaction-only', callback:give, 'expired-callback':() => me.token = null, 'error-callback':() => { give(null); return true; }});
+  me.id = turnstile.render(at, {sitekey:Cloud.CAPTCHA, appearance:'interaction-only', callback:give, 'expired-callback':() => me.token = null, 'before-interactive-callback':() => me.ask = true, 'after-interactive-callback':() => me.ask = false, 'error-callback':() => { give(null); return true; }});
 }
 const token = async () => { if (!Cloud.CAPTCHA || !cap) return; const me = cap, t = me.token || await new Promise(ok => { me.wait.push(ok); setTimeout(ok, 30000, null); }); me.token = null; return t || undefined; };
+const tick = at => cap && cap.ask && !cap.token && at.contains(cap.at) && 'Please tick the box “Verify you are human” first.';
 const fresh = () => { if (cap) try { turnstile.reset(cap.id); } catch {} };
 
 let c; const auth = async f => { try { c ||= await Cloud.client(); const r = await f(c.auth); if (r.error) throw r.error; return {data:r.data}; } catch (e) { return {bad:e}; } };
 // a form that sends once at a time and says what went wrong
 function form(id, f) {
   const el = $(id); el.onsubmit = async e => {
-    e.preventDefault(); const b = el.querySelector('button.go, .row button'); if (b.disabled) return; b.disabled = true; say(el);
+    e.preventDefault(); const b = el.querySelector('button.go, .row button'); if (b.disabled) return; const t = tick(el); if (t) return say(el, t, true); b.disabled = true; say(el);
     try { const bad = await f(el); if (bad) say(el, typeof bad === 'string' ? bad : why(bad), true); } finally { b.disabled = false; fresh(); }
   };
 }
@@ -63,6 +64,7 @@ $('#forgot').onclick = () => { $('#le').value = $('#ie').value; show('lost'); };
 const lost = async email => { const t = await token(); return (await auth(a => a.resetPasswordForEmail(email, {redirectTo:here, captchaToken:t}))).bad; };
 form('#flost', async () => { const email = $('#le').value.trim(), bad = await lost(email); if (bad) return bad; mailed('recovery', email); });
 $('#again').onclick = async e => {
+  const t = tick($('#mail')); if (t) return say($('#mail'), t, true);
   e.target.disabled = true; const bad = sent.kind === 'recovery' ? await lost(sent.email) : (await auth(async a => a.resend({type:'signup', email:sent.email, options:{emailRedirectTo:here, captchaToken:await token()}}))).bad;
   say($('#mail'), bad ? why(bad) : 'Sent again.', !!bad); fresh(); setTimeout(() => e.target.disabled = false, bad ? 0 : 30000);
 };

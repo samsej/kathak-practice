@@ -23,8 +23,9 @@ window.Cloud = (() => {
   const pack = ({id, t, u, k, n, ...d}) => ({id, t, u, k, d});
   const unpack = r => { const e = {id:r.id, t:+r.t, u:+r.u, k:r.k, ...r.d}; for (const k of NUM) if (k in e) e[k] = +e[k] || 0; if ('weak' in e && !Array.isArray(e.weak)) delete e.weak; return e; };
   const join = (a, b) => { const o = {read:{...b?.read, ...a?.read}, best:{...b?.best}, seen:{...b?.seen, ...a?.seen}}; for (const k in a?.best) o.best[k] = Math.max(o.best[k] ?? 0, a.best[k]);
-    o.tick = {...b?.tick}; for (const k in a?.tick) if (Math.abs(a.tick[k]) > Math.abs(o.tick[k] || 0)) o.tick[k] = a.tick[k]; return o; };      // syllabus ticks: the later change wins, also when it took a tick away
-  const same = (a, b) => { const f = o => JSON.stringify(['read', 'best', 'seen', 'tick'].map(k => Object.entries(o?.[k] || {}).sort(([x], [y]) => x < y ? -1 : 1))); return f(a) === f(b); };
+    o.tick = {...b?.tick}; for (const k in a?.tick) if (Math.abs(a.tick[k]) > Math.abs(o.tick[k] || 0)) o.tick[k] = a.tick[k];      // syllabus ticks: the later change wins, also when it took a tick away
+    const f = [a?.face?.v, b?.face?.v].filter(Boolean).sort((x, y) => (+y.t || 0) - (+x.t || 0))[0]; if (f) o.face = {v:f}; return o; };      // the student's picture (me.js): the later choice
+  const same = (a, b) => { const f = o => (o?.face?.v?.t || 0) + JSON.stringify(['read', 'best', 'seen', 'tick'].map(k => Object.entries(o?.[k] || {}).sort(([x], [y]) => x < y ? -1 : 1))); return f(a) === f(b); };
   let state = 'idle', note = '', at = 0, busy = null;
   const says = (s, n = '') => { state = s; note = n; dispatchEvent(new Event('kathak-cloud')); };
   const sync = () => busy ||= (navigator.locks ? navigator.locks.request('kathak-sync', once) : once()).finally(() => busy = null);
@@ -90,13 +91,6 @@ window.Cloud = (() => {
   }
 
   if (on) {
-    const nav = document.querySelector('#top a[href$="#progress"]');       // the taal page has no room for one more link: there My progress leads on
-    const link = () => {
-      const me = who(); let a = document.querySelector('#acc'); if (!nav) return;
-      if (!a) { a = document.createElement('a'); a.id = 'acc'; a.href = 'account.html'; a.className = 'pg'; nav.after(a); const s = document.createElement('style'); s.textContent = '@media(max-width:899px){#acc{display:none!important}}'; document.head.append(s); }
-      a.textContent = me ? 'Account' : 'Sign in';
-    };
-    link(); addEventListener('kathak-synced', link);
     const foot = document.querySelector('[data-acc]'); if (foot) { const a = document.createElement('a'); a.href = 'account.html'; a.textContent = 'an account'; foot.replaceChildren(', or in ', a, ' if you make one'); }
     let soon; const later = ms => { if (!who()) return; clearTimeout(soon); soon = setTimeout(sync, ms); };
     addEventListener('kathak-log', () => later(4000)); addEventListener('online', () => later(1000));

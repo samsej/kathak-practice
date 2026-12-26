@@ -20,16 +20,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Eczar:wght@600;700&family=Mukta:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="top.css">
 <style>
 :root{--big:Eczar,Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:74px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
 #top,.band,footer{padding-inline:max(16px,calc((100vw - 1240px)/2))}
-#top{display:flex;gap:4px 24px;align-items:center;padding-block:6px;position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
-#top a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center;font-weight:500}
-#top a:first-child{font:600 23px/1 var(--big);color:var(--title);margin-right:auto}
-#top button{border-radius:22px}#top a:hover{text-decoration:underline}#top a[aria-current]{color:var(--alta);font-weight:700}
+#top{position:sticky;top:0;z-index:9}
 h1,h2,h3{text-wrap:balance}
 h1,h2,h3{font-family:var(--big);margin:0}
 h1{font-size:clamp(32px,4.2vw,40px);line-height:1.08;font-weight:600}
@@ -161,8 +159,7 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 @media(max-width:1079px){#read{grid-template-columns:244px minmax(0,1fr);gap:22px}#read>.side{padding:18px 12px}}
 @media(max-width:839px){#read{display:block}#read>.side{display:none}#menu{display:flex}article{margin-inline:auto}footer{padding-bottom:84px}}
 @media(max-width:799px){
- #top{gap:4px 16px;padding-block:2px}#top a:first-child{font-size:22px}.big{display:none}html{scroll-padding-top:58px}
- @media(max-width:400px){#top{gap:4px 11px}#top a:first-child{font-size:20px}#top a{font-size:16px}#top button{min-width:38px;padding-inline:8px}}
+ html{scroll-padding-top:58px}
  #sec{padding-top:10px}.aside{position:static}.crumb{font-size:15px;margin-bottom:8px}.two-up,#open{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:699px){
@@ -176,14 +173,14 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 }
 @media(max-width:599px){
  #cards,#cards.levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.box.paper{padding-inline:10px}.lines2 li{gap:0 4px}
- #top{flex-wrap:wrap;gap:0 10px}#top::after{content:"";order:1;flex-basis:100%}#top a:not(:first-child){order:2;font-size:16.5px;min-height:40px}#top a:nth-of-type(n+3){margin-left:auto}html{scroll-padding-top:98px}#cards h2,#cards h3{font-size:16px;margin:10px 10px 2px}#cards span[lang]{font-size:14.5px;margin:0 10px 10px}.count{margin-inline:10px}#kinds a{padding:0 14px}
+ html{scroll-padding-top:106px}#cards h2,#cards h3{font-size:16px;margin:10px 10px 2px}#cards span[lang]{font-size:14.5px;margin:0 10px 10px}.count{margin-inline:10px}#kinds a{padding:0 14px}
  #hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;height:auto;padding:0}#hero>div{padding:30px 16px 20px}#hero figure{height:250px}#hero figure::before{display:none}#hero p{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#cards a{transition:none}.turned .it{animation:none}}
 </style>
 </head>
 <body>
-<nav id="top" aria-label="Main"><a href="#home" aria-label="Kathak practice, home">Kathak<span class="big">&nbsp;practice</span></a><a href="taal.html" aria-label="Taal practice">Taal<span class="big">&nbsp;practice</span></a><a href="index.html#syllabus">Syllabus</a><a href="index.html#library">Library</a><a href="index.html#progress">Progress</a><button data-read aria-label="Read this page aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Read page</span></button><button data-find="search" aria-haspopup="dialog" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg><span>Search</span></button></nav>
+<nav id="top" aria-label="Main"><a class="home" href="#home" aria-label="Kathak practice, home">Kathak<span class="tw">&nbsp;practice</span></a><a class="m" href="taal.html" aria-label="Taal practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="7" rx="7.5" ry="3.2"/><path d="M4.5 7c.2 5 1 9.5 3 12.2 1.3 1 7.7 1 9 0 2-2.7 2.8-7.2 3-12.2M7 9.5l2 10M17 9.5l-2 10"/></svg><span>Taal<span class="tw">&nbsp;practice</span></span></a><a class="m" href="index.html#syllabus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6H20M9.5 12H20M9.5 18H20M3.8 6l1.2 1.2L7 5M3.8 12l1.2 1.2L7 11M3.8 18l1.2 1.2L7 17"/></svg><span>Syllabus</span></a><a class="m lib" href="index.html#library" aria-label="Library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.5c3.5-.3 6.5.2 8.5 1.7 2-1.5 5-2 8.5-1.7V4.8C17 4.5 14 5 12 6.5zM12 6.5V20"/></svg><span>Library</span></a><button data-read aria-label="Read this page aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Read page</span></button><button data-find="search" aria-haspopup="dialog" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg><span>Search</span></button><button id="me" type="button" aria-label="Your menu"><span class="face"></span></button></nav>
 <main id="app"></main>
 <footer><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p><p>Your progress, recitation scores and history stay in this browser<span data-acc>, and there is no login</span>. <a href="privacy.html">Privacy</a>. Videos belong to the dancers and channels named beside them, and play from YouTube. Photographs and paintings come from Wikimedia Commons, with the maker and licence under each one.</p>
 <p>Verses follow the texts at <a href="https://sanskritdocuments.org">sanskritdocuments.org</a>. The meanings, drawings and lessons are our own. The verses are read by the voice built into your device.</p>
@@ -221,7 +218,8 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <script src="find.js?v=33"></script>
 <script src="app.js?v=3"></script>
 <script src="log.js?v=4"></script>
-<script src="cloud.js?v=4"></script>
+<script src="cloud.js?v=5"></script>
+<script src="me.js?v=1"></script>
 <script src="gate.js?v=3"></script>
 <script src="questions.js?v=5"></script>
 <script src="papers.js?v=2"></script>
@@ -230,7 +228,7 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 {
 const app = document.getElementById('app'), $ = s => app.querySelector(s), KEY = Log.key('kathak-library');
 let st;
-const load = () => { st = {read:{}, best:{}, seen:{}, tick:{}}; try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) for (const k in st) st[k] = o[k] || {}; } catch {} };
+const load = () => { st = {read:{}, best:{}, seen:{}, tick:{}, face:{}}; try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) for (const k in st) st[k] = o[k] || {}; } catch {} };
 load(); addEventListener('kathak-synced', () => { load(); if (/^#(progress|syllabus)/.test(location.hash) && !/--(practice|paper(-2)?)$/.test(location.hash) && !document.querySelector('#lgc:disabled')) route(); });      // the account had news from another device
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); dispatchEvent(new Event('kathak-log')); } catch {} };
 const id = (s, c) => s.id + '--' + c.id, CHECK = 'knowledge-check';
@@ -409,7 +407,7 @@ const films = c => !c.videos.length && !CLIPS[c.media] ? '' : `<section id="watc
     <h3>${t}</h3><p>${see}</p><p class="who">${who}. <a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">Open on YouTube</a></p></div>`).join('')}</div></section>`;
 const blocks = (c, at) => HUB.parse(c).map(b => ({
   html:() => b.html, head:() => `<h2>${b.name}</h2>`, pic:() => own(b.id, b.cap), photo:() => pic(b.id, b.cap), verse:() => verses(b.id, b.n),
-  def:() => SYLLABUS[b.id].def, 'html-of':() => fill(SYLLABUS[b.id].html).replace(/<table>[\s\S]*?<\/table>/g, '<div class="wide">$&</div>'), recap:() => `<div class="keep"><b>Remember:</b><ul>${MORE[b.id].recap.map(x => `<li>${x}</li>`).join('')}</ul></div>`,
+  def:() => SYLLABUS[b.id].def, 'html-of':() => fill(SYLLABUS[b.id].html).replace(/<table>[\s\S]*?<\/table>/g, '<div class="tw">$&</div>'), recap:() => `<div class="keep"><b>Remember:</b><ul>${MORE[b.id].recap.map(x => `<li>${x}</li>`).join('')}</ul></div>`,
   slides:() => deck(at, b.name, b.items.map(x => [x.id, x.name]), told(b.items)), items:() => items(b, at)})[b.t]()).join('');
 let open = null;
 // a chapter or quiz that needs an account: its name, what it is about, and the way to one
@@ -600,7 +598,7 @@ function route() {
   if (a === 'progress') { document.title = 'My progress · Kathak practice'; Log.page(app, LIBRARY.filter(x => !x.course).map(x => ({id:x.id, name:x.name, of:x.chapters.length, read:x.chapters.filter(y => st.read[id(x, y)]).length, quiz:score(x)})), COURSE.levels.map(l => ({id:'syllabus--' + l.id, name:l.name, of:all(l).length, read:all(l).filter(x => done(l, x)).length, quiz:marks(l)}))); } else
   if (a === 'syllabus') l ? item === 'practice' ? practice(l) : papers(l).some(p => p.key === `${a}--${b}--${item}`) ? paper(l, papers(l).find(p => p.key.endsWith('--' + item))) : levelPage(l) : syllabus(); else
   s && !may ? closed(s, c) : c ? chapter(s, c) : s ? b === CHECK ? quiz(s) : section(s) : a === 'library' ? library(HUB.kinds[b] && b) : home();
-  document.querySelector('#top a[href$="#library"]').toggleAttribute('aria-current', !!s && !s.course || a === 'library'); document.querySelector('#top a[href$="#syllabus"]').toggleAttribute('aria-current', !!s?.course || a === 'syllabus'); document.querySelector('#top a[href$="#progress"]').toggleAttribute('aria-current', a === 'progress');
+  document.querySelector('#top a[href$="#library"]').toggleAttribute('aria-current', !!s && !s.course || a === 'library'); document.querySelector('#top a[href$="#syllabus"]').toggleAttribute('aria-current', !!s?.course || a === 'syllabus'); 
   scrollTo({top:0, behavior:'instant'}); to(true);
 }
 addEventListener('keydown', e => { if (slide && !e.altKey && !e.metaKey && !e.ctrlKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.target.closest?.('body') && !e.target.matches('input,select,textarea,video') && !document.querySelector('dialog[open]')) { e.preventDefault(); slide.by(e.key === 'ArrowRight' ? 1 : -1); } });

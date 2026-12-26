@@ -33,6 +33,7 @@
   --wrong:#f2b8a2;     /* rehearsing: another bol, or none */
   --read:#fbe0a6;      /* the words being read aloud; a bol said early or late */
   --focus:#e2a72e;     /* marigold: keyboard outline, the ring where a hand or foot lands */
+  --bell:#9a6a10;      /* edge of a golden ankle bell */
   --mist:#7d638e90;    /* over the page while a window is open */
   --shade:91 52 120;   /* shadows, as red green blue */
 }

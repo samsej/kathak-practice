@@ -141,6 +141,6 @@ if (q.get('token_hash')) {                                    // our own letters
 const recovery = h.get('type') === 'recovery';
 if (!Cloud.who() && !h.get('access_token') && !localStorage.getItem('kathak-login')) return tab(q.has('new') || location.hash === '#new');
 const r = await auth(a => a.getSession()); if (h.get('access_token')) tidy();
-if (r.data?.session) { if (recovery) newPass(r.data.session.user); else await home(r.data.session.user); }
+if (r.data?.session) { if (recovery) newPass(r.data.session.user); else { await home(r.data.session.user); if (q.has('out')) { tidy(); await bye('local'); } } }      // ?out: Sign out in the menu (me.js)
 else { tab(false); if (r.bad) say($('#fin'), why(r.bad), true); }
 })();

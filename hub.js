@@ -1,4 +1,4 @@
-// Turns the text of hub1.js to hub3.js into the library that every page uses: LIBRARY, HUB.parse() and HUB.find().
+// Turns the text of hub1.js to hub3.js, and of topics1.js to topics4.js (sections with course: true), into the library that every page uses: LIBRARY, HUB.parse() and HUB.find().
 // The older chapters in library1.js to library3.js stay as the store of videos, quiz questions and sources that the new ones draw on.
 {
 const OLD = new Map(LIBRARY.flatMap(s => s.chapters.map(c => [c.id, {c, s}])));
@@ -45,7 +45,7 @@ for (const s of HUB.list) {
   const seen = new Set(), pool = [];
   for (const c of s.chapters) {
     const o = OLD.get(c.old), w = c.watch ?? (seen.has(c.old) ? '' : c.old); if (c.old && !seen.has(c.old)) { seen.add(c.old); pool.push(...o.c.quiz); }
-    c.title = c.term = c.name; c.media = w || ''; c.videos = OLD.get(w)?.c.videos || []; c.sources = o ? o.s.sources : [];
+    c.title = c.term = c.name; c.media = w || ''; c.videos = OLD.get(w)?.c.videos || []; c.sources = c.src || (o ? o.s.sources : []);
   }
   s.en = s.blurb; s.quiz = [...pool, ...(s.quiz || [])];
 }
@@ -55,7 +55,7 @@ LIBRARY.find(s => s.id === 'nayika').also = 'heroes and heroines';
 // Where an address leads. Older addresses named a chapter that has since been split up or moved: #anga--stances--aindra is now in #anga--sthanaka-bheda.
 HUB.find = (sec, chap, item) => {
   const s = LIBRARY.find(x => x.id === sec), hit = s?.chapters.find(c => c.id === chap); if (hit) return {s, c:hit};
-  if (!chap) return s ? {s} : sec === 'performance' ? {s:LIBRARY.at(-1)} : null;
+  if (!chap) return s ? {s} : sec === 'performance' ? {s:LIBRARY.find(x => x.extra)} : null;
   const all = LIBRARY.flatMap(s => s.chapters.map(c => ({s, c}))), old = all.filter(x => x.c.old === chap), has = x => HUB.items(x.c).some(i => i === item);
   return all.find(x => x.c.id === chap) || (item && old.find(has)) || old.find(x => x.c.read === chap) || old[0] || (s ? {s} : null);
 };

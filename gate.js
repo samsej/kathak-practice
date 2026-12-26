@@ -11,7 +11,7 @@ window.Gate = (() => {
   const chapter = (s, c) => !shut() || first().includes(s + '--' + c);
   const quiz = () => !shut();
   // the same for an address: taal.html#raas--aamad, #nayika--ashtanayika--khandita. Sections and menus are open to all
-  const link = h => { const [p, x = ''] = h.split('#'), [a, b] = x.split('--'); return !a || (/taal/.test(p) || window.TAALS?.some(t => t.id === a) ? taal(a) : !b || !LIBRARY.some(s => s.id === a) || chapter(a, b)); };
+  const link = h => { const [p, x = ''] = h.split('#'), [a, b] = x.split('--'); return !a || (a === 'syllabus' ? !/--practice$/.test(x) || quiz() : /taal/.test(p) || window.TAALS?.some(t => t.id === a) ? taal(a) : !b || !LIBRARY.some(s => s.id === a) || chapter(a, b)); };
 
   const LOCK = '<svg class="lock" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Needs an account"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V7.8a4 4 0 0 1 8 0V11"/></svg>';
   const css = document.createElement('style');

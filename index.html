@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <script src="move.js?v=1"></script>
 <title>Kathak practice</title>
-<meta name="description" content="Practise 16 Hindustani taals with animated hands, and learn the stories, gestures and ideas behind Kathak.">
+<meta name="description" content="Practise 20 Hindustani taals with animated hands, and learn the stories, gestures and ideas behind Kathak.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Kathak practice">
-<meta property="og:description" content="Practise 16 taals with animated hands, and learn the ideas behind Kathak.">
+<meta property="og:description" content="Practise 20 taals with animated hands, and learn the ideas behind Kathak.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kathak.samsej.com/">
 <meta property="og:image" content="https://kathak.samsej.com/img/share.png">
@@ -144,33 +144,44 @@ table{border-collapse:collapse;width:100%;background:var(--card);line-height:1.4
 fieldset button{display:flex;width:100%;text-align:left;font-weight:500;margin-bottom:8px;border-radius:14px;padding:8px 16px;background:var(--row);border-color:var(--line)}
 fieldset button:disabled{cursor:default;color:var(--ink);opacity:1}fieldset .right{background:var(--right);border-color:var(--right);color:var(--on)!important}fieldset .wrong{background:var(--fill);border-color:var(--fill);color:var(--on)!important}fieldset p{margin:4px 0 0}
 #score{font:600 28px/1.2 var(--big)}
+/* the syllabus */
+#cards.levels{grid-template-columns:repeat(4,minmax(0,1fr))}#cards.levels .count{margin:auto 12px 8px}#cards .meter{margin:0 12px 14px}.then{font-size:32px;font-weight:600;margin-top:44px}#lib .then+p{margin-top:6px}
+.meter{height:9px;border-radius:5px;background:var(--panel);border:1px solid var(--edge);overflow:hidden}.meter i{display:block;height:100%;background:var(--accent)}#so{max-width:420px;margin-bottom:20px}#open #so .count{margin:0 0 6px}
+.aside,.two-up>div:not(.box){display:grid;gap:20px;align-content:start}.aside{position:sticky;top:76px}.lines2{list-style:none;margin:0;padding:0}.lines2 li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 8px;padding:14px 0;border-top:1px solid var(--line)}.lines2 li:first-child{border:0;padding-top:0}.lines2 p{margin:0;font-weight:500;line-height:1.45;padding-top:9px}
+.lines2 [role=checkbox]{width:44px;height:44px;min-height:0;padding:0;border:0;background:none;justify-content:center}.lines2 [role=checkbox]::before{content:"";width:26px;height:26px;border:2px solid var(--edge);border-radius:8px;background:var(--card)}.lines2 [role=checkbox]:hover::before{border-color:var(--ink)}.lines2 .on [role=checkbox]::before{background:var(--ok) linear-gradient(#0000,#0000);border-color:var(--ok)}.lines2 .on [role=checkbox]::after{content:"";position:absolute;width:7px;height:13px;border:solid var(--card);border-width:0 3px 3px 0;rotate:45deg;translate:0 -2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.chip{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:3px 13px 3px 11px;border:1.5px solid var(--edge);border-radius:20px;background:var(--row);color:var(--ink);text-decoration:none;font-size:15.5px;line-height:1.25;font-weight:500}.chip:hover{border-color:var(--ink)}.chip svg{width:16px;height:16px;flex:none;color:var(--alta)}.chip.had svg{color:var(--ok)}
+.wait{font-size:15px;line-height:1.45;color:var(--soft);font-weight:400!important}.back{display:inline-flex;align-items:center;min-height:36px;font-weight:700}#chap a[aria-current]{background:var(--panel)}
+.ask{border:1px solid var(--edge);border-radius:14px;background:var(--card);margin:0 0 8px}.ask summary{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:50px;padding:8px 16px;font-weight:700;line-height:1.35;cursor:pointer;list-style:none}.ask summary::-webkit-details-marker{display:none}.ask summary em{font-style:normal;font-weight:500;font-size:15px;color:var(--alta);flex:none}.ask[open] summary em{visibility:hidden}.ask>div{padding:4px 16px 14px;border-top:1px solid var(--line)}.ask p{margin:8px 0 0}.ask ul{margin:8px 0 0}
+/* a taal on paper */
+.likhit td,.likhit th{text-align:center;padding:8px 9px;border:0!important;font-weight:500;white-space:nowrap}.likhit th{font-size:14px;font-weight:500;color:var(--soft)}.likhit .bar{border-left:2px solid var(--ink)!important}.likhit [lang]{font-size:19px;color:var(--title)}.likhit .sign{font-weight:700;color:var(--alta);padding-bottom:12px}.arc{display:inline-block;padding:0 5px 7px;border-bottom:2px solid var(--alta);border-radius:0 0 50% 50%/0 0 12px 12px}.laya [lang]{font-size:17px}.laya .arc{word-spacing:1px}
 footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(--soft)}footer p{max-width:90ch;margin:0 0 6px}
-@media(max-width:1159px){#cards{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+@media(max-width:1159px){#cards,#cards.levels{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
 @media(max-width:1079px){#read{grid-template-columns:244px minmax(0,1fr);gap:22px}#read>.side{padding:18px 12px}}
 @media(max-width:839px){#read{display:block}#read>.side{display:none}#menu{display:flex}article{margin-inline:auto}footer{padding-bottom:84px}}
 @media(max-width:799px){
  #top{gap:4px 16px;padding-block:2px}#top a:first-child{font-size:22px}.big{display:none}html{scroll-padding-top:58px}
  @media(max-width:400px){#top{gap:4px 11px}#top a:first-child{font-size:20px}#top a{font-size:16px}#top button{min-width:38px;padding-inline:8px}}
- #sec{padding-top:10px}.crumb{font-size:15px;margin-bottom:8px}.two-up,#open{grid-template-columns:minmax(0,1fr)}
+ #sec{padding-top:10px}.aside{position:static}.crumb{font-size:15px;margin-bottom:8px}.two-up,#open{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:699px){
  .it{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 12px 0}.see:has(.both){aspect-ratio:auto}.both img{width:auto;height:150px}.see>img:not(.own){height:210px;width:auto}.see:has(>svg),.see:has(>[data-face]){aspect-ratio:5/4}
  .say{padding:2px 4px 6px}.turn{padding:10px 12px 12px;gap:6px}.box{padding:18px 12px}.box h2{padding-left:4px}
- .terms>div,.who2>div{grid-template-columns:minmax(0,1fr)}th,td{padding:9px 10px;font-size:16px}figure.pic{width:100%}.verse{padding:16px}
+ .terms>div,.who2>div{grid-template-columns:minmax(0,1fr)}th,td{padding:9px 10px;font-size:16px}figure.pic{width:100%}.verse{padding:16px}.likhit td,.likhit th{padding-inline:4px}.likhit [lang]{font-size:17px}.arc{padding-inline:3px}.laya [lang]{font-size:15px}
 }
 @container(max-width:690px){
  .tree ul{display:block;padding:0 0 0 8px}.tree>ul{padding:0}.tree li{display:block;text-align:left;padding:10px 0 0 13px}.tree>ul>li{padding-left:0}.tree span{max-width:none}.tree span b{display:inline}.tree span small{display:inline;margin-left:8px}
  .tree li li::before{display:block;top:0;left:0;right:auto;width:13px;height:28px;border:solid var(--edge)!important;border-width:0 0 2px 2px!important}.tree li li::after{display:block;top:0;left:0;width:0;height:100%;border:0;border-left:2px solid var(--edge)}.tree li li:last-child::after{display:none}.tree ul ul::before{display:none}
 }
 @media(max-width:599px){
- #cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#cards h2,#cards h3{font-size:16px;margin:10px 10px 2px}#cards span[lang]{font-size:14.5px;margin:0 10px 10px}.count{margin-inline:10px}#kinds a{padding:0 14px}
+ #cards,#cards.levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.box.paper{padding-inline:10px}.lines2 li{gap:0 4px}
+ #top{flex-wrap:wrap;gap:0 10px}#top::after{content:"";order:1;flex-basis:100%}#top a:not(:first-child){order:2;font-size:16.5px;min-height:40px}#top a:nth-of-type(n+3){margin-left:auto}html{scroll-padding-top:98px}#cards h2,#cards h3{font-size:16px;margin:10px 10px 2px}#cards span[lang]{font-size:14.5px;margin:0 10px 10px}.count{margin-inline:10px}#kinds a{padding:0 14px}
  #hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;height:auto;padding:0}#hero>div{padding:30px 16px 20px}#hero figure{height:250px}#hero figure::before{display:none}#hero p{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#cards a{transition:none}}
 </style>
 </head>
 <body>
-<nav id="top" aria-label="Main"><a href="#home" aria-label="Kathak practice, home">Kathak<span class="big">&nbsp;practice</span></a><a href="taal.html" aria-label="Taal practice">Taal<span class="big">&nbsp;practice</span></a><a href="index.html#library">Library</a><a href="index.html#progress">Progress</a><button data-read aria-label="Read this page aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Read page</span></button><button data-find="search" aria-haspopup="dialog" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg><span>Search</span></button></nav>
+<nav id="top" aria-label="Main"><a href="#home" aria-label="Kathak practice, home">Kathak<span class="big">&nbsp;practice</span></a><a href="taal.html" aria-label="Taal practice">Taal<span class="big">&nbsp;practice</span></a><a href="index.html#syllabus">Syllabus</a><a href="index.html#library">Library</a><a href="index.html#progress">Progress</a><button data-read aria-label="Read this page aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Read page</span></button><button data-find="search" aria-haspopup="dialog" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg><span>Search</span></button></nav>
 <main id="app"></main>
 <footer><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p><p>Your progress, recitation scores and history stay in this browser<span data-acc>, and there is no login</span>. <a href="privacy.html">Privacy</a>. Videos belong to the dancers and channels named beside them, and play from YouTube. Photographs and paintings come from Wikimedia Commons, with the maker and licence under each one.</p>
 <p>Verses follow the texts at <a href="https://sanskritdocuments.org">sanskritdocuments.org</a>. The meanings, drawings and lessons are our own. The verses are read by the voice built into your device.</p>
@@ -198,24 +209,30 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <script src="hub1.js?v=1"></script>
 <script src="hub2.js?v=1"></script>
 <script src="hub3.js?v=1"></script>
-<script src="hub.js?v=1"></script>
+<script src="taals.js?v=6"></script>
+<script src="topics1.js?v=1"></script>
+<script src="topics2.js?v=1"></script>
+<script src="topics3.js?v=1"></script>
+<script src="topics4.js?v=1"></script>
+<script src="hub.js?v=2"></script>
+<script src="course.js?v=1"></script>
 <script src="read.js?v=9"></script>
-<script src="find.js?v=28"></script>
+<script src="find.js?v=29"></script>
 <script src="app.js?v=3"></script>
-<script src="log.js?v=2"></script>
-<script src="cloud.js?v=3"></script>
-<script src="gate.js?v=1"></script>
+<script src="log.js?v=3"></script>
+<script src="cloud.js?v=4"></script>
+<script src="gate.js?v=2"></script>
 <script>
 {
 const app = document.getElementById('app'), $ = s => app.querySelector(s), KEY = Log.key('kathak-library');
 let st;
-const load = () => { st = {read:{}, best:{}, seen:{}}; try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) st = {read:o.read || {}, best:o.best || {}, seen:o.seen || {}}; } catch {} };
-load(); addEventListener('kathak-synced', () => { load(); if (location.hash === '#progress' && !document.querySelector('#lgc:disabled')) route(); });      // the account had news from another device
+const load = () => { st = {read:{}, best:{}, seen:{}, tick:{}}; try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) for (const k in st) st[k] = o[k] || {}; } catch {} };
+load(); addEventListener('kathak-synced', () => { load(); if (/^#(progress|syllabus)/.test(location.hash) && !location.hash.endsWith('--practice') && !document.querySelector('#lgc:disabled')) route(); });      // the account had news from another device
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); dispatchEvent(new Event('kathak-log')); } catch {} };
 const id = (s, c) => s.id + '--' + c.id, CHECK = 'knowledge-check';
 // what was read before the library was put in its present order counts for the chapter that took its place
 for (const k of Object.keys(st.read)) { const [a, b] = k.split('--'), f = HUB.find(a, b), to = f?.c && id(f.s, f.c); if (to !== k) { delete st.read[k]; if (to) st.read[to] = 1; } }
-const main = LIBRARY.filter(s => !s.extra), extra = LIBRARY.filter(s => s.extra), total = main.reduce((a, s) => a + s.chapters.length, 0);
+const main = LIBRARY.filter(s => !s.extra && !s.course), topics = LIBRARY.filter(s => s.course), extra = LIBRARY.filter(s => s.extra), total = main.reduce((a, s) => a + s.chapters.length, 0);
 const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const BOOK = svg('<path d="M5 21V5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2v1"/>'), ASK = svg('<circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 1 1 3.9 2.7c-.8.4-1.2.9-1.2 1.8M12 16.8v.1"/>'), LIST = svg('<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.1M4.5 12h.1M4.5 18h.1"/>');
 
@@ -243,15 +260,15 @@ app.addEventListener('click', e => {
 Sanskrit.onVoices(() => app.querySelectorAll('.ear').forEach(b => b.hidden = !Sanskrit.ready()));
 
 // --- first page, library and sections ---
-const cover = s => `img/cover-${s.extra ? 'performance' : s.id}.webp?v=2`;
+const cover = s => s.course ? `img/${s.cover}.webp` : `img/cover-${s.extra ? 'performance' : s.id}.webp?v=2`;
 const counts = s => `<p class="count"><span>${BOOK}${s.chapters.length} chapters</span> <span>${ASK}1 quiz</span></p>`;
 const tiles = (h, l) => `<div id="cards">${l.map(s => `<a href="#${s.id}"><img src="${cover(s)}" width="800" height="500" alt=""><${h}>${s.name}</${h}><span lang="hi">${s.hi}</span>${counts(s)}</a>`).join('')}</div>`;
 const beside = () => extra.map(s => `<p class="beside">Also here: <a href="#${s.id}">${s.name}</a>, ${s.chapters.length} chapters on history, recital, padhant, theka, music and dress.</p>`).join('');
 function home() {
   document.title = 'Kathak practice';
   app.innerHTML = `<section id="hero" class="band"><div><h1>Kathak practice</h1><p>Keep taal with your hands, and learn the stories and ideas behind the dance.</p>
-    <div class="o"><a class="go" href="taal.html">Practise a taal</a><a class="go alt" href="#library">Open the library</a></div><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p></div><figure><img src="${shot('ghat', 1280)}" alt="A Kathak dancer in a green and blue dress on the ghats of the Ganga in Varanasi"><small>${credit('ghat')}</small></figure></section>
-  <section id="home2" class="band"><h2>Library</h2><p>${main.length} sections, ${total} chapters, and a quiz for each section.</p>${tiles('h3', main)}${beside()}</section>`;
+    <div class="o"><a class="go" href="taal.html">Practise a taal</a><a class="go alt" href="#syllabus">Follow the syllabus</a><a class="go alt" href="#library">Open the library</a></div><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p></div><figure><img src="${shot('ghat', 1280)}" alt="A Kathak dancer in a green and blue dress on the ghats of the Ganga in Varanasi"><small>${credit('ghat')}</small></figure></section>
+  <section id="home2" class="band"><h2>Syllabus</h2><p>Seven examination levels, from Prarambhik to Visharad Purna.</p>${levels('h3')}<h2 class="then">Library</h2><p>${main.length} sections, ${total} chapters, and a quiz for each section.</p>${tiles('h3', main)}${beside()}</section>`;
   if (Gate.shut()) $('#hero .o').insertAdjacentHTML('afterend', `<p class="opento">${Gate.NOTE} <a href="account.html?new">Create a free account</a> or <a href="account.html">sign in</a> for the rest.</p>`);
 }
 function library(kind) {
@@ -260,22 +277,79 @@ function library(kind) {
   app.innerHTML = `<section id="lib" class="band"><h1>Choose a section</h1><nav id="kinds" aria-label="Kinds of section"><a href="#library"${on()}>All sections</a>${Object.entries(HUB.kinds).map(([k, [n, hi]]) => `<a href="#library--${k}"${on(k)}>${n} <span lang="hi">${hi}</span></a>`).join('')}</nav>
     <p>${l.length} section${l.length > 1 ? 's' : ''} · pick one to see its chapters</p>${tiles('h2', l)}${kind ? '' : beside()}</section>`;
 }
-const crumb = s => `<nav class="crumb" aria-label="Where you are"><a href="#library">Library</a><i aria-hidden="true">/</i><a href="#library--${s.kind}">${HUB.kinds[s.kind][0]}</a><i aria-hidden="true">/</i><b>${s.name}</b></nav>`;
+const trail = (...l) => `<nav class="crumb" aria-label="Where you are">${l.map(x => Array.isArray(x) ? `<a href="#${x[0]}">${x[1]}</a>` : `<b>${x}</b>`).join('<i aria-hidden="true">/</i>')}</nav>`;
+const kind = s => s.course ? 'Syllabus topics' : HUB.kinds[s.kind][0];
+// a page of the library that was opened from a level of the syllabus leads back to that level
+const crumb = s => { const l = level(cameFrom()), on = l && l.papers.some(p => p.lines.some(x => x.to.some(t => t.split('--')[0] === s.id))); return (on ? `<a class="back" href="#syllabus--${l.id}">← Back to ${l.name}</a>` : '') + (s.course ? trail(['syllabus', 'Syllabus'], s.name) : trail(['library', 'Library'], ['library--' + s.kind, kind(s)], s.name)); };
 const kept = () => Log.who() ? 'Your progress is saved to your account' : 'Your progress is kept in this browser';
 const score = s => st.best[s.id] == null ? '' : `Best score: ${st.best[s.id]} of ${Math.min(10, s.quiz.length)}`;
 function section(s) {
   document.title = s.name + ' · Kathak practice';
   const had = s.chapters.filter(c => st.read[id(s, c)]).length, next = had && s.chapters.find(c => !st.read[id(s, c)]) || s.chapters[0];
-  app.innerHTML = `<section id="sec" class="band">${crumb(s)}<div id="open"><img src="${cover(s)}" width="800" height="500" alt=""><div><p class="over">${HUB.kinds[s.kind][0]}</p><h1>${s.name}</h1><span lang="hi">${s.hi}</span><p>${s.blurb}</p>${counts(s)}<div class="o"><a class="go" href="#${id(s, next)}">${next === s.chapters[0] ? 'Start reading' : 'Continue reading'} →</a><small>${had ? `You have read ${had} of ${s.chapters.length}` : kept()}</small></div></div></div>
+  app.innerHTML = `<section id="sec" class="band">${crumb(s)}<div id="open"><img src="${cover(s)}" width="800" height="500" alt=""><div><p class="over">${kind(s)}</p><h1>${s.name}</h1><span lang="hi">${s.hi}</span><p>${s.blurb}</p>${counts(s)}<div class="o"><a class="go" href="#${id(s, next)}">${next === s.chapters[0] ? 'Start reading' : 'Continue reading'} →</a><small>${had ? `You have read ${had} of ${s.chapters.length}` : kept()}</small></div></div></div>
     <div class="two-up"><div class="box"><h2>Chapters</h2><ol id="chap">${s.chapters.map((c, i) => `<li><a href="#${id(s, c)}"><i>${i + 1}</i><span><b>${c.name}</b><span>${c.line}</span></span>${!Gate.chapter(s.id, c.id) ? Gate.LOCK : st.read[id(s, c)] ? '<em>Read</em>' : ''}</a></li>`).join('')}</ol></div>
     <div class="box"><h2>Quizzes</h2><div class="quizrow"><a href="#${s.id}--${CHECK}">${ASK}<span><b>Knowledge Check</b><span>Multiple choice${score(s) ? '. ' + score(s) : ''}</span></span>${Gate.quiz() ? '<em>Start</em>' : Gate.LOCK}</a></div></div></div></section>`;
 }
 
+// --- the syllabus: seven levels, each line with its links and a tick (the lines are in course.js) ---
+const level = id => COURSE.levels.find(l => l.id === id), all = l => l.papers.flatMap(p => p.lines), FROM = 'kathak-level';
+const cameFrom = () => { try { return sessionStorage.getItem(FROM); } catch { return null; } };
+// a tick by hand counts: st.tick[key] is the time it was set, or minus the time it was taken away, and the later one wins (cloud.js).
+// Without one, a line is done when every chapter it links to has been read. Taals and sections are never done by themselves.
+const chapterOf = t => t.startsWith('taal:') ? null : HUB.find(...t.split('--'))?.c && t.split('--').slice(0, 2).join('--');
+const done = (l, x) => { const t = st.tick[l.id + '.' + x.id]; return t ? t > 0 : !x.wait && x.to.length > 0 && x.to.every(t => { const c = chapterOf(t); return c && st.read[c]; }); };
+const share = l => { const a = all(l), n = a.filter(x => done(l, x)).length; return {n, of:a.length, say:n ? `${n} of ${a.length} done` : `${a.length} lines to learn`}; };
+const meter = l => { const {n, of} = share(l); return `<div class="meter" role="img" aria-label="${n} of ${of} done"><i style="width:${100 * n / of}%"></i></div>`; };
+const levels = h => `<div id="cards" class="levels">${COURSE.levels.map((l, i) => `<a href="#syllabus--${l.id}"><img src="img/${l.image}.webp" width="560" height="350" alt=""><${h}>${i + 1}. ${l.name}</${h}><span lang="hi">${l.hi}</span><p class="count">${share(l).say}</p>${meter(l)}</a>`).join('')}</div>`;
+function syllabus() {
+  document.title = 'Syllabus · Kathak practice';
+  app.innerHTML = `<section id="lib" class="band"><h1>Syllabus</h1><p>The seven levels of the Akhil Bharatiya Gandharva Mahavidyalaya. Pick yours, open each line, and tick it when it is done.</p>${levels('h2')}
+    <h2 class="then">Topics for the examinations</h2><p>What the syllabus asks for and the library does not cover.</p>${tiles('h3', topics)}</section>`;
+}
+// the name of a link: the taal, the recording, the chapter or the hasta it leads to
+function target(t) {
+  if (t.startsWith('taal:')) {
+    const [id, p] = t.slice(5).split('--'), name = TAALS.find(x => x.id === id).name, words = p && p.replace(id + '-', '').split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+    return {href:`taal.html#${t.slice(5)}`, name:words || name, sort:words ? 'rec' : 'taal', open:Gate.taal(id)};
+  }
+  const [a, b, x] = t.split('--'), f = HUB.find(a, b), it = x && HUB.parse(f.c).flatMap(q => q.t === 'slides' ? q.items.map(i => [i.id, i.name]) : q.t === 'items' ? STEPS[q.id].items : []).find(i => i[0] === x);
+  return {href:'#' + t, name:it ? it[1] : f.c ? f.c.name : f.s.name, sort:'read', open:!b || Gate.chapter(a, b), had:!!b && !!st.read[a + '--' + b]};
+}
+const DRUM = svg('<path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7"/>'), PLAY = svg('<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>'), PEN = svg('<path d="M4 20l1-4.500L16 4.5l3.5 3.5L8.500 19z"/>');
+const chip = t => { const x = target(t); return `<a class="chip${x.had ? ' had' : ''}" href="${x.href}">${{taal:DRUM, rec:PLAY, read:BOOK}[x.sort]}${x.name}${x.open ? '' : Gate.LOCK}</a>`; };
+function levelPage(l) {
+  document.title = l.name + ' · Kathak practice'; try { sessionStorage.setItem(FROM, l.id); } catch {}
+  const i = COURSE.levels.indexOf(l), nx = COURSE.levels[i + 1];
+  app.innerHTML = `<section id="sec" class="band">${trail(['syllabus', 'Syllabus'], l.name)}<div id="open"><img src="img/${l.image}.webp" width="560" height="350" alt=""><div><p class="over">Level ${i + 1} of ${COURSE.levels.length}</p><h1>${l.name}</h1><span lang="hi">${l.hi}</span><p>${l.blurb}</p><div id="so"></div><div class="o"><a class="go" href="#syllabus--${l.id}--practice">Exam practice →</a><small>${kept()}</small></div></div></div>
+    <div class="two-up"><div>${l.papers.map(p => `<div class="box paper"><h2>${p.name}</h2><ul class="lines2">${p.lines.map(x => `<li data-line="${x.id}"><button role="checkbox" aria-labelledby="ln-${x.id}"></button><div><p id="ln-${x.id}">${x.text}</p><div class="chips">${x.to.map(chip).join('')}</div>${x.wait ? `<p class="wait">${x.wait}</p>` : ''}</div></li>`).join('')}</ul></div>`).join('')}</div>
+    <div class="aside"><div class="box"><h2>Exam practice</h2><div class="quizrow"><a href="#syllabus--${l.id}--practice">${PEN}<span><b>Definitions, questions, notation</b><span>${l.ask.split(' ').length} definitions, ${l.write.length} written questions, ${l.taal.length} taals to write</span></span>${Gate.quiz() ? '<em>Start</em>' : Gate.LOCK}</a></div></div>
+    <div class="box"><h2>All levels</h2><ol id="chap">${COURSE.levels.map((x, j) => `<li><a href="#syllabus--${x.id}"${x === l ? ' aria-current="page"' : ''}><i>${j + 1}</i><span><b>${x.name}</b><span>${share(x).say}</span></span></a></li>`).join('')}</ol></div></div></div></section>`;
+  const show = () => { $('#so').innerHTML = `<p class="count">${share(l).say}</p>${meter(l)}`; app.querySelectorAll('[data-line]').forEach(e => { const on = done(l, all(l).find(x => x.id === e.dataset.line)); e.classList.toggle('on', on); e.querySelector('button').setAttribute('aria-checked', on); }); };
+  $('.two-up').onclick = e => { const b = e.target.closest('[role=checkbox]'); if (!b) return; const x = all(l).find(x => x.id === b.closest('li').dataset.line); st.tick[l.id + '.' + x.id] = done(l, x) ? -Date.now() : Date.now(); save(); show(); };
+  show();
+}
+// --- exam practice: say or write the answer first, then open it ---
+function practice(l) {
+  document.title = `Exam practice, ${l.name} · Kathak practice`;
+  const head = `<section id="sec" class="band">${trail(['syllabus', 'Syllabus'], ['syllabus--' + l.id, l.name], 'Exam practice')}<article><h1>Exam practice<span>${l.name}</span></h1>`;
+  if (!Gate.quiz()) { app.innerHTML = head + '<section></section></article></section>'; Gate.fill($('article>section'), `Exam practice for ${l.name}`, './' + location.hash); return; }
+  const terms = l.ask.split(' ').map(k => COURSE.terms[k]), hide = (q, a, say) => `<details class="ask"><summary><span>${q}</span><em>${say}</em></summary><div>${a}</div></details>`;
+  const taal = ([k, how]) => { const t = TAALS.find(x => x.id === k); return hide(`Write ${t.name} ${COURSE.how[how]}.`, how === 'theka' ? LIKHIT.one(t) : how === 'dugun' ? LIKHIT.facts(t) + LIKHIT.rows(t, 2) : SYLLABUS['laya-' + how].html, 'Show the notation'); };
+  app.innerHTML = head + `<p>Take pen and paper. Write or say your answer first, and open ours only then.${COURSE.form(l) ? ' ' + COURSE.form(l) : ''}</p>
+    <nav class="chips"><a class="chip" href="#x-def">Definitions</a><a class="chip" href="#x-write">Written questions</a><a class="chip" href="#x-taal">Taal notation</a></nav>
+    <h2 id="x-def">Definitions</h2><p class="note">Define each word in one or two sentences.</p>${terms.map(t => hide(t.name, `<p>${t.say}</p>`, 'Show')).join('')}
+    <h2 id="x-write">Written questions</h2><p class="note">A good answer has these points. Put them into your own sentences.</p>${l.write.map(([q, a]) => hide(q, `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`, 'Show the points')).join('')}
+    <h2 id="x-taal">Taal notation</h2><p class="note">Write the name, matras, vibhags, taali, khaali and theka, with all the signs.</p>${l.taal.map(taal).join('')}
+    ${all(l).some(x => x.wait) ? '<p class="wait">Compositions to write in notation will follow when the teacher’s notation has arrived.</p>' : ''}
+    <nav id="way" aria-label="The way on"><span></span><a class="go" href="#syllabus--${l.id}">Back to ${l.name} →</a></nav></article></section>`;
+  $('article .chips').onclick = e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); $(a.getAttribute('href')).scrollIntoView(); };      // the address stays that of the page
+}
+
 // --- a chapter: the menu on the left, the lesson on the right ---
-const side = (s, c) => `<p class="over">${HUB.kinds[s.kind][0]}</p><h2><a href="#${s.id}">${s.name}</a></h2><span lang="hi">${s.hi}</span><p class="tip">${Gate.shut() ? 'The first chapters are open to everyone. An account opens the rest.' : kept() + '.'}</p>
+const side = (s, c) => `<p class="over">${kind(s)}</p><h2><a href="#${s.id}">${s.name}</a></h2><span lang="hi">${s.hi}</span><p class="tip">${Gate.shut() ? 'The first chapters are open to everyone. An account opens the rest.' : kept() + '.'}</p>
   <h3>Chapters</h3><ol>${s.chapters.map((x, i) => `<li${st.read[id(s, x)] ? ' class="had"' : ''}><a href="#${id(s, x)}"${x === c ? ' aria-current="page"' : ''}><i>${i + 1}</i>${x.name}</a></li>`).join('')}</ol>
   <h3>Quizzes</h3><ul><li><a href="#${s.id}--${CHECK}"${c ? '' : ' aria-current="page"'}>${ASK}<span>Knowledge Check<span>${score(s) || 'Multiple choice'}</span></span></a></li></ul>
-  <h3 class="dim">Other sections</h3><ul>${LIBRARY.filter(x => x !== s).map(x => `<li><a href="#${x.id}">${x.name}<small>${x.chapters.length} ch</small></a></li>`).join('')}</ul>`;
+  <h3 class="dim">${s.course ? 'Other topics' : 'Other sections'}</h3><ul>${LIBRARY.filter(x => x !== s && x.course === s.course).map(x => `<li><a href="#${x.id}">${x.name}<small>${x.chapters.length} ch</small></a></li>`).join('')}</ul>`;
 const frame = (s, c, body) => {
   app.innerHTML = `<div id="sec" class="band">${crumb(s)}<div id="read"><nav class="side" aria-label="Chapters">${side(s, c)}</nav><article>${body}</article></div>
     <button id="menu" aria-haspopup="dialog" aria-label="Chapters and sections">${LIST}</button><dialog id="side" aria-label="Chapters and sections"><button>Close</button><nav class="side">${side(s, c)}</nav></dialog></div>`;
@@ -287,7 +361,7 @@ const films = c => !c.videos.length && !CLIPS[c.media] ? '' : `<section id="watc
     <h3>${t}</h3><p>${see}</p><p class="who">${who}. <a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">Open on YouTube</a></p></div>`).join('')}</div></section>`;
 const blocks = (c, at) => HUB.parse(c).map(b => ({
   html:() => b.html, head:() => `<h2>${b.name}</h2>`, pic:() => own(b.id, b.cap), photo:() => pic(b.id, b.cap), verse:() => verses(b.id, b.n),
-  def:() => SYLLABUS[b.id].def, 'html-of':() => fill(SYLLABUS[b.id].html).replace(/<table>/g, '<div class="wide"><table>').replace(/<\/table>/g, '</table></div>'), recap:() => `<div class="keep"><b>Remember:</b><ul>${MORE[b.id].recap.map(x => `<li>${x}</li>`).join('')}</ul></div>`,
+  def:() => SYLLABUS[b.id].def, 'html-of':() => fill(SYLLABUS[b.id].html).replace(/<table>[\s\S]*?<\/table>/g, '<div class="wide">$&</div>'), recap:() => `<div class="keep"><b>Remember:</b><ul>${MORE[b.id].recap.map(x => `<li>${x}</li>`).join('')}</ul></div>`,
   slides:() => deck(at, b.name, b.items.map(x => [x.id, x.name]), told(b.items)), items:() => items(b, at)})[b.t]()).join('');
 let open = null;
 // a chapter or quiz that needs an account: its name, what it is about, and the way to one
@@ -325,9 +399,9 @@ const mix = l => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(
 function quiz(s) {
   document.title = `Knowledge Check, ${s.name} · Kathak practice`; open = null;
   let done = 0, right = 0;
-  const qs = mix(s.quiz).slice(0, 10).map(q => ({q:q[0], why:q[3], o:mix(q[1].map((t, i) => ({t, ok:i === q[2]})))})), at = main.indexOf(s), ns = main[at + 1];
+  const qs = mix(s.quiz).slice(0, 10).map(q => ({q:q[0], why:q[3], o:mix(q[1].map((t, i) => ({t, ok:i === q[2]})))})), row = s.course ? topics : main, at = row.indexOf(s), ns = at < 0 ? null : row[at + 1], end = s.course ? ['syllabus', 'the syllabus'] : ['library', 'the library'];
   frame(s, null, `<p class="over nth">Quiz</p><h1>Knowledge Check</h1><p>${qs.length} questions on ${s.name}. Choose an answer to see at once whether it is right.</p><section id="quiz">${qs.map((q, i) => `<fieldset data-q="${i}"><legend>${i + 1}. ${q.q}</legend>${q.o.map((o, j) => `<button data-o="${j}">${o.t}</button>`).join('')}<p role="status"></p></fieldset>`).join('')}<div id="end" role="status"></div></section>
-    <nav id="way" aria-label="The way on"><span>${score(s)}</span><a id="bk" href="#${s.id}">← All chapters</a><a class="go" id="nx" href="#${ns ? ns.id : 'library'}">${ns ? 'Next section: ' + ns.name : 'Back to the library'} →</a></nav>`);
+    <nav id="way" aria-label="The way on"><span>${score(s)}</span><a id="bk" href="#${s.id}">← All chapters</a><a class="go" id="nx" href="#${ns ? ns.id : end[0]}">${ns ? 'Next section: ' + ns.name : 'Back to ' + end[1]} →</a></nav>`);
   $('#quiz').onclick = e => {
     const b = e.target.closest('fieldset button'); if (!b) return;
     const f = b.closest('fieldset'), q = qs[f.dataset.q], ok = q.o[b.dataset.o].ok;
@@ -454,15 +528,16 @@ async function hand3d(me) {
 
 let reading = null;                                        // how long the open chapter has been in view
 function route() {
-  const [a, b, item] = decodeURIComponent(location.hash.slice(1)).split('--'), f = b === CHECK ? {s:LIBRARY.find(x => x.id === a)} : HUB.find(a, b, item), s = f?.s, c = f?.c;
+  const [a, b, item] = decodeURIComponent(location.hash.slice(1)).split('--'), l = a === 'syllabus' && level(b), f = a === 'syllabus' ? null : b === CHECK ? {s:LIBRARY.find(x => x.id === a)} : HUB.find(a, b, item), s = f?.s, c = f?.c;
   if (c && c.id !== b) history.replaceState(null, '', `#${id(s, c)}${item ? '--' + item : ''}`);      // an address from before the chapters were rearranged
   const to = quick => { const d = item && slide?.(item, true); if (d) d.scrollIntoView({behavior:quick ? 'instant' : 'auto', block:'nearest'}); };
   // another item of the page that is already open: turn to it and keep the page
   if (c && item && open === c && $('article')) return to();
   live++; Sanskrit.stop(); open = slide = null; reading?.stop(); const may = c ? Gate.chapter(s.id, c.id) : b !== CHECK || Gate.quiz(); reading = c && may ? Log.timed('chapter', {key:id(s, c), name:c.name, in:s.name}, 10) : null;
-  if (a === 'progress') { document.title = 'My progress · Kathak practice'; Log.page(app, LIBRARY.map(x => ({id:x.id, name:x.name, of:x.chapters.length, read:x.chapters.filter(y => st.read[id(x, y)]).length, best:st.best[x.id], ask:Math.min(10, x.quiz.length)}))); } else
+  if (a === 'progress') { document.title = 'My progress · Kathak practice'; Log.page(app, LIBRARY.filter(x => !x.course).map(x => ({id:x.id, name:x.name, of:x.chapters.length, read:x.chapters.filter(y => st.read[id(x, y)]).length, best:st.best[x.id], ask:Math.min(10, x.quiz.length)})), COURSE.levels.map(l => ({id:'syllabus--' + l.id, name:l.name, of:all(l).length, read:all(l).filter(x => done(l, x)).length}))); } else
+  if (a === 'syllabus') l ? item === 'practice' ? practice(l) : levelPage(l) : syllabus(); else
   s && !may ? closed(s, c) : c ? chapter(s, c) : s ? b === CHECK ? quiz(s) : section(s) : a === 'library' ? library(HUB.kinds[b] && b) : home();
-  document.querySelector('#top a[href$="#library"]').toggleAttribute('aria-current', !!s || a === 'library'); document.querySelector('#top a[href$="#progress"]').toggleAttribute('aria-current', a === 'progress');
+  document.querySelector('#top a[href$="#library"]').toggleAttribute('aria-current', !!s && !s.course || a === 'library'); document.querySelector('#top a[href$="#syllabus"]').toggleAttribute('aria-current', !!s?.course || a === 'syllabus'); document.querySelector('#top a[href$="#progress"]').toggleAttribute('aria-current', a === 'progress');
   scrollTo({top:0, behavior:'instant'}); to(true);
 }
 addEventListener('keydown', e => { if (slide && !e.altKey && !e.metaKey && !e.ctrlKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.target.closest?.('body') && !e.target.matches('input,select,textarea,video') && !document.querySelector('dialog[open]')) { e.preventDefault(); slide.by(e.key === 'ArrowRight' ? 1 : -1); } });

@@ -12,6 +12,9 @@ window.BOLS = {
   Dhet:['Dhet','धेत्','H'], Kita:['Kita','किट','KT'], Titi:['Titi','तिटि','TT'], Kata:['Kata','कत','KT'], Gadi:['Gadi','गदि','GU'], Gana:['Gana','गन','GN'],
   Tikda:['Tikda','तिकड','T_KT'], TinTin:['TinTin','तींतीं','II'], NaTrak:['NaTrak','नात्रक','N_TK'], TrakDhi:['TrakDhi','त्रकधि','TKH_'],
   DhinTa:['Dhin–Ta','धिंऽता','H__N'], SKaDhin:['–KaDhin','ऽकधिं','_KH_'], STaSKa:['–Ta–Ka','ऽताऽक','_N_K'],
+  // for the rarer taals
+  Nak:['Nak','नक','NK'], Tak:['Tak','तक','TK'], Trak:['Trak','त्रक','TK'], Thun:['Thun','थुं','U'], Dhum:['Dhum','धुम','GT'], Ga:['Ga','गा','G'], Ghi:['Ghi','घि','G'], Da:['Da','ड़','R'],
+  dha:['Dha','ध','D'], di:['Di','दि','U'], na:['Na','न','N'], dhu:['Dhu','धु','G'], ma:['Ma','म','T'], ki:['Ki','कि','K'], Tt:['Ta','ट','T'], ka:['Ka','क','K'], tk:['Ta','त','T'],
   SDha:['–Dha','ऽधा','_D'], STa:['–Ta','ऽता','_N']
 };
 // marks: one per vibhag. X = sam clap, 0 = khali, palm up, a number = that clap.
@@ -62,7 +65,15 @@ window.TAALS = [
   {id:'tivra', name:'Tivra', hi:'तीव्रा', marks:'X 2 3', theka:'Dha Din Ta | TiTa KaTa | GaDi GaNa', bpm:100,
    note:'Seven beats like Rupak, but it starts with a clap and has no khali.'},
   {id:'raas', name:'Raas Taal', hi:'रास ताल', signs:'X@1 0@3 2@5 3@7 0@9 4@11', theka:'Dha Dhin Ta Kita | Dha Dhin Ta | Dhet Ta | Titi Kata Gadi Gana', theka2:'Dha Dhin Ta Kita | Dha Dhin Ta | Dha Ta | Titi Kata Gadi Gana', bpm:80,
-   note:'Thirteen beats, with claps on 1, 5, 7 and 11 and khali on 3 and 9. The claps do not all fall where a group begins, so follow the marks and not only the groups. Beat 8 is Dhet in one theka and Dha in the other. Schools mark this taal in different ways.'}
+   note:'Thirteen beats, with claps on 1, 5, 7 and 11 and khali on 3 and 9. The claps do not all fall where a group begins, so follow the marks and not only the groups. Beat 8 is Dhet in one theka and Dha in the other. Schools mark this taal in different ways.'},
+  {id:'gajjhampa', name:'Gaj-jhampa', hi:'गजझंपा', marks:'X 2 0 3', theka:'Dha Dhin Nak Tak | Dha Dhin Nak Tak | Tin Nak Tak | TiTa Kata Gadi Gana', bpm:80,
+   note:'Fifteen beats in groups of 4, 4, 3 and 4. The khali is on beat 9, and its group is the short one.'},
+  {id:'choti-sawari', name:'Choti Sawari', hi:'छोटी सवारी', marks:'X 2 3 4', theka:'Dha S dha di | ga na dhu ma | ki Tt tk ka | Dhi Na Ta', bpm:80,
+   note:'Fifteen beats in groups of 4, 4, 4 and 3, with a clap on each group and no khali. The theka differs from book to book, so check it with your teacher.'},
+  {id:'shikhar', name:'Shikhar', hi:'शिखर', marks:'X 2 3 4 5', theka:'Dha Trak Dhin Nak | Thun Ga Dhin Nak | Dhum KiTa Tak | Dhet Dha | TiTa Kata Gadi Gana', bpm:80,
+   note:'Seventeen beats in groups of 4, 4, 3, 2 and 4, with five claps and no khali. Some books group the same bols as 6, 6, 2 and 3.'},
+  {id:'matta', name:'Matta', hi:'मत्त', marks:'X 0 2 3 0 4 5 6 0', theka:'Dha S | Ghi Da | Na Ka | Ghi Da | Na Ka | ti ta | Ka Ta | ga di | ga na', bpm:100,
+   note:'Eighteen beats in nine pairs, with six claps and the khalis on 3, 9 and 17. It comes from the pakhawaj, and some play it in nine beats.'}
 ].map(t => {
   const build = theka => {
     const vib = theka.split('|').map(v => v.trim().split(/\s+/)), marks = (t.signs || t.marks).split(' ').map(m => m.split('@')[0]);

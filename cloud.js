@@ -22,8 +22,9 @@ window.Cloud = (() => {
   const NUM = ['s', 'score', 'bols', 'beat', 'right', 'bpm', 'of'];
   const pack = ({id, t, u, k, n, ...d}) => ({id, t, u, k, d});
   const unpack = r => { const e = {id:r.id, t:+r.t, u:+r.u, k:r.k, ...r.d}; for (const k of NUM) if (k in e) e[k] = +e[k] || 0; if ('weak' in e && !Array.isArray(e.weak)) delete e.weak; return e; };
-  const join = (a, b) => { const o = {read:{...b?.read, ...a?.read}, best:{...b?.best}, seen:{...b?.seen, ...a?.seen}}; for (const k in a?.best) o.best[k] = Math.max(o.best[k] ?? 0, a.best[k]); return o; };
-  const same = (a, b) => { const f = o => JSON.stringify(['read', 'best', 'seen'].map(k => Object.entries(o?.[k] || {}).sort(([x], [y]) => x < y ? -1 : 1))); return f(a) === f(b); };
+  const join = (a, b) => { const o = {read:{...b?.read, ...a?.read}, best:{...b?.best}, seen:{...b?.seen, ...a?.seen}}; for (const k in a?.best) o.best[k] = Math.max(o.best[k] ?? 0, a.best[k]);
+    o.tick = {...b?.tick}; for (const k in a?.tick) if (Math.abs(a.tick[k]) > Math.abs(o.tick[k] || 0)) o.tick[k] = a.tick[k]; return o; };      // syllabus ticks: the later change wins, also when it took a tick away
+  const same = (a, b) => { const f = o => JSON.stringify(['read', 'best', 'seen', 'tick'].map(k => Object.entries(o?.[k] || {}).sort(([x], [y]) => x < y ? -1 : 1))); return f(a) === f(b); };
   let state = 'idle', note = '', at = 0, busy = null;
   const says = (s, n = '') => { state = s; note = n; dispatchEvent(new Event('kathak-cloud')); };
   const sync = () => busy ||= (navigator.locks ? navigator.locks.request('kathak-sync', once) : once()).finally(() => busy = null);
@@ -65,7 +66,7 @@ window.Cloud = (() => {
 
   // --- coming and going ---
   // what was done here before signing in
-  const before = () => ({log:Log.all('').length, read:Object.keys(get('kathak-library')?.read || {}).length + Object.keys(get('kathak-library')?.best || {}).length});
+  const before = () => ({log:Log.all('').length, read:Object.keys(get('kathak-library')?.read || {}).length + Object.keys(get('kathak-library')?.best || {}).length + Object.keys(get('kathak-library')?.tick || {}).length});
   function enter(user, first) { const old = Log.who(); if (old && old.id !== user.id) leave(old); set('kathak-who', {id:user.id, first}); tell(); }
   function bring() {                                         // moves it into the account
     const mine = new Map(Log.all().map(e => [e.id, e])); for (const e of Log.all('')) if (!mine.has(e.id)) mine.set(e.id, {...e, n:1});

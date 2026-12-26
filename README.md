@@ -2,13 +2,15 @@
 
 A practice site for Kathak students: https://kathak.samsej.com/
 
-- A practice metronome for 16 Hindustani taals, with photo-real hands that show the clap, khali and finger count on every beat.
+- A practice metronome for 20 Hindustani taals, with photo-real hands that show the clap, khali and finger count on every beat.
 - A library of 79 chapters in 11 sections: foundations, ancient texts, the classical dances of India, nritta, nritya and natya, abhinaya, hasta mudras, anga bheda, rasa, the Kathak gharanas, nayak and nayika, and the ten pranas of taal. Beside them stands "Kathak in Practice" with 11 more chapters. Chapters have verses with transliteration, meaning and a Listen button, pictures, slides, tables and videos, and each section has a quiz.
 
 Plain HTML and JavaScript with no build step. To run it locally: `python3 -m http.server`, then open http://localhost:8000.
 
 - `index.html`: the home page (`#home`), the library (`#library`, or one kind: `#library--rasa`), a landing page for each section (`#nayika`), its quiz (`#nayika--knowledge-check`) and the chapters (`#nayika--ashtanayika`, with one slide open: `#nayika--ashtanayika--khandita`). A chapter has the menu on the left and the lesson on the right. Below 840 px the menu opens from the round button
 - `theme.css`: **every colour of the site**, named and explained. Change a value there and both pages, search and the page reader follow. Two copies the browser needs before the page opens stay outside it: `theme-color` in both pages and the two colours in `manifest.webmanifest` (use the value of `--bg`)
+- `course.js`: **the examination syllabus**, seven levels, line by line, with links, exam questions and definitions. The format is explained at its top. `index.html` draws it at `#syllabus`
+- `topics1.js` to `topics4.js`: the chapters that the syllabus asks for and the library does not have (notation and terms, lives, stories and song, dance and society). Same text format as `hub1.js`; the written taals and layakaris in `topics1.js` are made from `taals.js`
 - `hub1.js`, `hub2.js`, `hub3.js`: **the chapters as they are shown**, in the order of the syllabus. The small text format is explained at the top of `hub1.js`
 - `hub.js`: turns that text into `LIBRARY`, and leads older addresses to the chapter that took their place (`HUB.find`)
 - `img/cover-*.webp`: the picture of each section. `img/nayika-*.webp`, `img/rasa-*.webp`: the slides of the eight nayikas and nine rasas; `img/kind-*`, `mood-*`, `sattvika-*`, `order-*`: the kinds of nayika, the passing moods, the involuntary signs and the pieces of a recital (`OWN` in `index.html`). All were made with AI for this site

@@ -217,7 +217,7 @@ const pic = (k, text) => { const [,,,, w, h] = PICTURES[k]; return `<figure clas
 const fill = t => t.replace(/\[\[(\w+)\|(.*?)\]\]/g, (_, k, t) => pic(k, t));
 // our own pictures, img/<name>.webp: the scenes are wide, the portraits and items square
 const WIDE = /^(gods-ask|brahma-|bharata-|first-|temple-|bhumi-|banner-|vighnas|indra-|theatre-|all-dances|kathak-spin)/;
-const own = (k, text) => `<figure class="pic${WIDE.test(k) ? '' : ' square'}"><img src="img/${k}.webp" ${WIDE.test(k) ? 'width="1037" height="689"' : 'width="560" height="560"'} loading="lazy" alt=""><figcaption>${text}</figcaption></figure>`;
+const own = (k, text) => `<figure class="pic${WIDE.test(k) ? '' : ' square'}"><img src="img/${k}.webp" ${WIDE.test(k) ? 'width="1037" height="689"' : 'width="560" height="560"'} alt=""><figcaption>${text}</figcaption></figure>`;
 
 // --- verses: Devanagari, transliteration, meaning and a voice ---
 const rows = (l, f) => l.map(x => `<span>${f(x)}</span>`).join('');

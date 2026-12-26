@@ -66,11 +66,12 @@ window.Cloud = (() => {
   }
 
   // --- what teachers changed or added in the quizzes (admin.js), and whether this account may do so. The database decides; this copy only shows the right menu ---
-  const CONTENT = 'kathak-content', ADMIN = 'kathak-admin'; let asked = 0;
+  const CONTENT = 'kathak-content', ADMIN = 'kathak-admin', SUPER = 'kathak-super'; let asked = 0;
   async function content(now) {
     if (!who() || !now && Date.now() - asked < 6e5) return; asked = Date.now();
     const c = await client(), may = need(await c.rpc('is_admin')) === true, id = who()?.id; if (!id) return;
     if (may !== admin()) { if (may) localStorage.setItem(ADMIN, id); else localStorage.removeItem(ADMIN); dispatchEvent(new Event('kathak-synced')); }
+    if (may) c.rpc('is_super').then(r => { if (r.error || who()?.id !== id || (r.data === true) === owner()) return; if (r.data === true) localStorage.setItem(SUPER, id); else localStorage.removeItem(SUPER); dispatchEvent(new Event('kathak-synced')); }, () => {}); else localStorage.removeItem(SUPER);
     const had = get(CONTENT) || {rows:{}, at:''}, rows = had.rows; let from = had.at, some = false;
     for (let n = 0; n < 50; n++) {                           // a page of 500 at a time, by the time of the change
       let q = c.from('content').select('id,d,at').order('at').order('id').limit(500); if (from) q = q.gte('at', n ? from : new Date(new Date(from) - 12e4).toISOString());
@@ -80,6 +81,7 @@ window.Cloud = (() => {
     set(CONTENT, {rows, at:from}); if (some) dispatchEvent(new Event('kathak-content'));
   }
   const admin = () => !!who() && localStorage.getItem(ADMIN) === who().id;
+  const owner = () => !!who() && localStorage.getItem(SUPER) === who().id;      // the super admin, who also sees the guide (guide.js, tools/guide.sql)
   async function teach(id, d) {                              // one change of a teacher; the row stays, so that every device hears of it
     const c = await client(); need(await c.from('content').upsert({id, d}, {onConflict:'id'}));
     const had = get(CONTENT) || {rows:{}, at:''}; had.rows[id] = d; set(CONTENT, had); dispatchEvent(new Event('kathak-content'));
@@ -110,7 +112,7 @@ window.Cloud = (() => {
   function leave(me = Log.who(), all = false) {
     if (!me) return; const wait = all ? [] : Log.all(me.id).filter(e => e.n);
     if (wait.length) Log.store(wait, me.id); else localStorage.removeItem('kathak-log:' + me.id);
-    localStorage.removeItem('kathak-library:' + me.id); localStorage.removeItem('kathak-sync:' + me.id); localStorage.removeItem('kathak-who'); localStorage.removeItem(ADMIN); localStorage.removeItem(CLASS); localStorage.removeItem(CHOSEN); tell(); says('idle');
+    localStorage.removeItem('kathak-library:' + me.id); localStorage.removeItem('kathak-sync:' + me.id); localStorage.removeItem('kathak-who'); localStorage.removeItem(ADMIN); localStorage.removeItem(SUPER); localStorage.removeItem(CLASS); localStorage.removeItem(CHOSEN); tell(); says('idle');
   }
   const waiting = () => Log.all().filter(e => e.n).length;
   async function clear() { try { const c = await client(); need(await c.rpc('clear_history')); return true; } catch { return false; } }
@@ -130,5 +132,5 @@ window.Cloud = (() => {
     addEventListener('storage', e => { if (e.key === 'kathak-who' && JSON.parse(e.oldValue || 'null')?.id !== JSON.parse(e.newValue || 'null')?.id) location.reload(); });      // another tab signed in or out
     if (!/account(\.html)?$/.test(location.pathname)) later(1500);
   }
-  return {on, CAPTCHA, client, who, sync, enter, bring, before, leave, waiting, clear, line, content, admin, teach, need, groups, group, classes, choose, get state() { return state; }, get note() { return note; }, get at() { return at; }};
+  return {on, CAPTCHA, client, who, sync, enter, bring, before, leave, waiting, clear, line, content, admin, owner, teach, need, groups, group, classes, choose, get state() { return state; }, get note() { return note; }, get at() { return at; }};
 })();

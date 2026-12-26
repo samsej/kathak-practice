@@ -255,7 +255,7 @@ window.Class = (() => {
   // --- what the buttons do ---
   const hash = h => { if (location.hash === h) again(); else location.hash = h; };
   async function click(e) {
-    const b = e.target.closest('button'); if (!b || b.type === 'submit' && b.form) return; const id = b.dataset.id, s = list.find(x => x.id === id), post = b.closest('.post')?.dataset.id;
+    const b = $('#cl') && e.target.closest('button'); if (!b || b.type === 'submit' && b.form) return; const id = b.dataset.id, s = list.find(x => x.id === id), post = b.closest('.post')?.dataset.id;
     if (b.dataset.m) return tick(b);
     const f = {again,
       send:async () => { const t = letter(s, b.dataset.code); if (navigator.share) try { return await navigator.share({text:t}); } catch (x) { if (x.name === 'AbortError') return; } await copy(t, `Copied. Paste it to ${s.name}’s family, by message or mail.`); },
@@ -286,14 +286,14 @@ window.Class = (() => {
     if (!await change(() => on ? c.from('attendance').delete().eq('student_id', box.dataset.id).eq('day', day) : c.from('attendance').upsert({class_id:k.id, student_id:box.dataset.id, day, mark:b.dataset.m}, {onConflict:'student_id,day'}), '')) press(old);
   }
   async function set(e) {
-    const el = e.target, v = el.value, w = el.dataset.set; if (!w) return;
+    const el = e.target, v = el.value, w = el.dataset.set; if (!w || !$('#cl')) return;
     if (w === 'class') { location.hash = '#class--' + v; return; } if (w === 'span') { span = +v; return again(); } if (w === 'batch') { batch = v; return again(); } if (w === 'period') { period = v; return again(); }
     if (w === 'day') { if (!v) return; day = v > today() ? today() : v; month = day.slice(0, 7); return again(); }
     if (w === 'did') return change(() => c.from('class_days').upsert({class_id:k.id, day, batch, note:v.trim()}, {onConflict:'class_id,day,batch'}));
     if (w === 'done') { const on = el.checked; if (await change(() => c.rpc('post_done', {p:el.closest('.post').dataset.id, s:k.seat, yes:on}), on ? 'Well done.' : 'It is open again.')) { again(); } else el.checked = !on; }
   }
   async function send(e) {
-    const el = e.target, kind = el.dataset.form; if (!kind) return; e.preventDefault(); const go = el.querySelector('button.go'), x = el.elements, v = n => x[n].value.trim(); if (go.disabled) return; go.disabled = true;
+    const el = e.target, kind = el.dataset.form; if (!kind || !$('#cl')) return; e.preventDefault(); const go = el.querySelector('button.go'), x = el.elements, v = n => x[n].value.trim(); if (go.disabled) return; go.disabled = true;
     try {
       if (kind === 'start' || kind === 'class') {
         let logo; const file = x.logo.files[0]; if (file) try { logo = await small(file); } catch (z) { return say(z.message, true); }

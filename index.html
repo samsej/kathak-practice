@@ -219,7 +219,7 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <script src="find.js?v=33"></script>
 <script src="app.js?v=3"></script>
 <script src="log.js?v=5"></script>
-<script src="cloud.js?v=7"></script>
+<script src="cloud.js?v=8"></script>
 <script src="me.js"></script>
 <script src="gate.js?v=3"></script>
 <script src="questions.js?v=6"></script>
@@ -626,7 +626,8 @@ function route() {
   if (c && item && open === c && $('article')) return to();
   live++; Sanskrit.stop(); open = slide = null; reading?.stop(); const may = c ? Gate.chapter(s.id, c.id) : b !== CHECK || Gate.quiz(); reading = c && may ? Log.timed('chapter', {key:id(s, c), name:c.name, in:s.name}, 10) : null;
   if (a === 'admin') return later('Questions and answers', 'admin.js?v=1', 'Admin');
-  if (a === 'class') return later('My class', 'class.js?v=1', 'Class');
+  if (a === 'guide') return later('Site guide', 'guide.js?v=1', 'Guide');
+  if (a === 'class') return later('My class', 'class.js?v=2', 'Class');
   if (a === 'progress') { document.title = 'My progress · Kathak practice'; Log.page(app, LIBRARY.filter(x => !x.course).map(x => ({id:x.id, name:x.name, of:x.chapters.length, read:x.chapters.filter(y => st.read[id(x, y)]).length, quiz:score(x)})), COURSE.levels.map(l => ({id:'syllabus--' + l.id, name:l.name, of:all(l).length, read:all(l).filter(x => done(l, x)).length, quiz:marks(l)}))); } else
   if (a === 'syllabus') l ? item === 'practice' ? practice(l) : papers(l).some(p => p.key === `${a}--${b}--${item}`) ? paper(l, papers(l).find(p => p.key.endsWith('--' + item))) : levelPage(l) : syllabus(); else
   s && !may ? closed(s, c) : c ? chapter(s, c) : s ? b === CHECK ? quiz(s) : section(s) : a === 'library' ? library(HUB.kinds[b] && b) : home();

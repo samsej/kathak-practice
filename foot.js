@@ -3,6 +3,7 @@
 // Every picture shows the foot on the left side; the other foot is its mirror image. Between two pictures the leg, the bells and
 // the foot are stretched from the shape of one to the shape of the other, while one fades into the next.
 window.FootStage = (() => {
+  const [INK, RING] = ['--alta', '--focus'].map(n => getComputedStyle(document.documentElement).getPropertyValue(n).trim());      // from theme.css
   const W = 472, H = 1084, K = 472 / 756, MID = 754 * K, TOP = 70 * K, LOW = 1690 * K;       // picture size; K: their scale; MID: the line between the feet
   // heights in a picture: top of the cord, lower edge of the leggings, lowest point of the foot; x: middle of the ankle
   const AT = {front:{flat:[565, 978, 1644, 515], heel:[565, 978, 1436, 515], lift:[405, 803, 1464, 498]}, back:{flat:[622, 1203, 1558, 497], heel:[622, 1203, 1558, 497], lift:[365, 926, 1342, 487]}};
@@ -67,9 +68,9 @@ window.FootStage = (() => {
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(z, 0, 0, z, 0, (drop - TOP) * z); g.imageSmoothingQuality = 'high';
       if (state.ring) {
         const {foot:f, heel, k} = state.ring, side = f === left ? -1 : 1, r = (heel ? 150 : 215) * (.55 + .5 * k);
-        g.globalAlpha = (1 - k) * .95; g.strokeStyle = '#e2a72e'; g.lineWidth = 9 * K * 1.6 * (1 - k * .5); g.beginPath(); g.ellipse(mid + side * (view === 'front' ? 385 : heel ? 235 : 330) * K, FLOOR[view][heel ? 1 : 0] * K, r, r * .42, 0, 0, 7); g.stroke();
+        g.globalAlpha = (1 - k) * .95; g.strokeStyle = RING; g.lineWidth = 9 * K * 1.6 * (1 - k * .5); g.beginPath(); g.ellipse(mid + side * (view === 'front' ? 385 : heel ? 235 : 330) * K, FLOOR[view][heel ? 1 : 0] * K, r, r * .42, 0, 0, 7); g.stroke();
       }
-      g.globalAlpha = 1; g.fillStyle = '#a8135a'; g.font = `${Math.max(62, 17 * Math.min(2, devicePixelRatio || 1) / z)}px "Rozha One",Georgia,serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.globalAlpha = 1; g.fillStyle = INK; g.font = `${Math.max(62, 17 * Math.min(2, devicePixelRatio || 1) / z)}px "Rozha One",Georgia,serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
       const far = Math.min(mid - 34, 730 * K); for (const f of ['R', 'L']) g.fillText(f, mid + (f === left ? -1 : 1) * far, (view === 'front' ? 1260 : 1230) * K);
       foot(state[left], mid, false); foot(state[left === 'R' ? 'L' : 'R'], mid, true); g.globalAlpha = 1;
     }

@@ -4,6 +4,7 @@
 // hand turns so that one finger lands on the marked spot of the left palm; that finger is gold. It is moved and lifted,
 // and one picture dissolves into the next. The palm turns over in four photos of the hand on the way (turn-1 to turn-4). handover/tests/cut_hands2.py made the pictures and the line AT.
 window.Stage = (() => {
+  const RING = getComputedStyle(document.documentElement).getPropertyValue('--focus').trim();                    // from theme.css
   const D = Math.PI / 180, FINGERS = {pinky:'little', ring:'ring', middle:'middle', index:'index'};
   // where the top left corner of each cut-out lies in the scene, which is 1074 units wide
   const AT = {'left':[-220,187], 'up-open':[596,190], 'up-little':[617,191], 'up-ring':[591,191], 'up-middle':[578,204], 'up-index':[578,199], 'up-ready':[596,191], 'open':[299,294], 'turn-1':[329,307], 'turn-2':[321,315], 'turn-3':[313,330], 'turn-4':[287,319]};
@@ -119,7 +120,7 @@ window.Stage = (() => {
       if (t === 0 || t === 1) for (const [n, a] of o.gold) {
         const up = n.startsWith('up'); g.save(); g.globalAlpha = a; put(g, o, up ? UP : DOWN); g.drawImage(gilded(n), ...AT[up ? n : 'open']); g.restore();
       }
-      if (ring) { const {k, at, r} = ring; g.globalAlpha = (1 - k) * .95; g.strokeStyle = '#e2a72e'; g.lineWidth = 11 * (1 - k * .5); g.beginPath(); g.arc(at[0], at[1], r * (.35 + .65 * k), 0, 7); g.stroke(); g.globalAlpha = 1; }
+      if (ring) { const {k, at, r} = ring; g.globalAlpha = (1 - k) * .95; g.strokeStyle = RING; g.lineWidth = 11 * (1 - k * .5); g.beginPath(); g.arc(at[0], at[1], r * (.35 + .65 * k), 0, 7); g.stroke(); g.globalAlpha = 1; }
     }
   };
 })();

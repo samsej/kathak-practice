@@ -11,12 +11,13 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Kathak">
-<meta name="theme-color" content="#fffdfc">
+<meta name="theme-color" content="#fdf6f7">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Rozha+One&display=swap">
+<link rel="stylesheet" href="theme.css">
 <style>
-:root{color-scheme:light;--bg:#fffdfc;--ink:#3b2749;--soft:#705f79;--line:#f1e6ec;--panel:#fdf5f8;--alta:#b0286a;--fill:#f8c9dc;--stage:#f3eaf8;--deep:#e6d6ef;--on:#3b1d52;--big:"Rozha One",Georgia,serif}
+:root{--big:"Rozha One",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
 header,main>section,footer{padding-inline:max(16px,calc((100vw - 1240px)/2))}
@@ -27,7 +28,7 @@ p{margin:0}
 button,select,input{font:inherit;color:inherit}
 button,select{min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:6px 14px;cursor:pointer}
 button:hover,select:hover{border-color:var(--ink)}
-:focus-visible{outline:3px solid #e2a72e;outline-offset:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 label.f{display:flex;align-items:center;gap:10px;font-weight:500}
 #back,#back+a{color:inherit;font-weight:500;min-height:44px;display:flex;align-items:center}header h1{margin-right:auto}
 #taal{font-size:19px;font-weight:700;max-width:100%}
@@ -36,25 +37,25 @@ label.f{display:flex;align-items:center;gap:10px;font-weight:500}
 #bol{font:400 clamp(52px,7.6vw,104px)/1.1 var(--big);min-height:1.1em;white-space:nowrap}
 [lang=hi]{font-family:Mukta,"Noto Sans Devanagari",sans-serif!important;font-weight:700!important}
 #bol.long{font-size:clamp(38px,4.4vw,62px);line-height:1.85}
-#count{font-weight:500;color:#5f4a70}
+#count{font-weight:500;color:var(--on-soft)}
 #move{font-size:24px;font-weight:700;line-height:1.25;margin-top:6px}
-#how{color:#5f4a70;max-width:34ch;min-height:4.5em;margin-top:4px}
+#how{color:var(--on-soft);max-width:34ch;min-height:4.5em;margin-top:4px}
 #hands{height:min(50vh,470px);min-height:300px;position:relative;margin-right:calc(-1*max(16px,(100vw - 1240px)/2))}
 #hands canvas{display:block;width:100%;height:100%}
 #hands canvas.feet.feet{-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
 #wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-#mode{display:flex;gap:4px;width:fit-content;margin-bottom:14px;padding:4px;border-radius:10px;background:var(--deep)}#stage #mode button{border:0;min-height:40px;padding:4px 18px;font-weight:700;background:none}#stage #mode button[aria-pressed=true]{background:#fff}
+#mode{display:flex;gap:4px;width:fit-content;margin-bottom:14px;padding:4px;border-radius:10px;background:var(--deep)}#stage #mode button{border:0;min-height:40px;padding:4px 18px;font-weight:700;background:none}#stage #mode button[aria-pressed=true]{background:var(--card)}
 #views{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-#stage button{background:#faf5fc;border-color:#cdb6da;color:var(--on)}
+#stage button{background:var(--row);border-color:var(--edge);color:var(--on)}
 #stage button[aria-pressed=true]{background:var(--fill);color:var(--on);border-color:var(--fill)}
 #bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-block:16px;background:var(--panel)}
 #play{background:var(--fill);border-color:var(--fill);color:var(--on);font-size:20px;font-weight:700;min-width:124px;min-height:54px}
-#play:hover{background:#f3b4ce}
+#play:hover{background:var(--fill-over)}
 .grp{display:flex;gap:6px;align-items:center}
 .grp button{min-width:44px}
 #tempo{flex:1 1 300px}#fast[hidden]{display:none}#speed{font-weight:700;max-width:210px}
 #bpm{width:78px;min-height:44px;font-size:20px;font-weight:700;text-align:center;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
-input[type=range]{flex:1;min-height:44px;accent-color:#cc4a82;min-width:90px}
+input[type=range]{flex:1;min-height:44px;accent-color:var(--accent);min-width:90px}
 #cyc{padding-block:22px 8px}
 #info{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:14px}
 #grid,.pair .av>div{display:flex;flex-wrap:wrap;gap:16px 14px}
@@ -99,7 +100,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 @media(max-width:699px),(max-height:500px) and (orientation:landscape){
  body{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
  header{padding-block:6px;gap:0 12px;flex-wrap:nowrap}h1{display:none}#back,label.f[for=taal]>span{display:none}label.f[for=taal]{flex:1}#taal{flex:1;font-size:17px}
- #stage{position:sticky;top:0;z-index:5;display:block;padding-inline:0;box-shadow:0 2px 10px #5a3a7030}
+ #stage{position:sticky;top:0;z-index:5;display:block;padding-inline:0;box-shadow:0 2px 10px rgb(var(--shade)/.19)}
  #say{display:grid;grid-template-columns:minmax(76px,auto) 1fr;gap:0 14px;padding:6px 16px;align-items:center}
  #bol,#bol.long{grid-row:span 2;font-size:36px;line-height:1.25;min-height:0}#bol.long{font-size:27px}
  #count{font-size:14px;line-height:1.3;order:2}#move{font-size:17px;line-height:1.25;margin:0;order:1}#how{display:none}
@@ -185,12 +186,12 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 <script src="padhants.js?v=4"></script>
 <script src="notation.js?v=10"></script>
 <script src="sound.js?v=4"></script>
-<script src="stage.js?v=7"></script>
-<script src="foot.js?v=8"></script>
+<script src="stage.js?v=8"></script>
+<script src="foot.js?v=9"></script>
 <script src="speak.js?v=17"></script>
-<script src="read.js?v=8"></script>
-<script src="find.js?v=25"></script>
-<script src="app.js?v=2"></script>
+<script src="read.js?v=9"></script>
+<script src="find.js?v=26"></script>
+<script src="app.js?v=3"></script>
 <script>
 {
 const $ = id => document.getElementById(id), KEY = 'kathak-taal';

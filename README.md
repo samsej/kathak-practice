@@ -8,6 +8,7 @@ A practice site for Kathak students: https://samsej.github.io/kathak-practice/
 Plain HTML and JavaScript with no build step. To run it locally: `python3 -m http.server`, then open http://localhost:8000.
 
 - `index.html`: the home page (`#home`), the library (`#library`, or one kind: `#library--rasa`), a landing page for each section (`#nayika`), its quiz (`#nayika--knowledge-check`) and the chapters (`#nayika--ashtanayika`, with one slide open: `#nayika--ashtanayika--khandita`). A chapter has the menu on the left and the lesson on the right. Below 840 px the menu opens from the round button
+- `theme.css`: **every colour of the site**, named and explained. Change a value there and both pages, search and the page reader follow. Two copies the browser needs before the page opens stay outside it: `theme-color` in both pages and the two colours in `manifest.webmanifest` (use the value of `--bg`)
 - `hub1.js`, `hub2.js`, `hub3.js`: **the chapters as they are shown**, in the order of the syllabus. The small text format is explained at the top of `hub1.js`
 - `hub.js`: turns that text into `LIBRARY`, and leads older addresses to the chapter that took their place (`HUB.find`)
 - `img/cover-*.webp`: the picture of each section. `img/nayika-*.webp`, `img/rasa-*.webp`: the slides of the eight nayikas and nine rasas; `img/kind-*`, `mood-*`, `sattvika-*`, `order-*`: the kinds of nayika, the passing moods, the involuntary signs and the pieces of a recital (`OWN` in `index.html`). All were made with AI for this site
@@ -38,7 +39,7 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `hands.js`: the skin of the two hands from the MakeHuman base mesh in MPFB2 (CC0), fitted to the joints of the hands in `@webxr-input-profiles/assets` (MIT, © 2019 Amazon)
 
 - `read.js`: the Read page button. It reads a lesson from the page itself (new chapters need nothing), family trees are left out. On the taal page `pageStory()` in `taal.html` says what is being shown. It uses the voices of the device: an Indian English one if there is one, and the verse voice of `speak.js` for Sanskrit and bols
-- `app.js`, `sw.js`, `manifest.webmanifest`, `img/icon-*.png`: the site as an installed app. `sw.js` saves both pages and every script they name, so it needs no list to keep up; a changed page is noticed and saved the next time the site opens with internet. In the installed app `app.js` also saves the padhants (about 15 MB). Saved recordings are never fetched again: if an mp3 changes, give it a new name, or raise the number in `AUDIO` in `sw.js`
+- `app.js`, `sw.js`, `manifest.webmanifest`, `img/icon-*.png`: the site as an installed app. `sw.js` saves both pages and every script they name, so it needs no list to keep up; `theme.css` is asked for afresh at every visit; a changed page is noticed and saved the next time the site opens with internet. In the installed app `app.js` also saves the padhants (about 15 MB). Saved recordings are never fetched again: if an mp3 changes, give it a new name, or raise the number in `AUDIO` in `sw.js`
 
 ## Adding a padhant
 

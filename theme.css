@@ -1,0 +1,37 @@
+/* Every colour of the site, in one place. Both pages, search, the page reader, the feet and the install window read these.
+   Change a value here and the whole site follows; no version number to raise.
+   Text on --stage, --deep and --fill is always --on, so keep those three light enough to read it. */
+:root{
+  color-scheme:light;
+
+  /* paper */
+  --bg:#fdf6f7;        /* the page */
+  --panel:#f7e6ee;     /* bands, notes, beat boxes */
+  --row:#fbeff4;       /* quiet rows and buttons */
+  --card:#fffdfe;      /* cards and white buttons */
+  --line:#e6d0dc;      /* thin lines */
+  --edge:#c3a5d2;      /* borders of cards and buttons, family tree */
+
+  /* plum and rani pink */
+  --stage:#dfcbeb;     /* behind the hands, the feet and the home title */
+  --deep:#ceb0de;      /* what is chosen; the progress band */
+  --fill:#ef9fc0;      /* main buttons, the beat being played, a wrong answer */
+  --fill-over:#e788af; /* main button under the pointer */
+  --accent:#c23a76;    /* tempo slider, slide dots */
+
+  /* writing */
+  --ink:#2f1c3c;       /* text */
+  --soft:#5f4c69;      /* smaller, quieter text */
+  --alta:#a01c5b;      /* links, Sanskrit names, clap signs */
+  --title:#4f2a6b;     /* headings and verses */
+  --on:#341848;        /* text on --stage, --deep and --fill */
+  --on-soft:#4f3a60;   /* quieter text on --stage */
+  --ok:#2c6639;        /* "read" marks */
+
+  /* signals */
+  --right:#b9dfc0;     /* a right answer */
+  --read:#fbe0a6;      /* the words being read aloud */
+  --focus:#e2a72e;     /* marigold: keyboard outline, the ring where a hand or foot lands */
+  --mist:#7d638e90;    /* over the page while a window is open */
+  --shade:91 52 120;   /* shadows, as red green blue */
+}

@@ -10,14 +10,14 @@ css.textContent = `
 [data-find=search] svg{flex:none;width:20px;height:20px}
 html:has(#find[open]){overflow:hidden}
 #find{border:0;padding:0;margin:24px auto auto;width:min(1040px,calc(100vw - 48px));max-width:none;height:fit-content;max-height:calc(100dvh - 48px);border-radius:12px;background:var(--bg);color:var(--ink);overflow:hidden;overscroll-behavior:contain}
-#find[open]{display:flex;flex-direction:column}#find::backdrop{background:#b9a6c780}
+#find[open]{display:flex;flex-direction:column}#find::backdrop{background:var(--mist)}
 #find form{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);margin:0}
 #find input{flex:1;min-width:0;font:inherit;font-size:18px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);color:inherit}
 #find form button{font:inherit;font-weight:500;min-height:44px;padding:0 14px;border:0;border-radius:8px;background:none;color:inherit;cursor:pointer}#find form button:hover{background:var(--panel)}
 #find .out{overflow-y:auto;overscroll-behavior:contain;padding:12px 24px 24px}
 #find a{color:inherit;text-decoration:none;display:block;border-radius:8px}#find a:hover,#find a:focus-visible{background:var(--panel)}
 #find .toc{columns:3 260px;column-gap:28px}#find details{break-inside:avoid;margin-bottom:14px}
-#find summary{font:600 20px/1.2 var(--big);color:#5b3478;padding:8px;list-style:none}#find summary::-webkit-details-marker{display:none}
+#find summary{font:600 20px/1.2 var(--big);color:var(--title);padding:8px;list-style:none}#find summary::-webkit-details-marker{display:none}
 #find .toc a{padding:4px 10px;margin-left:8px;font-size:16px;line-height:1.35;color:var(--soft)}#find .toc a:hover,#find .toc a:focus-visible{color:var(--ink)}
 #find .in{background:var(--panel);border-radius:10px;overflow:hidden;padding-bottom:8px}#find .in summary{background:var(--deep);color:var(--on);padding:10px 14px;margin-bottom:6px}#find .in a{margin-inline:8px;color:var(--ink)}#find .in a:hover,#find .in a:focus-visible{background:var(--line)}
 #find .toc a b{color:var(--ink);font-weight:700}#find .toc a[aria-current] b{color:var(--on)}#find .toc a[aria-current]:has(b){font-weight:400}

@@ -30,7 +30,7 @@ button,select{min-height:44px;border:1.5px solid var(--line);border-radius:8px;b
 button:hover,select:hover{border-color:var(--ink)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 label.f{display:flex;align-items:center;gap:10px;font-weight:500}
-#back,#back+a{color:inherit;font-weight:500;min-height:44px;display:flex;align-items:center}header h1{margin-right:auto}
+#back,#back+a,.pg{color:inherit;font-weight:500;min-height:44px;display:flex;align-items:center}header h1{margin-right:auto}
 #taal{font-size:19px;font-weight:700;max-width:100%}
 #stage{background:var(--stage);color:var(--on);display:grid;grid-template-columns:minmax(220px,3fr) 8fr;align-items:center;gap:0 16px;position:relative}
 #say{padding-block:24px}
@@ -99,7 +99,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 /* Phones: the hands stay on top, the player stays at the bottom, and the notation scrolls between them. */
 @media(max-width:699px),(max-height:500px) and (orientation:landscape){
  body{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
- header{padding-block:6px;gap:0 12px;flex-wrap:nowrap}h1{display:none}#back,label.f[for=taal]>span{display:none}label.f[for=taal]{flex:1}#taal{flex:1;font-size:17px}
+ header{padding-block:6px;gap:0 12px;flex-wrap:nowrap}h1{display:none}#back,.pg,label.f[for=taal]>span{display:none}label.f[for=taal]{flex:1}#taal{flex:1;font-size:17px}
  #stage{position:sticky;top:0;z-index:5;display:block;padding-inline:0;box-shadow:0 2px 10px rgb(var(--shade)/.19)}
  #say{display:grid;grid-template-columns:minmax(76px,auto) 1fr;gap:0 14px;padding:6px 16px;align-items:center}
  #bol,#bol.long{grid-row:span 2;font-size:36px;line-height:1.25;min-height:0}#bol.long{font-size:27px}
@@ -132,7 +132,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
   <h1>Kathak taal practice</h1>
   <label class="f" for="taal"><span>Taal</span><select id="taal" aria-label="Taal"></select></label>
   <a id="back" href="./">Home</a>
-  <a href="./#library">Library</a><button data-read aria-label="Read this page aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Read page</span></button><button data-find="search" aria-haspopup="dialog" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg><span>Search</span></button>
+  <a href="./#library">Library</a><a href="./#progress" class="pg">Progress</a><button data-read aria-label="Read this page aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Read page</span></button><button data-find="search" aria-haspopup="dialog" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg><span>Search</span></button>
 </header>
 <main>
   <section id="stage" aria-label="Hand and foot movement">
@@ -192,8 +192,9 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 <script src="read.js?v=9"></script>
 <script src="find.js?v=26"></script>
 <script src="app.js?v=3"></script>
+<script src="log.js?v=1"></script>
 <script src="listen.js?v=3"></script>
-<script src="rehearse.js?v=4"></script>
+<script src="rehearse.js?v=5"></script>
 <script>
 {
 const $ = id => document.getElementById(id), KEY = 'kathak-taal';
@@ -369,12 +370,15 @@ async function play(from = at, count = st.countin) {
     try { const got = await Sound.load(`padhants/${p.id}.mp3`); if (me !== turn) return; rec = {...got, ...p}; }
     catch (e) { console.error(e); if (me === turn) { playing = false; Rehearse.finish(); $('play').textContent = 'Play'; $('padsay').textContent = 'This recording could not load. Check the connection and press Play again.'; } return; }
   }
+  spell?.stop(); spell = null;
   step = null; queue = [{i:from, t:-1, dur:1, idle:true}];
   const mic = Rehearse.begin(cyc, from), hush = mic && !Rehearse.phones;     // rehearsing through the speaker: only a click, so the microphone hears the student
   Sound.start({taal, from, cycle:cyc, rec: pad && rec, countIn: count || mic ? 4 : 0, get: () => ({...st, speed:speed(), steps:pace(), tabla:sounds().tabla, feet:!pad && sounds().feet && !hush, click:sounds().click || hush, hush, bpm}), onTempo: v => { base ||= bpm; tempo(v); }, onBeat: b => { queue.push(b); if (mic) Rehearse.beat(b, b.i < 0 ? [] : words(b.cycle, b.i)); }});
+  if (!mic) spell = Log.timed('play', {taal:taal.id, pad:pad?.id, name:pad ? `${taal.name}, ${pad.name}` : taal.name, bpm, feet:feet() || undefined}, 5, false);
   $('play').textContent = 'Stop'; hold = 0; follow(true);
 }
-function stop() { Rehearse.finish(); turn++; playing = false; Sound.stop(); if (base) { tempo(base); base = 0; } queue = []; $('play').textContent = 'Play'; paint(at); still(); }
+let spell = null;                                          // the practice that is going on, for the log
+function stop() { Rehearse.finish(); spell?.stop(); spell = null; turn++; playing = false; Sound.stop(); if (base) { tempo(base); base = 0; } queue = []; $('play').textContent = 'Play'; paint(at); still(); }
 function go(i) {
   const before = total(at);
   cyc = (cyc + Math.floor(i / taal.n) + span()) % span();     // stepping past sam moves to the next cycle of the recording
@@ -522,6 +526,7 @@ addEventListener('keydown', e => {
 Rehearse.start({
   net:'listen-net.js?v=1',                                 // sw.js finds this name here
   stop: () => { if (playing) stop(); else Rehearse.finish(); }, id: key, bpm: () => bpm,
+  log: d => Log.add('recite', {taal:taal.id, pad:pad?.id, name:pad ? `${taal.name}, ${pad.name}` : taal.name, bpm, ...d}),
   play: () => { at = 0; if (!chosen) cyc = 0; chosen = false; play(0); },
   // how much is recited: a nrutya to its last written bol, a taal for so many rounds
   whole: () => !!pad, beats: rounds => pad ? lastSaid() - (chosen || playing ? cyc : 0) * taal.n : rounds * taal.n,

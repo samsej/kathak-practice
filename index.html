@@ -148,6 +148,7 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 @media(max-width:839px){#read{display:block}#read>.side{display:none}#menu{display:flex}article{margin-inline:auto}footer{padding-bottom:84px}}
 @media(max-width:799px){
  #top{gap:4px 16px;padding-block:2px}#top a:first-child{font-size:22px}.big{display:none}html{scroll-padding-top:58px}
+ @media(max-width:400px){#top{gap:4px 11px}#top a:first-child{font-size:20px}#top a{font-size:16px}#top button{min-width:38px;padding-inline:8px}}
  #sec{padding-top:10px}.crumb{font-size:15px;margin-bottom:8px}.two-up,#open{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:699px){
@@ -167,9 +168,9 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 </style>
 </head>
 <body>
-<nav id="top" aria-label="Main"><a href="#home" aria-label="Kathak practice, home">Kathak<span class="big">&nbsp;practice</span></a><a href="taal.html" aria-label="Taal practice">Taal<span class="big">&nbsp;practice</span></a><a href="index.html#library">Library</a><button data-read aria-label="Read this page aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Read page</span></button><button data-find="search" aria-haspopup="dialog" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg><span>Search</span></button></nav>
+<nav id="top" aria-label="Main"><a href="#home" aria-label="Kathak practice, home">Kathak<span class="big">&nbsp;practice</span></a><a href="taal.html" aria-label="Taal practice">Taal<span class="big">&nbsp;practice</span></a><a href="index.html#library">Library</a><a href="index.html#progress">Progress</a><button data-read aria-label="Read this page aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Read page</span></button><button data-find="search" aria-haspopup="dialog" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg><span>Search</span></button></nav>
 <main id="app"></main>
-<footer><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p><p>Your reading progress and quiz scores stay in this browser. There is no login. Videos belong to the dancers and channels named beside them, and play from YouTube. Photographs and paintings come from Wikimedia Commons, with the maker and licence under each one.</p>
+<footer><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p><p>Your progress, recitation scores and history stay in this browser. There is no login. Videos belong to the dancers and channels named beside them, and play from YouTube. Photographs and paintings come from Wikimedia Commons, with the maker and licence under each one.</p>
 <p>Verses follow the texts at <a href="https://sanskritdocuments.org">sanskritdocuments.org</a>. The meanings, drawings and lessons are our own. The verses are read by the voice built into your device.</p>
 <p>The dance has many schools. Where this site and your teacher differ, follow your teacher. Hand model: MakeHuman, CC0, on the joints of the WebXR generic hand, © 2019 Amazon, MIT licence.</p></footer>
 <script src="library1.js?v=17"></script>
@@ -199,6 +200,7 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <script src="read.js?v=9"></script>
 <script src="find.js?v=26"></script>
 <script src="app.js?v=3"></script>
+<script src="log.js?v=1"></script>
 <script>
 {
 const app = document.getElementById('app'), $ = s => app.querySelector(s), KEY = 'kathak-library';
@@ -231,7 +233,7 @@ app.addEventListener('click', e => {
   const b = e.target.closest('.ear'); if (!b) return;
   if (b.dataset.on) return Sanskrit.stop();
   const box = b.parentNode, sa = [...box.querySelectorAll('.sa span')], ro = [...box.querySelectorAll('.ro span')], clear = () => [...sa, ...ro].forEach(x => x.classList.remove('on'));
-  if (Sanskrit.say(sa.map(x => x.textContent), i => { clear(); sa[i].classList.add('on'); ro[i].classList.add('on'); }, () => { clear(); delete b.dataset.on; b.textContent = 'Listen'; })) { b.dataset.on = 1; b.textContent = 'Stop'; }
+  if (Sanskrit.say(sa.map(x => x.textContent), i => { clear(); sa[i].classList.add('on'); ro[i].classList.add('on'); }, () => { clear(); delete b.dataset.on; b.textContent = 'Listen'; })) { b.dataset.on = 1; b.textContent = 'Stop'; if (open) Log.add('verse', {in:open.name, name:open.name, key:$('article')?.dataset.at}); }
 });
 Sanskrit.onVoices(() => app.querySelectorAll('.ear').forEach(b => b.hidden = !Sanskrit.ready()));
 
@@ -293,7 +295,7 @@ function chapter(s, c) {
   app.querySelectorAll('.vid button').forEach(b => b.onclick = () => {
     app.querySelectorAll('.vid iframe').forEach(f => f.replaceWith(f.still));      // one video at a time
     const f = document.createElement('iframe'); f.still = b; f.title = b.dataset.t; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin';
-    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0&playsinline=1`; b.replaceWith(f); f.focus();
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0&playsinline=1`; b.replaceWith(f); f.focus(); Log.add('watch', {name:b.dataset.t, in:c.name, key:at});
   });
 }
 // --- what has been read, and the way on ---
@@ -301,8 +303,9 @@ function way(s, c) {
   const i = s.chapters.indexOf(c), n = s.chapters.length, pv = s.chapters[i - 1], nx = s.chapters[i + 1], key = id(s, c), read = !!st.read[key], had = s.chapters.filter(x => st.read[id(s, x)]).length;
   $('#prog').innerHTML = `<div><h2>${read ? 'You have read this chapter' : 'Finished this chapter?'}</h2><p>${had} of ${n} read in this section.</p></div><button id="rd" aria-pressed="${read}">${read ? 'Mark as unread' : 'Mark as read'}</button>`;
   $('#way').innerHTML = `<span>Chapter ${i + 1} of ${n}</span><a id="bk" href="#${pv ? id(s, pv) : s.id}">← ${pv ? 'Previous' : 'All chapters'}</a><a class="go" id="nx" href="#${nx ? id(s, nx) : s.id + '--' + CHECK}">${nx ? 'Next: ' + nx.name : 'Take the quiz'} →</a>`;
-  $('#nx').onclick = () => { st.read[key] = 1; save(); };
-  $('#rd').onclick = () => { if (read) delete st.read[key]; else st.read[key] = 1; save(); app.querySelectorAll('.side ol').forEach(o => o.children[i].classList.toggle('had', !read)); way(s, c); $('#rd').focus({preventScroll:true}); };
+  const had1 = () => { if (!st.read[key]) Log.add('read', {key, name:c.name, in:s.name}); st.read[key] = 1; save(); };
+  $('#nx').onclick = had1;
+  $('#rd').onclick = () => { if (read) { delete st.read[key]; save(); } else had1(); app.querySelectorAll('.side ol').forEach(o => o.children[i].classList.toggle('had', !read)); way(s, c); $('#rd').focus({preventScroll:true}); };
 }
 // --- the quiz of a section: ten of its questions, others each time ---
 const mix = l => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
@@ -320,7 +323,7 @@ function quiz(s) {
     f.querySelector('p').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.why;
     done++; right += ok;
     if (done < qs.length) return;
-    st.best[s.id] = Math.max(st.best[s.id] ?? 0, right); save(); $('#way span').textContent = score(s);
+    st.best[s.id] = Math.max(st.best[s.id] ?? 0, right); save(); Log.add('quiz', {key:s.id + '--' + CHECK, name:s.name, right, of:qs.length}); $('#way span').textContent = score(s);
     $('#end').innerHTML = `<p id="score">You got ${right} of ${qs.length}.</p><button id="again">Try again with other questions</button>`;
     $('#again').onclick = () => { quiz(s); scrollTo({top:0, behavior:'instant'}); };
   };
@@ -436,15 +439,17 @@ async function hand3d(me) {
   } catch (e) { console.error(e); return null; }
 }
 
+let reading = null;                                        // how long the open chapter has been in view
 function route() {
   const [a, b, item] = decodeURIComponent(location.hash.slice(1)).split('--'), f = b === CHECK ? {s:LIBRARY.find(x => x.id === a)} : HUB.find(a, b, item), s = f?.s, c = f?.c;
   if (c && c.id !== b) history.replaceState(null, '', `#${id(s, c)}${item ? '--' + item : ''}`);      // an address from before the chapters were rearranged
   const to = quick => { const d = item && slide?.(item, true); if (d) d.scrollIntoView({behavior:quick ? 'instant' : 'auto', block:'nearest'}); };
   // another item of the page that is already open: turn to it and keep the page
   if (c && item && open === c && $('article')) return to();
-  live++; Sanskrit.stop(); open = slide = null;
+  live++; Sanskrit.stop(); open = slide = null; reading?.stop(); reading = c ? Log.timed('chapter', {key:id(s, c), name:c.name, in:s.name}, 10) : null;
+  if (a === 'progress') { document.title = 'My progress · Kathak practice'; Log.page(app, LIBRARY.map(x => ({id:x.id, name:x.name, of:x.chapters.length, read:x.chapters.filter(y => st.read[id(x, y)]).length, best:st.best[x.id], ask:Math.min(10, x.quiz.length)}))); } else
   c ? chapter(s, c) : s ? b === CHECK ? quiz(s) : section(s) : a === 'library' ? library(HUB.kinds[b] && b) : home();
-  document.querySelector('#top a[href$="#library"]').toggleAttribute('aria-current', !!s || a === 'library');
+  document.querySelector('#top a[href$="#library"]').toggleAttribute('aria-current', !!s || a === 'library'); document.querySelector('#top a[href$="#progress"]').toggleAttribute('aria-current', a === 'progress');
   scrollTo({top:0, behavior:'instant'}); to(true);
 }
 addEventListener('keydown', e => { if (slide && !e.altKey && !e.metaKey && !e.ctrlKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.target.closest?.('body') && !e.target.matches('input,select,textarea,video') && !document.querySelector('dialog[open]')) { e.preventDefault(); slide.by(e.key === 'ArrowRight' ? 1 : -1); } });

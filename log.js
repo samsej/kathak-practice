@@ -65,5 +65,5 @@ ${days.size ? `<h2>Day by day</h2><div class="days">${[...days].map(([d, v]) => 
   const cell = v => { v = String(v ?? ''); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
   const KIND = {recite:'Recitation', play:'Practice', chapter:'Chapter opened', read:'Chapter finished', quiz:'Quiz', watch:'Video', verse:'Verse'};
   const sheet = l => '\ufeff' + [['When', 'What', 'Name', 'Section', 'Seconds', 'Tempo', 'Score', 'Out of', 'To practise'], ...l.map(e => [new Date(e.t).toLocaleString(), KIND[e.k] || e.k, e.name, e.in, e.s, e.bpm, e.score ?? e.right, e.k === 'recite' ? 100 : e.of, e.weak?.join('; ')])].map(r => r.map(cell).join(',')).join('\r\n');
-  return {add, timed, all, store, who, key, page, sheet, streak};
+  return {add, timed, all, store, who, key, page, sheet, streak, cell};
 })();

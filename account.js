@@ -69,7 +69,7 @@ form('#fin', async () => {
 });
 form('#fup', async () => {
   const email = $('#ue').value.trim(), first_name = $('#uf').value.trim(), last_name = $('#ul').value.trim(); if (!first_name || !last_name) return 'Please fill in both names.';
-  const t = await token(), r = await auth(a => a.signUp({email, password:$('#up').value, options:{captchaToken:t, emailRedirectTo:here, data:{first_name, last_name, adult:$('#ua').checked}}}));
+  const t = await token(), r = await auth(a => a.signUp({email, password:$('#up').value, options:{captchaToken:t, emailRedirectTo:here, data:{first_name, last_name, adult:$('#ua').checked, ...($('#fup [name=part]:checked').value && {guru:true}), ...(code() && {join:code()})}}}));
   if (r.bad) return r.bad; $('#up').value = ''; if (r.data.session) await home(r.data.user); else mailed('signup', email);
 });
 $('#forgot').onclick = () => { $('#le').value = $('#ie').value; show('lost'); };
@@ -96,11 +96,30 @@ async function home(user) {
   // on to the taal or chapter that asked for the account (gate.js), for two days
   let to = null; try { to = JSON.parse(localStorage.getItem('kathak-next')); } catch {} const a = $('#goon a');
   $('#goon').hidden = !(to?.t > Date.now() - 1728e5 && /^(\.\/|taal\.html)#[\w-]+$/.test(to.at)); if (!$('#goon').hidden) { a.href = to.at; a.textContent = `Go on to ${to.name} →`; a.onclick = () => localStorage.removeItem('kathak-next'); }
-  show('in'); status(); await Cloud.sync();
+  if ($('#goon').hidden && user.user_metadata?.guru && !Cloud.groups().length) { a.href = './#class'; a.textContent = 'Set up your class →'; $('#goon').hidden = false; }
+  show('in'); status(); invited('#in', user); await Cloud.sync();
   const r = await c.from('profiles').select('first_name,last_name').single(); if (r.data) { name(r.data.first_name); $('#nf').value = r.data.first_name; $('#nl').value = r.data.last_name; }
 }
 $('#oy').onclick = () => { Cloud.bring(); $('#old').hidden = true; Cloud.sync(); };
 $('#on').onclick = () => $('#old').hidden = true;
+// --- the personal link into a class: account.html#join=... (class.js makes it, tools/class.sql checks it) ---
+// kept in this browser until it is used, and with a new account, since the letter may be opened on another device
+const code = user => { let j; try { j = JSON.parse(localStorage.getItem('kathak-join')); } catch {} return j?.t > Date.now() - 12096e5 ? j.code : user?.user_metadata?.join; };
+const NOJOIN = {'you teach here':'You teach in this class, so this link is not for you. Send it to the student.', 'already here':'This account already has a place in the class. For another child, make another account with another email.', 'link used':'This link has been used already. Ask the teacher for a new one.', 'you are a student here':'This account is a student of the class. A teacher needs another account.'};
+async function invited(at, user) {
+  const k = code(user), box = $(at + ' .invite'); box.hidden = true; if (!/^[0-9a-f]{32}$/.test(k || '')) return false;
+  let j; try { c ||= await Cloud.client(); j = Cloud.need(await c.rpc('look_join', {k})); } catch { return false; }
+  if (!j) { const had = localStorage.getItem('kathak-join'); localStorage.removeItem('kathak-join'); if (had) { box.textContent = NOJOIN['link used']; box.hidden = false; } return false; }
+  const teacher = j.kind === 'teacher', first = document.createElement('h2'); first.textContent = teacher ? `Teach in ${j.class}` : `${j.name}’s place in ${j.class}`;
+  box.innerHTML = teacher ? '<p>You will see the students, the register, the guidance and the report cards of this class.</p>' : '<p>When you join, the teachers of this class can see the practice in this account <b>from today on</b>: taals, scores with the mic, chapters and quizzes. Earlier practice and your email stay private, and other students see nothing. You can stop at any time.</p><p>For private lessons that the class should not see, use another account with another email.</p>';
+  box.prepend(first); if (/^data:image\/(png|jpeg|webp);base64,/.test(j.logo)) { const i = new Image(); i.src = j.logo; i.alt = ''; box.prepend(i); }
+  if (at === '#in') {
+    box.insertAdjacentHTML('beforeend', '<p class="say" role="status" hidden></p><div class="row"><button class="go">Join the class</button><button class="text">Not with this account</button></div>'); const [yes, no] = box.querySelectorAll('button');
+    yes.onclick = async () => { yes.disabled = true; try { const id = Cloud.need(await c.rpc('join_class', {k})); localStorage.removeItem('kathak-join'); await Cloud.classes(true).catch(() => {}); Cloud.choose(id); location.href = './#class--' + id; } catch (e) { yes.disabled = false; say(box, NOJOIN[e?.message] || why(e), true); } };
+    no.onclick = () => { localStorage.setItem('kathak-join', JSON.stringify({code:'-', t:Date.now()})); box.hidden = true; };
+  } else box.insertAdjacentHTML('beforeend', '<p><b>Create an account or sign in, and you can join.</b></p>');
+  box.hidden = false; return true;
+}
 const status = () => { const n = Cloud.waiting(), more = n ? ` ${n} new ${n === 1 ? 'entry waits' : 'entries wait'} on this device.` : '';
   $('#sync').textContent = {idle:'', busy:'Saving your log…', ok:'Your log is saved to your account.', offline:'You are offline. Your log will be saved when you are back.' + more, error:'Your log could not be saved just now. It is safe on this device, and we will try again.' + more}[Cloud.state]; };
 addEventListener('kathak-cloud', status);
@@ -138,8 +157,9 @@ if (q.get('token_hash')) {                                    // our own letters
   $('#lgo').onclick = async e => { e.target.disabled = true; const r = await auth(a => a.verifyOtp({type, token_hash})); e.target.disabled = false; if (r.bad) return say($('#link'), why(r.bad), true); if (type === 'recovery') newPass(r.data.user); else home(r.data.user); };
   return;
 }
+if (h.get('join')) { localStorage.setItem('kathak-join', JSON.stringify({code:h.get('join'), t:Date.now()})); tidy(); }
 const recovery = h.get('type') === 'recovery';
-if (!Cloud.who() && !h.get('access_token') && !localStorage.getItem('kathak-login')) return tab(q.has('new') || location.hash === '#new');
+if (!Cloud.who() && !h.get('access_token') && !localStorage.getItem('kathak-login')) { const up = q.has('new') || q.has('guru') || location.hash === '#new' || !!code(); if (q.has('guru')) $('#part [value=guru]').checked = true; if (code()) $('#part').hidden = true; tab(up); return invited('#out'); }
 const r = await auth(a => a.getSession()); if (h.get('access_token')) tidy();
 if (r.data?.session) { if (recovery) newPass(r.data.session.user); else { await home(r.data.session.user); if (q.has('out')) { tidy(); await bye('local'); } } }      // ?out: Sign out in the menu (me.js)
 else { tab(false); if (r.bad) say($('#fin'), why(r.bad), true); }

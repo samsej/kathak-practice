@@ -61,7 +61,7 @@ window.Cloud = (() => {
       if (!same(all, mine)) { set(k, all); news = true; }
       if (!same(all, lib?.d)) need(await c.from('library').upsert({d:all}, {onConflict:'user_id'}));
       if (gone()) return false;
-      set(shelf, mark); at = Date.now(); says('ok'); if (news) tell(); content().catch(() => {}); return true;
+      set(shelf, mark); at = Date.now(); says('ok'); if (news) tell(); content().catch(() => {}); classes().catch(() => {}); return true;
     } catch (e) { says(/fetch|network|offline|load failed/i.test(e.message || '') || !navigator.onLine ? 'offline' : 'error', e.message || ''); return false; }
   }
 
@@ -85,6 +85,18 @@ window.Cloud = (() => {
     const had = get(CONTENT) || {rows:{}, at:''}; had.rows[id] = d; set(CONTENT, had); dispatchEvent(new Event('kathak-content'));
   }
 
+  // --- the classes this account teaches or attends (class.js, tools/class.sql). This copy is for the bar and the menu; the database decides what each may see ---
+  const CLASS = 'kathak-class', CHOSEN = 'kathak-class-on'; let looked = 0;
+  const groups = () => { const c = get(CLASS); return who() && c?.id === who().id && Array.isArray(c.l) ? c.l : []; };
+  const group = () => { const l = groups(), on = localStorage.getItem(CHOSEN); return l.find(c => c.id === on) || l[0]; };
+  async function classes(now) {
+    if (!who() || !now && Date.now() - looked < 12e4) return groups(); looked = Date.now();
+    const c = await client(), id = who().id, l = need(await c.rpc('my_classes')); if (who()?.id !== id) return [];
+    if (JSON.stringify(l) !== JSON.stringify(groups())) { set(CLASS, {id, l}); dispatchEvent(new Event('kathak-class')); }
+    return l;
+  }
+  const choose = id => { localStorage.setItem(CHOSEN, id); dispatchEvent(new Event('kathak-class')); };
+
   // --- coming and going ---
   // what was done here before signing in
   const before = () => ({log:Log.all('').length, read:Object.keys(get('kathak-library')?.read || {}).length + Object.keys(get('kathak-library')?.best || {}).length + Object.keys(get('kathak-library')?.tick || {}).length});
@@ -98,7 +110,7 @@ window.Cloud = (() => {
   function leave(me = Log.who(), all = false) {
     if (!me) return; const wait = all ? [] : Log.all(me.id).filter(e => e.n);
     if (wait.length) Log.store(wait, me.id); else localStorage.removeItem('kathak-log:' + me.id);
-    localStorage.removeItem('kathak-library:' + me.id); localStorage.removeItem('kathak-sync:' + me.id); localStorage.removeItem('kathak-who'); localStorage.removeItem(ADMIN); tell(); says('idle');
+    localStorage.removeItem('kathak-library:' + me.id); localStorage.removeItem('kathak-sync:' + me.id); localStorage.removeItem('kathak-who'); localStorage.removeItem(ADMIN); localStorage.removeItem(CLASS); localStorage.removeItem(CHOSEN); tell(); says('idle');
   }
   const waiting = () => Log.all().filter(e => e.n).length;
   async function clear() { try { const c = await client(); need(await c.rpc('clear_history')); return true; } catch { return false; } }
@@ -118,5 +130,5 @@ window.Cloud = (() => {
     addEventListener('storage', e => { if (e.key === 'kathak-who' && JSON.parse(e.oldValue || 'null')?.id !== JSON.parse(e.newValue || 'null')?.id) location.reload(); });      // another tab signed in or out
     if (!/account(\.html)?$/.test(location.pathname)) later(1500);
   }
-  return {on, CAPTCHA, client, who, sync, enter, bring, before, leave, waiting, clear, line, content, admin, teach, get state() { return state; }, get note() { return note; }, get at() { return at; }};
+  return {on, CAPTCHA, client, who, sync, enter, bring, before, leave, waiting, clear, line, content, admin, teach, need, groups, group, classes, choose, get state() { return state; }, get note() { return note; }, get at() { return at; }};
 })();

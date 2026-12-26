@@ -27,9 +27,18 @@
 
   const taal = page === 'taal', tools = page === 'home' || taal;                      // pages with something to read aloud and to search
   const logo = `<a class="home" href="${home || '#home'}" aria-label="Kathak practice, home">Kathak${tw}</a>`;
+  // the class of a signed-in teacher or student puts its logo and name in the place of ours (cloud.js keeps the copy that is read here)
+  function brand() {
+    const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, a = document.querySelector('#top .home'), mine = get('kathak-class'), me = get('kathak-who');
+    const l = me && mine?.id === me.id && Array.isArray(mine.l) ? mine.l : [], c = l.find(x => x.id === localStorage.getItem('kathak-class-on')) || l[0]; if (!a) return;
+    a.classList.toggle('ours', !!c); if (!c) { a.innerHTML = `Kathak${tw}`; a.setAttribute('aria-label', 'Kathak practice, home'); return; }
+    const name = document.createElement('span'); name.textContent = c.name; a.replaceChildren(name); a.setAttribute('aria-label', c.name + ', home');
+    if (/^data:image\/(png|jpeg|webp);base64,/.test(c.logo)) { const i = new Image(); i.src = c.logo; i.alt = ''; a.prepend(i); }
+  }
   const links = LINKS.map(([to, name, pic, more, kind]) => `<a class="m${kind ? ' ' + kind : ''}" href="${to}"${more ? ' ' + more : ''}>${svg(I[pic])}<span>${name}</span></a>`).join('');
   const buttons = tools ? `<button data-read aria-label="Read this page aloud">${svg(I.read, 2.2)}<span>Read page</span></button><button data-find="search" aria-haspopup="dialog" aria-label="Search">${svg(I.search, 2.4)}<span>Search</span></button>` : '';
   const me = '<button id="me" type="button" aria-label="Your menu"><span class="face"></span></button>';
   at.outerHTML = taal ? `<header id="top" class="taal"><h1>Kathak taal practice</h1>${logo}<label class="f" for="taal"><span>Taal</span><select id="taal" aria-label="Taal"></select></label>${links}${buttons}${me}</header>`
     : `<nav id="top" aria-label="Main">${logo}${links}${buttons}${me}</nav>`;
+  brand(); addEventListener('kathak-class', brand); addEventListener('kathak-synced', brand);
 })();

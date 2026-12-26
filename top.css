@@ -2,6 +2,7 @@
    The bar's side padding is set in each page, next to that of the page's own bands. */
 #top{display:flex;gap:4px 8px;align-items:center;padding-block:6px;background:var(--bg);border-bottom:1px solid var(--line)}
 #top a{text-decoration:none}#top .home{font:600 23px/1 Eczar,Georgia,serif;color:var(--title);display:flex;align-items:center;min-height:44px;margin-right:auto;white-space:nowrap}#top .home:hover{color:var(--alta)}
+#top .home.ours{gap:10px;min-width:0;flex:1 1 0;font-size:21px}#top .home.ours img{flex:none;width:42px;height:42px;object-fit:contain;border-radius:9px}#top .home.ours span{overflow:hidden;text-overflow:ellipsis;padding-top:.15em;line-height:1.2}
 #top .m{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border-radius:22px;box-sizing:border-box;color:var(--ink);font-weight:500;white-space:nowrap}
 #top .m svg{flex:none;width:21px;height:21px;color:var(--alta)}#top .m:hover{background:var(--row)}#top .m[aria-current]{background:var(--deep);color:var(--on);font-weight:700}#top .m[aria-current] svg{color:var(--on)}
 #top [data-read],#top [data-find]{border-radius:22px}#top .m+button{margin-left:6px}
@@ -34,6 +35,6 @@
 @media(max-width:959px){#top .m svg{display:none}#top [data-find=search]{padding:0;width:44px}#top [data-find=search] span{display:none}}
 @media(max-width:759px){#me.out{padding:0;background:none}#me>span:not(.face){display:none}}
 @media(max-width:599px){
- #top:not(.taal){flex-wrap:wrap;gap:4px 8px;padding-block:4px 6px}#top:not(.taal)::after{content:"";order:1;flex-basis:100%}#top .m{order:2;flex:1 1 0;justify-content:center;min-height:40px;padding:0 6px;font-size:16.5px;background:var(--row)}#top .m svg{display:block;width:19px;height:19px}#top .tw{display:none}#top .m+button{margin-left:0}#me{order:1}#top::after{order:1}
+ #top:not(.taal){flex-wrap:wrap;gap:4px 8px;padding-block:4px 6px}#top:not(.taal)::after{content:"";order:1;flex-basis:100%}#top .m{order:2;flex:1 1 0;justify-content:center;min-height:40px;padding:0 6px;font-size:16.5px;background:var(--row)}#top .m svg{display:block;width:19px;height:19px}#top .tw{display:none}#top .home.ours{font-size:18px}#top .home.ours span{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.1}#top .m+button{margin-left:0}#me{order:1}#top::after{order:1}
 }
 @media(max-width:699px),(max-height:500px) and (orientation:landscape){.taal#top{padding-block:6px;gap:0 9px;flex-wrap:nowrap}.taal#top .home,.taal#top .m:not(.lib){display:none}.taal#top .lib{order:0;flex:none;width:44px;padding:0;justify-content:center;background:var(--row)}.taal#top .lib svg{display:block;width:21px;height:21px}.taal#top .lib span{display:none}.taal~#mymenu .phone{display:block}#mymenu.taal .phone{display:block}#me{order:0}}

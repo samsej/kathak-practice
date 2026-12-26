@@ -25,11 +25,12 @@
 <section id="off" hidden><h1>Your account</h1><p>There is no login at this address. Your progress is kept in this browser. <a href="./#progress">See your progress</a>.</p></section>
 
 <section id="out" hidden><h1>Your account</h1>
+<div class="invite" hidden></div>
 <p>An account is free. It opens every taal and chapter, and keeps your recitations, reading and quizzes safe on every device.</p>
 <div class="tabs"><button id="tin" aria-pressed="true">Sign in</button><button id="tup" aria-pressed="false">Create an account</button></div>
 <form id="fin"><label>Email<input id="ie" type="email" autocomplete="username" required maxlength="254"></label><label>Password<span class="pw"><input id="ip" type="password" autocomplete="current-password" required><button type="button" class="text" data-show aria-pressed="false">Show</button></span></label>
 <div data-cap></div><p class="say" role="status" hidden></p><div class="row"><button class="go">Sign in</button><button type="button" class="text" id="forgot">Forgot your password?</button></div></form>
-<form id="fup" hidden><div class="two"><label>First name<input id="uf" autocomplete="given-name" required maxlength="80"></label><label>Last name<input id="ul" autocomplete="family-name" required maxlength="80"></label></div>
+<form id="fup" hidden><fieldset id="part"><legend>I am</legend><label class="tick"><input type="radio" name="part" value="" checked><span>A student, or the parent of one</span></label><label class="tick"><input type="radio" name="part" value="guru"><span>A guru with a class<small>You add your students, keep the register and see their progress.</small></span></label></fieldset><div class="two"><label>First name<input id="uf" autocomplete="given-name" required maxlength="80"></label><label>Last name<input id="ul" autocomplete="family-name" required maxlength="80"></label></div>
 <label>Email<input id="ue" type="email" autocomplete="username" required maxlength="254"></label><label>Password<small>At least 8 characters. A few words together work well.</small><span class="pw"><input id="up" type="password" autocomplete="new-password" required minlength=8 maxlength=72><button type="button" class="text" data-show aria-pressed="false">Show</button></span></label>
 <label class="tick"><input id="ua" type="checkbox" required><span>I am 18 or older, and I have read the <a href="privacy.html" target="_blank">privacy page</a>.<small>For a child, a parent or guardian makes the account in their own name, and the child practises in it.</small></span></label>
 <div data-cap></div><p class="say" role="status" hidden></p><div class="row"><button class="go">Create account</button></div></form></section>
@@ -43,6 +44,7 @@
 <section id="fresh" hidden><h1>Choose a new password</h1><form id="ffresh"><input type="email" id="fe" autocomplete="username" hidden><label>New password<small>At least 8 characters.</small><span class="pw"><input id="fp" type="password" autocomplete="new-password" required minlength=8 maxlength=72><button type="button" class="text" data-show aria-pressed="false">Show</button></span></label><p class="say" role="status" hidden></p><div class="row"><button class="go">Save password</button></div></form></section>
 
 <section id="in" hidden><h1 id="hi"></h1>
+<div class="invite" hidden></div>
 <div id="old" class="say" hidden><p id="ot"></p><div class="row" style="margin:0"><button class="go" id="oy">Add it to my account</button><button id="on">Leave it out</button></div></div>
 <p id="goon" hidden><a class="go"></a></p><p id="sync" role="status"></p><p>Every taal and chapter is open to you. <a href="taal.html">Practise a taal</a>, <a href="./#library">open the library</a> or <a href="./#progress">see your progress</a>.</p><p class="say" id="insay" role="status" hidden></p>
 <h2>Name and email</h2><form id="fname"><div class="two"><label>First name<input id="nf" autocomplete="given-name" required maxlength="80"></label><label>Last name<input id="nl" autocomplete="family-name" required maxlength="80"></label></div><p id="em" style="margin-top:14px"></p><p class="say" role="status" hidden></p><div class="row"><button>Save name</button></div></form>
@@ -51,9 +53,9 @@
 </main>
 <footer><script src="bar.js" data-foot></script></footer>
 <script src="app.js?v=3"></script>
-<script src="log.js?v=4"></script>
-<script src="cloud.js?v=6"></script>
+<script src="log.js?v=5"></script>
+<script src="cloud.js?v=7"></script>
 <script src="me.js"></script>
-<script src="account.js?v=5"></script>
+<script src="account.js?v=6"></script>
 </body>
 </html>

@@ -116,10 +116,10 @@ theka:{nayaka:['tabla2','The tabla pair. The smaller drum gives clear, high stro
 laya:{nayaka:['rounds3','In drut laya a dancer may turn again and again without losing the beat.'], html:`
 <h3>Speed inside stillness</h3><p>In layakari the taal does not move. You do. Keep your clap steady and say <i>ta</i> once a beat. Now <i>ta ka</i>. Now <i>ta ki ta</i>. Now <i>ta ka dhi mi</i>. The hands stay calm while the mouth gets busier. Later your feet will do the same.</p>
 <h3>The hard one</h3><p>Three in a beat, tigun, is harder than four. Four is only two and two. Three must be learned fresh. Say <i>ta ki ta</i> while you walk, one group for each step, until it stops feeling like a trick.</p>
-<h3>Further names</h3><p><b>Aad</b> laya fits three steps into two beats. <b>Kuaad</b> fits five into four, and <b>biaad</b> fits seven into four. Teachers sometimes define the last two differently, so check with yours.</p>
+<h3>Further names</h3><p><b>Aadi</b> laya fits three steps into two beats. <b>Kuwadi</b> fits five into four, and <b>biadi</b> fits seven into four. Teachers sometimes define the last two differently, so check with yours.</p>
 <h3>A week of practice</h3>
 <ol class="steps"><li>Day 1 and 2: tatkar at 60 beats a minute, barabar only.</li><li>Day 3 and 4: one cycle barabar, one cycle dugun.</li><li>Day 5: add chaugun.</li><li>Day 6: tigun alone, slowly.</li><li>Day 7: all four in a row, back to barabar, end on sam.</li></ol>`,
- recap:['Vilambit is slow, madhya is medium, drut is fast.','Layakari changes your steps, not the taal.','Barabar, dugun, tigun, chaugun: one, two, three, four in a beat.','Tigun needs its own practice.']},
+ recap:['Vilambit is slow, madhya is medium, drut is fast.','Layakari changes your steps, not the taal.','Barabar, dugun, tigun, chaugun: one, two, three, four in a beat.','Slow to fast: aadhi ½, pauni ¾, barabar 1, kuwadi 1¼, aadi 1½, biadi 1¾, dugun 2.','Tigun needs its own practice.']},
 'fifth-veda':{nayaka:['brahma','Brahma on his swan, in a painting from Mankot in the Himalayan foothills, about 1720.'], html:`
 <h3>Why a play and not a book?</h3><p>The gods asked for something to see and hear, a <i>kridaniyaka</i>, a plaything or entertainment. A lesson can be forgotten. A story that made you laugh or cry stays. Brahma\'s answer was to teach through pleasure.</p>
 <h3>The four gifts in your own class</h3>

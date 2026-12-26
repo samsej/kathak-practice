@@ -322,12 +322,28 @@ SYLLABUS.laya = {term:'Laya aur layakari', hi:'लय और लयकारी'
  html:`<h2>The three layas</h2>
 ${table(['Laya','Speed','Used for'],[['Vilambit','Slow','Thaat, aamad'],['Madhya','Medium, about twice vilambit','Tukra, tora, gat'],['Drut','Fast, about twice madhya','Ladi, chakkars']])}
 <h2>The layakaris</h2>
-<div class="bars"><div><span>Thah</span><i></i></div><div><span>Dugun</span><i></i><i></i></div><div><span>Tigun</span><i></i><i></i><i></i></div><div><span>Chaugun</span><i></i><i></i><i></i><i></i></div></div>
-${table(['Name','Steps in a beat','Say it'],[['Thah, or barabar','1','ta'],['Dugun','2','ta ka'],['Tigun','3','ta ki ta'],['Chaugun','4','ta ka dhi mi'],['Aad','3 steps in 2 beats','1½ times'],['Kuaad','5 steps in 4 beats','1¼ times'],['Biaad','7 steps in 4 beats','1¾ times']])}
-<p class="note">Teachers sometimes define kuaad and biaad differently, so check with yours.</p>
+<p>The matra is a steady heartbeat. A layakari says how many bols you fit into it. Each row below lasts the same <b>four matras</b>.</p>
+<div class="bars">${[['Matra', 4], ['Aadhi', 2], ['Pauni', 3], ['Barabar', 4], ['Kuwadi', 5], ['Aadi', 6], ['Biadi', 7], ['Dugun', 8]].map(([name, n]) => `<div${name === 'Matra' ? ' class="beat"' : ''}><span>${name}</span>${'<i></i>'.repeat(n)}</div>`).join('')}</div>
+<p>From slow to fast: <b>aadhi ½, pauni ¾, barabar 1, kuwadi 1¼, aadi 1½, biadi 1¾, dugun 2</b>. After that come tigun 3 and chaugun 4.</p>
+${table(['Laya','Fraction','Means','In 16 matras of Teentaal'],[['Aadhi','½','1 bol in 2 matras','8 bols'],['Pauni','¾','3 bols in 4 matras','12 bols'],['Barabar, or thah','1','1 bol in 1 matra','16 bols'],['Kuwadi','1¼ = 5/4','5 bols in 4 matras','20 bols'],['Aadi','1½ = 3/2','3 bols in 2 matras','24 bols'],['Biadi','1¾ = 7/4','7 bols in 4 matras','28 bols'],['Dugun','2','2 bols in 1 matra','32 bols'],['Tigun','3','3 bols in 1 matra','48 bols'],['Chaugun','4','4 bols in 1 matra','64 bols']])}
+<p class="note">Kuwadi is also written kuadi or kuaad. Some gharanas use kuwadi and biadi for other speeds, so always write the fraction beside the name.</p>
+<h2>How each one feels</h2>
+${terms([['Aadhi','½','Slow and graceful, like thaat. Every bol has two matras to unfold.'],['Pauni','¾','A little slower than barabar. It is tricky, because a bol does not land on every matra.'],['Barabar','1','The normal speed. Bol and matra walk together.'],['Kuwadi','1¼','A little faster than barabar. It pushes and rolls.'],['Aadi','1½','A swing of three against two. It is very common in todas and tatkar.'],['Biadi','1¾','Fast and complex. It is nearly dugun, but never settles into it.']])}
+<h2>Where bol and matra meet</h2>
+<p>In <b>aadi</b> a bol lands exactly on a matra every <b>2 matras</b>. In <b>pauni, kuwadi and biadi</b> it does so only every <b>4 matras</b>. In between you must trust your inner count.</p>
+<p>Aadi in Teentaal, first two matras. The sign S holds the bol before it:</p>
+${table(['Matra 1','Matra 2'],[['Dha S Dhin','S Dhin S']])}
+<h2>In the exam</h2>
+<p>They often ask for the definition with an example in a given taal. Write four things:</p>
+${steps(['The name and its fraction.','How many bols come in how many matras.','The number of bols in one avartan: matras × fraction.','One line on how it feels.'])}
+<p><b>Example:</b> Aadi laya is 1½, or 3/2. Three bols are said in two matras. In Teentaal, 16 × 3/2 = 24 bols come in one avartan. It has a swinging feel and is common in todas.</p>
+<p>Bols in one avartan:</p>
+${table(['Laya','Teentaal','Ektaal','Jhaptaal'],[['Matras','16','12','10'],['Aadhi','8','6','5'],['Pauni','12','9','7½'],['Kuwadi','20','15','12½'],['Aadi','24','18','15'],['Biadi','28','21','17½']])}
+<p class="note">A half means that a bol is still sounding when sam comes. In two avartans of Jhaptaal the numbers are whole again.</p>
+<p>The theka of Teentaal is written out in all five on <a href="#padhati--layakari-teentaal">Teentaal in Five Layakaris</a>.</p>
 [[rounds3|In drut laya a dancer may turn again and again without losing the beat.]]
 <h2>How to practise it</h2>
-${steps(['Day 1 and 2: tatkar at 60 beats a minute, thah only.','Day 3 and 4: one cycle thah, one cycle dugun.','Day 5: add chaugun.','Day 6: tigun alone, slowly. Three is harder than four.','Day 7: all four in a row, back to thah, and end on sam.'])}
+${steps(['Day 1 and 2: tatkar at 60 beats a minute, barabar only.','Day 3 and 4: one cycle barabar, one cycle dugun.','Day 5: add chaugun.','Day 6: tigun alone, slowly. Three is harder than four.','Day 7: all four in a row, back to barabar, and end on sam.','After that: aadi. Clap slowly and fit three even syllables, ta ki ta, into every two claps.'])}
 <h2>Try it</h2><p>Turn on Tatkar on the <a href="taal.html">practice page</a> and change the footwork speed to hear all four.</p>`};
 
 SYLLABUS['ten-pranas'] = {term:'Taal ke dash pran', hi:'ताल के दश प्राण', en:'the ten life breaths of taal',

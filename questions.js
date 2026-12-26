@@ -650,6 +650,13 @@ window.QUESTIONS = String.raw`
 2 | What does the tabla do while the feet go to chaugun? | It can stay steady | It must stop | It always doubles too | The steady beat lets you hear how the feet divide it. | taal--kala
 2 | How many bols fit into one beat in tigun? | 3 | 2 | 4 | Say ta ki ta.
 2 | What changes in layakari and what stays the same? | The bols change speed, the taal stays | The taal changes speed, the bols stay | Both change together | The hand keeps the same claps.
+1 | Which layakari is slowest? | Aadhi | Pauni | Kuwadi | Aadhi is one half and pauni three quarters.
+2 | Which order goes from slow to fast? | Pauni, barabar, kuwadi, aadi | Barabar, pauni, aadi, kuwadi | Kuwadi, pauni, barabar, aadi | They are 3/4, 1, 5/4 and 3/2.
+2 | How many bols come in 16 matras of Teentaal in aadi laya? | 24 | 20 | 28 | 16 × 3/2 is 24.
+2 | Which laya lies just below dugun? | Biadi | Aadi | Kuwadi | Biadi is 1¾.
+3 | How many bols come in one avartan of Ektaal in kuwadi laya? | 15 | 18 | 9 | 12 × 5/4 is 15.
+3 | In aadi laya, how often do a bol and a matra begin together? | Every 2 matras | Every 4 matras | On every matra | Three bols fill two matras exactly.
+3 | In biadi laya, how often do a bol and a matra begin together? | Every 4 matras | Every 2 matras | Only on sam | Seven bols fill four matras exactly.
 # more--using-hands
 1 | What is viniyoga? | The list of uses of a gesture | A kind of spin | A costume | One gesture can have many uses.
 1 | What changes the meaning of Pataka? | Where it is held, how it moves and the eyes | Nothing | The colour of the costume | It can be a cloud or the word stop.

@@ -193,7 +193,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 <script src="find.js?v=26"></script>
 <script src="app.js?v=3"></script>
 <script src="listen.js?v=3"></script>
-<script src="rehearse.js?v=3"></script>
+<script src="rehearse.js?v=4"></script>
 <script>
 {
 const $ = id => document.getElementById(id), KEY = 'kathak-taal';
@@ -283,7 +283,7 @@ for (const e of ['touchstart', 'touchmove', 'wheel']) addEventListener(e, ev => 
 for (const e of ['focusin', 'change']) addEventListener(e, ev => { if (ev.target.matches?.('select') && !ev.target.closest('#lead')) hold = performance.now() + 8000; });
 function follow(now) {
   const cell = document.querySelector('.b.on'); if (!cell || !phone.matches || (!now && performance.now() < hold)) return;
-  const side = innerWidth > innerHeight, top = side ? 0 : $('stage').getBoundingClientRect().height, end = side ? innerHeight : $('bar').getBoundingClientRect().top;
+  const side = innerWidth > innerHeight, top = side ? 0 : $('stage').getBoundingClientRect().height, end = side ? innerHeight : (Rehearse.on ? document.querySelector('#reh .now') : $('bar')).getBoundingClientRect().top;
   const cells = [...$('grid').querySelectorAll('.b')], here = cell.getBoundingClientRect();
   if (!now && $('grid').getBoundingClientRect().bottom < top) return;   // reading the settings below: leave the page alone
   const after = cells.slice(cells.indexOf(cell)).find(c => c.getBoundingClientRect().top > here.top + 9);
@@ -352,7 +352,7 @@ function controls() {
 function tempo(v) {
   bpm = Math.max(20, Math.min(320, Math.round(v) || home()));
   if (document.activeElement !== $('bpm')) $('bpm').value = bpm;
-  $('slide').value = bpm; st.tempos[key()] = bpm; save();
+  $('slide').value = bpm; st.tempos[key()] = bpm; save(); Rehearse.fresh();
 }
 // the syllables of one beat for rehearse.js: [{say, on, vo, at}], at from 0 to 1 inside the beat
 function words(c, i) {
@@ -473,7 +473,7 @@ $('round').onchange = e => { const on = playing; cyc = +e.target.value; if (on) 
 $('own').onclick = () => tempo(pad.bpm);
 $('taal').onchange = e => { const on = playing; stop(); taal = find(e.target.value); st.taal = taal.id; lead(); tempo(st.tempos[key()] || home()); controls(); layout(); still(); show(); if (on) play(0); };
 $('which').onchange = e => { const on = playing, i = at; stop(); st.theka2 = +e.target.value; save(); taal = find(taal.id); at = i; layout(); if (on) play(at, false); };
-$('play').onclick = () => { if (playing) stop(); else { if (!chosen) cyc = 0; at = 0; chosen = false; play(0); } };
+$('play').onclick = () => { if (Rehearse.open) Rehearse.press(); else if (playing) stop(); else { if (!chosen) cyc = 0; at = 0; chosen = false; play(0); } };
 $('prev').onclick = () => go(at - 1); $('next').onclick = () => go(at + 1);
 $('grid').onclick = e => { const b = e.target.closest('.b'); if (!b) return; if (b.dataset.c) cyc = +b.dataset.c; go(+b.dataset.i); };
 $('down').onclick = () => tempo(bpm - 2); $('up').onclick = () => tempo(bpm + 2);

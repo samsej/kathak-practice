@@ -103,7 +103,7 @@ table{border-collapse:collapse;width:100%;background:var(--card);line-height:1.4
 .ear{margin-top:12px;min-height:44px;padding:4px 18px;font-size:15px}.ear::before{content:"";width:10px;height:12px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.ear[data-on]::before{clip-path:none;height:10px}
 /* items: one card, the picture on the left and the words on the right */
 .deck{margin:18px 0 26px;background:var(--card);border:1px solid var(--edge);border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgb(var(--shade)/.09)}
-.it{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);touch-action:pan-y;padding:20px 20px 0;gap:26px;align-items:start}.it[hidden]{display:none}.it.no{grid-template-columns:minmax(0,1fr)}
+.it{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);touch-action:pan-y;padding:20px 20px 0;gap:26px;align-items:start}.it[hidden]{display:none}.slides{overflow:hidden}.turned .it{animation:turn .45s ease-out}@keyframes turn{from{translate:var(--from);opacity:.2}}.it.no{grid-template-columns:minmax(0,1fr)}
 .see{position:relative;background:var(--stage);color:var(--on);overflow:hidden;border-radius:16px;border:1px solid var(--edge);aspect-ratio:1}.see:has(button){aspect-ratio:auto}
 .see>svg,.see>canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}.see canvas{height:auto!important;cursor:grab}
 .see>img{display:block;width:100%;height:auto;max-width:300px;margin:auto}.see>img.own{max-width:none;height:100%;object-fit:cover}.see p{position:absolute;inset:0;display:grid;place-content:center;margin:0;padding:16px;text-align:center}
@@ -177,7 +177,7 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
  #top{flex-wrap:wrap;gap:0 10px}#top::after{content:"";order:1;flex-basis:100%}#top a:not(:first-child){order:2;font-size:16.5px;min-height:40px}#top a:nth-of-type(n+3){margin-left:auto}html{scroll-padding-top:98px}#cards h2,#cards h3{font-size:16px;margin:10px 10px 2px}#cards span[lang]{font-size:14.5px;margin:0 10px 10px}.count{margin-inline:10px}#kinds a{padding:0 14px}
  #hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;height:auto;padding:0}#hero>div{padding:30px 16px 20px}#hero figure{height:250px}#hero figure::before{display:none}#hero p{font-size:18px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#cards a{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#cards a{transition:none}.turned .it{animation:none}}
 </style>
 </head>
 <body>
@@ -216,7 +216,7 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <script src="topics4.js?v=1"></script>
 <script src="hub.js?v=2"></script>
 <script src="course.js?v=1"></script>
-<script src="read.js?v=9"></script>
+<script src="read.js?v=10"></script>
 <script src="find.js?v=29"></script>
 <script src="app.js?v=3"></script>
 <script src="log.js?v=3"></script>
@@ -463,8 +463,8 @@ function startSlides(at) {
     // show one slide; the address follows, so that a slide can be shared
     const show = (k, quiet) => {
       const i = typeof k === 'number' ? Math.max(0, Math.min(all.length - 1, k)) : all.findIndex(x => x.dataset.id === k); if (i < 0) return false;
-      if (go?.at && i !== now && all[now].contains(go.at)) go(null); if (!quiet) Sanskrit.stop(); now = i;
-      all.forEach((x, j) => x.hidden = j !== i); for (const x of [all[i], all[i + 1]]) x?.querySelectorAll('img').forEach(m => m.loading = 'eager'); tabs.forEach((x, j) => j === i ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'));
+      if (go?.at && i !== now && all[now].contains(go.at)) go(null); if (!quiet) Sanskrit.stop();
+      if (i !== now) box.style.setProperty('--from', i > now ? '46px' : '-46px'), box.classList.add('turned'); now = i; all.forEach((x, j) => x.hidden = j !== i); for (const x of [all[i], all[i + 1]]) x?.querySelectorAll('img').forEach(m => m.loading = 'eager'); tabs.forEach((x, j) => j === i ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'));
       back.disabled = !i; next.disabled = i === all.length - 1; says.textContent = `${i + 1} / ${all.length}`;
       if (!quiet) history.replaceState(null, '', `#${at}--${all[i].dataset.id}`);
       return true;
@@ -481,7 +481,8 @@ function startSlides(at) {
   slide = (k, quiet) => { const x = decks.find(x => x.show(k, quiet)); return x && x.d; };
   // the arrow keys turn the slides in the middle of the screen, or the first ones above them
   slide.by = n => { const y = innerHeight / 2; (decks.find(x => { const r = x.d.getBoundingClientRect(); return r.top < y && r.bottom > y; }) || (decks[0]?.d.getBoundingClientRect().top > 0 ? decks[0] : null))?.by(n); };
-  window.openSlide = k => me === live && slide(k);
+  // Read page turns the slides itself: to the slide that holds this element, without stopping the voice. True when it had to turn
+  window.openSlide = el => { const x = el.closest('.it'), d = me === live && x && decks.find(d => d.d.contains(x)); if (!d || !x.hidden) return false; d.show(x.dataset.id, true); history.replaceState(null, '', `#${at}--${x.dataset.id}`); return true; };
   // one 3D hand for the page: it moves to the card where it is asked for, and the picture comes back when it leaves
   app.querySelectorAll('[data-turn]').forEach(b => b.onclick = async () => {
     const box = b.parentNode, m = [...MUDRAS, ...EXTRA_HANDS].find(m => m.id === b.dataset.turn);

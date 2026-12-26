@@ -1,7 +1,8 @@
 // Read page: reads the open page aloud with the device's own voice, one part at a time, and marks the part being read.
 // Library pages: the definition, the verse and each item in turn. Menus, credits, videos, quizzes, and family trees are left out.
 // A page that is a tool, not a text, tells its own story: window.pageStory() returns the parts (taal.html).
-// A part is {el: what to mark, say: [text or {sa: Devanagari, or: text for a device without such a voice}], act: done first}.
+// A part is {el: what to mark, say: [text or {sa: Devanagari, or: text for a device without such a voice}], act: done first; true when it turned a slide}.
+// Slides are read from the first to the last: each is turned to, shown for a moment and read, and then the page goes on below them.
 (() => {
 const synth = window.speechSynthesis, opener = document.querySelector('[data-read]');
 if (!opener) return;
@@ -45,7 +46,7 @@ const words = (el, skip = 'small,button,svg,script') => { const c = el.cloneNode
 const end = s => /[.!?:]$/.test(s) ? s : s + '.';
 
 function lesson(root) {
-  const out = [], put = (el, ...say) => { say = say.filter(x => x && (x.sa || x.length > 1)); if (say.length) out.push({el, say, act:() => { const it = el.closest('.it'); if (it?.hidden) window.openSlide?.(it.dataset.id); }}); };
+  const out = [], put = (el, ...say) => { say = say.filter(x => x && (x.sa || x.length > 1)); if (say.length) out.push({el, say, act:() => !!window.openSlide?.(el)}); };
   for (const el of root.querySelectorAll('h1,h2,h3,h4,p,li,dt,tr,blockquote,figcaption,.lines')) {
     if (el.closest('.crumb,.nth,.src,.who,.from,.tabs,.turn,#watch,#quiz,#prog,details:not([open]),.tree,.key,.see,nav,button,thead') || el.parentElement.closest('blockquote,.lines,li,dt,tr')) continue;
     if (el.matches('figcaption')) { if (!el.parentElement.querySelector('video')) { const t = words(el); if (t) put(el, 'Picture: ' + end(t)); } continue; }
@@ -70,16 +71,16 @@ try { speed = +localStorage.getItem('kathak-read') || 1; } catch {}
 for (const e of ['touchmove', 'wheel']) addEventListener(e, () => hold = performance.now() + 5000, {passive:true});
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-function mark(el) {
+function mark(el, turned) {
   document.querySelector('.reading')?.classList.remove('reading'); if (!el) return;
   el.classList.add('reading'); if (performance.now() < hold) return;
-  const r = el.getBoundingClientRect(), low = (bar ? bar.getBoundingClientRect().top : innerHeight) - 14, pin = document.querySelector('#stage'), top = pin && getComputedStyle(pin).position === 'sticky' ? pin.offsetHeight + 14 : 70;
+  const r = (turned ? el.closest('.deck') : el).getBoundingClientRect(), low = (bar ? bar.getBoundingClientRect().top : innerHeight) - 14, pin = document.querySelector('#stage'), top = pin && getComputedStyle(pin).position === 'sticky' ? pin.offsetHeight + 14 : 70;
   if (r.top < top || r.bottom > low) scrollTo({top:scrollY + r.top - (r.height > low - top - 80 ? top + 10 : top + (low - top - r.height) / 3), behavior:calm.matches ? 'auto' : 'smooth'});
 }
 const hush = () => { run++; clearTimeout(timer); const busy = synth.speaking || synth.pending; if (busy) { window.Sanskrit?.stop(); synth.cancel(); } return busy; };
 function read(i, from = 0) {
   const busy = hush(), me = run; at = Math.max(0, Math.min(list.length - 1, i)); on = true; show();
-  const p = list[at]; p.act?.(); mark(p.el);
+  const p = list[at], turned = p.act?.() === true; mark(p.el, turned);
   const say = (typeof p.say === 'function' ? p.say() : p.say).flatMap(x => x.sa ? (Sanskrit.ready() ? [x] : x.or ? cut(x.or) : []) : cut(x));
   const next = k => {
     if (me !== run) return; clearTimeout(timer); bit = k;
@@ -96,7 +97,7 @@ function read(i, from = 0) {
     read.now = u; synth.speak(u);
   };
   const start = () => next(Math.min(from, Math.max(0, say.length - 1)));
-  if (busy) timer = setTimeout(start, 80); else start();     // the first words must come within the tap itself; words sent right after a cancel can get lost
+  if (busy || turned) timer = setTimeout(start, turned ? 700 : 80); else start();     // the first words must come within the tap itself; words sent right after a cancel can get lost
 }
 function pause() { hush(); on = false; show(); }
 function note(t) { if (bar) bar.querySelector('p').textContent = t; }
@@ -128,5 +129,11 @@ opener.onclick = () => { if (bar) return shut(); hold = 0; list = parts(); if (l
 addEventListener('hashchange', () => bar && shut()); addEventListener('pagehide', () => bar && shut());
 // the page's own voice, its player and its choices come before the reader
 document.addEventListener('click', e => { if (on && e.target.closest('.ear')) pause(); if (bar && e.target.closest('#play,#mode button')) shut(); }, true);
+// a slide turned by hand while reading: the reading goes on from that slide
+document.addEventListener('click', e => {
+  const d = bar && e.target.closest('.turn button,.dots a')?.closest('.deck'); if (!d) return;
+  const i = list.findIndex(p => d.contains(p.el) && p.el.closest('.it') && !p.el.closest('.it').hidden); if (i < 0) return;
+  if (on) read(i); else { at = i; bit = 0; mark(list[i].el); note(`${at + 1} / ${list.length}`); }
+});
 document.addEventListener('change', e => { if (bar && e.target.closest('#taal,#pad,#which,#order,#speed,#steps')) shut(); }, true);
 })();

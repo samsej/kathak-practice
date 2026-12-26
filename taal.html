@@ -191,10 +191,11 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 <script src="foot.js?v=9"></script>
 <script src="speak.js?v=17"></script>
 <script src="read.js?v=9"></script>
-<script src="find.js?v=27"></script>
+<script src="find.js?v=28"></script>
 <script src="app.js?v=3"></script>
 <script src="log.js?v=2"></script>
 <script src="cloud.js?v=3"></script>
+<script src="gate.js?v=1"></script>
 <script src="listen.js?v=3"></script>
 <script src="rehearse.js?v=5"></script>
 <script>
@@ -204,7 +205,7 @@ const st = {taal:'teentaal', tempos:{}, tabla:true, feet:false, click:false, spe
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY))); } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
 let base = 0;                                              // tempo to go back to after a speed-up run
-const find = id => { const t = TAALS.find(t => t.id === id) || TAALS[0]; return st.theka2 && t.other || t; };
+const find = id => { const t = TAALS.find(t => t.id === id && Gate.taal(id)) || TAALS[0]; return st.theka2 && t.other || t; };
 let taal = find(st.taal);
 // a padhant leads the beat: it brings its own tempo, and its own choice of extra sounds on top
 const list = () => PADHANTS[taal.id] || [], find2 = () => list().find(p => p.id === st.pad);
@@ -435,13 +436,16 @@ function frame() {
 }
 let startAt = 0;
 
-$('taal').innerHTML = TAALS.map(t => `<option value="${t.id}">${t.name}, ${t.n} beats</option>`).join('');
+const names = () => { const v = $('taal').value; $('taal').innerHTML = TAALS.map(t => `<option value="${t.id}">${t.name}, ${t.n} beats${Gate.taal(t.id) ? '' : ' 🔒'}</option>`).join(''); if (v) $('taal').value = v; };
+names(); addEventListener('kathak-synced', names);
+// a taal that needs an account: say so, and stay with the one that is open
+const refuse = (id, more = '') => { if (Gate.taal(id)) return false; Gate.ask(TAALS.find(t => t.id === id).name, `taal.html#${id}${more && '--' + more}`); return true; };
 // a new taal or padhant starts from its first sam
 function lead() { chosen = false; pad = find2(); sheet = read(); cyc = at = 0; handsUp = false; $('padsay').textContent = ''; if (pad) Sound.load(`padhants/${pad.id}.mp3`).catch(() => {}); }
 // taal.html#raas opens a taal, taal.html#raas--aamad one of its padhants
 function linked() {
   const [t, p = ''] = decodeURIComponent(location.hash.slice(1)).split('--'); if (!TAALS.some(x => x.id === t)) return;
-  history.replaceState(null, '', location.pathname + location.search);
+  history.replaceState(null, '', location.pathname + location.search); if (refuse(t, p)) return;
   stop(); st.taal = t; st.pad = p; taal = find(t); lead(); tempo(st.tempos[key()] || home()); controls(); layout(); still(); show(); scrollTo(0, 0);
 }
 // what the page reader says here (read.js): the taal, then its claps, khali, fingers or steps, shown while they are told
@@ -477,7 +481,7 @@ $('pad').onchange = e => { const on = playing; stop(); st.pad = e.target.value; 
 let chosen = false;                                        // a cycle picked while stopped is where Play begins
 $('round').onchange = e => { const on = playing; cyc = +e.target.value; if (on) play(0, false); else { go(0); chosen = true; } };
 $('own').onclick = () => tempo(pad.bpm);
-$('taal').onchange = e => { const on = playing; stop(); taal = find(e.target.value); st.taal = taal.id; lead(); tempo(st.tempos[key()] || home()); controls(); layout(); still(); show(); if (on) play(0); };
+$('taal').onchange = e => { if (refuse(e.target.value)) { e.target.value = taal.id; return; } const on = playing; stop(); taal = find(e.target.value); st.taal = taal.id; lead(); tempo(st.tempos[key()] || home()); controls(); layout(); still(); show(); if (on) play(0); };
 $('which').onchange = e => { const on = playing, i = at; stop(); st.theka2 = +e.target.value; save(); taal = find(taal.id); at = i; layout(); if (on) play(at, false); };
 $('play').onclick = () => { if (Rehearse.open) Rehearse.press(); else if (playing) stop(); else { if (!chosen) cyc = 0; at = 0; chosen = false; play(0); } };
 $('prev').onclick = () => go(at - 1); $('next').onclick = () => go(at + 1);

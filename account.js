@@ -93,6 +93,9 @@ async function home(user) {
   name(user.user_metadata?.first_name); $('#nf').value = user.user_metadata?.first_name || ''; $('#nl').value = user.user_metadata?.last_name || ''; $('#em').textContent = `Email: ${user.email}`;
   const b = Cloud.before(), old = [b.log && `${b.log} ${b.log === 1 ? 'entry' : 'entries'} of practice history`, b.read && `${b.read} chapters and quizzes done`].filter(Boolean);
   $('#old').hidden = !old.length; $('#ot').textContent = `This browser already holds ${old.join(' and ')} from before you signed in. If they are yours, add them.`;
+  // on to the taal or chapter that asked for the account (gate.js), for two days
+  let to = null; try { to = JSON.parse(localStorage.getItem('kathak-next')); } catch {} const a = $('#goon a');
+  $('#goon').hidden = !(to?.t > Date.now() - 1728e5 && /^(\.\/|taal\.html)#[\w-]+$/.test(to.at)); if (!$('#goon').hidden) { a.href = to.at; a.textContent = `Go on to ${to.name} →`; a.onclick = () => localStorage.removeItem('kathak-next'); }
   show('in'); status(); await Cloud.sync();
   const r = await c.from('profiles').select('first_name,last_name').single(); if (r.data) { name(r.data.first_name); $('#nf').value = r.data.first_name; $('#nl').value = r.data.last_name; }
 }

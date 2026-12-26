@@ -58,7 +58,8 @@ button:hover{border-color:var(--ink)}
 #cards img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 #cards h2,#cards h3{font:700 17.5px/1.2 var(--big);color:var(--title);margin:12px 12px 3px}#cards span[lang]{color:var(--alta);font-size:15.5px;line-height:1.4;margin:0 12px 14px}
 .count{display:flex;flex-wrap:wrap;gap:2px 14px;margin:auto 12px 14px;font-size:15px;font-weight:500;line-height:1.4;color:var(--soft)}.count span{display:inline-flex;align-items:center;gap:6px}.count svg{width:17px;height:17px;flex:none}
-.beside{margin-top:26px!important}
+.beside{margin-top:26px!important}.opento{margin-top:16px!important;font-size:17px}
+#chap .lock,.quizrow .lock{margin-left:auto;align-self:center}
 /* a section */
 #sec{padding-block:20px 60px}
 #open{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2.75fr);gap:20px 40px;align-items:start;margin:8px 0 28px}#open img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--edge);border-radius:20px;box-shadow:0 14px 34px rgb(var(--shade)/.13)}
@@ -199,10 +200,11 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <script src="hub3.js?v=1"></script>
 <script src="hub.js?v=1"></script>
 <script src="read.js?v=9"></script>
-<script src="find.js?v=27"></script>
+<script src="find.js?v=28"></script>
 <script src="app.js?v=3"></script>
 <script src="log.js?v=2"></script>
 <script src="cloud.js?v=3"></script>
+<script src="gate.js?v=1"></script>
 <script>
 {
 const app = document.getElementById('app'), $ = s => app.querySelector(s), KEY = Log.key('kathak-library');
@@ -250,6 +252,7 @@ function home() {
   app.innerHTML = `<section id="hero" class="band"><div><h1>Kathak practice</h1><p>Keep taal with your hands, and learn the stories and ideas behind the dance.</p>
     <div class="o"><a class="go" href="taal.html">Practise a taal</a><a class="go alt" href="#library">Open the library</a></div><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p></div><figure><img src="${shot('ghat', 1280)}" alt="A Kathak dancer in a green and blue dress on the ghats of the Ganga in Varanasi"><small>${credit('ghat')}</small></figure></section>
   <section id="home2" class="band"><h2>Library</h2><p>${main.length} sections, ${total} chapters, and a quiz for each section.</p>${tiles('h3', main)}${beside()}</section>`;
+  if (Gate.shut()) $('#hero .o').insertAdjacentHTML('afterend', `<p class="opento">${Gate.NOTE} <a href="account.html?new">Create a free account</a> or <a href="account.html">sign in</a> for the rest.</p>`);
 }
 function library(kind) {
   document.title = 'Library · Kathak practice';
@@ -258,17 +261,18 @@ function library(kind) {
     <p>${l.length} section${l.length > 1 ? 's' : ''} · pick one to see its chapters</p>${tiles('h2', l)}${kind ? '' : beside()}</section>`;
 }
 const crumb = s => `<nav class="crumb" aria-label="Where you are"><a href="#library">Library</a><i aria-hidden="true">/</i><a href="#library--${s.kind}">${HUB.kinds[s.kind][0]}</a><i aria-hidden="true">/</i><b>${s.name}</b></nav>`;
+const kept = () => Log.who() ? 'Your progress is saved to your account' : 'Your progress is kept in this browser';
 const score = s => st.best[s.id] == null ? '' : `Best score: ${st.best[s.id]} of ${Math.min(10, s.quiz.length)}`;
 function section(s) {
   document.title = s.name + ' · Kathak practice';
   const had = s.chapters.filter(c => st.read[id(s, c)]).length, next = had && s.chapters.find(c => !st.read[id(s, c)]) || s.chapters[0];
-  app.innerHTML = `<section id="sec" class="band">${crumb(s)}<div id="open"><img src="${cover(s)}" width="800" height="500" alt=""><div><p class="over">${HUB.kinds[s.kind][0]}</p><h1>${s.name}</h1><span lang="hi">${s.hi}</span><p>${s.blurb}</p>${counts(s)}<div class="o"><a class="go" href="#${id(s, next)}">${next === s.chapters[0] ? 'Start reading' : 'Continue reading'} →</a><small>${had ? `You have read ${had} of ${s.chapters.length}` : 'Your progress is kept in this browser'}</small></div></div></div>
-    <div class="two-up"><div class="box"><h2>Chapters</h2><ol id="chap">${s.chapters.map((c, i) => `<li><a href="#${id(s, c)}"><i>${i + 1}</i><span><b>${c.name}</b><span>${c.line}</span></span>${st.read[id(s, c)] ? '<em>Read</em>' : ''}</a></li>`).join('')}</ol></div>
-    <div class="box"><h2>Quizzes</h2><div class="quizrow"><a href="#${s.id}--${CHECK}">${ASK}<span><b>Knowledge Check</b><span>Multiple choice${score(s) ? '. ' + score(s) : ''}</span></span><em>Start</em></a></div></div></div></section>`;
+  app.innerHTML = `<section id="sec" class="band">${crumb(s)}<div id="open"><img src="${cover(s)}" width="800" height="500" alt=""><div><p class="over">${HUB.kinds[s.kind][0]}</p><h1>${s.name}</h1><span lang="hi">${s.hi}</span><p>${s.blurb}</p>${counts(s)}<div class="o"><a class="go" href="#${id(s, next)}">${next === s.chapters[0] ? 'Start reading' : 'Continue reading'} →</a><small>${had ? `You have read ${had} of ${s.chapters.length}` : kept()}</small></div></div></div>
+    <div class="two-up"><div class="box"><h2>Chapters</h2><ol id="chap">${s.chapters.map((c, i) => `<li><a href="#${id(s, c)}"><i>${i + 1}</i><span><b>${c.name}</b><span>${c.line}</span></span>${!Gate.chapter(s.id, c.id) ? Gate.LOCK : st.read[id(s, c)] ? '<em>Read</em>' : ''}</a></li>`).join('')}</ol></div>
+    <div class="box"><h2>Quizzes</h2><div class="quizrow"><a href="#${s.id}--${CHECK}">${ASK}<span><b>Knowledge Check</b><span>Multiple choice${score(s) ? '. ' + score(s) : ''}</span></span>${Gate.quiz() ? '<em>Start</em>' : Gate.LOCK}</a></div></div></div></section>`;
 }
 
 // --- a chapter: the menu on the left, the lesson on the right ---
-const side = (s, c) => `<p class="over">${HUB.kinds[s.kind][0]}</p><h2><a href="#${s.id}">${s.name}</a></h2><span lang="hi">${s.hi}</span><p class="tip">Reading is free, and there is no login. Your progress stays in this browser.</p>
+const side = (s, c) => `<p class="over">${HUB.kinds[s.kind][0]}</p><h2><a href="#${s.id}">${s.name}</a></h2><span lang="hi">${s.hi}</span><p class="tip">${Gate.shut() ? 'The first chapters are open to everyone. An account opens the rest.' : kept() + '.'}</p>
   <h3>Chapters</h3><ol>${s.chapters.map((x, i) => `<li${st.read[id(s, x)] ? ' class="had"' : ''}><a href="#${id(s, x)}"${x === c ? ' aria-current="page"' : ''}><i>${i + 1}</i>${x.name}</a></li>`).join('')}</ol>
   <h3>Quizzes</h3><ul><li><a href="#${s.id}--${CHECK}"${c ? '' : ' aria-current="page"'}>${ASK}<span>Knowledge Check<span>${score(s) || 'Multiple choice'}</span></span></a></li></ul>
   <h3 class="dim">Other sections</h3><ul>${LIBRARY.filter(x => x !== s).map(x => `<li><a href="#${x.id}">${x.name}<small>${x.chapters.length} ch</small></a></li>`).join('')}</ul>`;
@@ -286,6 +290,12 @@ const blocks = (c, at) => HUB.parse(c).map(b => ({
   def:() => SYLLABUS[b.id].def, 'html-of':() => fill(SYLLABUS[b.id].html).replace(/<table>/g, '<div class="wide"><table>').replace(/<\/table>/g, '</table></div>'), recap:() => `<div class="keep"><b>Remember:</b><ul>${MORE[b.id].recap.map(x => `<li>${x}</li>`).join('')}</ul></div>`,
   slides:() => deck(at, b.name, b.items.map(x => [x.id, x.name]), told(b.items)), items:() => items(b, at)})[b.t]()).join('');
 let open = null;
+// a chapter or quiz that needs an account: its name, what it is about, and the way to one
+function closed(s, c) {
+  const name = c ? c.name : 'Knowledge Check'; document.title = name + ' · Kathak practice';
+  frame(s, c, `<p class="over nth">${c ? `Chapter ${s.chapters.indexOf(c) + 1} of ${s.chapters.length}` : 'Quiz'}</p><h1>${name}${c ? `<span lang="hi">${c.hi}</span>` : ''}</h1><p>${c ? c.line : `Questions on ${s.name}.`}</p><section></section>`);
+  Gate.fill($('article>section'), c ? c.name : `The quiz on ${s.name}`, './' + location.hash);
+}
 function chapter(s, c) {
   open = c; document.title = c.name + ' · Kathak practice';
   const at = id(s, c), lesson = c.read ? LAYOUT.lesson({id:c.read}) : [], body = blocks(c, at), made = /<img src="img\/[^"?]+"|class="own"/.test(body);
@@ -449,9 +459,9 @@ function route() {
   const to = quick => { const d = item && slide?.(item, true); if (d) d.scrollIntoView({behavior:quick ? 'instant' : 'auto', block:'nearest'}); };
   // another item of the page that is already open: turn to it and keep the page
   if (c && item && open === c && $('article')) return to();
-  live++; Sanskrit.stop(); open = slide = null; reading?.stop(); reading = c ? Log.timed('chapter', {key:id(s, c), name:c.name, in:s.name}, 10) : null;
+  live++; Sanskrit.stop(); open = slide = null; reading?.stop(); const may = c ? Gate.chapter(s.id, c.id) : b !== CHECK || Gate.quiz(); reading = c && may ? Log.timed('chapter', {key:id(s, c), name:c.name, in:s.name}, 10) : null;
   if (a === 'progress') { document.title = 'My progress · Kathak practice'; Log.page(app, LIBRARY.map(x => ({id:x.id, name:x.name, of:x.chapters.length, read:x.chapters.filter(y => st.read[id(x, y)]).length, best:st.best[x.id], ask:Math.min(10, x.quiz.length)}))); } else
-  c ? chapter(s, c) : s ? b === CHECK ? quiz(s) : section(s) : a === 'library' ? library(HUB.kinds[b] && b) : home();
+  s && !may ? closed(s, c) : c ? chapter(s, c) : s ? b === CHECK ? quiz(s) : section(s) : a === 'library' ? library(HUB.kinds[b] && b) : home();
   document.querySelector('#top a[href$="#library"]').toggleAttribute('aria-current', !!s || a === 'library'); document.querySelector('#top a[href$="#progress"]').toggleAttribute('aria-current', a === 'progress');
   scrollTo({top:0, behavior:'instant'}); to(true);
 }

@@ -11,6 +11,7 @@ main{padding-block:32px 48px}footer{padding-block:18px 30px;border-top:1px solid
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}[hidden]{display:none!important}
 button{font:inherit;font-weight:700;min-height:48px;padding:8px 24px;border:1.5px solid var(--edge);border-radius:26px;background:var(--card);color:var(--ink);cursor:pointer}button:hover{border-color:var(--ink)}button:disabled{opacity:.6;cursor:default}
 button.go{background:var(--fill);border-color:var(--fill);color:var(--on)}button.go:hover{background:var(--fill-over);border-color:var(--fill-over)}
+a.go{display:inline-flex;align-items:center;font-weight:700;min-height:48px;padding:8px 24px;border-radius:26px;background:var(--fill);color:var(--on);text-decoration:none}a.go:hover{background:var(--fill-over)}
 button.text{border:0;background:none;padding:0;min-height:44px;font-weight:500;color:var(--alta);text-decoration:underline;border-radius:4px}
 form,.sheet{max-width:480px}label{display:block;font-weight:700;margin:16px 0 0}label small{font-weight:400}
 input:not([type=checkbox]){font:inherit;font-weight:400;display:block;width:100%;min-height:50px;padding:8px 14px;margin-top:4px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}

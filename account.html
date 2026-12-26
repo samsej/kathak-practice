@@ -24,7 +24,7 @@
 <section id="off" hidden><h1>Your account</h1><p>There is no login at this address. Your progress is kept in this browser. <a href="./#progress">See your progress</a>.</p></section>
 
 <section id="out" hidden><h1>Your account</h1>
-<p>Sign in to keep your recitations, practice, reading and quizzes safe, and see them on every device.</p>
+<p>An account is free. It opens every taal and chapter, and keeps your recitations, reading and quizzes safe on every device.</p>
 <div class="tabs"><button id="tin" aria-pressed="true">Sign in</button><button id="tup" aria-pressed="false">Create an account</button></div>
 <form id="fin"><label>Email<input id="ie" type="email" autocomplete="username" required maxlength="254"></label><label>Password<span class="pw"><input id="ip" type="password" autocomplete="current-password" required><button type="button" class="text" data-show aria-pressed="false">Show</button></span></label>
 <div data-cap></div><p class="say" role="status" hidden></p><div class="row"><button class="go">Sign in</button><button type="button" class="text" id="forgot">Forgot your password?</button></div></form>
@@ -43,7 +43,7 @@
 
 <section id="in" hidden><h1 id="hi"></h1>
 <div id="old" class="say" hidden><p id="ot"></p><div class="row" style="margin:0"><button class="go" id="oy">Add it to my account</button><button id="on">Leave it out</button></div></div>
-<p id="sync" role="status"></p><p><a href="./#progress">See your progress</a></p><p class="say" id="insay" role="status" hidden></p>
+<p id="goon" hidden><a class="go"></a></p><p id="sync" role="status"></p><p>Every taal and chapter is open to you. <a href="taal.html">Practise a taal</a>, <a href="./#library">open the library</a> or <a href="./#progress">see your progress</a>.</p><p class="say" id="insay" role="status" hidden></p>
 <h2>Name and email</h2><form id="fname"><div class="two"><label>First name<input id="nf" autocomplete="given-name" required maxlength="80"></label><label>Last name<input id="nl" autocomplete="family-name" required maxlength="80"></label></div><p id="em" style="margin-top:14px"></p><p class="say" role="status" hidden></p><div class="row"><button>Save name</button></div></form>
 <h2>Password and signing out</h2><div class="row" style="margin-top:8px"><button id="chg">Change password</button><button id="so">Sign out</button><button id="sa">Sign out on all devices</button></div><p class="say" id="outsay" role="status" hidden></p>
 <h2>Delete the account</h2><p>This removes your name, email, history and scores from our database for good. It cannot be undone. To keep a copy, first use Save as a file on the <a href="./#progress">progress page</a>.</p><div class="row" style="margin-top:8px"><button id="del">Delete my account</button><button id="delno" class="text" hidden>Keep it</button></div><p class="say" id="delsay" role="status" hidden></p></section>
@@ -52,6 +52,6 @@
 <script src="app.js?v=3"></script>
 <script src="log.js?v=2"></script>
 <script src="cloud.js?v=3"></script>
-<script src="account.js?v=3"></script>
+<script src="account.js?v=4"></script>
 </body>
 </html>

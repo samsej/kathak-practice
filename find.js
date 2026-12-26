@@ -95,9 +95,10 @@ function look(q) {
     return {x, at, score:score + x.rank};
   }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 40);
 }
+const lock = h => !window.Gate || Gate.link(h) ? '' : ' ' + Gate.LOCK;      // it needs an account
 const line = ({x, at}) => {
   const from = Math.max(0, at - 6), bit = at < 0 ? x.words.slice(0, 14).join(' ') : `${from ? '… ' : ''}${esc(x.words.slice(from, at).join(' '))} <mark>${esc(x.words[at])}</mark> ${esc(x.words.slice(at + 1, at + 10).join(' '))}`;
-  return `<a class="hit" href="${x.href}"><b>${esc(x.title)}</b><small>${esc(x.where)}</small>${bit ? `<p>${at < 0 ? esc(bit) : bit}${x.words.length > (at < 0 ? 14 : at + 10) ? ' …' : ''}</p>` : ''}</a>`;
+  return `<a class="hit" href="${x.href}"><b>${esc(x.title)}</b>${lock(x.href)}<small>${esc(x.where)}</small>${bit ? `<p>${at < 0 ? esc(bit) : bit}${x.words.length > (at < 0 ? 14 : at + 10) ? ' …' : ''}</p>` : ''}</a>`;
 };
 
 const box = document.createElement('dialog'); box.id = 'find'; box.setAttribute('aria-label', 'Search and contents');
@@ -106,7 +107,7 @@ document.body.append(box);
 const input = box.querySelector('input'), out = box.querySelector('.out'), wide = matchMedia('(min-width:800px)');
 function contents() {
   const [s0, c0] = page === 'library' ? decodeURIComponent(location.hash.slice(1)).split('--') : [], now = page === 'taal' ? document.getElementById('taal').value : '';
-  const block = (name, open, links) => `<details name="toc"${open ? ' class="in"' : ''}${wide.matches || open ? ' open' : ''}><summary>${name}</summary>${links.map(([h, t, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</details>`;
+  const block = (name, open, links) => `<details name="toc"${open ? ' class="in"' : ''}${wide.matches || open ? ' open' : ''}><summary>${name}</summary>${links.map(([h, t, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ''}>${t}${lock(h)}</a>`).join('')}</details>`;
   const sec = LIBRARY.find(s => s.id === s0), at = sec ? [sec.name, sec.chapters.find(c => c.id === shown())?.term] : now ? ['Taal practice', TAALS.find(t => t.id === now)?.name] : null;
   out.innerHTML = `<div class="you">${at ? `<p>You are in <b>${at.filter(Boolean).join(', ')}</b></p>` : ''}<a class="all" href="${lib('library')}">Library, with pictures</a></div><div class="toc">` + LIBRARY.map(s => block(s.name, s.id === s0, s.chapters.map(c => [lib(`${s.id}--${c.id}`), c.name, s.id === s0 && c.id === shown()]))).join('')
     + block('Taal practice', !!now, TAALS.map(t => [beat(t.id), `${t.name}, ${t.n}`, t.id === now])) + '</div>';

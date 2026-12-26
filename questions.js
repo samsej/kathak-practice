@@ -951,7 +951,7 @@ window.QUESTIONS = String.raw`
 # padhati
 1 | What does gaja mean in Gaj-jhampa? | Elephant | Lion | Mountain | The short third group gives a swaying step. | taal:gajjhampa
 2 | How many matras has Shikhar taal? | 17 | 15 | 18 | Matta has 18, and Gaj-jhampa has 15. | @visharad-purna
-2 | Which three taals of our list have 15 matras? | Gaj-jhampa, Choti Sawari, Pancham Sawari | Raas, Dhamaar, Matta | Shikhar, Matta, Raas | Shikhar has 17, Matta 18, Raas 13 and Dhamaar 14. | @visharad-purna
+2 | Which two taals of our list have 15 matras? | Gaj-jhampa and Pancham Sawari | Raas and Dhamaar | Shikhar and Matta | Shikhar has 17, Matta 18, Raas 13 and Dhamaar 14. | @visharad-purna
 3 | On which beats are the khalis of Matta? | 3, 9 and 17 | 4, 9 and 11 | 5, 11 and 13 | The other six vibhags begin with a clap. | @visharad-purna
 3 | In dugun of Rupak, where does the second theka begin? | Halfway through beat 4 | On beat 4 | On beat 5 | Seven bols take three and a half beats. | @madhyama-purna
 3 | On which beats is Raas taal clapped? | 1, 5, 7 and 11 | 1, 5, 9 and 13 | 1, 6 and 11 | Khali falls on 3 and 9. | taal:raas
@@ -1117,7 +1117,10 @@ window.QUESTIONS = String.raw`
 2 | Dhirodatta is noble, brave and firm. | True | False | | Rama is the usual example. | nayika--nayaka-personality
 1 | A shishya thanks the guru on Guru Purnima. | True | False | | It is the full moon of Ashadha. | vichar--guru-shishya
 2 | Hasya has laughter as its sthayibhava. | True | False | | The sthayibhava is called hasa. | rasa--sthayibhava
+2 | By which other name is Choti Sawari known? | Pancham Sawari | Ada Chautaal | Gaj-jhampa | It has 15 matras. | taal:pancham-sawari
+3 | Many books divide Choti Sawari as 3 + 4 + 4 + 4. On which matras are its claps then? | 1, 4 and 12 | 1, 5 and 12 | 1, 5 and 13 | The khaali is on 8. The form in six vibhags has claps on 1, 4, 8 and 12. | taal:pancham-sawari
 # %visharad-pratham:2
+3 | On which matras are the claps of Gaj-jhampa? | 1, 5 and 12 | 1, 5 and 13 | 1, 4 and 12 | The vibhags are 4 + 4 + 3 + 4, and the khaali is on 9. | taal:gajjhampa
 2 | Who was the guru of Kundanlal Gangani? | Narayan Prasad | Shambhu Maharaj | Durga Lal | Narayan Prasad was also his mother's brother. | jivani--kundanlal-gangani
 2 | Who is praised in the old stories as a master of the rudra veena? | Ravana | Rama | Arjuna | He sang and played for Shiva.
 3 | Which title did Raja Chakradhar Singh receive for his art? | Sangeet Samrat | Nritya Samragni | Natraj | It means emperor of music. The Viceroy is said to have given it in the 1930s. | jivani--chakradhar-singh

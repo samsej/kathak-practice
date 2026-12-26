@@ -58,12 +58,11 @@ window.Asks = (() => {
   // --- from the taals: how many, how divided, which bol, dugun, tihaai ---
   const numbers = (n, ...l) => { const o = [n]; for (const x of [...l, n + 1, n - 1, n + 2, n + 3]) if (o.length < 3 && x > 0 && !o.includes(x)) o.push(x); return o.map(String); };
   const say = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l.at(-1) : String(l[0]);
-  const open = /^(claps|khali|divide|vibhag)(choti-sawari|gajjhampa)$/;             // the books do not agree, so nothing is asked until the teacher has said
   const COMMON = ['teentaal', 'jhaptaal', 'ektaal', 'rupak', 'dadra', 'kaharwa'];
   function taals() {
     const out = [], lines = t => t.vib.map(v => v.length).join(' + '), bols = t => t.beats.map(b => b.bol[0]), theka = t => t.theka.replace(/(^| )S(?=[A-Z ]|$)/g, '$1–').replace(/ \| /g, ', ');
     TAALS.forEach((t, i) => {
-      const {n, name} = t, to = ['taal:' + t.id], add = (g, kind, q, o, why) => open.test(kind + t.id) || out.push({g, q, o, why, to, kind}), at = f => t.beats.flatMap((b, j) => b.j === 0 && f(b.mark) ? [j + 1] : []);
+      const {n, name} = t, to = ['taal:' + t.id], add = (g, kind, q, o, why) => out.push({g, q, o, why, to, kind}), at = f => t.beats.flatMap((b, j) => b.j === 0 && f(b.mark) ? [j + 1] : []);
       const claps = at(m => m !== '0'), khali = at(m => m === '0'), near = TAALS.filter(x => x !== t && lines(x) !== lines(t)).sort((a, b) => Math.abs(a.n - n) - Math.abs(b.n - n) || TAALS.indexOf(a) - TAALS.indexOf(b)), b = bols(t);
       add(1, 'count', `How many matras has ${name}?`, numbers(n, near.find(x => x.n !== n).n, n + 2), `Its vibhags are ${lines(t)}.`);
       add(1, 'vibhag', `How many vibhags has ${name}?`, numbers(t.vib.length), `They have ${lines(t)} matras.`);
@@ -89,7 +88,7 @@ window.Asks = (() => {
   }
 
   // --- the pools ---
-  const RHYTHM = {taal:'teentaal jhaptaal ektaal rupak dhamaar dadra kaharwa', padhati:'gajjhampa choti-sawari shikhar matta raas pancham-sawari', more:'teentaal'};
+  const RHYTHM = {taal:'teentaal jhaptaal ektaal rupak dhamaar dadra kaharwa', padhati:'gajjhampa shikhar matta raas pancham-sawari', more:'teentaal'};
   const sections = new Map(), levels = new Map();
   const of = s => { if (!sections.has(s.id)) { const t = (RHYTHM[s.id] || '').split(' ').map(x => 'taal:' + x); sections.set(s.id, all().filter(q => q.to.some(x => x.split('--')[0] === s.id || t.includes(x)))); } return sections.get(s.id); };
   // all that one level of the syllabus asks: the pages it links to, its taals and its terms

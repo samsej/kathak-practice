@@ -42,7 +42,7 @@ window.PAPERS = (() => {
       ['Explain the nayakas in their love: anukula, dakshina, shatha and dhrishta.', ['Anukula: faithful to one', 'Dakshina: kind to several', 'Shatha: speaks sweetly and deceives', 'Dhrishta: shameless, even when found out']]],
     [
       ['Paranjudi Aamad in Ektaal', 'taal.html#ektaal--ektaal-paranjudi-aamad'], ['Aamad in Raas Taal', 'taal.html#raas--aamad'], ['Shikhar in ekgun and dugun', '#padhati--rare-taals'],
-      ['A kavitta in Matta', [...taal, 'The words of the poem below the matras']], ['A chakkardar toda in Choti Sawari', [...taal, 'The same tukda with its tihaai three times']]],
+      ['A kavitta in Matta', [...taal, 'The words of the poem below the matras']], ['Chakkardar toda in Choti Sawari, which is Pancham Sawari', 'taal.html#pancham-sawari--pancham-sawari-chakradaar-toda']],
     [
       ['How laya and taal arose, and why Kathak needs them.', ['Laya in nature: heart, breath, seasons', 'Tandava, lasya and Shiva’s damaru in tradition', 'Natyashastra and Sangita Ratnakara, the ten pranas, the theka of today', 'Tatkar, layakari, tihaai and sam', 'Bhava needs laya too']],
       ['Compare the hastas of the Natyashastra and the Abhinaya Darpana.', ['24 and 13 against 28 and 23', 'Nritta hastas: 30 against 13', 'Hands found in only one of the books', 'Shapes, uses, and the extra groups', 'How Kathak uses them']]]),

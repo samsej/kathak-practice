@@ -153,7 +153,7 @@ origin | Origin of Laya and Taal and their importance in Kathak | padhati--laya-
 compare | Comparative study of hastamudras from the Natyashastra and Abhinay Darpan | katha--hasta-tulana
 epics | Epics: Ramayana, Mahabharat, Bhagvat Puran, Geet Govind | katha--mahakavya
 `)}, {name:'Paper I, notation of Aamad, Tihaai, Toda, Paran', lines:lines(`
-n-choti | Choti Sawari, 15 matras | taal:choti-sawari padhati--rare-taals | The theka is here. ${COMING}
+n-choti | Choti Sawari, which is Pancham Sawari, 15 matras | taal:pancham-sawari taal:pancham-sawari--pancham-sawari-aamad taal:pancham-sawari--pancham-sawari-tatkaar taal:pancham-sawari--pancham-sawari-sada-toda taal:pancham-sawari--pancham-sawari-kavitta taal:pancham-sawari--pancham-sawari-chakradaar-toda taal:pancham-sawari--pancham-sawari-paran
 n-shikhar | Shikhar, 17 matras | taal:shikhar padhati--rare-taals | The theka is here. ${COMING}
 `)}, {name:'Paper II', lines:lines(`
 gods | Deva hastas: Brahma, Vishnu, Saraswati, Parvati, Laxmi | ${hands('deva', 'brahma vishnu saraswati parvati lakshmi')}
@@ -178,7 +178,7 @@ n-raas | Raas taal, 13 matras | taal:raas taal:raas--aamad taal:raas--sada-toda 
 ['Essay: The popularity of Indian dance abroad.', ['Uday Shankar and Menaka', 'Tours after independence', 'Families, schools, universities', 'Artists abroad, chances and dangers'], 3],
 ['Essay: Dance and the other arts.', ['The chain in the Vishnudharmottara Purana', 'Song, instruments, painting, sculpture, literature', 'Rasa joins them'], 3],
 ['Essay: Kavitta and Thumri in Kathak.', ['What each one is', 'A table of the differences', 'Why each matters', 'An example of each'], 3]],
-taal:[['choti-sawari', 'theka'], ['shikhar', 'theka'], ['matta', 'theka'], ['raas', 'theka'], ['raas', 'dugun'], ['matta', 'dugun'], ['shikhar', 'dugun']]}
+taal:[['pancham-sawari', 'theka'], ['shikhar', 'theka'], ['matta', 'theka'], ['raas', 'theka'], ['raas', 'dugun'], ['matta', 'dugun'], ['shikhar', 'dugun']]}
   ];
 
   // the definitions that the examinations ask for: name | definition

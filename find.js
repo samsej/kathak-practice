@@ -62,7 +62,7 @@ function build() {
   index = [];
   const put = (rank, title, where, href, more = '', text = '') => { const t = fold(title); index.push({rank, title, where, href, t, joined:t.replace(/ /g, ''), more:fold(more), words:text.split(' '), folded:text.split(' ').map(fold)}); };
   for (const t of TAALS) {
-    put(3, t.name, `Taal, ${t.n} beats`, beat(t.id), t.hi + ' taal theka', t.note || '');
+    put(3, t.name, `Taal, ${t.n} beats`, beat(t.id), t.hi + ' taal theka' + (t.id === 'pancham-sawari' ? ' choti chhoti sawari savari' : ''), t.note || '');
     for (const p of PADHANTS[t.id] || []) put(2, `${p.name}, ${t.name}`, 'Nrutya recording', beat(`${t.id}--${p.id}`), 'nrutya nritya padhant');
   }
   put(3, 'Syllabus', 'Seven examination levels', lib('syllabus'), 'exam examination level');

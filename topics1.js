@@ -229,15 +229,16 @@ Sit quietly and feel your pulse. Clap with it for a minute. That is laya. Now st
 > Laya flows, taal measures, and Kathak lives between two sams.
 `);
 
-C('rare-taals', 'The Rarer Taals', 'अप्रचलित ताल', 'Gaj-jhampa, Choti Sawari, Shikhar and Matta, with their signs.', `
+C('rare-taals', 'The Rarer Taals', 'अप्रचलित ताल', 'Gaj-jhampa, Sawari, Shikhar and Matta, with their signs.', `
 The Visharad papers ask for taals you will seldom hear in a concert. They have uneven groups or many claps, and a tihai that works in Teentaal will not fit here. Learn to clap each one before you learn a single composition in it.
 ~pic guru-student | Clap first. The bols come afterwards.
 # Gaj-Jhampa, 15 Matras
-*Gaja* is the elephant. The groups are 4 + 4 + 3 + 4, and the short third group gives the cycle its swaying step. Some books, and it seems the examination too, write 4 + 4 + 4 + 3. Ask your teacher.
+*Gaja* is the elephant. The groups are 4 + 4 + 3 + 4, and the short third group gives the cycle its swaying step. The claps are on **1, 5 and 12** and the khali on **9**.
 ~html likhit-gajjhampa
 # Choti Sawari, 15 Matras
-The "small sawari" also has 15 matras. Here it is in groups of 4 + 4 + 4 + 3, with a clap on each group. An examination paper of 2025 counts a **khali** in this taal, so ask your teacher which matra your centre waves on.
-~html likhit-choti-sawari
+**Choti Sawari** and **Pancham Sawari** are one taal with two names. The form recited on this site has six vibhags, with claps on 1, 4, 8 and 12 and the khali on 6 and 10.
+~html likhit-pancham-sawari
+Many books write it as 3 + 4 + 4 + 4, with claps on **1, 4 and 12** and the khali on **8**. The examination paper of 2025 seems to follow that form, so know both.
 # Shikhar, 17 Matras
 *Shikhar* is a mountain peak. Seventeen is a prime number, so nothing divides it evenly.
 ~html likhit-shikhar
@@ -250,16 +251,15 @@ The groups are 6 + 6 + 2 + 3, with claps on **1, 13 and 15** and the khali on **
 | Raas | 13 | 4 + 3 + 2 + 4 | 1, 5, 7, 11 | 3, 9 |
 | Dhamaar | 14 | 5 + 2 + 3 + 4 | 1, 6, 11 | 8 |
 | Gaj-jhampa | 15 | 4 + 4 + 3 + 4 | 1, 5, 12 | 9 |
-| Pancham Sawari | 15 | 3 + 2 + 2 + 2 + 2 + 4 | 1, 4, 8, 12 | 6, 10 |
-| Choti Sawari | 15 | 4 + 4 + 4 + 3 | 1, 5, 9, 13 | ask your teacher |
+| Pancham or Choti Sawari | 15 | 3 + 2 + 2 + 2 + 2 + 4 | 1, 4, 8, 12 | 6, 10 |
 | Shikhar | 17 | 6 + 6 + 2 + 3 | 1, 13, 15 | 7 |
 | Matta | 18 | nine groups of 2 | 1, 5, 7, 11, 13, 15 | 3, 9, 17 |
 # Ask Your Teacher
-Rare taals are written in more than one way. The theka of **Choti Sawari** differs most from book to book, so ask your teacher for the one your centre uses.
+Rare taals are written in more than one way. Ask which form of **Pancham Sawari** your centre writes in the examination, and use one form through the whole answer.
 # Try It
 Open each of them on the [taal practice page](taal.html) and keep the claps with the hands you see there. Ten cycles without a mistake, and you are ready for the bols.
-> 15 is Gaj-jhampa and both Sawaris, 17 is Shikhar, 18 is Matta.
-`, {src:[['DigiTabla, list of taals','https://digitabla.com/reference/tals-and-thekas/extended-list/'],['Swar Ganga, Shikhar','https://www.swarganga.org/taals/73/Shikhar'],['Tabla Theka, Gaj Jhampa','https://tablatheka.com/2022/07/gaj-jhampa-taal-15-beats.html']]});
+> 15 is Gaj-jhampa and Pancham Sawari, 17 is Shikhar, 18 is Matta.
+`, {src:[['DigiTabla, list of taals','https://digitabla.com/reference/tals-and-thekas/extended-list/'],['Swar Ganga, Shikhar','https://www.swarganga.org/taals/73/Shikhar'],['Omkar Khiste, pakhawaj theory, Gaj-jhampa','http://www.esahity.com/uploads/5/0/1/2/501218/pakhawaj_practical_and_theory_e_omkar_khiste.pdf'],['Tabla Theka, Gaj Jhampa','https://tablatheka.com/2022/07/gaj-jhampa-taal-15-beats.html']]});
 
 
 // ---------- the written taals: made from taals.js, so that both pages always agree ----------
@@ -274,7 +274,7 @@ const rows = (t, n) => {
 const facts = t => { const at = f => t.beats.flatMap((b, i) => b.j === 0 && f(b.mark) ? [i + 1] : []), say = l => l.length ? l.join(', ') : 'none'; return `<p><b>Matras:</b> ${t.n}. <b>Vibhags:</b> ${t.vib.length}, of ${t.vib.map(v => v.length).join(' + ')}. <b>Tali:</b> ${say(at(m => m !== '0'))}. <b>Khali:</b> ${say(at(m => m === '0'))}.</p>`; };
 window.LIKHIT = {rows, facts, both:t => `${facts(t)}<h3>Barabar</h3>${rows(t, 1)}<h3>Dugun</h3>${rows(t, 2)}`, one:t => facts(t) + rows(t, 1)};
 const make = (id, html) => SYLLABUS[id] = {html};
-for (const t of TAALS) make('likhit-' + t.id, ['gajjhampa', 'choti-sawari', 'shikhar', 'matta'].includes(t.id) ? LIKHIT.one(t) : LIKHIT.both(t));
+for (const t of TAALS) make('likhit-' + t.id, ['gajjhampa', 'shikhar', 'matta', 'pancham-sawari'].includes(t.id) ? LIKHIT.one(t) : LIKHIT.both(t));
 make('taal-arc', `<div class="wide"><table class="likhit"><tbody><tr><th>1 bol</th><th>2 bols</th><th>4 bols</th><th>1 bol, held for half</th></tr><tr>${['धा', 'धा धिं', 'ति र कि ट', 'धा ऽ'].map((x, i) => `<td lang="hi">${i ? `<span class="arc">${x}</span>` : x}</td>`).join('')}</tr><tr>${['one matra', 'half a matra each', 'a quarter each', 'half sounded, half held'].map(x => `<td>${x}</td>`).join('')}</tr></tbody></table></div>`);
 // the theka of Teentaal at up/low of the speed: every beat has `up` parts and every bol lasts `low` of them, and the last bol ends on sam
 const laya = (up, low) => {

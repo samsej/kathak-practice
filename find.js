@@ -55,7 +55,7 @@ const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '
   .replace(/sh/g, 's').replace(/ee|ii/g, 'i').replace(/oo|uu/g, 'u').replace(/w/g, 'v').replace(/([bcdgjkpt])h/g, '$1').replace(/([a-z])\1/g, '$1');
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
 const plain = h => { const d = new DOMParser().parseFromString(h.replace(/\[\[\w+\|(.*?)\]\]/g, ' $1 ').replace(/</g, ' <'), 'text/html'); return d.body.textContent.replace(/\s+/g, ' ').trim(); };
-const page = location.pathname.endsWith('taal.html') ? 'taal' : 'library';
+const page = /\/taal(\.html)?$/.test(location.pathname) ? 'taal' : 'library';
 const lib = h => (page === 'taal' ? './' : '') + '#' + h, beat = h => (page === 'taal' ? '' : 'taal.html') + '#' + h;
 
 function build() {

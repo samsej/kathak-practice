@@ -112,3 +112,7 @@ Photographs and paintings load from Wikimedia Commons and stay under their own l
 ## Trained listener
 
 `listen-net.js` was trained here on single syllables spoken by the Kokoro text-to-speech voices (hexgrad/Kokoro-82M, Apache License 2.0) and by eSpeak NG. No voice data is included in this repository.
+
+## Accounts
+
+`supabase.js` is [supabase-js](https://github.com/supabase/supabase-js) 2.121.0, unchanged, MIT licence, Copyright (c) 2020 Supabase.

@@ -1,17 +1,18 @@
 // Lets the site open without the internet. It needs no list of versions to look after: when a page has changed, it reads
 // the pages again, saves every script they name, and only then lets go of the old copy.
 const SITE = 'kathak-site-1', SEEN = 'kathak-seen-1', AUDIO = 'kathak-audio-1';     // pages and scripts; photos met along the way; recordings
-const PAGES = ['./', 'taal.html'];
+const PAGES = ['./', 'taal.html', 'account.html', 'privacy.html'];
 const GESTURES = 'alapadma arala ardhachandra ardhapataka bhramara chandrakala chatura hamsapaksha hamsasya kangula kapittha kartarimukha katakamukha mayura mrigashirsha mukula mushti padmakosha pataka sandamsha sarpashirsha shikhara shukatunda simhamukha suchi tamrachuda tripataka trishula'.split(' ');
 const here = p => new URL(p, registration.scope).href;
-const get = async (u, o = {}) => { const r = await fetch(u, {mode:'cors', credentials:'omit', ...o}); if (!r.ok) throw Error(u + ' ' + r.status); return r; };
+const get = async (u, o = {}) => { const r = await fetch(u, {mode:'cors', credentials:'omit', ...o}); if (!r.ok) throw Error(u + ' ' + r.status);
+  return r.redirected ? new Response(await r.blob(), {headers:r.headers}) : r; };       // some hosts send taal.html on to taal; a browser takes no redirected answer for a page
 
 // a complete copy of the site: all or nothing, so a page never opens with scripts of another day
 let busy;
 const save = () => busy ||= (async () => {
   const site = await caches.open(SITE), pages = await Promise.all(PAGES.map(p => get(here(p), {cache:'no-cache'})));
   const text = (await Promise.all(pages.map(r => r.clone().text()))), all = text.join('\n');
-  const want = new Set(['theme.css', 'manifest.webmanifest', 'img/icon-192.png'].map(here));
+  const want = new Set(['theme.css', 'plain.css', 'manifest.webmanifest', 'img/icon-192.png'].map(here));
   for (const [x] of all.matchAll(/\b[\w-]+\.js\?v=\d+/g)) want.add(here(x));
   for (const [x] of all.matchAll(/img\/(?:feet|taalhand)-[\w-]+\.webp\?v=\d+/g)) want.add(here(x));
   for (const [x] of all.matchAll(/https:\/\/cdn\.jsdelivr\.net\/npm\/[^"'`]+\.js/g)) want.add(x);
@@ -55,8 +56,8 @@ addEventListener('fetch', e => {
   if (u.origin === scope.origin) {
     if (!u.pathname.startsWith(scope.pathname)) return;
     const f = u.pathname.slice(scope.pathname.length);
-    if (q.mode === 'navigate') { const p = f === '' || f === 'index.html' ? './' : f; if (PAGES.includes(p)) e.respondWith(page(e, p)); }
-    else if (f === 'theme.css') e.respondWith(theme(e));
+    if (q.mode === 'navigate') { const p = f === '' || /^index(\.html)?$/.test(f) ? './' : PAGES.includes(f + '.html') ? f + '.html' : f; if (PAGES.includes(p)) e.respondWith(page(e, p)); }
+    else if (f === 'theme.css' || f === 'plain.css') e.respondWith(theme(e, f));
     else if (/^padhants\/.+\.mp3$/.test(f)) e.respondWith(once(AUDIO, q));
     else if (/^clips\/.+\.jpg$/.test(f)) e.respondWith(once(SEEN, q));
     else if (!/\.mp4$/.test(f)) e.respondWith(file(q));
@@ -76,8 +77,8 @@ async function page(e, p) {
   return Promise.race([net.catch(() => old.clone()), new Promise(ok => setTimeout(ok, 4000, null)).then(() => old.clone())]);
 }
 // the colours: today's from the internet, so that one changed line in theme.css shows at once; the saved ones when there is none
-async function theme(e) {
-  const site = await caches.open(SITE), u = here('theme.css'), old = await site.match(u);
+async function theme(e, f) {
+  const site = await caches.open(SITE), u = here(f), old = await site.match(u);
   const net = get(u, {cache:'no-cache'}).then(r => { const copy = r.clone(); e.waitUntil(site.put(u, copy).catch(() => {})); return r; });
   if (!old) return net;
   e.waitUntil(net.catch(() => {}));

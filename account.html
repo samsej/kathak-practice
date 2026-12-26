@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your account · Kathak practice</title>
+<meta name="description" content="Sign in to keep your practice log on all your devices.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="same-origin">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#fdf6f7">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Eczar:wght@600;700&family=Mukta:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="plain.css">
+</head>
+<body>
+<nav id="top" aria-label="Main"><a href="./" aria-label="Kathak practice, home">Kathak<span class="big">&nbsp;practice</span></a><a href="taal.html" aria-label="Taal practice">Taal<span class="big">&nbsp;practice</span></a><a href="./#library">Library</a><a href="./#progress">Progress</a></nav>
+<main>
+<p id="wait" role="status">One moment…</p>
+
+<section id="off" hidden><h1>Your account</h1><p>There is no login at this address. Your progress is kept in this browser. <a href="./#progress">See your progress</a>.</p></section>
+
+<section id="out" hidden><h1>Your account</h1>
+<p>Sign in to keep your recitations, practice, reading and quizzes safe, and see them on every device.</p>
+<div class="tabs"><button id="tin" aria-pressed="true">Sign in</button><button id="tup" aria-pressed="false">Create an account</button></div>
+<form id="fin"><label>Email<input id="ie" type="email" autocomplete="username" required maxlength="254"></label><label>Password<span class="pw"><input id="ip" type="password" autocomplete="current-password" required><button type="button" class="text" data-show aria-pressed="false">Show</button></span></label>
+<div data-cap></div><p class="say" role="status" hidden></p><div class="row"><button class="go">Sign in</button><button type="button" class="text" id="forgot">Forgot your password?</button></div></form>
+<form id="fup" hidden><div class="two"><label>First name<input id="uf" autocomplete="given-name" required maxlength="80"></label><label>Last name<input id="ul" autocomplete="family-name" required maxlength="80"></label></div>
+<label>Email<input id="ue" type="email" autocomplete="username" required maxlength="254"></label><label>Password<small>At least 8 characters. A few words together work well.</small><span class="pw"><input id="up" type="password" autocomplete="new-password" required minlength=8 maxlength=72><button type="button" class="text" data-show aria-pressed="false">Show</button></span></label>
+<label class="tick"><input id="ua" type="checkbox" required><span>I am 18 or older, and I have read the <a href="privacy.html" target="_blank">privacy page</a>.<small>For a child, a parent or guardian makes the account in their own name, and the child practises in it.</small></span></label>
+<div data-cap></div><p class="say" role="status" hidden></p><div class="row"><button class="go">Create account</button></div></form></section>
+
+<section id="mail" hidden><h1>Check your email</h1><p id="mt"></p><p class="say" role="status" hidden></p><div data-cap></div><div class="row"><button id="again">Send it again</button><button class="text" id="back">Back to sign in</button></div></section>
+
+<section id="lost" hidden><h1>Forgotten password</h1><p>We will send you a link to choose a new one.</p><form id="flost"><label>Email<input id="le" type="email" autocomplete="username" required maxlength="254"></label><div data-cap></div><p class="say" role="status" hidden></p><div class="row"><button class="go">Send the link</button><button type="button" class="text" id="lback">Back to sign in</button></div></form></section>
+
+<section id="link" hidden><h1 id="lh"></h1><p id="lp"></p><p class="say" role="status" hidden></p><div class="row"><button class="go" id="lgo"></button></div></section>
+
+<section id="fresh" hidden><h1>Choose a new password</h1><form id="ffresh"><input type="email" id="fe" autocomplete="username" hidden><label>New password<small>At least 8 characters.</small><span class="pw"><input id="fp" type="password" autocomplete="new-password" required minlength=8 maxlength=72><button type="button" class="text" data-show aria-pressed="false">Show</button></span></label><p class="say" role="status" hidden></p><div class="row"><button class="go">Save password</button></div></form></section>
+
+<section id="in" hidden><h1 id="hi"></h1>
+<div id="old" class="say" hidden><p id="ot"></p><div class="row" style="margin:0"><button class="go" id="oy">Add it to my account</button><button id="on">Leave it out</button></div></div>
+<p id="sync" role="status"></p><p><a href="./#progress">See your progress</a></p><p class="say" id="insay" role="status" hidden></p>
+<h2>Name and email</h2><form id="fname"><div class="two"><label>First name<input id="nf" autocomplete="given-name" required maxlength="80"></label><label>Last name<input id="nl" autocomplete="family-name" required maxlength="80"></label></div><p id="em" style="margin-top:14px"></p><p class="say" role="status" hidden></p><div class="row"><button>Save name</button></div></form>
+<h2>Password and signing out</h2><div class="row" style="margin-top:8px"><button id="chg">Change password</button><button id="so">Sign out</button><button id="sa">Sign out on all devices</button></div><p class="say" id="outsay" role="status" hidden></p>
+<h2>Delete the account</h2><p>This removes your name, email, history and scores from our database for good. It cannot be undone. To keep a copy, first use Save as a file on the <a href="./#progress">progress page</a>.</p><div class="row" style="margin-top:8px"><button id="del">Delete my account</button><button id="delno" class="text" hidden>Keep it</button></div><p class="say" id="delsay" role="status" hidden></p></section>
+</main>
+<footer><p><a href="privacy.html">Privacy</a></p></footer>
+<script src="app.js?v=3"></script>
+<script src="log.js?v=2"></script>
+<script src="cloud.js?v=1"></script>
+<script src="account.js?v=1"></script>
+</body>
+</html>

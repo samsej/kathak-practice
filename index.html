@@ -170,7 +170,7 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <body>
 <nav id="top" aria-label="Main"><a href="#home" aria-label="Kathak practice, home">Kathak<span class="big">&nbsp;practice</span></a><a href="taal.html" aria-label="Taal practice">Taal<span class="big">&nbsp;practice</span></a><a href="index.html#library">Library</a><a href="index.html#progress">Progress</a><button data-read aria-label="Read this page aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Read page</span></button><button data-find="search" aria-haspopup="dialog" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg><span>Search</span></button></nav>
 <main id="app"></main>
-<footer><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p><p>Your progress, recitation scores and history stay in this browser. There is no login. Videos belong to the dancers and channels named beside them, and play from YouTube. Photographs and paintings come from Wikimedia Commons, with the maker and licence under each one.</p>
+<footer><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p><p>Your progress, recitation scores and history stay in this browser<span data-acc>, and there is no login</span>. <a href="privacy.html">Privacy</a>. Videos belong to the dancers and channels named beside them, and play from YouTube. Photographs and paintings come from Wikimedia Commons, with the maker and licence under each one.</p>
 <p>Verses follow the texts at <a href="https://sanskritdocuments.org">sanskritdocuments.org</a>. The meanings, drawings and lessons are our own. The verses are read by the voice built into your device.</p>
 <p>The dance has many schools. Where this site and your teacher differ, follow your teacher. Hand model: MakeHuman, CC0, on the joints of the WebXR generic hand, © 2019 Amazon, MIT licence.</p></footer>
 <script src="library1.js?v=17"></script>
@@ -198,15 +198,17 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <script src="hub3.js?v=1"></script>
 <script src="hub.js?v=1"></script>
 <script src="read.js?v=9"></script>
-<script src="find.js?v=26"></script>
+<script src="find.js?v=27"></script>
 <script src="app.js?v=3"></script>
-<script src="log.js?v=1"></script>
+<script src="log.js?v=2"></script>
+<script src="cloud.js?v=1"></script>
 <script>
 {
-const app = document.getElementById('app'), $ = s => app.querySelector(s), KEY = 'kathak-library';
-let st = {read:{}, best:{}, seen:{}};
-try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) st = {read:o.read || {}, best:o.best || {}, seen:o.seen || {}}; } catch {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+const app = document.getElementById('app'), $ = s => app.querySelector(s), KEY = Log.key('kathak-library');
+let st;
+const load = () => { st = {read:{}, best:{}, seen:{}}; try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) st = {read:o.read || {}, best:o.best || {}, seen:o.seen || {}}; } catch {} };
+load(); addEventListener('kathak-synced', () => { load(); if (location.hash === '#progress' && !document.querySelector('#lgc:disabled')) route(); });      // the account had news from another device
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); dispatchEvent(new Event('kathak-log')); } catch {} };
 const id = (s, c) => s.id + '--' + c.id, CHECK = 'knowledge-check';
 // what was read before the library was put in its present order counts for the chapter that took its place
 for (const k of Object.keys(st.read)) { const [a, b] = k.split('--'), f = HUB.find(a, b), to = f?.c && id(f.s, f.c); if (to !== k) { delete st.read[k]; if (to) st.read[to] = 1; } }

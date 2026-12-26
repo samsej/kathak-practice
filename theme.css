@@ -15,7 +15,7 @@
   /* plum and rani pink */
   --stage:#dfcbeb;     /* behind the hands, the feet and the home title */
   --deep:#ceb0de;      /* what is chosen; the progress band */
-  --fill:#ef9fc0;      /* main buttons, the beat being played, a wrong answer */
+  --fill:#ef9fc0;      /* main buttons, the beat being played */
   --fill-over:#e788af; /* main button under the pointer */
   --accent:#c23a76;    /* tempo slider, slide dots */
 
@@ -30,6 +30,7 @@
 
   /* signals */
   --right:#b9dfc0;     /* a right answer */
+  --no:#f3a3a0;        /* a wrong answer in a quiz or a paper */
   --wrong:#f2b8a2;     /* rehearsing: another bol, or none */
   --read:#fbe0a6;      /* the words being read aloud; a bol said early or late */
   --focus:#e2a72e;     /* marigold: keyboard outline, the ring where a hand or foot lands */

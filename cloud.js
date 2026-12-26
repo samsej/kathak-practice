@@ -61,8 +61,28 @@ window.Cloud = (() => {
       if (!same(all, mine)) { set(k, all); news = true; }
       if (!same(all, lib?.d)) need(await c.from('library').upsert({d:all}, {onConflict:'user_id'}));
       if (gone()) return false;
-      set(shelf, mark); at = Date.now(); says('ok'); if (news) tell(); return true;
+      set(shelf, mark); at = Date.now(); says('ok'); if (news) tell(); content().catch(() => {}); return true;
     } catch (e) { says(/fetch|network|offline|load failed/i.test(e.message || '') || !navigator.onLine ? 'offline' : 'error', e.message || ''); return false; }
+  }
+
+  // --- what teachers changed or added in the quizzes (admin.js), and whether this account may do so. The database decides; this copy only shows the right menu ---
+  const CONTENT = 'kathak-content', ADMIN = 'kathak-admin'; let asked = 0;
+  async function content(now) {
+    if (!who() || !now && Date.now() - asked < 6e5) return; asked = Date.now();
+    const c = await client(), may = need(await c.rpc('is_admin')) === true, id = who()?.id; if (!id) return;
+    if (may !== admin()) { if (may) localStorage.setItem(ADMIN, id); else localStorage.removeItem(ADMIN); dispatchEvent(new Event('kathak-synced')); }
+    const had = get(CONTENT) || {rows:{}, at:''}, rows = had.rows; let from = had.at, some = false;
+    for (let n = 0; n < 50; n++) {                           // a page of 500 at a time, by the time of the change
+      let q = c.from('content').select('id,d,at').order('at').order('id').limit(500); if (from) q = q.gte('at', n ? from : new Date(new Date(from) - 12e4).toISOString());
+      const l = need(await q); for (const r of l) if (JSON.stringify(rows[r.id]) !== JSON.stringify(r.d)) { rows[r.id] = r.d; some = true; }
+      if (l.length) from = l.at(-1).at; if (l.length < 500) break;
+    }
+    set(CONTENT, {rows, at:from}); if (some) dispatchEvent(new Event('kathak-content'));
+  }
+  const admin = () => !!who() && localStorage.getItem(ADMIN) === who().id;
+  async function teach(id, d) {                              // one change of a teacher; the row stays, so that every device hears of it
+    const c = await client(); need(await c.from('content').upsert({id, d}, {onConflict:'id'}));
+    const had = get(CONTENT) || {rows:{}, at:''}; had.rows[id] = d; set(CONTENT, had); dispatchEvent(new Event('kathak-content'));
   }
 
   // --- coming and going ---
@@ -78,7 +98,7 @@ window.Cloud = (() => {
   function leave(me = Log.who(), all = false) {
     if (!me) return; const wait = all ? [] : Log.all(me.id).filter(e => e.n);
     if (wait.length) Log.store(wait, me.id); else localStorage.removeItem('kathak-log:' + me.id);
-    localStorage.removeItem('kathak-library:' + me.id); localStorage.removeItem('kathak-sync:' + me.id); localStorage.removeItem('kathak-who'); tell(); says('idle');
+    localStorage.removeItem('kathak-library:' + me.id); localStorage.removeItem('kathak-sync:' + me.id); localStorage.removeItem('kathak-who'); localStorage.removeItem(ADMIN); tell(); says('idle');
   }
   const waiting = () => Log.all().filter(e => e.n).length;
   async function clear() { try { const c = await client(); need(await c.rpc('clear_history')); return true; } catch { return false; } }
@@ -98,5 +118,5 @@ window.Cloud = (() => {
     addEventListener('storage', e => { if (e.key === 'kathak-who' && JSON.parse(e.oldValue || 'null')?.id !== JSON.parse(e.newValue || 'null')?.id) location.reload(); });      // another tab signed in or out
     if (!/account(\.html)?$/.test(location.pathname)) later(1500);
   }
-  return {on, CAPTCHA, client, who, sync, enter, bring, before, leave, waiting, clear, line, get state() { return state; }, get note() { return note; }, get at() { return at; }};
+  return {on, CAPTCHA, client, who, sync, enter, bring, before, leave, waiting, clear, line, content, admin, teach, get state() { return state; }, get note() { return note; }, get at() { return at; }};
 })();

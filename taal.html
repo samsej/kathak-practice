@@ -129,12 +129,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 </style>
 </head>
 <body>
-<header id="top" class="taal">
-  <h1>Kathak taal practice</h1>
-  <a class="home" href="./" aria-label="Kathak practice, home">Kathak<span class="tw">&nbsp;practice</span></a>
-  <label class="f" for="taal"><span>Taal</span><select id="taal" aria-label="Taal"></select></label>
-  <a class="m" href="taal.html" aria-current aria-label="Taal practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="7" rx="7.5" ry="3.2"/><path d="M4.5 7c.2 5 1 9.5 3 12.2 1.3 1 7.7 1 9 0 2-2.7 2.8-7.2 3-12.2M7 9.5l2 10M17 9.5l-2 10"/></svg><span>Taal<span class="tw">&nbsp;practice</span></span></a><a class="m" href="./#syllabus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6H20M9.5 12H20M9.5 18H20M3.8 6l1.2 1.2L7 5M3.8 12l1.2 1.2L7 11M3.8 18l1.2 1.2L7 17"/></svg><span>Syllabus</span></a><a class="m lib" href="./#library" aria-label="Library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.5c3.5-.3 6.5.2 8.5 1.7 2-1.5 5-2 8.5-1.7V4.8C17 4.5 14 5 12 6.5zM12 6.5V20"/></svg><span>Library</span></a><button data-read aria-label="Read this page aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><span>Read page</span></button><button data-find="search" aria-haspopup="dialog" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg><span>Search</span></button><button id="me" type="button" aria-label="Your menu"><span class="face"></span></button>
-</header>
+<script src="bar.js" data-page="taal"></script>
 <main>
   <section id="stage" aria-label="Hand and foot movement">
     <div id="say">
@@ -182,7 +177,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
       <p>Silent test mutes every second cycle. Keep going, and see if you land on sam together.</p></div>
   </section>
 </main>
-<footer><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p><p>Space plays and stops, the arrow keys step one beat. Thekas follow common Hindustani teaching and can vary by gharana. Tabla and ghungroo sounds are synthesised, padhants are recordings. The hands and feet are AI-generated pictures made with Google Flow.</p></footer>
+<footer><script src="bar.js" data-foot></script><p>Space plays and stops, the arrow keys step one beat. Thekas follow common Hindustani teaching and can vary by gharana. Tabla and ghungroo sounds are synthesised, padhants are recordings. The hands and feet are AI-generated pictures made with Google Flow.</p></footer>
 <script src="taals.js?v=8"></script>
 <script src="padhants.js?v=5"></script>
 <script src="notation.js?v=11"></script>
@@ -194,8 +189,8 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 <script src="find.js?v=33"></script>
 <script src="app.js?v=3"></script>
 <script src="log.js?v=4"></script>
-<script src="cloud.js?v=5"></script>
-<script src="me.js?v=1"></script>
+<script src="cloud.js?v=6"></script>
+<script src="me.js"></script>
 <script src="gate.js?v=3"></script>
 <script src="listen.js?v=3"></script>
 <script src="rehearse.js?v=6"></script>

@@ -1,19 +1,36 @@
 // Makes the sets of the quizzes and of the exam practice from questions.js. A set has ten questions of one grade; a pass, or a wish
 // for the next set, leads to the next grade. Questions about hands, movements, taals and terms are also made here from the site's own lists.
-// A question: {g: 1 to 3, q, o: [right, wrong, wrong], why, to: [places], kind, tf: true or false, past: asked by past papers}. Of one kind, a set takes three at most while there are others.
+// What a teacher corrected or added (admin.js) comes from the account's database by way of cloud.js and is laid over that list.
+// A question: {g: 1 to 3, q, o: [right, wrong, wrong], why, to: [places], kind, tf: true or false, past: asked by past papers, doubt: the answer waits for a teacher}. Of one kind, a set takes three at most while there are others.
 window.Asks = (() => {
   const SIZE = 10, PASS = 7, GRADES = ['Easy', 'Medium', 'Hard'];
   const mix = l => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   // others of the same list as wrong answers, always the same ones for one question
   const wrong = (l, i, n = 2) => { const o = [], own = l[i]; for (let k = 1; k < l.length && o.length < n; k++) { const x = l[(i + k * 5 + (l.length % 5 ? 0 : k)) % l.length]; if (x !== own && !o.includes(x)) o.push(x); } for (const x of l) if (o.length < n && x !== own && !o.includes(x)) o.push(x); return o; };
 
-  let bank;
-  const all = () => bank ||= [...written(), ...hands(), ...moods(), ...taals()].filter((q, i, l) => l.findIndex(x => x.q === q.q) === i);
+  const mark = t => { let h = 5381; for (const c of t) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
+  let own, bank;
+  // the questions of the site itself, each with the name by which a teacher's change finds it
+  const base = () => own ||= [...written(), ...hands(), ...moods(), ...taals()].filter((q, i, l) => l.findIndex(x => x.q === q.q) === i).map(q => ({...q, id:'q:' + mark(q.q)}));
+  const all = () => bank ||= taught(base());
+
+  // --- what teachers changed: {id: {q, o, why, g, to, ok, doubt, hide}}. It is put into pages as HTML later, so every sign that HTML reads is made harmless here ---
+  const CONTENT = 'kathak-content', content = () => { try { return JSON.parse(localStorage.getItem(CONTENT))?.rows || {}; } catch { return {}; } };
+  const safe = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), text = t => typeof t === 'string' && t.trim();
+  const full = d => text(d.q) && Array.isArray(d.o) && d.o.length > 1 && d.o.length < 4 && d.o.every(text);
+  const changed = d => { const tf = d.o.length === 2; return {q:(tf ? 'True or false? ' : '') + safe(d.q), tf, o:d.o.map(safe), why:safe(d.why || ''), g:[1, 2, 3].includes(d.g) ? d.g : 2}; };
+  function taught(l) {
+    const c = content(), out = [];
+    for (const q of l) { const d = c[q.id]; if (d?.hide) continue; out.push(!d ? q : {...q, ...(full(d) ? changed(d) : {}), doubt:d.doubt ?? (q.doubt && !d.ok)}); }
+    for (const id in c) { const d = c[id]; if (id.startsWith('n:') && !d.hide && full(d) && Array.isArray(d.to)) { const to = d.to.filter(text); out.push({id, ...changed(d), to, doubt:!!d.doubt, past:to.some(x => x[0] === '%')}); } }
+    return out;
+  }
+  addEventListener('kathak-content', () => { bank = null; sections.clear(); levels.clear(); });
   const written = () => {
     const out = []; let at = [];
     for (const l of QUESTIONS.trim().split('\n')) {
       if (l[0] === '#') { at = l.slice(2).trim().split(' '); continue; }
-      const [g, q, r, a, b = '', why, more = ''] = l.replace(' | | ', ' |  | ').split(' | '); const tf = !b; out.push({g:+g, q:tf ? 'True or false? ' + q : q, tf, past:at.some(x => x[0] === '%'), o:[r, a, b].filter(Boolean), why, to:[...at, ...more.split(' ').filter(Boolean)]});
+      const [g, q, r, a, b = '', why, more = ''] = l.replace(' | | ', ' |  | ').split(' | '); const tf = !b; out.push({g:+g[0], doubt:g[1] === '*', q:tf ? 'True or false? ' + q : q, tf, past:at.some(x => x[0] === '%'), o:[r, a, b].filter(Boolean), why, to:[...at, ...more.split(' ').filter(Boolean)]});
     }
     return out;
   };
@@ -110,7 +127,7 @@ window.Asks = (() => {
   }
 
   // --- a set: first what was never asked, then what went wrong, then what was asked longest ago ---
-  const SEEN = () => Log.key('kathak-asked'), mark = t => { let h = 5381; for (const c of t) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
+  const SEEN = () => Log.key('kathak-asked');
   const past = () => { try { return JSON.parse(localStorage.getItem(SEEN())) || {}; } catch { return {}; } };
   const told = (q, ok) => { const p = past(); p[mark(q.q)] = ok ? Date.now() : 1; try { localStorage.setItem(SEEN(), JSON.stringify(p)); } catch {} };
   const pick = (l, n, name = x => x.q) => { const p = past(); return mix(l).sort((a, b) => (p[mark(name(a))] || 0) - (p[mark(name(b))] || 0)).slice(0, n); };
@@ -120,6 +137,8 @@ window.Asks = (() => {
     for (const q of l) if (out.length < SIZE && !out.includes(q)) out.push(q);
     return mix(out).map(shown);
   }
+  // the same questions again, by their text, for a page that was loaded anew
+  const again = (pool, l) => { const m = new Map(pool.map(q => [q.q, q])), out = l.map(t => m.get(t)); return out.every(Boolean) ? out.map(shown) : null; };
   const shown = q => ({...q, o:q.tf ? ['True', 'False'].map(t => ({t, ok:t === q.o[0]})) : mix(q.o.map((t, i) => ({t, ok:!i})))});
 
   // --- a paper: every part takes its own questions, those that follow past papers first ---
@@ -141,5 +160,5 @@ window.Asks = (() => {
     const p = [1, 2, 3].filter(g => passed(best, key, g)), tried = [3, 2, 1].find(g => best[key + ':' + g] != null);
     return p.length ? 'Passed: ' + p.map(g => GRADES[g - 1].toLowerCase()).join(', ') : tried ? `Best score ${best[key + ':' + tried]} of ${SIZE}, ${GRADES[tried - 1].toLowerCase()}` : best[key] != null ? `Best score ${best[key]} of ${SIZE}` : '';
   };
-  return {SIZE, PASS, GRADES, all, of, level, set, paper, pick, told, passed, next, status};
+  return {SIZE, PASS, GRADES, CONTENT, content, base, again, all, of, level, set, paper, pick, told, passed, next, status};
 })();

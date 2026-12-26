@@ -106,3 +106,68 @@ begin
 end $$;
 revoke all on function public.new_account(), public.take_entry(), public.clear_history(), public.delete_account() from public, anon, authenticated;
 grant execute on function public.clear_history(), public.delete_account() to authenticated;
+
+-- === teachers and admins =========================================================================================
+-- Who may change the questions. Nobody can write here through the site; an admin is made in the SQL Editor only:
+--   select public.make_admin('their email');      select public.remove_admin('their email');
+create table if not exists public.admins (
+  user_id uuid primary key references auth.users on delete cascade,
+  added_at timestamptz not null default now()
+);
+-- what they changed or added: id q:... is a question of the site, n:... a new one; d is what admin.js and asks.js write and read
+create table if not exists public.content (
+  id text primary key check (id ~ '^[qn]:[a-z0-9]{1,40}$'),
+  d jsonb not null check (jsonb_typeof(d) = 'object' and pg_column_size(d) < 6000),
+  by_user uuid references auth.users on delete set null,
+  at timestamptz not null default now()
+);
+create index if not exists content_at on public.content (at, id);
+-- every earlier wording, so that a mistake can be taken back
+create table if not exists public.content_history (
+  n bigint generated always as identity primary key,
+  id text not null, d jsonb not null, by_user uuid, at timestamptz not null
+);
+alter table public.admins          enable row level security;
+alter table public.content         enable row level security;
+alter table public.content_history enable row level security;
+revoke all on public.admins, public.content, public.content_history from anon, authenticated;
+grant select (id, d, at), insert (id, d), update (id, d) on public.content to authenticated;
+
+create or replace function public.is_admin() returns boolean language sql stable security definer set search_path = '' as
+  $$ select exists (select 1 from public.admins where user_id = auth.uid()) $$;
+drop policy if exists all_read  on public.content;
+drop policy if exists admin_add on public.content;
+drop policy if exists admin_set on public.content;
+create policy all_read  on public.content for select to authenticated using (true);
+create policy admin_add on public.content for insert to authenticated with check ((select public.is_admin()));
+create policy admin_set on public.content for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+
+create or replace function public.take_content() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if tg_op = 'UPDATE' then
+    if new.d = old.d then return new; end if;            -- also when the teacher's account is deleted and only the name goes
+    insert into public.content_history (id, d, by_user, at) values (old.id, old.d, old.by_user, old.at);
+  elsif (select count(*) from public.content) >= 10000 and not exists (select 1 from public.content where id = new.id) then
+    raise exception 'too many changes';
+  end if;
+  new.by_user := auth.uid(); new.at := clock_timestamp();
+  return new;
+end $$;
+drop trigger if exists take_content on public.content;
+create trigger take_content before insert or update on public.content for each row execute function public.take_content();
+
+create or replace function public.make_admin(mail text) returns text language plpgsql set search_path = '' as $$
+declare who uuid;
+begin
+  select id into who from auth.users where lower(email) = lower(btrim(mail));
+  if who is null then return 'No account with this email. They create one on the site first.'; end if;
+  insert into public.admins (user_id) values (who) on conflict do nothing;
+  return 'Done. This account is an admin now.';
+end $$;
+create or replace function public.remove_admin(mail text) returns text language plpgsql set search_path = '' as $$
+begin
+  delete from public.admins where user_id = (select id from auth.users where lower(email) = lower(btrim(mail)));
+  return case when found then 'Done. This account is no longer an admin.' else 'This account was not an admin.' end;
+end $$;
+revoke all on function public.is_admin(), public.take_content(), public.make_admin(text), public.remove_admin(text) from public, anon, authenticated;
+grant execute on function public.is_admin() to authenticated;

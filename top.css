@@ -6,6 +6,9 @@
 #top .m svg{flex:none;width:21px;height:21px;color:var(--alta)}#top .m:hover{background:var(--row)}#top .m[aria-current]{background:var(--deep);color:var(--on);font-weight:700}#top .m[aria-current] svg{color:var(--on)}
 #top [data-read],#top [data-find]{border-radius:22px}#top .m+button{margin-left:6px}
 
+/* the links at the foot of every page (bar.js) */
+.foot{display:flex;flex-wrap:wrap;gap:0 22px;margin:0 0 10px;font-size:16px}.foot a,.foot button{display:inline-flex;align-items:center;min-height:44px;color:var(--alta);font-weight:500}.foot [aria-current]{color:var(--soft)}.foot a:hover{color:var(--ink)}
+
 /* the picture; seven bells hang around it, one for each of the last seven days, golden when there was practice */
 #me{font:500 1em/1.2 Mukta,sans-serif;display:flex;align-items:center;gap:7px;flex:none;min-width:46px;min-height:46px;padding:0;border:0;border-radius:24px;background:none;color:var(--ink);cursor:pointer;white-space:nowrap}#me.out{padding-right:15px;background:var(--row)}#me:hover .face{border-color:var(--accent)}
 .face{position:relative;flex:none;box-sizing:border-box;width:46px;height:46px;border:2px solid transparent;border-radius:50%}

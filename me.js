@@ -10,7 +10,7 @@
   const I = {
     who:'<circle cx="12" cy="8.2" r="3.9"/><path d="M4.6 20.2c.6-4 3.6-6 7.4-6s6.8 2 7.4 6"/>', go:'<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.500z"/>', up:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
     set:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.7"/><circle cx="8" cy="17" r="2.7"/>', app:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.500l3 3 3-3M10.5 18.500h3"/>', safe:'<path d="M12 3 5 5.800v5.500c0 4.5 3 7.8 7 9.7 4-1.9 7-5.2 7-9.700V5.800z"/><path d="m9 11.8 2.2 2.2 4-4.2"/>',
-    out:'<path d="M14 4H6a1.5 1.5 0 0 0-1.5 1.500v13A1.5 1.5 0 0 0 6 20h8M10 12h10.500M17 8.500l3.5 3.5-3.5 3.5"/>', pen:'<path d="m4 20 1-4L16.5 4.500l3 3L8 19z"/>', home:'<path d="m3.5 11 8.5-7 8.5 7M6 9.500V20h12V9.5"/>', list:'<path d="M9 6h11M9 12h11M9 18h11M4 6l.8.8L6 5.300M4 12l.8.8L6 11.300M4 18l.8.8L6 17.3"/>'};
+    out:'<path d="M14 4H6a1.5 1.5 0 0 0-1.5 1.500v13A1.5 1.5 0 0 0 6 20h8M10 12h10.500M17 8.500l3.5 3.5-3.5 3.5"/>', pen:'<path d="m4 20 1-4L16.5 4.500l3 3L8 19z"/>', ask:'<path d="M4 5.500h16v11H11L6.500 20v-3.500H4z"/><path d="m9 11 2.2 2.200L15.500 9"/>', home:'<path d="m3.5 11 8.5-7 8.5 7M6 9.500V20h12V9.5"/>', list:'<path d="M9 6h11M9 12h11M9 18h11M4 6l.8.8L6 5.300M4 12l.8.8L6 11.300M4 18l.8.8L6 17.3"/>'};
   const BELL = '<svg viewBox="0 0 23 26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9.3 4.500a2.2 2.2 0 1 1 4.4 0"/><circle class="bell" cx="11.5" cy="14.5" r="9.5"/><path d="M6 15.500h11M11.5 15.500v5"/><circle cx="6" cy="15.5" r=".6"/><circle cx="17" cy="15.5" r=".6"/></svg>';
   const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, shelf = () => Log.key('kathak-library');
   const start = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }, signed = () => !!window.Cloud?.on && Log.who(), login = () => !!window.Cloud?.on;
@@ -52,6 +52,7 @@ ${login() && !who ? '<div class="join"><a class="yes" href="account.html?new">Cr
 <div class="phone">${row('home', 'Home', '', 'href="./"')}${row('list', 'Syllabus', '', 'href="./#syllabus"')}<hr></div>
 ${row('up', 'My progress', 'Recitations, scores, chapters, day by day', `href="${TO}#progress"`)}
 ${who ? row('set', 'My account', 'Name, email and password', 'href="account.html"') : ''}
+${who && Cloud.admin?.() ? row('ask', 'Questions and answers', 'For teachers: confirm, correct, add', `href="${TO}#admin"`) : ''}
 ${matchMedia('(display-mode: standalone)').matches || navigator.standalone ? '' : row('app', 'Install as an app', 'Also works without internet', 'data-install')}
 ${row('safe', 'Privacy', '', 'href="privacy.html"')}
 ${who ? '<hr>' + row('out', 'Sign out', '', 'href="account.html?out"') : ''}</div>`;

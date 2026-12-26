@@ -2,6 +2,7 @@
 //   # section--chapter, or section--chapter--item: the questions below belong there. # @level: only that level of the syllabus asks them
 //   grade | question | the right answer | wrong | wrong | why | where else it belongs, with a space between the places
 //   grade: 1 easy, a word or a fact that stands out on the page; 2 medium, a detail or a difference; 3 hard, a finer detail, a list or a sum
+//   a * behind the grade: we are not sure of the answer. The student sees a note, and the teacher finds the question in the menu under Questions and answers (admin.js)
 //   # %level, or %level:1 and %level:2 for its two papers: facts that past papers of the examination asked (November 2024, April 2025)
 //   grade | a statement | True | False | | why      a line with two answers is a true or false question
 // The answers are mixed before they are shown, so the right one always stands first here. Every answer is on a page of this site.
@@ -243,7 +244,7 @@ window.QUESTIONS = String.raw`
 # mudras--deva-hasta--lakshmi
 2 | Where does Lakshmi hold her two Kapitthas? | Beside the shoulders | At the chest | At the hips | Ganesha holds them at the chest.
 # mudras--deva-hasta--saraswati
-3 | Which two hands show Saraswati? | Right Suchi, left Kapittha | Two Tripatakas | Right Alapadma, left Mushti | They are the hands that hold the veena.
+3* | Which two hands show Saraswati? | Right Suchi, left Kapittha | Two Tripatakas | Right Alapadma, left Mushti | They are the hands that hold the veena.
 # mudras--deva-hasta--parvati
 3 | Which two hands show Parvati? | Two Ardhachandras, one raised and one lowered | Two Kapitthas at the shoulders | Two Shikharas at the chest | One says do not fear and the other gives a blessing.
 # mudras--deva-hasta--brahma
@@ -416,7 +417,7 @@ window.QUESTIONS = String.raw`
 1 | What are natwari bols? | The dance's own syllables, such as ta and thei | Tabla syllables | Lines of a thumri | They sit at the centre of this style.
 2 | What is special about the turns of the Banaras gharana? | They go left as well as right | There are none | They are done sitting | Many dancers elsewhere favour one direction.
 2 | What is the Banaras gharana also called? | The Janki Prasad gharana | The Kalka-Bindadin gharana | The Dulhaji gharana | Janki Prasad was its founder.
-2 | Which laya does the Banaras gharana prefer? | Madhya | Ati drut | Only vilambit | A calm speed lets the design of a piece be seen.
+2* | Which laya does the Banaras gharana prefer? | Madhya | Ati drut | Only vilambit | A calm speed lets the design of a piece be seen.
 3 | From which region did Janki Prasad come? | Bikaner | Handia | Sarangarh | He settled in Banaras.
 3 | Who took the Banaras style to Lahore? | Gopal Das | Hazarilal | Sukhdev Maharaj | His pupil Ashiq Hussain trained Hazarilal.
 3 | Which two dancers belong to the second Banaras family? | Sitara Devi and Gopi Krishna | Hanuman Prasad and Gopal Das | Sunayana and Hazarilal | Sukhdev Maharaj headed that family.
@@ -427,7 +428,7 @@ window.QUESTIONS = String.raw`
 2 | Where is Raigarh today? | Chhattisgarh | Rajasthan | Uttar Pradesh | It was once a princely state. | jivani--chakradhar-singh
 2 | What does Dal Badal Paran imitate? | Massed clouds | A running horse | A flute | Its heavy bols gather like a storm.
 2 | What is the yearly festival in Raigarh called? | Chakradhar Samaroh | Rongali Bihu | Guru Purnima | It is held around Ganesh Chaturthi. | jivani--chakradhar-singh
-3 | For which piece is Kalyan Das remembered? | Matsya Rangavali | Gaj Vilas Paran | Kadak Bijli Paran | Matsya is the fish.
+3* | For which piece is Kalyan Das remembered? | Matsya Rangavali | Gaj Vilas Paran | Kadak Bijli Paran | Matsya is the fish.
 3 | Which title did Raja Chakradhar Singh receive in 1939? | Sangeet Samrat | Nritya Samragni | Natraj | It was given at a music conference. | jivani--chakradhar-singh
 3 | Which book by the raja is about dance? | Nartan Sarvasvam | Raag Ratna Manjusha | Taal Toynidhi | The others are on raga and on taal. | jivani--chakradhar-singh
 # nayika--nayika-introduction
@@ -593,7 +594,7 @@ window.QUESTIONS = String.raw`
 1 | On which drum are the bols of a paran based? | Pakhawaj | Dholki | Pung | Its bols are deep and strong.
 2 | Which of these bols belongs to a paran? | Dha kita taka dhumakita | Tigdha digdig thei | Ta thei thei tat | The others are dance bols.
 # more--nritta-pieces--tukra
-2 | What is the difference between a tukda and a toda? | A toda is usually longer | A tukda has no tihai | A toda is only sung | Many teachers use the two words for the same thing. | padhati--gat-palta-baant--toda
+2* | What is the difference between a tukda and a toda? | A toda is usually longer | A tukda has no tihai | A toda is only sung | Many teachers use the two words for the same thing. | padhati--gat-palta-baant--toda
 # more--nritta-pieces--ladi
 2 | What is a ladi? | One footwork pattern, turned over in new orders | A greeting to the audience | A slow opening pose | It shows invention and stamina.
 # more--nritta-pieces--uthaan
@@ -710,10 +711,10 @@ window.QUESTIONS = String.raw`
 1 | Tribhanga bends the body at the neck, the waist and … | the knee | the elbow | the wrist | It is Krishna's pose with the flute.
 2 | In a farmaishi piece, which dha meets sam in the second round? | The second | The first | The third | First, second, third: one for each round.
 2 | What is a tipalli? | A composition in three parts, each faster | A tihaai without pause | A song of eight verses | The taal does not hurry. Only the bols do.
-2 | What do anulom and pratilom mean in laya? | From slow to fast, and back | From soft to loud, and back | From right to left, and back | Barabar, dugun, tigun, chaugun, and the same road back.
-3 | How many dha has a kamali chakkardar, and which meet sam? | 27: the 1st, 14th and 27th | 9: the 1st, 5th and 9th | 27: the 9th, 18th and 27th | It is a harder relative of the farmaishi.
-3 | What do nyas and vinyas mean? | Placing, and arranging the placements | Fast and slow | Question and answer | Each movement starts and ends in a planned place.
-3 | In the dance words of Braj, what is daant in laag-daant? | The sudden check that stops a movement | A light spring | A turn on one foot | Laag is the light, reaching movement.
+2* | What do anulom and pratilom mean in laya? | From slow to fast, and back | From soft to loud, and back | From right to left, and back | Barabar, dugun, tigun, chaugun, and the same road back.
+3* | How many dha has a kamali chakkardar, and which meet sam? | 27: the 1st, 14th and 27th | 9: the 1st, 5th and 9th | 27: the 9th, 18th and 27th | It is a harder relative of the farmaishi.
+3* | What do nyas and vinyas mean? | Placing, and arranging the placements | Fast and slow | Question and answer | Each movement starts and ends in a planned place.
+3* | In the dance words of Braj, what is daant in laag-daant? | The sudden check that stops a movement | A light spring | A turn on one foot | Laag is the light, reaching movement.
 3 | What mixes a parmelu? | Bols of dance, tabla, pakhawaj and sounds of nature | Four ragas | Two taals at once | The old name pramelu is linked with a meeting.
 # padhati--laya-taal-udgam
 1 | From which instrument of Shiva do the syllables of rhythm come, by tradition? | Damaru | Veena | Flute | It is his small hourglass drum.
@@ -1146,7 +1147,7 @@ window.QUESTIONS = String.raw`
 2 | In which month is chaiti sung? | Chaitra | Shravan | Phalgun | Kajri belongs to the rains, and hori to Phalgun. | katha--gayan-shaili
 2 | What do vibhavas do? | They cause and kindle a feeling | They show a feeling on the face | They count the taal | Alambana is the person, uddipana the setting. | rasa--vibhava
 2 | What are anubhavas? | The visible signs of a feeling | The causes of a feeling | The passing moods | A glance, a tear, a step back. | rasa--anubhava
-2 | Which form is laag-daant about? | A friendly contest of two artists | A slow bhajan | A pose with three bends | One gives a pattern and the other answers. | padhati--visharad-terms
+2* | Which form is laag-daant about? | A friendly contest of two artists | A slow bhajan | A pose with three bends | One gives a pattern and the other answers. | padhati--visharad-terms
 1 | What is tribhanga? | A pose with three bends | A tihaai with three pauses | A taal with three claps | Neck, waist and knee. | padhati--visharad-terms
 2 | Raja Chakradhar Singh was born on Krishna Janmashtami. | False | True | | He was born on Ganesh Chaturthi, which Raigarh still keeps with the Chakradhar Samaroh. | jivani--chakradhar-singh
 2 | Kavitta is above all a speciality of the Lucknow gharana. | False | True | | It is loved most in Jaipur. | padhati--visharad-terms

@@ -12,7 +12,7 @@ let busy;
 const save = () => busy ||= (async () => {
   const site = await caches.open(SITE), pages = await Promise.all(PAGES.map(p => get(here(p), {cache:'no-cache'})));
   const text = (await Promise.all(pages.map(r => r.clone().text()))), all = text.join('\n');
-  const want = new Set(['theme.css', 'plain.css', 'top.css', 'manifest.webmanifest', 'img/icon-192.png'].map(here));
+  const want = new Set(['theme.css', 'plain.css', 'top.css', 'bar.js', 'me.js', 'manifest.webmanifest', 'img/icon-192.png'].map(here));
   for (const [x] of all.matchAll(/\b[\w-]+\.js\?v=\d+/g)) want.add(here(x));
   for (const [x] of all.matchAll(/img\/(?:feet|taalhand)-[\w-]+\.webp\?v=\d+/g)) want.add(here(x));
   for (const [x] of all.matchAll(/https:\/\/cdn\.jsdelivr\.net\/npm\/[^"'`]+\.js/g)) want.add(x);
@@ -57,7 +57,7 @@ addEventListener('fetch', e => {
     if (!u.pathname.startsWith(scope.pathname)) return;
     const f = u.pathname.slice(scope.pathname.length);
     if (q.mode === 'navigate') { const p = f === '' || /^index(\.html)?$/.test(f) ? './' : PAGES.includes(f + '.html') ? f + '.html' : f; if (PAGES.includes(p)) e.respondWith(page(e, p)); }
-    else if (/^(theme|plain|top)\.css$/.test(f)) e.respondWith(theme(e, f));
+    else if (/^((theme|plain|top)\.css|(bar|me)\.js)$/.test(f)) e.respondWith(theme(e, f));
     else if (/^padhants\/.+\.mp3$/.test(f)) e.respondWith(once(AUDIO, q));
     else if (/^clips\/.+\.jpg$/.test(f)) e.respondWith(once(SEEN, q));
     else if (!/\.mp4$/.test(f)) e.respondWith(file(q));
@@ -76,7 +76,7 @@ async function page(e, p) {
   e.waitUntil(net.catch(() => {}));
   return Promise.race([net.catch(() => old.clone()), new Promise(ok => setTimeout(ok, 4000, null)).then(() => old.clone())]);
 }
-// the colours: today's from the internet, so that one changed line in theme.css shows at once; the saved ones when there is none
+// the colours, the bar and its menu: today's from the internet, so that one changed line in theme.css or bar.js shows at once; the saved ones when there is none
 async function theme(e, f) {
   const site = await caches.open(SITE), u = here(f), old = await site.match(u);
   const net = get(u, {cache:'no-cache'}).then(r => { const copy = r.clone(); e.waitUntil(site.put(u, copy).catch(() => {})); return r; });

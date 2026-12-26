@@ -7,7 +7,7 @@ A practice site for Kathak students: https://samsej.github.io/kathak-practice/
 
 Plain HTML and JavaScript with no build step. To run it locally: `python3 -m http.server`, then open http://localhost:8000.
 
-- `index.html`: the home page (`#home`), the library (`#library`, or one kind: `#library--rasa`), a landing page for each section (`#nayika`), its quiz (`#nayika--knowledge-check`) and the chapters (`#nayika--ashtanayika`, with one slide open: `#nayika--ashtanayika--khandita`). A chapter has the menu on the left and the lesson on the right. Below 1080 px the menu opens from the round button
+- `index.html`: the home page (`#home`), the library (`#library`, or one kind: `#library--rasa`), a landing page for each section (`#nayika`), its quiz (`#nayika--knowledge-check`) and the chapters (`#nayika--ashtanayika`, with one slide open: `#nayika--ashtanayika--khandita`). A chapter has the menu on the left and the lesson on the right. Below 840 px the menu opens from the round button
 - `hub1.js`, `hub2.js`, `hub3.js`: **the chapters as they are shown**, in the order of the syllabus. The small text format is explained at the top of `hub1.js`
 - `hub.js`: turns that text into `LIBRARY`, and leads older addresses to the chapter that took their place (`HUB.find`)
 - `img/cover-*.webp`: the picture of each section. `img/nayika-*.webp`, `img/rasa-*.webp`: the slides of the eight nayikas and nine rasas; `img/kind-*`, `mood-*`, `sattvika-*`, `order-*`: the kinds of nayika, the passing moods, the involuntary signs and the pieces of a recital (`OWN` in `index.html`). All were made with AI for this site

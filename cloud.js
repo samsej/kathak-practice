@@ -89,7 +89,7 @@ window.Cloud = (() => {
   }
 
   if (on) {
-    const nav = document.querySelector('a[href$="#progress"]');
+    const nav = document.querySelector('#top a[href$="#progress"]');       // the taal page has no room for one more link: there My progress leads on
     const link = () => {
       const me = who(); let a = document.querySelector('#acc'); if (!nav) return;
       if (!a) { a = document.createElement('a'); a.id = 'acc'; a.href = 'account.html'; a.className = 'pg'; nav.after(a); const s = document.createElement('style'); s.textContent = '@media(max-width:899px){#acc{display:none!important}}'; document.head.append(s); }

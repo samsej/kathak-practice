@@ -15,155 +15,151 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Kathak">
-<meta name="theme-color" content="#fffaf8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1d1027" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf3e4">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Rozha+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Eczar:wght@600;700&family=Mukta:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffaf8,#1d1027);--ink:light-dark(#2b1a35,#f7eef6);--soft:light-dark(#67556f,#c3b1ca);--line:light-dark(#e8d9e2,#4b3458);--panel:light-dark(#f8ecf1,#2b1a38);--alta:light-dark(#a8135a,#ff9cc8);--fill:#a8135a;--stage:#3b1d52;--ok:light-dark(#6a2c8c,#d9b3f2);--big:"Rozha One",Georgia,serif}
+:root{color-scheme:light;--bg:#fbf3e4;--ink:#3b1d12;--soft:#6d5040;--line:#e3cfa3;--gold:#d9b978;--panel:#f3e7cb;--card:#fffdf6;--row:#fbf3e6;--alta:#a83a5e;--fill:#a83a5e;--stage:#571d2a;--title:#5a1a28;--ok:#2f6b3c;--big:Eczar,Georgia,serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
 #top,.band,footer{padding-inline:max(16px,calc((100vw - 1240px)/2))}
 #top{display:flex;gap:4px 24px;align-items:center;padding-block:6px;position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
 #top a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center;font-weight:500}
-#top a:first-child{font:400 24px/1 var(--big);margin-right:auto}
-#top a:hover{text-decoration:underline}#top a[aria-current]{color:var(--alta);font-weight:700}
+#top a:first-child{font:600 23px/1 var(--big);color:var(--title);margin-right:auto}
+#top button{border-radius:22px}#top a:hover{text-decoration:underline}#top a[aria-current]{color:var(--alta);font-weight:700}
 h1,h2,h3{text-wrap:balance}
-h1,h2{font-family:var(--big);font-weight:400;line-height:1.08;margin:0}
-h1{font-size:clamp(34px,5vw,52px)}h2{font-size:30px}
-h3{font-size:20px;line-height:1.3;margin:28px 0 6px}
-p{margin:0 0 14px}
+h1,h2,h3{font-family:var(--big);margin:0}
+h1{font-size:clamp(32px,4.2vw,40px);line-height:1.08;font-weight:600}
+p{margin:0 0 16px}
 a{color:var(--alta)}
 [lang=hi],[lang=sa]{font-family:Mukta,"Noto Sans Devanagari",sans-serif;font-weight:500}
-:focus-visible{outline:3px solid #e2a72e;outline-offset:2px}
-button,.go{font:inherit;font-weight:700;min-height:48px;padding:8px 20px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+:focus-visible{outline:3px solid #dd9a3f;outline-offset:2px}
+button,.go{font:inherit;font-weight:700;min-height:48px;padding:8px 24px;border:1.5px solid var(--gold);border-radius:26px;background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 button:hover{border-color:var(--ink)}
-.go{background:var(--fill);border-color:var(--fill);color:#fff}.go:hover{background:#870c46;border-color:#870c46}
+.go{background:var(--fill);border-color:var(--fill);color:#fff}.go:hover{background:#8c2b4c;border-color:#8c2b4c}
+.over{font-size:14px;line-height:1.4;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--alta);margin:0}
+/* first page */
 #hero{background:var(--stage);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:center;overflow:hidden;height:min(64vh,580px);min-height:420px;grid-template-rows:100%;padding-right:0}
-#hero h1{font-size:clamp(44px,7vw,88px)}
-#hero p{font-size:20px;max-width:34ch;margin:16px 0 24px;color:#ecdcf1}
+#hero h1{font-size:clamp(42px,6vw,76px)}
+#hero p{font-size:20px;max-width:34ch;margin:16px 0 24px;color:#f7e6d3}
 #hero .o{display:flex;flex-wrap:wrap;gap:12px}
-#hero .alt{background:none;border-color:#b795c9}#hero .alt:hover{background:#2c123f}
-#hero figure{margin:0;height:100%;position:relative}#hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 60%}#hero figure::before{content:"";position:absolute;inset:0 auto 0 0;width:26%;background:linear-gradient(90deg,var(--stage),#3b1d5200)}#hero small{position:absolute;right:12px;bottom:6px;font-size:13px;text-shadow:0 1px 3px #000}#hero small a{color:#fff}
-#lib{padding-block:14px 60px}#lib>p{color:var(--soft);margin:8px 0 0;font-size:19px;max-width:60ch}#home2{padding-block:40px 60px}#home2>p{margin:8px 0 0;color:var(--soft)}
-#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:28px 24px;margin-top:26px}
-#cards a{color:inherit;text-decoration:none;display:block}#cards a:hover h2,#cards a:hover h3{color:var(--alta)}
-#cards figure{margin:0 0 12px;aspect-ratio:16/10;overflow:hidden;background:var(--stage);border-radius:20px 20px 20px 4px}#cards img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .5s}#cards a:hover img{scale:1.03}
-#cards h2,#cards h3{font:400 26px/1.15 var(--big);margin:0}#cards span[lang]{color:var(--alta);font-size:18px}#cards p{margin:2px 0 0;line-height:1.45;color:var(--soft)}#cards .done{color:var(--ok);font-weight:700}
-#open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 48px;align-items:center;margin-bottom:30px}#open img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:20px 20px 20px 4px}#open h1 span,#open h1 small{display:block;font:500 24px/1.3 Mukta,"Noto Sans Devanagari",sans-serif;color:var(--alta);margin-top:8px}#open h1 small{font-weight:400;font-size:19px;color:var(--soft);margin:2px 0 14px}
-#chap{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}#chap a{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:14px 6px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}#chap a:hover{background:var(--panel)}#chap i{font:400 30px/1 var(--big);color:var(--alta)}#chap b{display:block;font:400 23px/1.2 var(--big)}#chap span span{color:var(--soft)}#chap em{font-style:normal;font-size:15px;color:var(--ok)}
-#sec{padding-block:14px 56px}
-.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin:0 0 14px;font-size:16px;color:var(--soft)}.crumb a{color:var(--alta);font-weight:500;min-height:44px;display:inline-flex;align-items:center}.crumb i{font-style:normal}.crumb button{margin-left:auto;font-size:16px;color:var(--ink)}
-article h1{margin-bottom:16px}
-article{max-width:940px;margin-inline:auto}.nth{margin:0 0 4px;color:var(--soft);font-weight:500}
-article li{margin-bottom:8px}article ul,article ol{padding-left:22px;margin:0 0 16px}
-blockquote{margin:18px 0;padding:18px 22px;background:var(--panel);border-radius:10px;font-size:20px;line-height:1.55}
-.steps{list-style:none;padding:0!important;counter-reset:s}
-.steps li{counter-increment:s;padding:10px 0 10px 48px;position:relative;margin:0;border-top:1px solid var(--line)}
-.steps li:last-child{border-bottom:1px solid var(--line)}
-.steps li::before{content:counter(s);position:absolute;left:4px;top:8px;font:400 26px/1.2 var(--big);color:var(--alta)}
-.cards{display:grid;grid-template-columns:minmax(130px,auto) 1fr;margin:0 0 20px;border-top:1px solid var(--line)}
-.cards dt,.cards dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
-.cards dt{font-weight:700;padding-right:24px;max-width:230px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:14px 0 18px}
-.two>div{background:var(--panel);border-radius:10px;padding:16px 18px}.two h3{margin-top:0}.two p{margin:0}
-.bars{margin:14px 0 18px;display:grid;gap:8px}
-.bars div{display:flex;gap:4px;height:38px;align-items:stretch}.bars span{width:92px;align-self:center;font-weight:500}.bars i{flex:1;background:var(--fill);border-radius:5px}
-.rasas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-bottom:18px}
-.rasas>div{display:grid;grid-template-columns:64px 1fr;background:var(--panel);border-radius:10px;overflow:hidden}
-.rasas>div>i{display:block;border-right:1px solid var(--line)}.rasas .none{background:repeating-linear-gradient(135deg,var(--line) 0 2px,transparent 2px 9px)}
-.rasas>div>div{padding:12px 16px}.rasas h3{margin:0 0 2px}.rasas p{margin:0;line-height:1.45}
-.tags{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:0 24px}
-.tags li{padding:6px 0;margin:0;border-bottom:1px solid var(--line)}
-table{border-collapse:collapse;width:100%;overflow-wrap:anywhere;margin-bottom:18px}th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:700}
-.src{font-size:15px;color:var(--soft);margin-top:22px}
-/* pictures and verses */
-figure.pic{margin:22px 0}.pic img,.pic video{display:block;width:100%;height:auto;border-radius:12px;background:var(--panel)}
-.pic.tall img{width:auto;max-width:100%;max-height:620px}
-figcaption{margin-top:8px;line-height:1.45}figcaption small{display:block;font-size:13px;color:var(--soft)}figcaption small a{color:inherit}
-.note{color:var(--soft);font-size:16px}
-.pair,.gal{display:grid;gap:18px;margin:18px 0}.pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.gal{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
-.pair .pic,.gal .pic{margin:0}.pair img{height:320px!important;width:100%!important;object-fit:cover;object-position:50% 20%}.gal img{height:210px!important;width:100%!important;object-fit:cover;object-position:50% 25%}
-.verse{margin:0 0 28px;border-left:4px solid #e2a72e;padding:4px 0 4px 22px}
-.verse h2,.verse h3{margin:0 0 10px!important;font:400 21px/1.2 var(--big)!important}
-.lines{overflow-wrap:anywhere}
-.sa{font-size:clamp(19px,2.3vw,23px);line-height:1.6;margin:0}.sa span,.ro span{display:block;border-radius:5px;transition:background .2s}.sa span.on,.ro span.on{background:#e2a72e;color:#2b1a35}
-.ro{font-style:italic;color:var(--soft);margin:10px 0 0;line-height:1.55}.lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px 28px}.lines .ro{margin:0}
-.verse .en{margin:14px 0 0;max-width:62ch}.from{font-size:14px;color:var(--soft);margin:10px 0 0}
-.ear{margin-top:14px}.ear::before{content:"";width:12px;height:14px;margin-right:10px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.ear[data-on]::before{clip-path:none;height:12px}
-.voice{font-size:14px;color:var(--soft)}
-/* the original term leads, its meaning in English is quieter */
-article h2{font-size:29px;margin:0 0 14px}.deck{margin-top:44px}.deck+.src{margin-top:0}
-article h1 span,article h1 small{display:block}article h1 span{font:500 24px/1.3 Mukta,"Noto Sans Devanagari",sans-serif;color:var(--soft);margin-top:8px}article h1 small{font:400 20px/1.35 Mukta,sans-serif;color:var(--soft)}
-.def{font-size:20px;line-height:1.6;margin:0 0 24px;max-width:66ch}.def p{margin:0 0 10px}.def p+p{font-size:17px;color:var(--soft)}.def b{color:var(--alta)}
-.tabs{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:2px 2px 10px;margin:0 -2px}.tabs a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500}.tabs a:hover{border-color:var(--ink)}.tabs a[aria-current]{background:var(--stage);border-color:var(--stage);color:#fff}
-.turn{display:flex;align-items:center;gap:12px;margin:2px 0 12px}.turn p{margin:0;flex:1;font-variant-numeric:tabular-nums;color:var(--soft)}.turn p b{color:var(--alta);font-weight:500}.turn button{width:48px;padding:0;justify-content:center;border-radius:50%;font-size:22px;line-height:1}.turn button:disabled{opacity:.35;cursor:default}
-.it{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border-radius:20px 20px 20px 4px;background:var(--panel);overflow:hidden;margin:0 0 18px;touch-action:pan-y}.it[hidden]{display:none}.it.no{grid-template-columns:minmax(0,1fr)}
-.see{position:relative;background:var(--stage);color:#fff;min-height:380px;overflow:hidden}.see>svg,.see canvas{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:460px;display:block}.see canvas{max-height:none;height:auto!important}.see>svg{padding-top:10px}
-.see>img.own{max-width:none!important;width:100%!important;height:100%!important;object-fit:cover}.see>img{display:block;width:100%;height:auto;max-width:290px;margin:auto}.see canvas{cursor:grab}.see p{position:absolute;inset:0;display:grid;place-content:center;margin:0;padding:16px;text-align:center}
-.see figure{margin:0;height:100%}.see figure img{display:block;width:100%;height:100%;min-height:380px;max-height:620px;object-fit:cover;object-position:50% 25%}.see figure small{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 8px;background:linear-gradient(#0000,#000c);font-size:12px;line-height:1.3}.see a{color:#fff}
-.see button{display:flex;width:calc(100% - 20px);margin:6px 10px 10px;min-height:44px;padding:4px 12px;font-size:15px;font-weight:500;justify-content:center;background:#2c123f;border-color:#9a78ad;color:#fff}.see button:hover{border-color:#fff}.see button[aria-pressed=true]{background:#fff;color:#3b1d52}
-.both{display:flex;align-items:center;justify-content:center;height:100%;min-height:200px;gap:2px;padding:10px 4px}.both img{width:49%;max-width:200px;height:auto}.both img:first-child:not(:only-child){transform:scaleX(-1)}
-.say{padding:26px 30px 28px}.say>h3{font:400 34px/1.1 var(--big);margin:0}.say>h3 span{display:block;font:500 21px/1.3 Mukta,"Noto Sans Devanagari",sans-serif;color:var(--alta);margin-top:6px}
-.say .g{margin:0 0 14px;color:var(--soft);font-size:17px}.part{margin-top:14px}.part h4{margin:0 0 1px;font-size:16px;line-height:1.4;color:var(--alta)}.part p{margin:0;line-height:1.55}.part ul{margin:2px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:2px 0}.part li{margin:0;line-height:1.5}.part li:not(:last-child)::after{content:"·";margin:0 8px;color:var(--alta);font-weight:700}
-.ver{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}.ver h4{margin:0;font-size:15px;font-weight:500}.ver .sa{font-size:17px}.ver .ro{font-size:15px}.ver .lines{gap:2px 24px;grid-template-columns:minmax(0,1fr)}.ver p{margin:4px 0 0}.ver .ear{margin-top:6px;min-height:44px;padding:4px 14px;font-size:15px;font-weight:500;color:inherit}
-.terms,.who2{margin:0 0 20px}.terms>div,.who2>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:2px 22px;padding:11px 0;border-top:1px solid var(--line)}.terms>div:last-child,.who2>div:last-child{border-bottom:1px solid var(--line)}
-.terms dt,.who2 dt{font:400 21px/1.2 var(--big);color:var(--alta)}.who2 dt{color:var(--alta)}.terms dt small,.who2 dt small{display:block;font:400 15px/1.35 Mukta,sans-serif;color:var(--soft);margin-top:2px}.terms dd,.who2 dd{margin:0}
-article thead th{color:var(--alta);border-bottom-width:2px}article td small{color:var(--soft)}
-/* a family tree: side by side where there is room, one below the other on a phone */
-.tree{margin:16px 0 24px;padding:18px 14px 14px;border-radius:12px;background:var(--panel)}.tree ul{list-style:none;margin:0;padding:18px 0 0;display:flex;justify-content:center;position:relative}.tree>ul{padding-top:0}
+#hero .alt{background:none;border-color:#d9b978}#hero .alt:hover{background:#43131e}
+#hero figure{margin:0;height:100%;position:relative}#hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 60%}#hero figure::before{content:"";position:absolute;inset:0 auto 0 0;width:26%;background:linear-gradient(90deg,var(--stage),#571d2a00)}#hero small{position:absolute;right:12px;bottom:6px;font-size:13px;text-shadow:0 1px 3px #000}#hero small a{color:#fff}
+#home2{padding-block:40px 60px}#home2 h2{font-size:32px;font-weight:600}
+/* choose a section */
+#lib{padding-block:26px 60px}#lib>p,#home2>p{color:var(--soft);margin:10px 0 0}
+#kinds{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}#kinds a{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 17px;border:1.5px solid var(--gold);border-radius:22px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700}#kinds a:hover{border-color:var(--ink)}#kinds span{color:var(--alta)}
+#kinds a[aria-current]{background:var(--title);border-color:var(--title);color:#fff}#kinds a[aria-current] span{color:#ffd9e4}
+#cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:28px}
+#cards a{color:inherit;text-decoration:none;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--gold);border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #5a1a2810;transition:translate .2s,box-shadow .2s}#cards a:hover{translate:0 -3px;box-shadow:0 10px 24px #5a1a2826}
+#cards img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+#cards h2,#cards h3{font:700 17.5px/1.2 var(--big);color:var(--title);margin:12px 12px 3px}#cards span[lang]{color:var(--alta);font-size:15.5px;line-height:1.4;margin:0 12px 14px}
+.count{display:flex;flex-wrap:wrap;gap:2px 14px;margin:auto 12px 14px;font-size:15px;font-weight:500;line-height:1.4;color:var(--soft)}.count span{display:inline-flex;align-items:center;gap:6px}.count svg{width:17px;height:17px;flex:none}
+.beside{margin-top:26px!important}
+/* a section */
+#sec{padding-block:20px 60px}
+#open{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2.75fr);gap:20px 40px;align-items:start;margin:8px 0 28px}#open img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--gold);border-radius:20px;box-shadow:0 14px 34px #5a1a281c}
+#open h1{font-size:clamp(32px,4.4vw,46px);line-height:1.02;color:var(--title);margin:8px 0 12px}#open [lang]{display:block;color:var(--alta);font-size:21px;margin-bottom:10px}#open p{font-size:17.5px}#open .count{margin:0 0 18px;font-size:16px}
+#open .o{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}#open small{font-size:15px;color:var(--soft)}
+.two-up{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:20px;align-items:start}
+.box{background:var(--card);border:1px solid var(--gold);border-radius:22px;padding:24px 22px}.box h2{font-size:24px;font-weight:700;margin-bottom:16px}
+#chap,.quizrow{list-style:none;margin:0;padding:0;display:grid;gap:8px}#chap a,.quizrow a{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:10px 12px;border-radius:13px;background:var(--row);color:inherit;text-decoration:none}#chap a:hover,.quizrow a:hover{background:var(--panel)}
+#chap i{font:700 13px/26px Mukta;width:26px;height:26px;border-radius:50%;background:var(--panel);text-align:center}#chap b,.quizrow b{display:block;line-height:1.3}#chap span span,.quizrow span span{display:block;font-size:15px;line-height:1.4;color:var(--soft)}#chap em,.quizrow em{font-style:normal;font-weight:500;font-size:15px;color:var(--ok)}.quizrow em{color:var(--alta);font-weight:700}.quizrow svg{width:20px;height:20px}
+/* a chapter: the menu on the left, the lesson on the right */
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:0 9px;margin:0 0 14px;font-size:16px}.crumb a{min-height:32px;display:inline-flex;align-items:center}.crumb b{font-weight:700}
+#read{display:grid;grid-template-columns:292px minmax(0,1fr);gap:32px;align-items:start}
+#read>.side{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.side{background:var(--card);border:1px solid var(--gold);border-radius:20px;padding:22px 20px;line-height:1.35}
+.side .over{color:var(--soft);font-size:12.5px}.side h2{font-size:21px;line-height:1.12;font-weight:600}.side h2 a{color:inherit;text-decoration:none}.side h2 a:hover{text-decoration:underline}.side [lang]{color:var(--alta);font-size:16px}
+.side .tip{background:var(--panel);border-radius:12px;padding:11px 13px;margin:16px 0 0;font-size:15px;line-height:1.45}
+.side h3{font:700 13px/1.4 Mukta;letter-spacing:.17em;text-transform:uppercase;color:var(--alta);margin:22px 8px 8px}.side h3.dim{color:var(--soft);border-top:1px dashed var(--gold);margin-inline:0;padding:18px 8px 0}
+.side ol,.side ul{list-style:none;margin:0;padding:0}.side li a{display:flex;align-items:center;gap:11px;min-height:44px;padding:6px 10px;border-radius:12px;color:inherit;text-decoration:none;font-weight:500}.side li a:hover{background:var(--row)}.side li a[aria-current]{background:var(--panel);font-weight:700}
+.side li i{flex:none;font:700 12px/22px Mukta;width:25px;height:25px;border:1.5px solid #c9a566;border-radius:50%;text-align:center;color:var(--soft)}.side li.had i{background:#c9a566;color:#fff}.side li small{margin-left:auto;flex:none;font-size:14px;color:var(--soft)}.side li svg{width:20px;height:20px;flex:none}.side li span span{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+#menu{display:none;position:fixed;right:16px;bottom:16px;z-index:8;width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;background:var(--title);border-color:var(--gold);color:#fff;box-shadow:0 6px 18px #0004}#menu svg{width:24px;height:24px}
+#side{border:0;padding:0;margin:0 0 0 auto;width:min(340px,92vw);height:100dvh;max-height:none;background:var(--card);color:var(--ink);overscroll-behavior:contain}#side::backdrop{background:#2b0d14a0}#side .side{border:0;border-radius:0}#side>button{position:sticky;top:8px;float:right;margin:8px 10px 0 0;z-index:1;min-height:44px;padding:0 16px;font-size:15px}
+article{max-width:930px}.nth{color:var(--soft);margin:6px 0 14px;font-size:13.5px}
+article h1{margin-bottom:22px}article h1 span{display:block;font-size:21px;line-height:1.4;color:var(--alta);margin-top:8px}
+article h2{font-size:24px;line-height:1.2;font-weight:700;margin:30px 0 12px;color:var(--ink)}
+article h3{font-size:20px;line-height:1.25;font-weight:700;margin:22px 0 8px;color:var(--title)}
+article li{margin-bottom:6px}article ul,article ol{padding-left:24px;margin:0 0 18px}article li::marker{color:var(--alta)}
+.keep{background:var(--panel);border-radius:14px;padding:14px 18px;margin:26px 0 20px}.keep b:first-child{color:var(--title)}
+figure.pic{margin:24px auto;width:94%}.pic img,.pic video{display:block;width:100%;height:auto;border:1px solid var(--gold);border-radius:18px;background:var(--panel)}
+.pic.square{width:min(520px,94%)}.pic.tall img{width:auto;max-width:100%;max-height:600px;margin:auto}
+figcaption{margin-top:8px;line-height:1.45;font-size:15.5px;color:var(--soft);text-align:center}figcaption small{display:block;font-size:13px}figcaption small a{color:inherit}
+.note{color:var(--soft);font-size:16px}.src{font-size:15px;color:var(--soft);margin:22px 0 0}
+.wide{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--gold);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;width:100%;background:var(--card);line-height:1.45}article>table{border:1px solid var(--gold);margin:16px 0 22px}th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}th+th,td+td{border-left:1px solid var(--line)}tr:last-child td{border-bottom:0}th{background:var(--panel);font-weight:700}td:first-child{font-weight:700}article td small{color:var(--soft)}
+/* a verse */
+.verse{margin:22px 0 26px;background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:18px 22px}
+.verse h2{margin:0 0 10px;font-size:19px;color:var(--title)}
+.lines{overflow-wrap:anywhere;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px 28px}
+.sa{font-size:20px;line-height:1.6;margin:0;color:var(--title)}.sa span,.ro span{display:block;border-radius:5px;transition:background .2s}.sa span.on,.ro span.on{background:#f0c464;color:#3b1d12}
+.ro{font-style:italic;color:var(--soft);line-height:1.6;margin:0}
+.verse .en{margin:14px 0 0}.from{font-size:14px;color:var(--soft);margin:8px 0 0}
+.ear{margin-top:12px;min-height:44px;padding:4px 18px;font-size:15px}.ear::before{content:"";width:10px;height:12px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.ear[data-on]::before{clip-path:none;height:10px}
+/* items: one card, the picture on the left and the words on the right */
+.deck{margin:18px 0 26px;background:var(--card);border:1px solid var(--gold);border-radius:22px;overflow:hidden;box-shadow:0 8px 24px #5a1a2812}
+.it{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);touch-action:pan-y;padding:20px 20px 0;gap:26px;align-items:start}.it[hidden]{display:none}.it.no{grid-template-columns:minmax(0,1fr)}
+.see{position:relative;background:var(--stage);color:#fff;overflow:hidden;border-radius:16px;border:1px solid var(--gold);aspect-ratio:1}.see:has(button){aspect-ratio:auto}
+.see>svg,.see>canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}.see canvas{height:auto!important;cursor:grab}
+.see>img{display:block;width:100%;height:auto;max-width:300px;margin:auto}.see>img.own{max-width:none;height:100%;object-fit:cover}.see p{position:absolute;inset:0;display:grid;place-content:center;margin:0;padding:16px;text-align:center}
+.see figure{margin:0;height:100%}.see figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}.see figure small{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 8px;background:linear-gradient(#0000,#000c);font-size:12px;line-height:1.3}.see a{color:#fff}
+.see button{display:flex;width:calc(100% - 20px);margin:6px 10px 10px;min-height:44px;padding:4px 12px;font-size:15px;font-weight:500;justify-content:center;background:#43131e;border-color:#b98a6a;color:#fff}.see button:hover{border-color:#fff}.see button[aria-pressed=true]{background:#fff;color:var(--title)}
+.both{display:flex;align-items:center;justify-content:center;height:100%;gap:2px;padding:10px 4px}.both img{width:49%;max-width:200px;height:auto}.both img:first-child:not(:only-child){transform:scaleX(-1)}
+.say{padding:4px 0 8px}.it.no .say{padding-inline:4px}.say>h3{font-size:25px;line-height:1.15;margin:0;color:var(--title)}.say>h3 span{display:block;font-size:19px;line-height:1.4;color:var(--alta)}
+.say .g{margin:0 0 12px;color:var(--soft)}.say>:last-child{margin-bottom:0}.say ul{margin-bottom:14px;padding-left:20px}
+.part{margin-top:12px}.part h4{margin:0;font-size:16.5px;line-height:1.4;color:var(--alta)}.part p{margin:0;line-height:1.55}.part ul{margin:2px 0 0}.part li{margin:0;line-height:1.5}
+.part+.ver{margin-top:16px}.ver{margin:0 0 14px;padding:11px 14px;background:var(--row);border-radius:12px;font-size:15.5px}.ver h4{margin:0 0 2px;font-size:15.5px;color:var(--alta)}.ver .sa{font-size:17px}.ver .lines{gap:2px;grid-template-columns:minmax(0,1fr)}.ver p{margin:6px 0 0}.ver .lines p{margin:0}.ver .ear{margin-top:8px;font-weight:500}
+.turn{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px 16px}.turn button{flex:none;width:46px;min-height:46px;padding:0;justify-content:center;border-radius:50%;font-size:20px;line-height:1}.turn button:disabled{opacity:.35;cursor:default}
+.turn div{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 2px}.turn p{margin:0 0 0 10px;font-size:15px;font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}
+.dots a{display:grid;place-content:center;width:20px;height:24px}.dots a::before{content:"";width:8px;height:8px;border-radius:50%;background:#dcc594}.dots a:hover::before{background:var(--soft)}.dots a[aria-current]::before{background:var(--fill);width:18px;border-radius:5px}.dots a[aria-current]{width:26px}
+/* building blocks of the older chapters */
+.steps{list-style:none;padding:0!important;counter-reset:s}.steps li{counter-increment:s;padding:10px 0 10px 44px;position:relative;margin:0;border-top:1px solid var(--line)}.steps li::before{content:counter(s);position:absolute;left:2px;top:12px;font:700 13px/26px Mukta;width:26px;height:26px;border-radius:50%;background:var(--panel);text-align:center}
+.terms,.who2{margin:0 0 20px;background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:4px 18px}.terms>div,.who2>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:2px 22px;padding:11px 0;border-top:1px solid var(--line)}.terms>div:first-child,.who2>div:first-child{border:0}
+.terms dt,.who2 dt{font:700 18px/1.25 var(--big);color:var(--title)}.terms dt small,.who2 dt small{display:block;font:400 15px/1.35 Mukta,sans-serif;color:var(--soft);margin-top:2px}.terms dd,.who2 dd{margin:0}
+.bars{margin:14px 0 18px;display:grid;gap:8px}.bars div{display:flex;gap:4px;height:36px;align-items:stretch}.bars span{width:92px;align-self:center;font-weight:500}.bars i{flex:1;background:var(--fill);border-radius:5px}
+.tree{margin:16px 0 24px;padding:18px 14px 14px;border-radius:18px;background:var(--card);border:1px solid var(--gold)}.tree ul{list-style:none;margin:0;padding:18px 0 0;display:flex;justify-content:center;position:relative}.tree>ul{padding-top:0}
 .tree li{margin:0;padding:18px 5px 0;position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}.tree>ul>li{padding-top:0}
-.tree li::before,.tree li::after{content:"";position:absolute;top:0;width:50%;height:18px;border-top:2px solid var(--soft)}.tree li::before{right:50%}.tree li::after{left:50%;border-left:2px solid var(--soft)}
+.tree li::before,.tree li::after{content:"";position:absolute;top:0;width:50%;height:18px;border-top:2px solid #c9a566}.tree li::before{right:50%}.tree li::after{left:50%;border-left:2px solid #c9a566}
 .tree li:first-child::before,.tree li:last-child::after,.tree>ul>li::before,.tree>ul>li::after{border-top:0}.tree>ul>li::after{border:0}.tree li li:last-child::before{border-right:0}
-.tree ul ul::before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:2px solid var(--soft)}
-.tree span{display:inline-block;padding:7px 10px;border-radius:8px;background:var(--bg);border:1.5px solid var(--soft);line-height:1.2;max-width:170px}.tree span b{display:block;font-size:16px}.tree span small{font-size:13px;color:var(--soft)}
-.tree .main{background:var(--fill);border-color:var(--fill);color:#fff}.tree .main small{color:#ffe0ee}.tree .pupil>span{border-style:dashed}.tree .pupil>.main{border-color:#ffd3e7}.tree figcaption{font-size:15px;color:var(--soft);margin-top:14px}
-/* a section or a part of the lesson as a slide */
-.told .say>h3{margin-bottom:14px}.told .say>:last-child{margin-bottom:0}.told p{max-width:68ch}.told:not(.no) .terms>div,.told:not(.no) .who2>div{grid-template-columns:minmax(0,1fr)}.told .tree{background:none;padding-inline:0}.told .note+*{margin-top:14px}
-.see .pic{position:absolute;inset:0}.see .pic img{border-radius:0;max-width:none!important;width:100%!important;height:100%!important}.see .pic figcaption{position:absolute;inset:auto 0 0;margin:0;padding:40px 16px 12px;background:linear-gradient(#0000,#000c 45%);line-height:1.35;font-size:15px}.see .pic figcaption small{position:static;padding:2px 0 0;background:none;color:#e6d8ec}
-.recap{margin:34px 0 0;padding:22px 26px;border-radius:20px 20px 4px 20px;background:#f3b73f;color:#2b1a35}.recap h2{font-size:26px;margin:0 0 8px}.recap ul{margin:0}.recap li:last-child{margin:0}
-/* progress */
-#prog{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}#prog h2{font-size:22px;margin:0 0 2px}#prog>p{margin:0 0 16px;color:var(--soft)}
-.go2{display:flex;flex-wrap:wrap;gap:12px}
-/* quiz */
-#watch{margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}#watch h2{margin:0 0 16px}
-.vids{display:grid;gap:26px 20px}.vids.many{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.vid button,.vid iframe{display:block;position:relative;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--stage)}
+.tree ul ul::before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:2px solid #c9a566}
+.tree span{display:inline-block;padding:7px 10px;border-radius:8px;background:var(--bg);border:1.5px solid #c9a566;line-height:1.2;max-width:170px}.tree span b{display:block;font-size:16px}.tree span small{font-size:13px;color:var(--soft)}
+.tree .main{background:var(--fill);border-color:var(--fill);color:#fff}.tree .main small{color:#ffe0ee}.tree .pupil>span{border-style:dashed}.tree .pupil>.main{border-color:#ffd3e7}.tree figcaption{margin-top:14px}
+/* films, further reading, the way on */
+.vids{display:grid;gap:22px 18px;margin-top:14px}.vids.many{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.vid button,.vid iframe{display:block;position:relative;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--stage)}
 .vid img{display:block;width:100%;height:100%;object-fit:cover}
-.vid button::before{content:"";position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill)}
-.vid button::after{content:"";position:absolute;inset:0;margin:auto;width:22px;height:26px;translate:3px 0;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
-.vid button:hover::before{background:#870c46}
+.vid button::before{content:"";position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;background:var(--fill)}.vid button::after{content:"";position:absolute;inset:0;margin:auto;width:20px;height:24px;translate:3px 0;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
 .vid button span{position:absolute;right:8px;bottom:8px;padding:0 8px;border-radius:4px;background:#000c;color:#fff;font-size:14px;line-height:24px}
-.vid h3{margin:10px 0 2px}.vid p{margin:0;line-height:1.45}.vid .who{font-size:15px;color:var(--soft);margin-top:4px}
-#quiz{margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}#quiz h2{margin:0 0 18px}
-fieldset{border:0;padding:0;margin:0 0 26px}legend{font-weight:700;font-size:19px;padding:0;margin-bottom:8px;line-height:1.35}
-fieldset button{display:flex;width:100%;text-align:left;font-weight:500;margin-bottom:8px}
-fieldset button:disabled{cursor:default;color:var(--ink);opacity:1}
-fieldset .right{background:var(--stage);border-color:var(--stage);color:#fff!important}
-fieldset .wrong{background:var(--fill);border-color:var(--fill);color:#fff!important}
-fieldset p{margin:4px 0 0}
-#score{font:400 30px/1.2 var(--big)}
+.vid h3{margin:10px 0 2px;font-size:18px}.vid p{margin:0;line-height:1.45}.vid .who{font-size:15px;color:var(--soft);margin-top:4px}
+.more{margin:30px 0 0;border-top:1px dashed var(--gold);padding-top:8px}.more summary{min-height:44px;display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;color:var(--alta);list-style:none;width:fit-content}.more summary::-webkit-details-marker{display:none}.more summary::before{content:"";width:8px;height:8px;border:solid;border-width:0 2px 2px 0;rotate:-45deg}.more[open] summary::before{rotate:45deg}
+#prog{margin-top:30px;background:var(--title);color:#fff;border-radius:20px;padding:22px 26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}#prog h2{font-size:22px;margin:0;color:#fff}#prog p{margin:2px 0 0;color:#f6dfd0}#prog button{background:var(--card)}
+#way{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px;background:var(--panel);border-radius:18px;padding:12px 18px}#way>span{margin-right:auto;font-weight:500;color:var(--soft)}#way a:not(.go){min-height:44px;display:inline-flex;align-items:center;padding:0 10px;font-weight:700}
+/* knowledge check */
+#quiz fieldset{border:1px solid var(--gold);background:var(--card);border-radius:18px;padding:18px 20px 14px;margin:0 0 16px}legend{float:left;width:100%;font-weight:700;font-size:18.5px;padding:0;margin-bottom:10px;line-height:1.35}legend+*{clear:both}
+fieldset button{display:flex;width:100%;text-align:left;font-weight:500;margin-bottom:8px;border-radius:14px;padding:8px 16px;background:var(--row);border-color:var(--line)}
+fieldset button:disabled{cursor:default;color:var(--ink);opacity:1}fieldset .right{background:var(--ok);border-color:var(--ok);color:#fff!important}fieldset .wrong{background:var(--fill);border-color:var(--fill);color:#fff!important}fieldset p{margin:4px 0 0}
+#score{font:600 28px/1.2 var(--big)}
 footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(--soft)}footer p{max-width:90ch;margin:0 0 6px}
+@media(max-width:1159px){#cards{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+@media(max-width:1079px){#read{display:block}#read>.side{display:none}#menu{display:flex}article{margin-inline:auto}footer{padding-bottom:84px}}
 @media(max-width:799px){
- #top{gap:4px 16px;padding-block:2px}#top a:first-child{font-size:23px}.big{display:none}html{scroll-padding-top:58px}
-#sec{padding-top:2px}.crumb{font-size:15px}
- article h2{font-size:25px}.deck{margin-top:34px}
+ #top{gap:4px 16px;padding-block:2px}#top a:first-child{font-size:22px}.big{display:none}html{scroll-padding-top:58px}
+ #sec{padding-top:10px}.crumb{font-size:15px;margin-bottom:8px}.two-up,#open{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:699px){
- .it{grid-template-columns:minmax(0,1fr)}.see{min-height:0}.see:has(>svg){height:250px}.see figure,.told .see{height:300px}.told .see .pic{height:auto}.see figure img{min-height:0}.both{min-height:0}.both img{width:auto;height:150px}.see>img{height:220px;width:auto;max-width:none}.say{padding:14px 16px 16px}
- .def{font-size:18px}.say{padding:18px 18px 20px}.say>h3{font-size:30px}.tabs{margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
- .terms>div,.who2>div{grid-template-columns:minmax(0,1fr)}
+ .it{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 12px 0}.see:has(.both){aspect-ratio:auto}.both img{width:auto;height:150px}.see>img:not(.own){height:210px;width:auto}.see:has(>svg),.see:has(>[data-face]){aspect-ratio:5/4}
+ .say{padding:2px 4px 6px}.turn{padding:10px 12px 12px;gap:6px}.box{padding:18px 12px}.box h2{padding-left:4px}
+ .terms>div,.who2>div{grid-template-columns:minmax(0,1fr)}th,td{padding:9px 10px;font-size:16px}figure.pic{width:100%}.verse{padding:16px}
  .tree ul{display:block;padding:0 0 0 8px}.tree>ul{padding:0}.tree li{display:block;text-align:left;padding:10px 0 0 13px}.tree>ul>li{padding-left:0}.tree span{max-width:none}.tree span b{display:inline}.tree span small{display:inline;margin-left:8px}
- .tree li li::before{display:block;top:0;left:0;right:auto;width:13px;height:28px;border:solid var(--soft)!important;border-width:0 0 2px 2px!important}.tree li li::after{display:block;top:0;left:0;width:0;height:100%;border:0;border-left:2px solid var(--soft)}.tree li li:last-child::after{display:none}.tree ul ul::before{display:none}
+ .tree li li::before{display:block;top:0;left:0;right:auto;width:13px;height:28px;border:solid #c9a566!important;border-width:0 0 2px 2px!important}.tree li li::after{display:block;top:0;left:0;width:0;height:100%;border:0;border-left:2px solid #c9a566}.tree li li:last-child::after{display:none}.tree ul ul::before{display:none}
 }
 @media(max-width:599px){
- #cards{gap:24px}#open{grid-template-columns:minmax(0,1fr)}#chap a{grid-template-columns:36px minmax(0,1fr) auto}
+ #cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#cards h2,#cards h3{font-size:16px;margin:10px 10px 2px}#cards span[lang]{font-size:14.5px;margin:0 10px 10px}.count{margin-inline:10px}#kinds a{padding:0 14px}
  #hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;height:auto;padding:0}#hero>div{padding:30px 16px 20px}#hero figure{height:250px}#hero figure::before{display:none}#hero p{font-size:18px}
- .cards{grid-template-columns:1fr}.cards dt{border:0;padding:12px 0 0;max-width:none}.cards dd{padding-top:0}
- .stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td:nth-child(2)::before{content:"Natyashastra: ";font-weight:500}.stack td:nth-child(3)::before{content:"Abhinaya Darpana: ";font-weight:500}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#cards a{transition:none}}
 </style>
 </head>
 <body>
@@ -176,7 +172,7 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <script src="library2.js?v=17"></script>
 <script src="quizzes.js?v=17"></script>
 <script src="videos.js?v=16"></script>
-<script src="mudras.js?v=16"></script>
+<script src="mudras.js?v=17"></script>
 <script src="speak.js?v=17"></script>
 <script src="sanskrit.js?v=16"></script>
 <script src="verses.js?v=16"></script>
@@ -184,7 +180,7 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <script src="pictures.js?v=16"></script>
 <script src="more.js?v=17"></script>
 <script src="face.js?v=18"></script>
-<script src="clips.js?v=16"></script>
+<script src="clips.js?v=17"></script>
 <script src="library3.js?v=17"></script>
 <script src="reading1.js?v=2"></script>
 <script src="reading2.js?v=2"></script>
@@ -192,8 +188,12 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <script src="syllabus1.js?v=3"></script>
 <script src="syllabus2.js?v=3"></script>
 <script src="syllabus3.js?v=2"></script>
-<script src="read.js?v=6"></script>
-<script src="find.js?v=23"></script>
+<script src="hub1.js?v=1"></script>
+<script src="hub2.js?v=1"></script>
+<script src="hub3.js?v=1"></script>
+<script src="hub.js?v=1"></script>
+<script src="read.js?v=7"></script>
+<script src="find.js?v=24"></script>
 <script src="app.js?v=1"></script>
 <script>
 {
@@ -201,21 +201,28 @@ const app = document.getElementById('app'), $ = s => app.querySelector(s), KEY =
 let st = {read:{}, best:{}, seen:{}};
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) st = {read:o.read || {}, best:o.best || {}, seen:o.seen || {}}; } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
-const id = (s, c) => s.id + '--' + c.id;
-const total = LIBRARY.reduce((a, s) => a + s.chapters.length, 0);
+const id = (s, c) => s.id + '--' + c.id, CHECK = 'knowledge-check';
+// what was read before the library was put in its present order counts for the chapter that took its place
+for (const k of Object.keys(st.read)) { const [a, b] = k.split('--'), f = HUB.find(a, b), to = f?.c && id(f.s, f.c); if (to !== k) { delete st.read[k]; if (to) st.read[to] = 1; } }
+const main = LIBRARY.filter(s => !s.extra), extra = LIBRARY.filter(s => s.extra), total = main.reduce((a, s) => a + s.chapters.length, 0);
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const BOOK = svg('<path d="M5 21V5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2v1"/>'), ASK = svg('<circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 1 1 3.9 2.7c-.8.4-1.2.9-1.2 1.8M12 16.8v.1"/>'), LIST = svg('<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.1M4.5 12h.1M4.5 18h.1"/>');
 
 // --- pictures from Wikimedia Commons ---
 const page = f => 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.replace(/ /g, '_'));
 const shot = (k, w) => { const [h, f,,, fw] = PICTURES[k], n = encodeURIComponent(f.replace(/ /g, '_')), b = 'https://upload.wikimedia.org/wikipedia/commons/'; return fw <= w ? b + h + '/' + n : `${b}thumb/${h}/${n}/${w}px-${n}`; };
 const credit = k => `<a href="${page(PICTURES[k][1])}" target="_blank" rel="noopener">${PICTURES[k][2]}, ${PICTURES[k][3]}</a>`;
-const clip = c => `<figure class="pic"><video src="clips/${c.id}.mp4" poster="clips/${c.id}.jpg" width="1280" height="720" controls loop playsinline preload="none" aria-label="AI-generated scene: ${CLIPS[c.id]}"></video><figcaption>${CLIPS[c.id]}<small>AI-generated scene, made with Google Flow. Nobody in it is a real person. Enjoy the mood, and learn technique from your teacher${c.videos.length ? " and the real dancers below" : ""}.</small></figcaption></figure>`;
-const pic = (k, text, cls = '') => { const [,,,, w, h] = PICTURES[k], tall = h > w * 1.08; return `<figure class="pic ${cls}${tall ? ' tall' : ''}"><img src="${shot(k, 960)}" width="${w}" height="${h}" loading="${cls ? 'eager' : 'lazy'}" alt=""><figcaption>${text}<small>${credit(k)}</small></figcaption></figure>`; };
+const clip = k => `<figure class="pic"><video src="clips/${k}.mp4" poster="clips/${k}.jpg" width="1280" height="720" controls loop playsinline preload="none" aria-label="AI-generated scene: ${CLIPS[k]}"></video><figcaption>${CLIPS[k]}<small>AI-generated scene, made with Google Flow. Nobody in it is a real person. Learn technique from your teacher.</small></figcaption></figure>`;
+const pic = (k, text) => { const [,,,, w, h] = PICTURES[k]; return `<figure class="pic${h > w * 1.08 ? ' tall' : ''}"><img src="${shot(k, 960)}" width="${w}" height="${h}" loading="lazy" alt=""><figcaption>${text}<small>${credit(k)}</small></figcaption></figure>`; };
 const fill = t => t.replace(/\[\[(\w+)\|(.*?)\]\]/g, (_, k, t) => pic(k, t));
+// our own pictures, img/<name>.webp: the scenes are wide, the portraits and items square
+const WIDE = /^(gods-ask|brahma-|bharata-|first-|temple-|bhumi-|banner-|vighnas|indra-|theatre-|all-dances|kathak-spin)/;
+const own = (k, text) => `<figure class="pic${WIDE.test(k) ? '' : ' square'}"><img src="img/${k}.webp" ${WIDE.test(k) ? 'width="1037" height="689"' : 'width="560" height="560"'} loading="lazy" alt=""><figcaption>${text}</figcaption></figure>`;
 
 // --- verses: Devanagari, transliteration, meaning and a voice ---
 const rows = (l, f) => l.map(x => `<span>${f(x)}</span>`).join('');
 const lines = l => `<div class="lines"><p class="sa" lang="sa">${rows(l, x => x)}</p><p class="ro">${rows(l, Sanskrit.roman)}</p></div><button class="ear"${Sanskrit.ready() ? '' : ' hidden'}>Listen</button>`;
-const verses = c => (VERSES[c.id] || []).map(v => `<section class="verse"><h2>${v.title}</h2>${lines(v.sa)}<p class="en"><b>Meaning:</b> ${v.en}</p><p class="from">${v.from}</p></section>`).join('');
+const verses = (k, n) => (n ? [VERSES[k][n - 1]] : VERSES[k]).map(v => `<section class="verse"><h2>${v.title}</h2>${lines(v.sa)}<p class="en"><b>Meaning:</b> ${v.en}</p><p class="from">${v.from}</p></section>`).join('');
 app.addEventListener('click', e => {
   const b = e.target.closest('.ear'); if (!b) return;
   if (b.dataset.on) return Sanskrit.stop();
@@ -224,74 +231,83 @@ app.addEventListener('click', e => {
 });
 Sanskrit.onVoices(() => app.querySelectorAll('.ear').forEach(b => b.hidden = !Sanskrit.ready()));
 
-const cover = s => `img/cover-${s.id}.webp?v=1`;
-const tiles = h => `<div id="cards">${LIBRARY.map(s => { const n = s.chapters.length, r = s.chapters.filter(c => st.read[id(s, c)]).length;
-  return `<a href="#${s.id}"><figure><img src="${cover(s)}" width="800" height="500" alt=""></figure><${h}>${s.name}</${h}><span lang="hi">${s.hi}</span><p>${s.en}. ${r === n ? '<b class="done">All read</b>' : r ? `${r} of ${n} read` : `${n} chapters`}</p></a>`; }).join('')}</div>`;
+// --- first page, library and sections ---
+const cover = s => `img/cover-${s.extra ? 'performance' : s.id}.webp?v=2`;
+const counts = s => `<p class="count"><span>${BOOK}${s.chapters.length} chapters</span> <span>${ASK}1 quiz</span></p>`;
+const tiles = (h, l) => `<div id="cards">${l.map(s => `<a href="#${s.id}"><img src="${cover(s)}" width="800" height="500" alt=""><${h}>${s.name}</${h}><span lang="hi">${s.hi}</span>${counts(s)}</a>`).join('')}</div>`;
+const beside = () => extra.map(s => `<p class="beside">Also here: <a href="#${s.id}">${s.name}</a>, ${s.chapters.length} chapters on history, recital, padhant, theka, music and dress.</p>`).join('');
 function home() {
   document.title = 'Kathak practice';
   app.innerHTML = `<section id="hero" class="band"><div><h1>Kathak practice</h1><p>Keep taal with your hands, and learn the stories and ideas behind the dance.</p>
     <div class="o"><a class="go" href="taal.html">Practise a taal</a><a class="go alt" href="#library">Open the library</a></div><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p></div><figure><img src="${shot('ghat', 1280)}" alt="A Kathak dancer in a green and blue dress on the ghats of the Ganga in Varanasi"><small>${credit('ghat')}</small></figure></section>
-  <section id="home2" class="band"><h2>Library</h2><p>${LIBRARY.length} sections, ${total} chapters, each with a short quiz.</p>${tiles('h3')}</section>`;
+  <section id="home2" class="band"><h2>Library</h2><p>${main.length} sections, ${total} chapters, and a quiz for each section.</p>${tiles('h3', main)}${beside()}</section>`;
 }
-const crumb = (...l) => `<nav class="crumb" aria-label="Where you are"><a href="#library">Library</a>${l.map(x => `<i aria-hidden="true">›</i>${x}`).join('')}<button data-find="menu" aria-haspopup="dialog">All chapters</button></nav>`;
-function library() {
+function library(kind) {
   document.title = 'Library · Kathak practice';
-  const had = Object.keys(st.read).length;
-  app.innerHTML = `<section id="lib" class="band"><h1>Library</h1><p>The shastra behind the dance, in ${LIBRARY.length} sections. Choose one to see its chapters.${had ? ` You have read ${had} of ${total}.` : ''}</p>${tiles('h2')}</section>`;
+  const l = kind ? main.filter(s => s.kind === kind) : main, on = k => k === kind ? ' aria-current="true"' : '';
+  app.innerHTML = `<section id="lib" class="band"><h1>Choose a section</h1><nav id="kinds" aria-label="Kinds of section"><a href="#library"${on()}>All sections</a>${Object.entries(HUB.kinds).map(([k, [n, hi]]) => `<a href="#library--${k}"${on(k)}>${n} <span lang="hi">${hi}</span></a>`).join('')}</nav>
+    <p>${l.length} section${l.length > 1 ? 's' : ''} · pick one to see its chapters</p>${tiles('h2', l)}${kind ? '' : beside()}</section>`;
 }
+const crumb = s => `<nav class="crumb" aria-label="Where you are"><a href="#library">Library</a><i aria-hidden="true">/</i><a href="#library--${s.kind}">${HUB.kinds[s.kind][0]}</a><i aria-hidden="true">/</i><b>${s.name}</b></nav>`;
+const score = s => st.best[s.id] == null ? '' : `Best score: ${st.best[s.id]} of ${Math.min(10, s.quiz.length)}`;
 function section(s) {
   document.title = s.name + ' · Kathak practice';
-  const next = s.chapters.find(c => !st.read[id(s, c)]) || s.chapters[0];
-  app.innerHTML = `<section id="sec" class="band">${crumb(`<b>${s.name}</b>`)}<div id="open"><img src="${cover(s)}" width="800" height="500" alt=""><div><h1>${s.name}<span lang="hi">${s.hi}</span><small>${s.en}</small></h1><p>${s.blurb}</p><a class="go" href="#${id(s, next)}">${next === s.chapters[0] ? 'Start reading' : 'Go on with ' + next.term}</a></div></div>
-    <ol id="chap">${s.chapters.map((c, i) => `<li><a href="#${id(s, c)}"><i>${i + 1}</i><span><b>${c.term}</b><span>${c.en}</span></span><em>${mark(s, c)}</em></a></li>`).join('')}</ol></section>`;
+  const had = s.chapters.filter(c => st.read[id(s, c)]).length, next = had && s.chapters.find(c => !st.read[id(s, c)]) || s.chapters[0];
+  app.innerHTML = `<section id="sec" class="band">${crumb(s)}<div id="open"><img src="${cover(s)}" width="800" height="500" alt=""><div><p class="over">${HUB.kinds[s.kind][0]}</p><h1>${s.name}</h1><span lang="hi">${s.hi}</span><p>${s.blurb}</p>${counts(s)}<div class="o"><a class="go" href="#${id(s, next)}">${next === s.chapters[0] ? 'Start reading' : 'Continue reading'} →</a><small>${had ? `You have read ${had} of ${s.chapters.length}` : 'Your progress is kept in this browser'}</small></div></div></div>
+    <div class="two-up"><div class="box"><h2>Chapters</h2><ol id="chap">${s.chapters.map((c, i) => `<li><a href="#${id(s, c)}"><i>${i + 1}</i><span><b>${c.name}</b><span>${c.line}</span></span>${st.read[id(s, c)] ? '<em>Read</em>' : ''}</a></li>`).join('')}</ol></div>
+    <div class="box"><h2>Quizzes</h2><div class="quizrow"><a href="#${s.id}--${CHECK}">${ASK}<span><b>Knowledge Check</b><span>Multiple choice${score(s) ? '. ' + score(s) : ''}</span></span><em>Start</em></a></div></div></div></section>`;
 }
-const mark = (s, c) => { const b = st.best[id(s, c)]; return b != null ? `${b}/${c.quiz.length}` : st.read[id(s, c)] ? 'Read' : ''; };
-function watch(c) {
-  if (!c.videos.length && !CLIPS[c.id]) return '';
-  return `<section id="watch" aria-labelledby="wh"><h2 id="wh">Watch</h2>${CLIPS[c.id] ? clip(c) : ''}<div class="vids${c.videos.length > 1 ? ' many' : ''}">${c.videos.map(([v, t, who, len, see]) => `<div class="vid"><button data-v="${v}" data-t="${t}" aria-label="Play ${t}, ${len}"><img src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt="" loading="lazy"><span>${len}</span></button>
+
+// --- a chapter: the menu on the left, the lesson on the right ---
+const side = (s, c) => `<p class="over">${HUB.kinds[s.kind][0]}</p><h2><a href="#${s.id}">${s.name}</a></h2><span lang="hi">${s.hi}</span><p class="tip">Reading is free, and there is no login. Your progress stays in this browser.</p>
+  <h3>Chapters</h3><ol>${s.chapters.map((x, i) => `<li${st.read[id(s, x)] ? ' class="had"' : ''}><a href="#${id(s, x)}"${x === c ? ' aria-current="page"' : ''}><i>${i + 1}</i>${x.name}</a></li>`).join('')}</ol>
+  <h3>Quizzes</h3><ul><li><a href="#${s.id}--${CHECK}"${c ? '' : ' aria-current="page"'}>${ASK}<span>Knowledge Check<span>${score(s) || 'Multiple choice'}</span></span></a></li></ul>
+  <h3 class="dim">Other sections</h3><ul>${LIBRARY.filter(x => x !== s).map(x => `<li><a href="#${x.id}">${x.name}<small>${x.chapters.length} ch</small></a></li>`).join('')}</ul>`;
+const frame = (s, c, body) => {
+  app.innerHTML = `<div id="sec" class="band">${crumb(s)}<div id="read"><nav class="side" aria-label="Chapters">${side(s, c)}</nav><article>${body}</article></div>
+    <button id="menu" aria-haspopup="dialog" aria-label="Chapters and sections">${LIST}</button><dialog id="side" aria-label="Chapters and sections"><button>Close</button><nav class="side">${side(s, c)}</nav></dialog></div>`;
+  const d = $('#side'); $('#menu').onclick = () => { d.showModal(); d.scrollTop = 0; }; d.querySelector('button').onclick = () => d.close();
+  d.onclick = e => { if (e.target === d || e.target.closest('a')) d.close(); };
+  const on = $('#read>.side [aria-current]'), box = $('#read>.side'); if (on && on.offsetTop > box.clientHeight - 60) box.scrollTop = on.offsetTop - box.clientHeight / 2;
+};
+const films = c => !c.videos.length && !CLIPS[c.media] ? '' : `<section id="watch"><h2>Watch</h2>${CLIPS[c.media] ? clip(c.media) : ''}<div class="vids${c.videos.length > 1 ? ' many' : ''}">${c.videos.map(([v, t, who, len, see]) => `<div class="vid"><button data-v="${v}" data-t="${t}" aria-label="Play ${t}, ${len}"><img src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt="" loading="lazy"><span>${len}</span></button>
     <h3>${t}</h3><p>${see}</p><p class="who">${who}. <a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">Open on YouTube</a></p></div>`).join('')}</div></section>`;
-}
-// The sections of a page and the long lesson are slides too, so that every chapter is used in the same way.
-// A slide is {id, name, html}. One picture of its own stands beside the words, as with the items; tables and trees keep the full width.
-function told(l) {
-  return l.map((x, i) => {
-    const d = document.createElement('div'); d.innerHTML = fill(x.html);
-    const f = d.querySelectorAll('.pic').length === 1 && !d.querySelector('table,.tree,.bars') && d.querySelector(':scope>.pic'); if (f) f.remove();
-    return `<section${i ? ' hidden' : ''} class="it told${f ? '' : ' no'}" id="it-${x.id}" data-id="${x.id}">${f ? `<div class="see">${f.outerHTML}</div>` : ''}<div class="say"><h3>${x.name}</h3>${d.innerHTML}</div></section>`;
-  }).join('');
-}
-const deck = (at, title, names, slides, first) => `<div class="deck"><h2${first ? ' id="list"' : ''}>${title}</h2><nav class="tabs" aria-label="${title.replace(/<.*?>/g, '')}">${names.map(([k, n]) => `<a href="#${at}--${k}">${n}</a>`).join('')}</nav><div class="turn"><button data-by="-1" aria-label="Previous">←</button><button data-by="1" aria-label="Next">→</button><p role="status"></p></div><div class="slides">${slides}</div></div>`;
-// Every page keeps one order: the term, what it is, the verse, the items as slides, the sections as slides, what to remember, the lesson as slides, then videos, quiz and the way on.
+const blocks = (c, at) => HUB.parse(c).map(b => ({
+  html:() => b.html, head:() => `<h2>${b.name}</h2>`, pic:() => own(b.id, b.cap), photo:() => pic(b.id, b.cap), verse:() => verses(b.id, b.n),
+  def:() => SYLLABUS[b.id].def, 'html-of':() => fill(SYLLABUS[b.id].html).replace(/<table>/g, '<div class="wide"><table>').replace(/<\/table>/g, '</table></div>'), recap:() => `<div class="keep"><b>Remember:</b><ul>${MORE[b.id].recap.map(x => `<li>${x}</li>`).join('')}</ul></div>`,
+  slides:() => deck(at, b.name, b.items.map(x => [x.id, x.name]), told(b.items)), items:() => items(b, at)})[b.t]()).join('');
 let open = null;
 function chapter(s, c) {
-  open = c; document.title = c.title + ' · Kathak practice';
-  const m = MORE[c.id] || {}, y = SYLLABUS[c.id], steps = c.mudras ? hands() : STEPS[c.id], at = id(s, c), parts = LAYOUT.parts(c), read = LAYOUT.lesson(c), tabs = l => l.map(x => [x.id, x.name]);
-  app.innerHTML = `<div id="sec" class="band">${crumb(`<a href="#${s.id}">${s.name}</a>`)}<article data-at="${at}"><p class="nth">Chapter ${s.chapters.indexOf(c) + 1} of ${s.chapters.length}</p><h1>${y.term}<span lang="hi">${y.hi}</span><small>${y.en}</small></h1><section class="def">${y.def}</section>
-    ${verses(c)}${steps ? items(c, steps, at) : ''}${parts.length ? deck(at, steps ? 'More about ' + y.term : 'The chapter, part by part', tabs(parts), told(parts), !steps) : ''}
-    ${m.recap ? `<section class="recap"><h2>Remember</h2><ul>${m.recap.map(x => `<li>${x}</li>`).join('')}</ul></section>` : ''}${read.length ? deck(at, 'Read in depth', tabs(read), told(read)) : ''}${watch(c)}
-    <section id="quiz" aria-labelledby="qh"></section><section id="prog" aria-labelledby="ph"></section>
-    <p class="src">Read more: ${s.sources.map(x => `<a href="${x[1]}">${x[0]}</a>`).join(', ')}.</p></article></div>`;
-  progress(s, c); startSlides(at);
-  $('#quiz').innerHTML = `<h2 id="qh">Quiz</h2><p>${c.quiz.length} questions on this chapter.</p><button id="ask">Start the quiz</button>`; $('#ask').onclick = () => quiz(s, c);
+  open = c; document.title = c.name + ' · Kathak practice';
+  const at = id(s, c), lesson = c.read ? LAYOUT.lesson({id:c.read}) : [], body = blocks(c, at), made = /<img src="img\/[^"?]+"|class="own"/.test(body);
+  frame(s, c, `<p class="over nth">Chapter ${s.chapters.indexOf(c) + 1} of ${s.chapters.length}</p><h1>${c.name}<span lang="hi">${c.hi}</span></h1>${body}${films(c)}
+    ${lesson.length ? `<details class="more"><summary>Further reading: a longer lesson</summary>${lesson.map(x => `<h3>${x.name}</h3>${x.html}`).join('')}</details>` : ''}
+    <p class="src">${made ? 'Scenes without a photographer’s name were made with AI for this site. Nobody in them is a real person.' : ''}${c.sources.length ? ` Read more: ${c.sources.map(x => `<a href="${x[1]}">${x[0]}</a>`).join(', ')}.` : ''}</p>
+    <section id="prog"></section><nav id="way" aria-label="Previous and next"></nav>`);
+  app.querySelector('article').dataset.at = at;
+  way(s, c); startSlides(at);
   app.querySelectorAll('.vid button').forEach(b => b.onclick = () => {
     app.querySelectorAll('.vid iframe').forEach(f => f.replaceWith(f.still));      // one video at a time
     const f = document.createElement('iframe'); f.still = b; f.title = b.dataset.t; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin';
     f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0&playsinline=1`; b.replaceWith(f); f.focus();
   });
 }
-// --- the way on, and what has been read ---
-function progress(s, c) {
-  const i = s.chapters.indexOf(c), n = s.chapters.length, at = LIBRARY.indexOf(s), pv = s.chapters[i - 1], nx = s.chapters[i + 1], ns = LIBRARY[at + 1], read = !!st.read[id(s, c)], best = st.best[id(s, c)];
-  const go = nx ? [id(s, nx), 'Next: ' + nx.term] : ns ? [ns.id, 'Next section: ' + ns.name] : ['library', 'Back to the library'], had = s.chapters.filter(x => st.read[id(s, x)]).length;
-  $('#prog').innerHTML = `<h2 id="ph">Your progress</h2><p>You have read ${had} of ${n} chapters in ${s.name}.${best == null ? '' : ` Best quiz score here: ${best} of ${c.quiz.length}.`}</p>
-    <div class="go2"><a class="go" id="nx" href="#${go[0]}">${go[1]}</a><a class="go" id="bk" style="background:none;color:inherit;border-color:var(--line)" href="#${pv ? id(s, pv) : s.id}">${pv ? 'Previous: ' + pv.term : 'All chapters in ' + s.name}</a><button id="rd" aria-pressed="${read}">${read ? 'Mark as unread' : 'Mark as read'}</button></div>`;
-  $('#nx').onclick = () => { st.read[id(s, c)] = 1; save(); };
-  $('#rd').onclick = () => { if (read) delete st.read[id(s, c)]; else st.read[id(s, c)] = 1; save(); progress(s, c); $('#rd').focus({preventScroll:true}); };
+// --- what has been read, and the way on ---
+function way(s, c) {
+  const i = s.chapters.indexOf(c), n = s.chapters.length, pv = s.chapters[i - 1], nx = s.chapters[i + 1], key = id(s, c), read = !!st.read[key], had = s.chapters.filter(x => st.read[id(s, x)]).length;
+  $('#prog').innerHTML = `<div><h2>${read ? 'You have read this chapter' : 'Finished this chapter?'}</h2><p>${had} of ${n} read in this section.</p></div><button id="rd" aria-pressed="${read}">${read ? 'Mark as unread' : 'Mark as read'}</button>`;
+  $('#way').innerHTML = `<span>Chapter ${i + 1} of ${n}</span><a id="bk" href="#${pv ? id(s, pv) : s.id}">← ${pv ? 'Previous' : 'All chapters'}</a><a class="go" id="nx" href="#${nx ? id(s, nx) : s.id + '--' + CHECK}">${nx ? 'Next: ' + nx.name : 'Take the quiz'} →</a>`;
+  $('#nx').onclick = () => { st.read[key] = 1; save(); };
+  $('#rd').onclick = () => { if (read) delete st.read[key]; else st.read[key] = 1; save(); app.querySelectorAll('.side ol').forEach(o => o.children[i].classList.toggle('had', !read)); way(s, c); $('#rd').focus({preventScroll:true}); };
 }
-function quiz(s, c) {
+// --- the quiz of a section: ten of its questions, others each time ---
+const mix = l => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+function quiz(s) {
+  document.title = `Knowledge Check, ${s.name} · Kathak practice`; open = null;
   let done = 0, right = 0;
-  const qs = c.quiz.map(q => ({q:q[0], why:q[3], o:q[1].map((t, i) => [Math.random(), {t, ok:i === q[2]}]).sort((a, b) => a[0] - b[0]).map(x => x[1])}));
-  $('#quiz').innerHTML = `<h2 id="qh">Quiz</h2>${qs.map((q, i) => `<fieldset data-q="${i}"><legend>${q.q}</legend>${q.o.map((o, j) => `<button data-o="${j}">${o.t}</button>`).join('')}<p role="status"></p></fieldset>`).join('')}<div id="end" role="status"></div>`;
+  const qs = mix(s.quiz).slice(0, 10).map(q => ({q:q[0], why:q[3], o:mix(q[1].map((t, i) => ({t, ok:i === q[2]})))})), at = main.indexOf(s), ns = main[at + 1];
+  frame(s, null, `<p class="over nth">Quiz</p><h1>Knowledge Check</h1><p>${qs.length} questions on ${s.name}. Choose an answer to see at once whether it is right.</p><section id="quiz">${qs.map((q, i) => `<fieldset data-q="${i}"><legend>${i + 1}. ${q.q}</legend>${q.o.map((o, j) => `<button data-o="${j}">${o.t}</button>`).join('')}<p role="status"></p></fieldset>`).join('')}<div id="end" role="status"></div></section>
+    <nav id="way" aria-label="The way on"><span>${score(s)}</span><a id="bk" href="#${s.id}">← All chapters</a><a class="go" id="nx" href="#${ns ? ns.id : 'library'}">${ns ? 'Next section: ' + ns.name : 'Back to the library'} →</a></nav>`);
   $('#quiz').onclick = e => {
     const b = e.target.closest('fieldset button'); if (!b) return;
     const f = b.closest('fieldset'), q = qs[f.dataset.q], ok = q.o[b.dataset.o].ok;
@@ -300,58 +316,62 @@ function quiz(s, c) {
     f.querySelector('p').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.why;
     done++; right += ok;
     if (done < qs.length) return;
-    st.best[id(s, c)] = Math.max(st.best[id(s, c)] ?? 0, right); st.read[id(s, c)] = 1; save();
-    progress(s, c);
-    $('#end').innerHTML = `<p id="score">You got ${right} of ${qs.length}.</p><button id="again">Try again</button>`;
-    $('#again').onclick = () => { quiz(s, c); $('#quiz').scrollIntoView(); };
+    st.best[s.id] = Math.max(st.best[s.id] ?? 0, right); save(); $('#way span').textContent = score(s);
+    $('#end').innerHTML = `<p id="score">You got ${right} of ${qs.length}.</p><button id="again">Try again with other questions</button>`;
+    $('#again').onclick = () => { quiz(s); scrollTo({top:0, behavior:'instant'}); };
   };
 }
 
-// --- the items of a page, one slide at a time: a picture, a hand or a moving face beside how it is done, what it is for and where Kathak uses it ---
+// --- items as slides: a picture, a hand or a moving face on the left; the verse, how it is done and what it is for on the right ---
 let live = 0;
-const hands = () => ({key:'single', kind:'hand', items:MUDRAS.map(m => [m.id, m.name, m.hi, m.means, m.form, USES[m.id]])});
-for (const k in STEPS) STEPS[k].key = k;
+for (const k in STEPS) STEPS[k].key ||= k;
+const deck = (at, title, names, slides) => `<div class="deck" aria-roledescription="carousel" aria-label="${title.replace(/<.*?>/g, '')}"><div class="slides">${slides}</div><div class="turn"><button data-by="-1" aria-label="Previous">←</button><div class="dots">${names.map(([k, n]) => `<a href="#${at}--${k}" title="${n}" aria-label="${n}"></a>`).join('')}<p role="status"></p></div><button data-by="1" aria-label="Next">→</button></div></div>`;
 const image = m => `<img src="img/${m}.webp?v=2" width="242" height="267" loading="lazy" alt="">`;
+const scene = (src, x) => `<img class="own" src="img/${src}.webp" width="560" height="560" loading="lazy" alt="${x}">`;
+// the slides written in hub1.js to hub3.js
+const told = l => l.map((x, i) => {
+  const see = !x.pic ? '' : x.pic[0] === ':' ? `<div class="both">${x.pic.slice(1).split(',').map(image).join('')}</div>` : scene(x.pic, `${x.name}: a scene made with AI`);
+  return `<section${i ? ' hidden' : ''} class="it${see ? '' : ' no'}" id="it-${x.id}" data-id="${x.id}">${see ? `<div class="see">${see}</div>` : ''}<div class="say"><h3>${x.name} <span lang="hi">${x.hi}</span></h3><p class="g">${x.means}</p>${x.html}</div></section>`;
+}).join('');
 const LABEL = {how:'How to do it', use:'What it is for', kat:'In Kathak', base:'What it is'};
 // chapters whose slides have photo-style pictures of our own, made with Google Flow: img/<name>-<item>.webp
 const OWN = {ashtanayika:'nayika', 'nine-rasas':'rasa', 'nayika-types':'kind', sattvika:'sattvika', 'passing-moods':'mood', order:'order'};
 function look(c, x) {
   if (c.kind === 'hand') return `${image(x[0])}<button data-turn="${x[0]}" aria-pressed="false">Turn it in 3D</button>`;
   const p = c.pairs?.[x[0]], f = c.face ? [c.key, x[0]] : Array.isArray(x[6]) ? x[6] : null;
-  if (OWN[c.key]) return `<img class="own" src="img/${OWN[c.key]}-${x[0]}.webp" width="760" height="760" loading="lazy" alt="${x[1]}, ${x[3].toLowerCase()}: a scene made with AI">`;
+  if (OWN[c.key]) return scene(`${OWN[c.key]}-${x[0]}`, `${x[1]}, ${x[3].toLowerCase()}: a scene made with AI`);
   if (f) return `<i data-face="${f}" data-name="${x[1]}"></i>`;
   if (x[6]) return `<figure><img src="${shot(x[6], 500)}"${x[7] ? ` style="object-position:${x[7]}"` : ''} loading="lazy" alt="${x[1]}"><small>${credit(x[6])}</small></figure>`;
   return p ? `<div class="both">${p.filter(Boolean).map(image).join('')}</div>` : '';
 }
-function items(c, steps, at) {
-  const y = SYLLABUS[c.id], kinds = y.kinds || ['how', 'use'], names = y.labels || steps.heads || [];
+function items(b, at) {
+  const steps = STEPS[b.id], y = SYLLABUS[b.id] || {}, kinds = y.kinds || ['how', 'use'], names = y.labels || steps.heads || [], list = b.only ? b.only.map(k => steps.items.find(x => x[0] === k)) : steps.items;
   const parts = x => {
     const o = y.it?.[x[0]] || {}; if (o.p) return o.p;
     return [[kinds[0], names[0], x[4]], [kinds[1], names[1], o.u || x[5]], ...(o.k ? [['kat', names[2], o.k]] : [])];
   };
   const text = t => Array.isArray(t) ? `<ul>${t.map(u => `<li>${u}</li>`).join('')}</ul>` : `<p>${t}</p>`;
-  const cards = steps.items.map((x, i) => {
-    const o = y.it?.[x[0]] || {}, v = steps.kind === 'hand' ? SANSKRIT.single[x[0]] : SANSKRIT[steps.group]?.[x[0]] && [SANSKRIT[steps.group][x[0]]], see = look(steps, x), g = Object.entries(y.groups || {}).filter(([k]) => steps.items.findIndex(z => z[0] === k) <= i).at(-1);
-    return `<section${i ? ' hidden' : ''} data-group="${g ? g[1] : ''}" class="it${see ? '' : ' no'}" id="it-${x[0]}" data-id="${x[0]}">${see ? `<div class="see">${see}</div>` : ''}<div class="say"><h3>${x[1]} <span lang="hi">${x[2]}</span></h3><p class="g">${x[3]}</p>${
-      parts(x).map(([k, h, t]) => { h ||= LABEL[k]; return `<div class="part ${k}"><h4>${h}</h4>${text(t)}</div>`; }).join('')}${
-      v ? `<div class="ver"><h4>The verse</h4>${lines(v.flat())}${o.m ? `<p>${o.m}</p>` : ''}${o.w ? `<p>${o.w.split('|').map(w => { const [a, b] = w.split('='); return `<i>${Sanskrit.roman(a)}</i>, ${b}`; }).join('; ')}</p>` : ''}</div>` : ''}</div></section>`;
+  const cards = list.map((x, i) => {
+    const o = y.it?.[x[0]] || {}, v = b.id === 'single-hand' ? SANSKRIT.single[x[0]] : SANSKRIT[steps.group]?.[x[0]] && [SANSKRIT[steps.group][x[0]]], see = look(steps, x);
+    const ver = v ? `<div class="ver"><h4>Shloka</h4>${lines(v.flat())}${o.m ? `<p><b>Meaning:</b> ${o.m}</p>` : ''}${o.w ? `<p>${o.w.split('|').map(w => { const [a, b] = w.split('='); return `<i>${Sanskrit.roman(a)}</i>, ${b}`; }).join('; ')}</p>` : ''}</div>` : '', long = v && v.flat().length > 4;      // a long list of uses comes after its meaning
+    return `<section${i ? ' hidden' : ''} class="it${see ? '' : ' no'}" id="it-${x[0]}" data-id="${x[0]}">${see ? `<div class="see">${see}</div>` : ''}<div class="say"><h3>${x[1]} <span lang="hi">${x[2]}</span></h3><p class="g">${x[3][0].toUpperCase() + x[3].slice(1)}</p>${
+      long ? '' : ver}${parts(x).map(([k, h, t]) => { h ||= LABEL[k]; return `<div class="part ${k}"><h4>${h}</h4>${text(t)}</div>`; }).join('')}${long ? ver : ''}</div></section>`;
   }).join('');
-  return deck(at, y.list, steps.items.map(x => [x[0], x[1]]), cards, true) + (OWN[c.id] ? '<p class="src">These pictures were made with AI for this site. Nobody in them is a real person.</p>' : '');
+  return deck(at, y.list || steps.title, list.map(x => [x[0], x[1]]), cards);
 }
 let slide = null;
 function startSlides(at) {
   const me = live; let go = null;
   app.querySelectorAll('[data-face]').forEach(e => { const box = e.parentNode, [g, k] = e.dataset.face.split(','), name = e.dataset.name; Face.make(box)(g, k, `A dancer's face showing ${name}`); });
   const decks = [...app.querySelectorAll('.deck')].map(d => {
-    const all = [...d.querySelectorAll('.it')], tabs = [...d.querySelectorAll('.tabs a')], [back, next] = d.querySelectorAll('.turn button'), bar = d.querySelector('.tabs'), says = d.querySelector('.turn p'), box = d.querySelector('.slides');
+    const all = [...d.querySelectorAll('.it')], tabs = [...d.querySelectorAll('.dots a')], [back, next] = d.querySelectorAll('.turn button'), says = d.querySelector('.turn p'), box = d.querySelector('.slides');
     let now = 0;
     // show one slide; the address follows, so that a slide can be shared
     const show = (k, quiet) => {
       const i = typeof k === 'number' ? Math.max(0, Math.min(all.length - 1, k)) : all.findIndex(x => x.dataset.id === k); if (i < 0) return false;
       if (go?.at && i !== now && all[now].contains(go.at)) go(null); if (!quiet) Sanskrit.stop(); now = i;
       all.forEach((x, j) => x.hidden = j !== i); for (const x of [all[i], all[i + 1]]) x?.querySelectorAll('img').forEach(m => m.loading = 'eager'); tabs.forEach((x, j) => j === i ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'));
-      bar.scrollLeft = tabs[i].offsetLeft - bar.offsetLeft - (bar.clientWidth - tabs[i].offsetWidth) / 2;
-      back.disabled = !i; next.disabled = i === all.length - 1; const g = all[i].dataset.group; says.innerHTML = `${i + 1} of ${all.length}${g ? `, <b>${g}</b>` : ''}`;
+      back.disabled = !i; next.disabled = i === all.length - 1; says.textContent = `${i + 1} / ${all.length}`;
       if (!quiet) history.replaceState(null, '', `#${at}--${all[i].dataset.id}`);
       return true;
     };
@@ -370,7 +390,7 @@ function startSlides(at) {
   window.openSlide = k => me === live && slide(k);
   // one 3D hand for the page: it moves to the card where it is asked for, and the picture comes back when it leaves
   app.querySelectorAll('[data-turn]').forEach(b => b.onclick = async () => {
-    const box = b.parentNode, m = MUDRAS.find(m => m.id === b.dataset.turn);
+    const box = b.parentNode, m = [...MUDRAS, ...EXTRA_HANDS].find(m => m.id === b.dataset.turn);
     if (go?.at === box) return go(null);
     if (!go) { b.textContent = 'Loading…'; go = await hand3d(me); if (!go) { b.textContent = 'The 3D hand could not load'; return; } }
     if (me === live) go(m, box);
@@ -413,16 +433,17 @@ async function hand3d(me) {
 }
 
 function route() {
-  const [a, b, item] = decodeURIComponent(location.hash.slice(1)).split('--'), s = LIBRARY.find(x => x.id === a);
-  const to = quick => { const d = item && slide?.(item, true); if (d) d.scrollIntoView({behavior:quick ? 'instant' : 'auto'}); };
+  const [a, b, item] = decodeURIComponent(location.hash.slice(1)).split('--'), f = b === CHECK ? {s:LIBRARY.find(x => x.id === a)} : HUB.find(a, b, item), s = f?.s, c = f?.c;
+  if (c && c.id !== b) history.replaceState(null, '', `#${id(s, c)}${item ? '--' + item : ''}`);      // an address from before the chapters were rearranged
+  const to = quick => { const d = item && slide?.(item, true); if (d) d.scrollIntoView({behavior:quick ? 'instant' : 'auto', block:'nearest'}); };
   // another item of the page that is already open: turn to it and keep the page
-  if (s && item && open?.id === b && $('article')) return to();
-  live++; Sanskrit.stop(); open = slide = null; const c = s?.chapters.find(c => c.id === b);
-  c ? chapter(s, c) : s ? section(s) : a === 'library' ? library() : home();
+  if (c && item && open === c && $('article')) return to();
+  live++; Sanskrit.stop(); open = slide = null;
+  c ? chapter(s, c) : s ? b === CHECK ? quiz(s) : section(s) : a === 'library' ? library(HUB.kinds[b] && b) : home();
   document.querySelector('#top a[href$="#library"]').toggleAttribute('aria-current', !!s || a === 'library');
   scrollTo({top:0, behavior:'instant'}); to(true);
 }
-addEventListener('keydown', e => { if (slide && !e.altKey && !e.metaKey && !e.ctrlKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.target.closest?.('.tabs,.turn,#slides,body') && !e.target.matches('input,select,textarea,video') && !document.querySelector('dialog[open]')) { e.preventDefault(); slide.by(e.key === 'ArrowRight' ? 1 : -1); } });
+addEventListener('keydown', e => { if (slide && !e.altKey && !e.metaKey && !e.ctrlKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.target.closest?.('body') && !e.target.matches('input,select,textarea,video') && !document.querySelector('dialog[open]')) { e.preventDefault(); slide.by(e.key === 'ArrowRight' ? 1 : -1); } });
 addEventListener('hashchange', route); route();
 }
 </script>

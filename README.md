@@ -3,17 +3,19 @@
 A practice site for Kathak students: https://samsej.github.io/kathak-practice/
 
 - A practice metronome for 16 Hindustani taals, with photo-real hands that show the clap, khali and finger count on every beat.
-- A library of 48 chapters on Kathak in 10 sections. Chapters have verses with transliteration, meaning and a Listen button, pictures, videos, step-by-step explanations, a quiz and a progress section.
+- A library of 79 chapters in 11 sections: foundations, ancient texts, the classical dances of India, nritta, nritya and natya, abhinaya, hasta mudras, anga bheda, rasa, the Kathak gharanas, nayak and nayika, and the ten pranas of taal. Beside them stands "Kathak in Practice" with 11 more chapters. Chapters have verses with transliteration, meaning and a Listen button, pictures, slides, tables and videos, and each section has a quiz.
 
 Plain HTML and JavaScript with no build step. To run it locally: `python3 -m http.server`, then open http://localhost:8000.
 
-- `index.html`: the home page (`#home`), the library (`#library`), a page for each section (`#nayika`) and the chapters (`#nayika--ashtanayika`, with one slide open: `#nayika--ashtanayika--khandita`). Every chapter uses the same slides: its set of items if it has one, its sections (`LAYOUT.parts` in `syllabus1.js` makes one slide for each `<h2>`), and the lesson. Chapters with a set of items show them first
+- `index.html`: the home page (`#home`), the library (`#library`, or one kind: `#library--rasa`), a landing page for each section (`#nayika`), its quiz (`#nayika--knowledge-check`) and the chapters (`#nayika--ashtanayika`, with one slide open: `#nayika--ashtanayika--khandita`). A chapter has the menu on the left and the lesson on the right. Below 1080 px the menu opens from the round button
+- `hub1.js`, `hub2.js`, `hub3.js`: **the chapters as they are shown**, in the order of the syllabus. The small text format is explained at the top of `hub1.js`
+- `hub.js`: turns that text into `LIBRARY`, and leads older addresses to the chapter that took their place (`HUB.find`)
 - `img/cover-*.webp`: the picture of each section. `img/nayika-*.webp`, `img/rasa-*.webp`: the slides of the eight nayikas and nine rasas; `img/kind-*`, `mood-*`, `sattvika-*`, `order-*`: the kinds of nayika, the passing moods, the involuntary signs and the pieces of a recital (`OWN` in `index.html`). All were made with AI for this site
-- `library1.js`, `library2.js`: the chapters
+- `library1.js`, `library2.js`: the earlier chapters. They are no longer shown themselves. `hub.js` takes their videos, quiz questions and sources (`old:` in the hub files)
 - `quizzes.js`: three questions for each chapter
 - `videos.js`: YouTube videos for each chapter. To add one, copy a line and change the video id, title, credit, length and note
-- `syllabus1.js`, `syllabus2.js`, `syllabus3.js`: what each library page shows, in the order a dance syllabus teaches it: the Kathak term, a definition, the verse, every item with how to do it, what it is for and where Kathak uses it, a table, and what to remember. The format is at the top of `syllabus1.js`. The text here takes the place of `body` in the library files and `html` in `more.js`
-- `more.js`: the recap for each chapter, and older text used only where the syllabus files give none
+- `syllabus1.js`, `syllabus2.js`, `syllabus3.js`: the words for the slides of `steps.js` (how, what for, in Kathak) and longer passages that a hub chapter calls in with `~items`, `~html`, `~def`
+- `more.js`: recaps, called in with `~recap`, and older text
 - `verses.js`: the Sanskrit verses and their meanings. The transliteration is worked out by `speak.js`, which also reads verses aloud with the device's voice
 - `steps.js`, `sanskrit.js`: the items of a page (head movements, turns, heroines) and the verse for each
 - `pictures.js`: photographs and paintings on Wikimedia Commons, with credits

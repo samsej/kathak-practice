@@ -47,7 +47,7 @@ const end = s => /[.!?:]$/.test(s) ? s : s + '.';
 function lesson(root) {
   const out = [], put = (el, ...say) => { say = say.filter(x => x && (x.sa || x.length > 1)); if (say.length) out.push({el, say, act:() => { const it = el.closest('.it'); if (it?.hidden) window.openSlide?.(it.dataset.id); }}); };
   for (const el of root.querySelectorAll('h1,h2,h3,h4,p,li,dt,tr,blockquote,figcaption,.lines')) {
-    if (el.closest('.crumb,.nth,.src,.who,.from,.tabs,.turn,#watch,#quiz,#prog,.tree,.key,.see,nav,button,thead') || el.parentElement.closest('blockquote,.lines,li,dt,tr')) continue;
+    if (el.closest('.crumb,.nth,.src,.who,.from,.tabs,.turn,#watch,#quiz,#prog,details:not([open]),.tree,.key,.see,nav,button,thead') || el.parentElement.closest('blockquote,.lines,li,dt,tr')) continue;
     if (el.matches('figcaption')) { if (!el.parentElement.querySelector('video')) { const t = words(el); if (t) put(el, 'Picture: ' + end(t)); } continue; }
     if (el.matches('.lines')) { const sa = [...el.querySelectorAll('.sa span')]; if (Sanskrit.ready()) out.push({el, say:sa.map(x => ({sa:x.textContent}))}); continue; }
     if (el.matches('dt')) { const dd = el.nextElementSibling; put(el, end(words(el)), dd?.matches('dd') && end(words(dd))); continue; }
@@ -59,7 +59,7 @@ function lesson(root) {
   }
   return out;
 }
-const front = root => [...root.querySelectorAll('#hero h1,#hero p:not([data-app]),#lib>h1,#lib>p,#home2>h2,#home2>p,#open h1,#open p,#cards a,#chap a')].map(el => ({el, say:el.matches('a') ? [end(words(el.querySelector('h2,h3,b'))), words(el.querySelector('p,span span'))] : [end(words(el))]}));
+const front = root => [...root.querySelectorAll('#hero h1,#hero p:not([data-app]),#lib>h1,#lib>p,#home2>h2,#home2>p,#open h1,#open p:not(.over),#cards a,#chap a')].map(el => ({el, say:el.matches('a') ? [end(words(el.querySelector('h2,h3,b'))), words(el.querySelector('p,span span'))] : [end(words(el))]}));
 const parts = () => { const app = document.querySelector('#app'), art = app?.querySelector('article'); return window.pageStory ? pageStory() : art ? lesson(art) : front(app); };
 
 // long texts are handed over in sentences: some browsers fall silent in the middle of a long one

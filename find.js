@@ -17,9 +17,9 @@ html:has(#find[open]){overflow:hidden}
 #find .out{overflow-y:auto;overscroll-behavior:contain;padding:12px 24px 24px}
 #find a{color:inherit;text-decoration:none;display:block;border-radius:8px}#find a:hover,#find a:focus-visible{background:var(--panel)}
 #find .toc{columns:3 260px;column-gap:28px}#find details{break-inside:avoid;margin-bottom:14px}
-#find summary{font:400 21px/1.2 var(--big);color:light-dark(#3b1d52,#f3b73f);padding:8px;list-style:none}#find summary::-webkit-details-marker{display:none}
+#find summary{font:600 20px/1.2 var(--big);color:light-dark(var(--stage,#3b1d52),#f3b73f);padding:8px;list-style:none}#find summary::-webkit-details-marker{display:none}
 #find .toc a{padding:4px 10px;margin-left:8px;font-size:16px;line-height:1.35;color:var(--soft)}#find .toc a:hover,#find .toc a:focus-visible{color:var(--ink)}
-#find .in{background:var(--panel);border-radius:10px;overflow:hidden;padding-bottom:8px}#find .in summary{background:#3b1d52;color:#fff;padding:10px 14px;margin-bottom:6px}#find .in a{margin-inline:8px;color:var(--ink)}#find .in a:hover,#find .in a:focus-visible{background:var(--line)}
+#find .in{background:var(--panel);border-radius:10px;overflow:hidden;padding-bottom:8px}#find .in summary{background:var(--stage,#3b1d52);color:#fff;padding:10px 14px;margin-bottom:6px}#find .in a{margin-inline:8px;color:var(--ink)}#find .in a:hover,#find .in a:focus-visible{background:var(--line)}
 #find .toc a b{color:var(--ink);font-weight:700}#find .toc a[aria-current] b{color:#fff}#find .toc a[aria-current]:has(b){font-weight:400}
 #find .toc a[aria-current]{background:var(--fill);color:#fff;font-weight:700;font-size:17px}
 #find .you{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin:0 -24px 8px;padding:6px 24px;position:sticky;top:-12px;z-index:1;background:var(--bg);border-bottom:1px solid var(--line)}#find .you p{margin:0;padding:4px 8px;color:var(--soft)}#find .you b{color:var(--ink)}
@@ -37,7 +37,7 @@ html:has(#find[open]){overflow:hidden}
 @media(max-height:500px) and (orientation:landscape){[data-find=search]{padding:0;width:44px}[data-find=search] span{display:none}}`;
 document.head.append(css);
 
-const PARTS = ['library1', 'library2', 'quizzes', 'videos', 'mudras', 'sanskrit', 'verses', 'steps', 'pictures', 'more', 'clips', 'library3', 'reading1', 'reading2', 'reading3', 'syllabus1', 'syllabus2', 'syllabus3', 'taals', 'padhants'];
+const PARTS = ['library1', 'library2', 'quizzes', 'videos', 'mudras', 'sanskrit', 'verses', 'steps', 'pictures', 'more', 'clips', 'library3', 'reading1', 'reading2', 'reading3', 'syllabus1', 'syllabus2', 'syllabus3', 'hub1', 'hub2', 'hub3', 'hub', 'taals', 'padhants'];
 const has = {library1:() => window.LIBRARY, taals:() => window.TAALS, padhants:() => window.PADHANTS};
 const version = document.currentScript.src.split('?')[1] || '';
 let ready, index;
@@ -66,18 +66,22 @@ function build() {
     for (const p of PADHANTS[t.id] || []) put(2, `${p.name}, ${t.name}`, 'Nrutya recording', beat(`${t.id}--${p.id}`), 'nrutya nritya padhant');
   }
   for (const s of LIBRARY) {
-    put(3, s.name, 'Library section', lib(s.id), `${s.hi} ${s.en} ${s.also || ''}`, s.blurb);
+    put(3, s.name, 'Library section', lib(s.id), `${s.hi} ${s.also || ''}`, s.blurb);
     for (const c of s.chapters) {
-      const at = `${s.id}--${c.id}`, steps = (window.STEPS || {})[c.id], verse = (window.VERSES || {})[c.id] || [], y = SYLLABUS[c.id];
-      put(2, c.title, s.name, lib(at), `${y.hi} ${y.also || ''}`, plain([y.def, y.html || (MORE[c.id] || {}).html || '', y.table ? y.table.rows.flat().join('. ') : '', ((MORE[c.id] || {}).recap || []).join(' '), ...verse.map(v => v.title + ' ' + v.en), ((window.READING || {})[c.id] || '').replace(/^# (.*)$/gm, '$1.').replace(/\*/g, '')].join(' ')));
-      for (const x of [...LAYOUT.parts(c), ...LAYOUT.lesson(c)]) if (!/^(Try it|At a glance|Introduction)\b/.test(x.name)) put(0, plain(x.name), c.term, lib(`${at}--${x.id}`), '', plain(x.html));
-      const items = c.mudras ? MUDRAS.map(m => [m.id, m.name, m.hi, m.means, m.form, USES[m.id]]) : steps ? steps.items : [];
-      for (const x of items) { const o = y.it?.[x[0]] || {}; put(1, plain(x[1]), c.term, lib(`${at}--${x[0]}`), x[2] + ' ' + x[3], plain([x[3], ...(o.p ? o.p.map(p => p[2]) : [x[4], [].concat(o.u || x[5]).join('. ')]), o.k || ''].join('. ').replace(/\.\. /g, '. '))); }
+      const at = `${s.id}--${c.id}`, all = HUB.parse(c), y = SYLLABUS[c.old] || {}, words = [];
+      for (const b of all) words.push(b.html || b.name || b.cap || (b.t === 'verse' ? VERSES[b.id].map(v => v.title + ' ' + v.en).join(' ') : b.t === 'def' ? SYLLABUS[b.id].def : b.t === 'html-of' ? SYLLABUS[b.id].html : ''));
+      put(2, c.name, s.name, lib(at), `${c.hi} ${y.also || ''} ${c.line}`, plain([c.line, ...words, c.read ? (READING[c.read] || '').replace(/^# (.*)$/gm, '$1.').replace(/\*/g, '') : ''].join(' ')));
+      for (const b of all) {
+        if (b.t === 'slides') for (const x of b.items) put(1, x.name, c.name, lib(`${at}--${x.id}`), `${x.hi} ${x.means}`, plain(`${x.means}. ${x.html}`));
+        if (b.t !== 'items') continue;
+        const it = SYLLABUS[b.id]?.it || {};
+        for (const x of STEPS[b.id].items) { if (b.only && !b.only.includes(x[0])) continue; const o = it[x[0]] || {}; put(1, plain(x[1]), c.name, lib(`${at}--${x[0]}`), x[2] + ' ' + x[3], plain([x[3], ...(o.p ? o.p.map(p => p[2]) : [x[4], [].concat(o.u || x[5]).join('. ')]), o.k || ''].join('. ').replace(/\.\. /g, '. '))); }
+      }
     }
   }
 }
 function look(q) {
-  const all = fold(q), one = all.replace(/ /g, ''), tokens = all.split(' ').filter(Boolean);
+  const all = fold(q), one = all.replace(/ /g, ''), every = all.split(' ').filter(Boolean), some = every.filter(t => !['of', 'the', 'in', 'to', 'a', 'and', 'is'].includes(t)), tokens = some.length ? some : every;
   if (!one) return [];
   const starts = (s, t) => s.startsWith(t) || s.includes(' ' + t);
   return index.map(x => {
@@ -104,7 +108,7 @@ function contents() {
   const [s0, c0] = page === 'library' ? decodeURIComponent(location.hash.slice(1)).split('--') : [], now = page === 'taal' ? document.getElementById('taal').value : '';
   const block = (name, open, links) => `<details name="toc"${open ? ' class="in"' : ''}${wide.matches || open ? ' open' : ''}><summary>${name}</summary>${links.map(([h, t, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</details>`;
   const sec = LIBRARY.find(s => s.id === s0), at = sec ? [sec.name, sec.chapters.find(c => c.id === shown())?.term] : now ? ['Taal practice', TAALS.find(t => t.id === now)?.name] : null;
-  out.innerHTML = `<div class="you">${at ? `<p>You are in <b>${at.filter(Boolean).join(', ')}</b></p>` : ''}<a class="all" href="${lib('library')}">Library, with pictures</a></div><div class="toc">` + LIBRARY.map(s => block(s.name, s.id === s0, s.chapters.map(c => [lib(`${s.id}--${c.id}`), `<span><b>${c.term}</b> ${c.en}</span>`, s.id === s0 && c.id === shown()]))).join('')
+  out.innerHTML = `<div class="you">${at ? `<p>You are in <b>${at.filter(Boolean).join(', ')}</b></p>` : ''}<a class="all" href="${lib('library')}">Library, with pictures</a></div><div class="toc">` + LIBRARY.map(s => block(s.name, s.id === s0, s.chapters.map(c => [lib(`${s.id}--${c.id}`), c.name, s.id === s0 && c.id === shown()]))).join('')
     + block('Taal practice', !!now, TAALS.map(t => [beat(t.id), `${t.name}, ${t.n}`, t.id === now])) + '</div>';
   if (wide.matches) out.querySelectorAll('details').forEach(d => { d.removeAttribute('name'); d.open = true; });
   function shown() { return c0; }

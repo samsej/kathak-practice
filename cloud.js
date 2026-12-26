@@ -3,7 +3,7 @@
 // Without a login nothing here talks to anyone. account.html holds the forms; this file holds the copying.
 window.Cloud = (() => {
   const URL_ = 'https://zhjcthxzotyzanqownid.supabase.co', KEY = 'sb_publishable_kt58c7OOs7Y_8ORIIJ3zFg_V93BIOP5';
-  const CAPTCHA = '';                                        // the public site key of Cloudflare Turnstile; empty: no captcha
+  const CAPTCHA = '0x4AAAAAAHCCtpq-XzabgT9w';                                      // the public site key of Cloudflare Turnstile; empty: no captcha
   const on = !/\.github\.io$/.test(location.hostname) && location.protocol === 'https:';      // GitHub Pages may not take passwords
   const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   const who = () => on ? Log.who() : null, tell = () => dispatchEvent(new Event('kathak-synced'));

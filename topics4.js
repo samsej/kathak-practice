@@ -523,19 +523,4 @@ Film one minute of your own dance. Write down two gunas and one dosha. Work on t
 > Java, sthiratva, rekha, bhramari, drishti, ashrama, medha, shraddha, vacha, gita.
 `, [['The Mirror of Gesture, Wisdom Library','https://www.wisdomlib.org/hinduism/book/the-mirror-of-gesture/d/doc143260.html']]);
 
-HUB.list.at(-1).quiz = [
-['Which folk dance belongs to Maharashtra?',['Lavani','Ghoomar','Bihu'],0,'Ghoomar is from Rajasthan and Bihu from Assam.'],
-['Round what do people dance the garba?',['A lamp or an image of the goddess','A brass plate','A tree with bells'],0,'It belongs to the nine nights of Navratri.'],
-['Who made the film Kalpana and opened a dance centre at Almora?',['Uday Shankar','Akram Khan','V. Shantaram'],0,'He is a pioneer of modern Indian dance.'],
-['Which pieces come from the darbar tradition?',['Kirtan and vandana','Aamad and salami','Bhajan and kavitt'],1,'They greeted the ruler and his guests.'],
-['In which style does face paint show the character?',['Odissi','Kathakali','Manipuri'],1,'Green is the noble hero.'],
-['What is the kumil?',['The round skirt of Manipuri','The crown of Odissi','A drum of Kerala'],0,'It is stiff and shines with mirrors.'],
-['Which drum leads Kathakali?',['Pung','Chenda','Mardala'],1,'Pung is Manipuri and mardala is Odissi.'],
-['What is ganda bandhan?',['A kind of tihai','A ceremony that binds guru and pupil','A stage light'],1,'A thread is tied on the pupil\'s wrist.'],
-['Who founded the Chhandam school in California?',['Chitresh Das','Nahid Siddiqui','Pratap Pawar'],0,'He also created Kathak yoga.'],
-['What is a cyclorama?',['A floor microphone','A large pale curtain at the back of the stage','A moving spotlight'],1,'With light it becomes sky or sea.'],
-['Which text links image making, painting, dance and song in one chain?',['Vishnudharmottara Purana','Gita Govinda','Sangita Ratnakara'],0,'The sage explains it to a king.'],
-['What is the name of Wajid Ali Shah\'s form of the raas?',['Rahas','Tarangam','Lavani'],0,'He staged it in Lucknow.'],
-['How does a kavitta differ from a thumri?',['It is spoken in strict taal','It has no words','It is only played'],0,'The thumri is sung, and one line is repeated.'],
-['Which of the ten qualities means steadiness?',['Java','Sthiratva','Medha'],1,'Java is speed and medha intelligence.']];
 }

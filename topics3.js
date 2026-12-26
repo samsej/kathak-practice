@@ -304,19 +304,4 @@ Walk to the well as each of the four. Change only the weight and the speed. Can 
 > Lotus, picture, conch, elephant: Padmini, Chitrini, Shankhini, Hastini.
 `, [['Rasikapriya, Wikipedia','https://en.wikipedia.org/wiki/Rasikapriya']]);
 
-HUB.list.at(-1).quiz = [
-['Which poet wrote the ashtapadis?',['Tulsidas','Jayadeva','Surdas'],1,'They are the songs of his Gita Govinda.'],
-['Which song belongs to the rainy season?',['Kajri','Chaiti','Hori'],0,'Chaiti belongs to Chaitra and hori to Phalgun.'],
-['What is joined in a chaturang?',['Four taals','Khyal words, tarana, sargam and drum bols','Four ragas'],1,'Chatur is four, rang is colour.'],
-['Which avatar carried Mount Mandara on his back?',['Kurma','Varaha','Matsya'],0,'The gods and demons churned the ocean of milk.'],
-['How many steps of land did Vamana ask for?',['One','Three','Seven'],1,'The third step fell on Bali\'s own head.'],
-['Which book of the Bhagavata Purana tells the life of Krishna?',['The first','The tenth','The twelfth'],1,'The raas is told there in five chapters.'],
-['Who taught dance to princess Uttara?',['Arjuna as Brihannala','Krishna','Chitrasena'],0,'Chitrasena had been Arjuna\'s own teacher.'],
-['How did Mohini defeat Bhasmasura?',['With an arrow','He copied her dance and touched his own head','She hid the amrita'],1,'Whatever he touched was burnt.'],
-['Where was the bronze Dancing Girl found?',['Sanchi','Mohenjo-daro','Bhimbetka'],1,'She is about 4,500 years old.'],
-['In Malavikagnimitra, how is a teacher judged?',['By his own dance','By what the pupil can do','By his age'],1,'Malavika dances for her teacher and wins.'],
-['How many single-hand hastas has the Abhinaya Darpana?',['24','28','23'],1,'The Natyashastra has 24.'],
-['Which hasta is in the Natyashastra list but not among the 28?',['Urnanabha','Mayura','Trishula'],0,'Urnanabha is the spider.'],
-['Which jaati nayika loves music, painting and poetry?',['Hastini','Chitrini','Shankhini'],1,'Chitra is a picture.'],
-['What does a palta do in a gat bhav?',['It ends the story','It changes the role','It slows the laya'],1,'With a turn the dancer becomes the next person.']];
 }

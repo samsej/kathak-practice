@@ -95,11 +95,6 @@ What you look for in natya:
 A Kathak dancer often plays a whole drama alone. With a **palta**, a quick turn, Radha becomes Krishna, and with another she is back. Change your height, your walk and your eyes, and the audience will always know who is there.
 > Natya tells a story from beginning to end, with every art at its service.
 `, {});
-HUB.list.at(-1).quiz = [
-['A dancer performs a fast tihai with a calm face. Which dimension is it?',['Nritta','Nritya','Natya'],0,'There is rhythm and line, but no story.'],
-['Which of these is nritya in Kathak?',['Tatkar','Thumri','Tihai'],1,'A thumri is a song shown with abhinaya.'],
-['Which word means drama with characters and plot?',['Nritta','Natya','Laya'],1,'Natya uses all four kinds of abhinaya.'],
-['Which dance style is natya from start to finish, with one actor for each role?',['Kathakali','Mohiniyattam','Odissi'],0,'Kathakali is a dance drama.']];
 
 // ---------- 5 ----------
 S('abhinaya', 'abhinaya', 'Chaturvidha Abhinaya', 'चतुर्विधाभिनयः', 'The four ways to carry a meaning to the audience: body, voice, costume and true feeling.');

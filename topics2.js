@@ -507,19 +507,4 @@ The story says that as a little girl she received an image of Krishna and took h
 > Meera: ghungroo, Giridhar, and love without fear.
 `, [WIKI('Meera', 'Meera')]);
 
-HUB.list.at(-1).quiz = [
-['Which brother was the poet with about 1,500 thumris?',['Kalika Prasad','Bindadin Maharaj','Lachhu Maharaj'],1,'Kalika Prasad was the master of laya.'],
-['Who were the three sons of Kalika Prasad?',['Achchan, Lachhu and Shambhu','Hari, Hanuman and Narayan','Jailal, Sundar and Durga'],0,'Jagannath, Baijnath and Shambhunath were their real names.'],
-['Which pair was called Devpari ki jodi?',['Kalka and Bindadin','Hari Prasad and Hanuman Prasad','Jailal and Sundar Prasad'],1,'They were the sons of Dulhaji of Jaipur.'],
-['Which Maharaj worked on Mughal-e-Azam and Pakeezah?',['Lachhu Maharaj','Shambhu Maharaj','Achchan Maharaj'],0,'He took Kathak to the films.'],
-['For what is Shambhu Maharaj remembered above all?',['Akash chari','Abhinaya','Bols of nature'],1,'He could show one line of thumri in many ways.'],
-['Who was the father of Birju Maharaj?',['Achchan Maharaj','Lachhu Maharaj','Shambhu Maharaj'],0,'The other two were his uncles and also his gurus.'],
-['Who gave Sitara Devi the title Nritya Samragni?',['V. Shantaram','Rabindranath Tagore','Wajid Ali Shah'],1,'He saw her dance when she was about sixteen.'],
-['Who danced the leading role in Jhanak Jhanak Payal Baaje?',['Durga Lal','Gopi Krishna','Birju Maharaj'],1,'The film came out in 1955.'],
-['Who was the guru of Durga Lal?',['Sundar Prasad','Narayan Prasad','Sukhdev Maharaj'],0,'Durga Lal and his brother Devi Lal both learned from him.'],
-['Which guru taught at Marris College, Lucknow?',['Kundanlal Gangani','Mohanrao Kalyanpurkar','Krishna Kumar'],1,'He taught there from 1939 to 1967.'],
-['What did Wajid Ali Shah stage at his court?',['The Rahas','Ghanashyam','Malati Madhav'],0,'It was his own form of Krishna\'s raas.'],
-['Which court brought Lucknow and Jaipur masters together?',['Rampur','Raigarh','Maihar'],1,'Raja Chakradhar Singh made it a home of both.'],
-['Which rasa is Surdas most loved for?',['Raudra','Vatsalya','Bibhatsa'],1,'He sings of Yashoda and her child.'],
-['What signature closes Meera\'s songs?',['Akhtarpiya','Giridhar Nagar','Sur Shyam'],1,'Akhtarpiya is the pen name of Wajid Ali Shah.']];
 }

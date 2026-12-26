@@ -1,4 +1,4 @@
-// The learning library, part 1. Original text. The quizzes are in quizzes.js.
+// The learning library, part 1. Original text. The questions of the quizzes are in questions.js.
 window.LIBRARY = [
 {id:'kathak', name:'The story of Kathak', hi:'कथक की कहानी', blurb:'Where Kathak comes from, and its four gharanas.', chapters:[
  {id:'history', title:'From storytellers to the stage', body:`

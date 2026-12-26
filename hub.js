@@ -1,5 +1,5 @@
 // Turns the text of hub1.js to hub3.js, and of topics1.js to topics4.js (sections with course: true), into the library that every page uses: LIBRARY, HUB.parse() and HUB.find().
-// The older chapters in library1.js to library3.js stay as the store of videos, quiz questions and sources that the new ones draw on.
+// The older chapters in library1.js to library3.js stay as the store of videos and sources that the new ones draw on.
 {
 const OLD = new Map(LIBRARY.flatMap(s => s.chapters.map(c => [c.id, {c, s}])));
 HUB.kinds = {rasa:['Rasa', 'रस'], foundation:['Foundation', 'मूलाधारा'], classical:['Classical', 'शास्त्रीय'], abhinaya:['Abhinaya', 'अभिनय'], mudra:['Mudra', 'मुद्रा'], bheda:['Bheda', 'भेद']};
@@ -42,12 +42,12 @@ STEPS['extra-hands'] = {key:'extra-hands', kind:'hand', title:'The additional ge
 STEPS['single-hand'] = {key:'single-hand', kind:'hand', title:'The single hands', items:MUDRAS.map(m => [m.id, m.name, m.hi, m.means, m.form, USES[m.id]])};
 
 for (const s of HUB.list) {
-  const seen = new Set(), pool = [];
+  const seen = new Set();
   for (const c of s.chapters) {
-    const o = OLD.get(c.old), w = c.watch ?? (seen.has(c.old) ? '' : c.old); if (c.old && !seen.has(c.old)) { seen.add(c.old); pool.push(...o.c.quiz); }
+    const o = OLD.get(c.old), w = c.watch ?? (seen.has(c.old) ? '' : c.old); if (c.old && !seen.has(c.old)) seen.add(c.old);
     c.title = c.term = c.name; c.media = w || ''; c.videos = OLD.get(w)?.c.videos || []; c.sources = c.src || (o ? o.s.sources : []);
   }
-  s.en = s.blurb; s.quiz = [...pool, ...(s.quiz || [])];
+  s.en = s.blurb;
 }
 window.LIBRARY = HUB.list;
 LIBRARY.find(s => s.id === 'nayika').also = 'heroes and heroines';

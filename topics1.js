@@ -261,20 +261,6 @@ Open each of them on the [taal practice page](taal.html) and keep the claps with
 > 15 is Gaj-jhampa and both Sawaris, 17 is Shikhar, 18 is Matta.
 `, {src:[['DigiTabla, list of taals','https://digitabla.com/reference/tals-and-thekas/extended-list/'],['Tabla Theka, Gaj Jhampa','https://tablatheka.com/2022/07/gaj-jhampa-taal-15-beats.html']]});
 
-HUB.list.at(-1).quiz = [
-['Which sign marks khali in Bhatkhande notation?',['X','0','+'],1,'X is sam. The plus sign is Paluskar\'s khali.'],
-['What does one arc under the bols mean?',['One vibhag','One matra','One avartan'],1,'All the bols above it are spoken in one matra.'],
-['In dugun, how often does the theka pass in one cycle?',['Once','Twice','Four times'],1,'Two bols share each beat.'],
-['What does baant do?',['It rearranges the bols of a phrase','It ends a piece','It slows the taal'],0,'Nothing new is added. The same bols change places.'],
-['Which of these is an upanga?',['The waist','The eyebrow','The thigh'],1,'The waist is an anga and the thigh a pratyanga.'],
-['How many bols go into how many beats in kuadi laya?',['3 in 2','5 in 4','7 in 4'],1,'Kuadi is 1¼.'],
-['In aadi laya, how many beats does one theka of Teentaal take?',['8','10⅔','12⅘'],1,'16 divided by 1½.'],
-['What is a tihaai without a pause called?',['Damdar','Bedam','Tipalli'],1,'Dam is breath, and bedam is without it.'],
-['In a farmaishi piece, which dha meets sam in the second round?',['The first','The second','The third'],1,'First, second, third: one for each round.'],
-['How many matras has Shikhar taal?',['15','17','18'],1,'Matta has 18, and Gaj-jhampa has 15.'],
-['On which beats are the khalis of Matta?',['3, 9 and 17','4, 9 and 11','5, 11 and 13'],0,'The other six vibhags begin with a clap.'],
-['Which text lists 120 deshi taals?',['Sangita Ratnakara','Gita Govinda','Abhinaya Darpana'],0,'Sharngadeva wrote it in the 13th century.'],
-['Tribhanga bends the body at the neck, the waist and …',['the elbow','the knee','the wrist'],1,'It is Krishna\'s pose with the flute.']];
 
 // ---------- the written taals: made from taals.js, so that both pages always agree ----------
 // the bols of one beat

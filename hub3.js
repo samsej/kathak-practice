@@ -508,14 +508,6 @@ Every **tihai** is a small prastara. You have some beats left before sam, and yo
 Find a tihai with a phrase of 3 beats and a pause of 1. How long is it? On which beat must you start so that it ends on sam? *It is 11 beats long, so start on beat 7.*
 > The same time can be filled in many ways. Choosing one is composing.
 `, {old:'ten-pranas'});
-HUB.list.at(-1).quiz = [
-['Which of these is the smallest unit of time in the old books?',['Kshana','Laghu','Matra'],0,'It is pictured as a needle that passes through one lotus petal.'],
-['How many counts does a laghu have in the ladder of time?',['1','4','16'],1,'Anudruta has 1, druta 2 and laghu 4.'],
-['How are the vibhags of Jhaptaal divided?',['3 + 2 + 2','2 + 3 + 2 + 3','4 + 4'],1,'3 + 2 + 2 is Rupak, and 4 + 4 is Keherwa.'],
-['What does sama graha mean?',['The piece begins on sam','The piece is fast','The piece has no khali'],0,'Vishama graha begins before or after it.'],
-['What is misra jati made of?',['2 + 3','3 + 4','4 + 5'],1,'It has seven counts.'],
-['Which yati widens like a river?',['Gopuchcha','Srotovaha','Sama'],1,'Gopuchcha narrows like a cow\'s tail.'],
-['A phrase of 3 beats, three times, with pauses of 1 beat: how long is the tihai?',['9 beats','11 beats','12 beats'],1,'3 + 1 + 3 + 1 + 3 makes 11.']];
 
 // ---------- Kathak in practice: chapters of our own that stand beside the eleven sections ----------
 S('more', 'classical', 'Kathak in Practice', 'कथक अभ्यास', 'The history of Kathak, the pieces of a recital, padhant, theka, music and dress.');

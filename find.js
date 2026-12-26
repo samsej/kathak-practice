@@ -37,7 +37,7 @@ html:has(#find[open]){overflow:hidden}
 @media(max-height:500px) and (orientation:landscape){[data-find=search]{padding:0;width:44px}[data-find=search] span{display:none}}`;
 document.head.append(css);
 
-const PARTS = ['library1', 'library2', 'quizzes', 'videos', 'mudras', 'sanskrit', 'verses', 'steps', 'pictures', 'more', 'clips', 'library3', 'reading1', 'reading2', 'reading3', 'syllabus1', 'syllabus2', 'syllabus3', 'hub1', 'hub2', 'hub3', 'taals', 'topics1', 'topics2', 'topics3', 'topics4', 'hub', 'course', 'padhants'];
+const PARTS = ['library1', 'library2', 'videos', 'mudras', 'sanskrit', 'verses', 'steps', 'pictures', 'more', 'clips', 'library3', 'reading1', 'reading2', 'reading3', 'syllabus1', 'syllabus2', 'syllabus3', 'hub1', 'hub2', 'hub3', 'taals', 'topics1', 'topics2', 'topics3', 'topics4', 'hub', 'course', 'padhants'];
 const has = {library1:() => window.LIBRARY, taals:() => window.TAALS, padhants:() => window.PADHANTS};
 const version = document.currentScript.src.split('?')[1] || '';
 let ready, index;

@@ -1,0 +1,125 @@
+// Makes the sets of the quizzes and of the exam practice from questions.js. A set has ten questions of one grade; a pass, or a wish
+// for the next set, leads to the next grade. Questions about hands, movements, taals and terms are also made here from the site's own lists.
+// A question: {g: 1 to 3, q, o: [right, wrong, wrong], why, to: [places], kind}. Of one kind, a set takes three at most while there are others.
+window.Asks = (() => {
+  const SIZE = 10, PASS = 7, GRADES = ['Easy', 'Medium', 'Hard'];
+  const mix = l => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  // others of the same list as wrong answers, always the same ones for one question
+  const wrong = (l, i, n = 2) => { const o = [], own = l[i]; for (let k = 1; k < l.length && o.length < n; k++) { const x = l[(i + k * 5 + (l.length % 5 ? 0 : k)) % l.length]; if (x !== own && !o.includes(x)) o.push(x); } for (const x of l) if (o.length < n && x !== own && !o.includes(x)) o.push(x); return o; };
+
+  let bank;
+  const all = () => bank ||= [...written(), ...hands(), ...moods(), ...taals()].filter((q, i, l) => l.findIndex(x => x.q === q.q) === i);
+  const written = () => {
+    const out = []; let at = [];
+    for (const l of QUESTIONS.trim().split('\n')) {
+      if (l[0] === '#') { at = l.slice(2).trim().split(' '); continue; }
+      const [g, q, r, a, b, why, more = ''] = l.split(' | '); out.push({g:+g, q, o:[r, a, b], why, to:[...at, ...more.split(' ').filter(Boolean)]});
+    }
+    return out;
+  };
+
+  // --- from the lists of hands and movements: the meaning (easy), how it is done (medium), what it is for (hard) ---
+  const low = t => t.replace(/<[^>]+>/g, '').replace(/\.$/, '');
+  const LISTS = [['single-hand', 'mudras--asamyukta-hasta', 'hand'], ['two-hands', 'mudras--samyukta-hasta', 'joined hand'], ['head', 'anga--shiro-bheda', 'head movement'], ['eyes', 'anga--drishti-bheda', 'glance'], ['neck', 'anga--greeva-bheda', 'neck movement'],
+    ['brows', 'anga--bhru-bheda', 'brow movement'], ['turns', 'anga--bhramari-bheda', 'turn'], ['walks', 'anga--gati-bheda', 'walk']];
+  function hands() {
+    const out = [];
+    for (const [k, at, what] of LISTS) {
+      const l = STEPS[k].items, names = l.map(x => x[1]);
+      l.forEach(([id, name, , means, form, use], i) => {
+        const to = [at + '--' + id], o = [name, ...wrong(names, i)], uses = Array.isArray(use) ? use.slice(0, 3).join('; ') : low(use), tells = t => t.includes(name.split(' ')[0]);
+        const add = (g, q, why) => out.push({g, q, o, why, to, kind:what + g});
+        if (!tells(means)) add(1, `Which ${what} is called “${means}”?`, low(form) + '.');
+        if (!tells(form)) add(2, `Which ${what} is this? ${low(form)}.`, `${name}: ${means.toLowerCase()}.`);
+        if (!tells(uses) && (Array.isArray(use) || uses.length > 24)) add(3, `Which ${what} is used for these? ${uses}.`, `${name}: ${means.toLowerCase()}. ${low(form)}.`);
+      });
+    }
+    for (const [k, at, what] of [['deities', 'mudras', 'deity'], ['gods', 'mudras--dashavatara-hasta', 'avatar'], ['planets', 'mudras--navagraha-hasta', 'heavenly body']]) {
+      const chap = id => at !== 'mudras' ? at : HUB.items(LIBRARY.find(s => s.id === 'mudras').chapters.find(c => c.id === 'dikpala-hasta')).includes(id) ? 'mudras--dikpala-hasta' : 'mudras--deva-hasta';
+      const l = STEPS[k].items, names = l.map(x => x[1]);
+      l.forEach(([id, name, , means, form], i) => {
+        const to = [chap(id) + '--' + id], o = [name, ...wrong(names, i)];
+        out.push({g:k === 'planets' ? 1 : 2, q:`Which ${what} is “${means}”?`, o, why:low(form) + '.', to, kind:what});
+        if (!form.includes(name)) out.push({g:3, q:`Which ${what} is shown like this? ${low(form)}.`, o, why:`${name}: ${means}.`, to, kind:what + 3});
+      });
+    }
+    return out;
+  }
+  // --- the names of the feelings ---
+  function moods() {
+    const out = [];
+    for (const [k, at, what, g] of [['passing-moods', 'rasa--vyabhichari-bhava', 'passing mood', 2], ['sattvika', 'rasa--sattvika-bhava', 'sattvika bhava', 1], ['nine-rasas', 'rasa--rasa', 'rasa', 1]]) {
+      const l = STEPS[k].items, names = l.map(x => x[1]);
+      l.forEach(([id, name, , means, form], i) => out.push({g, q:`Which ${what} means “${means}”?`, o:[name, ...wrong(names, i)], why:low(form) + '.', to:[at], kind:what}));
+    }
+    return out;
+  }
+
+  // --- from the taals: how many, how divided, which bol, dugun, tihaai ---
+  const numbers = (n, ...l) => { const o = [n]; for (const x of [...l, n + 1, n - 1, n + 2, n + 3]) if (o.length < 3 && x > 0 && !o.includes(x)) o.push(x); return o.map(String); };
+  const say = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l.at(-1) : String(l[0]);
+  function taals() {
+    const out = [], lines = t => t.vib.map(v => v.length).join(' + '), bols = t => t.beats.map(b => b.bol[0]), theka = t => t.theka.replace(/(^| )S(?=[A-Z ]|$)/g, '$1–').replace(/ \| /g, ', ');
+    TAALS.forEach((t, i) => {
+      const {n, name} = t, to = ['taal:' + t.id], add = (g, kind, q, o, why) => out.push({g, q, o, why, to, kind}), at = f => t.beats.flatMap((b, j) => b.j === 0 && f(b.mark) ? [j + 1] : []);
+      const claps = at(m => m !== '0'), khali = at(m => m === '0'), near = TAALS.filter(x => x !== t && lines(x) !== lines(t)).sort((a, b) => Math.abs(a.n - n) - Math.abs(b.n - n) || TAALS.indexOf(a) - TAALS.indexOf(b)), b = bols(t);
+      add(1, 'count', `How many matras has ${name}?`, numbers(n, near.find(x => x.n !== n).n, n + 2), `Its vibhags are ${lines(t)}.`);
+      add(1, 'vibhag', `How many vibhags has ${name}?`, numbers(t.vib.length), `They have ${lines(t)} matras.`);
+      add(2, 'divide', `How are the vibhags of ${name} divided?`, [lines(t), ...near.slice(0, 2).map(lines)].filter((x, j, l) => l.indexOf(x) === j).concat('2 + 2', '3 + 4').slice(0, 3), `Together they make ${n} matras.`);
+      if (khali.length) add(2, 'khali', `Where is the khaali of ${name}?`, ['On ' + say(khali), 'On ' + say(khali.map(x => x === 1 ? 4 : x - 1)), 'On ' + say(khali.map(x => x < n ? x + 1 : x - 2))], `The claps fall on ${say(claps)}.`);
+      add(3, 'claps', `On which matras is ${name} clapped?`, ['On ' + say(claps), 'On ' + say(claps.map((x, j) => j || claps.length === 1 ? x + (x < n ? 1 : -1) : x)), 'On ' + say(claps.map((x, j) => j || claps.length === 1 ? x + (x + 2 <= n ? 2 : -2) : x))], khali.length ? `Khaali falls on ${say(khali)}.` : 'It has no khaali.');
+      add(3, 'theka', `Which taal has this theka? ${theka(t)}`, [name, ...near.slice(0, 2).map(x => x.name)], `It has ${n} matras.`);
+      // the bol of a beat, where two other bols of the taal can be told from it
+      for (const k of [Math.floor(n / 2) + 1, n - 1]) { const o = [...new Set(b.filter(x => x !== b[k]))]; if (o.length > 1) add(3, 'bol', `Which bol falls on matra ${k + 1} of ${name}?`, [b[k], o[k % o.length], o[(k + 1) % o.length]], `The theka is ${theka(t)}.`); }
+      const two = k => `${b[(2 * k) % n]} ${b[(2 * k + 1) % n]}`;
+      if (n % 2 === 0) add(2, 'dugun', `In dugun of ${name}, on which matra does the second theka begin?`, numbers(n / 2 + 1, n / 2, n / 2 + 2), `${n} bols fill ${n / 2} matras.`);
+      add(3, 'dugun', `How many bols do you write for one avartan of ${name} in dugun?`, numbers(2 * n, n, n + 4), `Two bols in each of the ${n} matras.`);
+      for (const k of [2, Math.ceil(n / 2) - 1]) { const o = [...new Set(b.map((_, j) => two(j)))].filter(x => x !== two(k)); if (o.length > 1) add(3, 'dugun', `Which two bols stand in matra ${k + 1} of ${name} in dugun?`, [two(k), o[k % o.length], o[(k + 1) % o.length]], `They are bols ${2 * k % n + 1} and ${(2 * k + 1) % n + 1} of the theka.`); }
+      for (const [p, g] of [[3, 0], [3, 1], [4, 0], [4, 1], [5, 0], [5, 1], [2, 1], [4, 2]]) { const len = 3 * p + 2 * g, from = n + 2 - len; if (len > n / 2 && from > 0) add(3, 'tihaai', `A tihaai in ${name}: a phrase of ${p} matras${g ? `, with a pause of ${g}` : ', without a pause'}. On which matra does it start so that its last beat falls on sam?`, numbers(from, from + 1, from - 1), `It is ${len} matras long. Matras ${from} to ${n} and the sam make ${n - from + 2}.`); }
+    });
+    return out;
+  }
+
+  // --- the pools ---
+  const RHYTHM = {taal:'teentaal jhaptaal ektaal rupak dhamaar dadra kaharwa', padhati:'gajjhampa choti-sawari shikhar matta raas pancham-sawari', more:'teentaal'};
+  const sections = new Map(), levels = new Map();
+  const of = s => { if (!sections.has(s.id)) { const t = (RHYTHM[s.id] || '').split(' ').map(x => 'taal:' + x); sections.set(s.id, all().filter(q => q.to.some(x => x.split('--')[0] === s.id || t.includes(x)))); } return sections.get(s.id); };
+  // all that one level of the syllabus asks: the pages it links to, its taals and its terms
+  function level(l) {
+    if (levels.has(l.id)) return levels.get(l.id);
+    const lines = l.papers.flatMap(p => p.lines), links = [...new Set(lines.flatMap(x => x.to))], tihaai = lines.some(x => /tihaai/i.test(x.text)), double = l.taal.filter(x => x[1] === 'dugun').map(x => 'taal:' + x[0]);
+    const mine = q => q.to.some(t => t === '@' + l.id || links.some(k => k.startsWith('taal:') ? t === k.split('--')[0] : t === k || t.startsWith(k + '--')));
+    const pool = all().filter(q => mine(q) && (q.kind !== 'tihaai' || tihaai) && (q.kind !== 'dugun' || double.some(t => q.to.includes(t))));
+    const terms = l.ask.split(' ').map(k => COURSE.terms[k]), names = terms.map(t => t.name), says = terms.map(t => t.say);
+    const blank = t => t.name.split(/[ ,]+/).filter(w => w.length > 3 && !/^(laya|hasta|bheda|bhava|abhinaya|nritya|paran|tihaai)$/i.test(w)).reduce((s, w) => s.replace(new RegExp(w, 'gi'), '…'), t.say);
+    terms.forEach((t, i) => {
+      pool.push({g:1, q:`Which term is this? ${blank(t)}`, o:[t.name, ...wrong(names, i)], why:t.say, to:[], kind:'term1'});
+      pool.push({g:2, q:`What does ${t.name} mean?`, o:[t.say, ...wrong(says, i)], why:`${t.name}: this is the definition to learn.`, to:[], kind:'term2'});
+    });
+    for (const [k, up, down] of [['aadhi', 1, 2], ['pauni', 3, 4], ['kuadi', 5, 4], ['aadi', 3, 2], ['biadi', 7, 4]]) if (l.ask.split(' ').includes(k)) for (const m of [8, 16]) {
+      const n = m * up / down; pool.push({g:3, q:`How many bols do you speak in ${m} matras of ${COURSE.terms[k].name.split(',')[0]}?`, o:numbers(n, n + 2, n - 2), why:`${up} ${up > 1 ? 'bols' : 'bol'} in ${down} matras.`, to:[], kind:'layakari'});
+    }
+    levels.set(l.id, pool); return pool;
+  }
+
+  // --- a set: first what was never asked, then what went wrong, then what was asked longest ago ---
+  const SEEN = () => Log.key('kathak-asked'), mark = t => { let h = 5381; for (const c of t) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
+  const past = () => { try { return JSON.parse(localStorage.getItem(SEEN())) || {}; } catch { return {}; } };
+  const told = (q, ok) => { const p = past(); p[mark(q.q)] = ok ? Date.now() : 1; try { localStorage.setItem(SEEN(), JSON.stringify(p)); } catch {} };
+  const pick = (l, n, name = x => x.q) => { const p = past(); return mix(l).sort((a, b) => (p[mark(name(a))] || 0) - (p[mark(name(b))] || 0)).slice(0, n); };
+  function set(pool, g) {
+    const l = pick(pool.filter(q => q.g === g), Infinity), out = [], kinds = {};
+    for (const q of l) if (out.length < SIZE && (!q.kind || (kinds[q.kind] ||= 0) < 3)) { out.push(q); if (q.kind) kinds[q.kind]++; }
+    for (const q of l) if (out.length < SIZE && !out.includes(q)) out.push(q);
+    return mix(out).map(q => ({...q, o:mix(q.o.map((t, i) => ({t, ok:!i})))}));
+  }
+
+  // --- how far a student is: best[key:1], best[key:2] and best[key:3] hold the best result of each grade ---
+  const passed = (best, key, g) => (best[key + ':' + g] ?? 0) >= PASS;
+  const next = (best, key) => Math.min(3, 1 + ([3, 2, 1].find(g => passed(best, key, g)) || 0));      // one above the hardest that was passed
+  const status = (best, key) => {
+    const p = [1, 2, 3].filter(g => passed(best, key, g)), tried = [3, 2, 1].find(g => best[key + ':' + g] != null);
+    return p.length ? 'Passed: ' + p.map(g => GRADES[g - 1].toLowerCase()).join(', ') : tried ? `Best score ${best[key + ':' + tried]} of ${SIZE}, ${GRADES[tried - 1].toLowerCase()}` : best[key] != null ? `Best score ${best[key]} of ${SIZE}` : '';
+  };
+  return {SIZE, PASS, GRADES, all, of, level, set, pick, told, passed, next, status};
+})();

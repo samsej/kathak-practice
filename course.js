@@ -5,7 +5,7 @@
 //   links:  section--chapter, section--chapter--item, or taal:<id>, taal:<id>--<padhant>
 //   id:     must never change, because a student's ticks are kept under <level>.<id>
 //   the last part appears as a note. When the teacher's notation arrives and is on the taal page, add its link and take the note away
-// exam: ask (names from TERMS below), write ([question, what a good answer holds]), taal ([taal id, how]) with how: theka, dugun, or a laya of topics1.js
+// exam: ask (names from TERMS below), write ([question, what a good answer holds, grade 1 to 3]), taal ([taal id, how]) with how: theka, dugun, or a laya of topics1.js
 window.COURSE = (() => {
   const COMING = 'The compositions are coming from the teacher.';
   const lines = t => t.trim().split('\n').map(l => { const [id, text, to = '', wait = ''] = l.split('|').map(x => x.trim()); return {id, text, to:to.split(' ').filter(Boolean), wait:wait === 'coming' ? COMING : wait}; });
@@ -20,9 +20,9 @@ laya | Definitions: Laya, Vilambit, Madhya and Drut laya | taal--laya more--word
 matra | Definitions: Matra, Sama, Taali, Khaali, Vibhag | more--words
 tihaai | Definition: Tihaai | more--nritta-pieces--tihai
 `)}], ask:'laya vilambit madhya drut matra sam tali khali vibhag tihai', write:[
-['Introduce yourself.', ['Your name, age and class', 'Your institute and its city', 'How long you have learned Kathak', 'The full name of your guru']],
-['Write five sentences on Kathak.', ['A classical dance of North India', 'The name comes from katha, a story', 'Ghungroo and tatkar', 'Chakkars and abhinaya', 'The gharanas Lucknow, Jaipur and Banaras']],
-['Describe Teentaal.', ['16 matras in 4 vibhags of 4', 'Claps on 1, 5 and 13', 'Khali on 9', 'The theka: Dha Dhin Dhin Dha, Dha Dhin Dhin Dha, Dha Tin Tin Ta, Ta Dhin Dhin Dha']]], taal:[['teentaal', 'theka']]},
+['Introduce yourself.', ['Your name, age and class', 'Your institute and its city', 'How long you have learned Kathak', 'The full name of your guru'], 1],
+['Write five sentences on Kathak.', ['A classical dance of North India', 'The name comes from katha, a story', 'Ghungroo and tatkar', 'Chakkars and abhinaya', 'The gharanas Lucknow, Jaipur and Banaras'], 2],
+['Describe Teentaal.', ['16 matras in 4 vibhags of 4', 'Claps on 1, 5 and 13', 'Khali on 9', 'The theka: Dha Dhin Dhin Dha, Dha Dhin Dhin Dha, Dha Tin Tin Ta, Ta Dhin Dhin Dha'], 3]], taal:[['teentaal', 'theka']]},
 
 {id:'praveshika-pratham', name:'Praveshika Pratham', hi:'प्रवेशिका प्रथम', blurb:'Writing taal, Dadra and Keherwa, the first ten hastas and the gurus of today.', image:'tabla-hands', papers:[{name:'Theory', lines:lines(`
 laya | Definitions: Laya (Barabar, Madhya, Dugun) | taal--laya more--layakari
@@ -34,10 +34,10 @@ dadra | Notation and information of Dadra and Keharava | padhati--taal-likhit ta
 gurus | Five Kathak gurus of the present generation | jivani--gurus-today
 hastas | Asanyukta hastas (Abhinay Darpan): Pataka, Tripataka, Ardhapataka, Kartarimukha, Mayur, Ardhachandra, Aral, Shuktunda, Mushthi, Shikhar | ${hands('asamyukta', 'pataka tripataka ardhapataka kartarimukha mayura ardhachandra arala shukatunda mushti shikhara')}
 `)}], ask:'laya barabar dugun matra sam tali khali gatnikas gatpalta baant tatkar toda asamyukta', write:[
-['Which signs does the notation system use?', ['X for sam, 0 for khali, numbers for the other claps', 'An upright line between vibhags', 'An arc under the bols of one matra', 'A dash or avagraha for a held bol']],
-['Give the information of Dadra and Keherwa.', ['Dadra: 6 matras, 2 vibhags of 3, clap on 1, khali on 4', 'Keherwa: 8 matras, 2 vibhags of 4, clap on 1, khali on 5', 'The theka of each']],
-['Name five Kathak gurus of the present generation.', ['Five full names', 'The gharana or city of each', 'Your own guru may be one of them']],
-['Name the first ten asamyukta hastas.', ['Pataka, Tripataka, Ardhapataka, Kartarimukha, Mayura', 'Ardhachandra, Arala, Shukatunda, Mushti, Shikhara', 'Show each one as you say it']]],
+['Which signs does the notation system use?', ['X for sam, 0 for khali, numbers for the other claps', 'An upright line between vibhags', 'An arc under the bols of one matra', 'A dash or avagraha for a held bol'], 2],
+['Give the information of Dadra and Keherwa.', ['Dadra: 6 matras, 2 vibhags of 3, clap on 1, khali on 4', 'Keherwa: 8 matras, 2 vibhags of 4, clap on 1, khali on 5', 'The theka of each'], 3],
+['Name five Kathak gurus of the present generation.', ['Five full names', 'The gharana or city of each', 'Your own guru may be one of them'], 2],
+['Name the first ten asamyukta hastas.', ['Pataka, Tripataka, Ardhapataka, Kartarimukha, Mayura', 'Ardhachandra, Arala, Shukatunda, Mushti, Shikhara', 'Show each one as you say it'], 1]],
 taal:[['dadra', 'theka'], ['kaharwa', 'theka'], ['dadra', 'dugun'], ['kaharwa', 'dugun'], ['teentaal', 'dugun']]},
 
 {id:'praveshika-purna', name:'Praveshika Purna', hi:'प्रवेशिका पूर्ण', blurb:'The history of Kathak, folk and classical dances, eighteen more hastas, and Jhaptaal.', image:'kathak-spin', papers:[{name:'Theory', lines:lines(`
@@ -56,10 +56,10 @@ teental | Teental: Tihaai, simple Aamad (Ta thaiyya thaiyya tat), Paranjudi Aama
 jhaptaal | Jhaptaal: Barabar and Dugun of the Theka, Tihaai, Toda, Aamad, Paran | padhati--taal-likhit taal:jhaptaal | The theka is here in both layas. ${COMING}
 dadra | Dadra and Kehrava with the notation signs | padhati--taal-likhit taal:dadra taal:kaharwa
 `)}], ask:'aamad toda tukda tatkar paran chakkardar kavitta tihai anga upanga pratyanga gatbhav hastamudra loknritya', write:[
-['Write a brief history of Kathak.', ['Kathakars who told stories in temples and villages', 'The raas and bhakti in Braj', 'The Mughal and Rajput courts', 'Wajid Ali Shah, and the gharanas', 'The 20th century: schools, films, the stage']],
-['What is Loknritya? Name five from five states.', ['Dance of the people, at festivals and harvests', 'Lavani, Maharashtra', 'Garba, Gujarat', 'Ghoomar, Rajasthan', 'Bhangra, Punjab', 'Bihu, Assam']],
-['Name seven classical dances with their territories.', ['Kathak, North India', 'Bharatanatyam, Tamil Nadu', 'Kathakali and Mohiniyattam, Kerala', 'Kuchipudi, Andhra Pradesh', 'Odissi, Odisha', 'Manipuri, Manipur', 'Sattriya, Assam, is the eighth']],
-['Write the life of a popular Kathak artist in ten sentences.', ['Full name, birth and family', 'Gurus and gharana', 'Main work and style', 'Pupils and honours', 'Why you like this artist']]],
+['Write a brief history of Kathak.', ['Kathakars who told stories in temples and villages', 'The raas and bhakti in Braj', 'The Mughal and Rajput courts', 'Wajid Ali Shah, and the gharanas', 'The 20th century: schools, films, the stage'], 3],
+['What is Loknritya? Name five from five states.', ['Dance of the people, at festivals and harvests', 'Lavani, Maharashtra', 'Garba, Gujarat', 'Ghoomar, Rajasthan', 'Bhangra, Punjab', 'Bihu, Assam'], 2],
+['Name seven classical dances with their territories.', ['Kathak, North India', 'Bharatanatyam, Tamil Nadu', 'Kathakali and Mohiniyattam, Kerala', 'Kuchipudi, Andhra Pradesh', 'Odissi, Odisha', 'Manipuri, Manipur', 'Sattriya, Assam, is the eighth'], 1],
+['Write the life of a popular Kathak artist in ten sentences.', ['Full name, birth and family', 'Gurus and gharana', 'Main work and style', 'Pupils and honours', 'Why you like this artist'], 3]],
 taal:[['jhaptaal', 'theka'], ['jhaptaal', 'dugun'], ['teentaal', 'dugun'], ['dadra', 'theka'], ['kaharwa', 'theka']]},
 
 {id:'madhyama-pratham', name:'Madhyama Pratham', hi:'मध्यमा प्रथम', blurb:'Nritta, nritya, natya, tandava and lasya, the first joined hands, and the masters of Lucknow and Jaipur.', image:'tandava-ananda', papers:[{name:'Theory', lines:lines(`
@@ -77,10 +77,10 @@ poets | Sage poets: Saint Surdas, Saint Meerabai | jivani--surdas jivani--meerab
 `)}, {name:'Notation', lines:lines(`
 compositions | Notations of compositions from Teental, Jhaptaal and Ektaal | padhati--taal-likhit taal:teentaal taal:jhaptaal taal:ektaal | The thekas are here. ${COMING}
 `)}], ask:'nritta nritya natya tandava lasya greeva shiro loknritya aadhunik samyukta gatbhav aamad paran kavitta chakkardar', write:[
-['Explain nritta, nritya and natya with examples from Kathak.', ['Nritta: pure dance, tatkar, tukda', 'Nritya: dance with meaning, thumri, gat bhav', 'Natya: drama, a dance drama', 'Compare all three in one table']],
-['Give the distinctive features of the Lucknow and Jaipur gharana.', ['Lucknow: nazakat, bhava, thumri, soft line', 'Jaipur: strong tatkar, layakari, parans, bhajans, chakkars', 'Patrons and places', 'Main artists of each']],
-['Narrate a gat bhav in order.', ['Name of the story and its source', 'Place, persons, paltas', 'The events one after another', 'The turning point', 'The rasa of the whole']],
-['Write about Surdas or Meerabai.', ['Time, place and guru', 'Main work and language', 'The bhava of the poems', 'One poem that is danced in Kathak']]],
+['Explain nritta, nritya and natya with examples from Kathak.', ['Nritta: pure dance, tatkar, tukda', 'Nritya: dance with meaning, thumri, gat bhav', 'Natya: drama, a dance drama', 'Compare all three in one table'], 1],
+['Give the distinctive features of the Lucknow and Jaipur gharana.', ['Lucknow: nazakat, bhava, thumri, soft line', 'Jaipur: strong tatkar, layakari, parans, bhajans, chakkars', 'Patrons and places', 'Main artists of each'], 2],
+['Narrate a gat bhav in order.', ['Name of the story and its source', 'Place, persons, paltas', 'The events one after another', 'The turning point', 'The rasa of the whole'], 3],
+['Write about Surdas or Meerabai.', ['Time, place and guru', 'Main work and language', 'The bhava of the poems', 'One poem that is danced in Kathak'], 2]],
 taal:[['ektaal', 'theka'], ['ektaal', 'dugun'], ['jhaptaal', 'dugun'], ['teentaal', 'dugun']]},
 
 {id:'madhyama-purna', name:'Madhyama Purna', hi:'मध्यमा पूर्ण', blurb:'Temple and court, the four abhinayas, glances and eyebrows, and Teentaal in five layakaris.', image:'close-face', papers:[{name:'Theory', lines:lines(`
@@ -98,10 +98,10 @@ benefits | Physical, psychological and intellectual benefits of Kathak | vichar-
 layakari | Write Teental in Aadhi (½), Pauni (¾), Kuadi (1¼), Aadi (1½) and Biadi (1¾) | padhati--layakari-teentaal
 compositions | Notations from Teental, Rupak and Ektaal | padhati--taal-likhit taal:teentaal taal:rupak taal:ektaal | The thekas are here. ${COMING}
 `)}], ask:'abhinaya angika vachika sattvika aharya tandava lasya drishti bhru layakari aadhi pauni kuadi aadi biadi', write:[
-['Compare the mandir and the darbar tradition of Kathak.', ['Purpose, audience and place', 'Pieces: vandana and bhajan, aamad and thumri', 'Music and dress', 'How both live on in a recital today']],
-['Explain the four kinds of abhinaya with examples.', ['Angika: body and hands', 'Vachika: word and song', 'Aharya: dress and ornament', 'Sattvika: feeling that shows of itself']],
-['Give the features of the Banaras gharana.', ['Founder Janki Prasad', 'Dance bols of its own, use of the heel', 'Chakkars to both sides', 'Main artists']],
-['What are the benefits of Kathak?', ['Physical: strength, balance, posture', 'Psychological: confidence, calm, patience', 'Intellectual: memory, counting, attention']]],
+['Compare the mandir and the darbar tradition of Kathak.', ['Purpose, audience and place', 'Pieces: vandana and bhajan, aamad and thumri', 'Music and dress', 'How both live on in a recital today'], 3],
+['Explain the four kinds of abhinaya with examples.', ['Angika: body and hands', 'Vachika: word and song', 'Aharya: dress and ornament', 'Sattvika: feeling that shows of itself'], 1],
+['Give the features of the Banaras gharana.', ['Founder Janki Prasad', 'Dance bols of its own, use of the heel', 'Chakkars to both sides', 'Main artists'], 2],
+['What are the benefits of Kathak?', ['Physical: strength, balance, posture', 'Psychological: confidence, calm, patience', 'Intellectual: memory, counting, attention'], 2]],
 taal:[['teentaal', 'aadhi'], ['teentaal', 'pauni'], ['teentaal', 'kuadi'], ['teentaal', 'aadi'], ['teentaal', 'biadi'], ['rupak', 'theka'], ['rupak', 'dugun'], ['ektaal', 'dugun']]},
 
 {id:'visharad-pratham', name:'Visharad Pratham', hi:'विशारद प्रथम', blurb:'Natya, rasa and nayaka, the terms of the masters, and the rare taals of 13, 14 and 15.', image:'first-performance', papers:[{name:'Paper I', lines:lines(`
@@ -132,13 +132,13 @@ n-dhamaar2 | Dhamaar, 14 matras | taal:dhamaar taal:dhamaar--dhamaar-aamad taal:
 n-gaj | Gaj-jhampa, 15 matras | taal:gajjhampa padhati--rare-taals | The theka is here. ${COMING}
 n-sawari | Pancham Sawari, 15 matras | taal:pancham-sawari taal:pancham-sawari--pancham-sawari-aamad taal:pancham-sawari--pancham-sawari-tatkaar taal:pancham-sawari--pancham-sawari-sada-toda taal:pancham-sawari--pancham-sawari-kavitta taal:pancham-sawari--pancham-sawari-chakradaar-toda taal:pancham-sawari--pancham-sawari-paran
 `)}], ask:'rasa sthayibhava vibhava anubhava vyabhichari tipalli kavitta farmaishi bedam tribhanga sudhanga laagdaant anulom pratilom bhramari nyasvinyas ashtapadi dhrupad thumri chaturang tirvat tarana chaiti kajri hori', write:[
-['How did natya begin, and what is its purpose?', ['Brahma made the fifth Veda from the four Vedas', 'Bharata and his hundred sons, Indra\'s banner festival', 'Purpose: to teach and to delight everyone', 'Kinds of presentation, theatre, purvaranga']],
-['Explain the four nayakas with an example for each.', ['Dhirodatta: Rama', 'Dhiralalita: Krishna in the raas, or King Udayana', 'Dhiroddhata: Ravana, Parashurama', 'Dhiraprashanta: Charudatta, the calm Brahmin or merchant']],
-['Name the ten elements, the dasha pranas, of taal.', ['Kaala, Marga, Kriya, Anga, Graha', 'Jati, Kala, Laya, Yati, Prastara', 'One sentence for each']],
-['What did Wajid Ali Shah and Chakradhar Singh give to Kathak?', ['Lucknow: thumri, Rahas, gurus with a salary, books', 'Raigarh: masters of two gharanas, new bols, great books', 'Compare the two']],
-['Essay: Raas and Kathak.', ['What raas means, the Bhagavata Purana', 'Raas Lila in Braj', 'What both share: story, bols, poetry, turns', 'The Rahas at Lucknow', 'Raas in Kathak today']],
-['Essay: The relation of Thumri with Kathak.', ['Word and form', 'Lucknow, Wajid Ali Shah, Bindadin', 'Bandish and bol banav', 'Bhava batana and sanchari', 'What each gives the other']],
-['Essay: The qualities and drawbacks of a dancer.', ['The ten inner qualities', 'What Kathak needs', 'Faults, and how to cure them', 'Your own work']]],
+['How did natya begin, and what is its purpose?', ['Brahma made the fifth Veda from the four Vedas', 'Bharata and his hundred sons, Indra\'s banner festival', 'Purpose: to teach and to delight everyone', 'Kinds of presentation, theatre, purvaranga'], 2],
+['Explain the four nayakas with an example for each.', ['Dhirodatta: Rama', 'Dhiralalita: Krishna in the raas, or King Udayana', 'Dhiroddhata: Ravana, Parashurama', 'Dhiraprashanta: Charudatta, the calm Brahmin or merchant'], 1],
+['Name the ten elements, the dasha pranas, of taal.', ['Kaala, Marga, Kriya, Anga, Graha', 'Jati, Kala, Laya, Yati, Prastara', 'One sentence for each'], 1],
+['What did Wajid Ali Shah and Chakradhar Singh give to Kathak?', ['Lucknow: thumri, Rahas, gurus with a salary, books', 'Raigarh: masters of two gharanas, new bols, great books', 'Compare the two'], 2],
+['Essay: Raas and Kathak.', ['What raas means, the Bhagavata Purana', 'Raas Lila in Braj', 'What both share: story, bols, poetry, turns', 'The Rahas at Lucknow', 'Raas in Kathak today'], 3],
+['Essay: The relation of Thumri with Kathak.', ['Word and form', 'Lucknow, Wajid Ali Shah, Bindadin', 'Bandish and bol banav', 'Bhava batana and sanchari', 'What each gives the other'], 3],
+['Essay: The qualities and drawbacks of a dancer.', ['The ten inner qualities', 'What Kathak needs', 'Faults, and how to cure them', 'Your own work'], 3]],
 taal:[['dhamaar', 'theka'], ['raas', 'theka'], ['gajjhampa', 'theka'], ['pancham-sawari', 'theka'], ['dhamaar', 'dugun'], ['raas', 'dugun'], ['jhaptaal', 'dugun']]},
 
 {id:'visharad-purna', name:'Visharad Purna', hi:'विशारद पूर्ण', blurb:'Old texts and epics, all the nayikas, gods in the hands, the modern stage, and the taals of 15, 17 and 18.', image:'gods-ask-brahma', papers:[{name:'Paper I', lines:lines(`
@@ -170,14 +170,14 @@ arts | Correlation of Dance with singing, instrument playing, painting, sculptur
 n-matta | Matta taal, 18 matras | taal:matta padhati--rare-taals | The theka is here. ${COMING}
 n-raas | Raas taal, 13 matras | taal:raas taal:raas--aamad taal:raas--sada-toda taal:raas--paran taal:raas--chakradaar-toda | Aamad, Toda, Paran and Chakkardar are here. Farmaishi Paran and Parmelu are coming from the teacher.
 `)}], ask:'lokdharmi natyadharmi padmini chitrini shankhini hastini svakiya parakiya samanya mugdha madhyanayika praudha kalahantarita vasakasajja virahotkanthita svadhinapatika parmelu farmaishi cyclorama devahasta rasa laya taal', write:[
-['Compare the hastas of the Natyashastra and the Abhinaya Darpana.', ['24 and 13 against 28 and 23, and the nritta hastas', 'Hastas found in only one of them', 'Uses: theatre and dance', 'Extra groups in the Abhinaya Darpana']],
-['Describe Odissi, Kuchipudi and Mohiniyattam.', ['Origin and territory', 'Content: the main items', 'Costume', 'Instruments']],
-['How did laya and taal begin, and why do they matter in Kathak?', ['Laya in nature', 'Damaru, tandava and lasya in tradition', 'Natyashastra, Sangita Ratnakara, theka', 'Tatkar, sam, layakari, padhant']],
-['Explain lokdharmi and natyadharmi with examples from Kathak.', ['Lokdharmi: close to daily life', 'Natyadharmi: stylised, by the rules of the stage', 'One line of a thumri shown in both ways']],
-['Essay: Pt. Birju Maharaj.', ['Family, childhood, gurus', 'Teaching, Kathak Kendra, Kalashram', 'His art: rhythm, thumri, group works, films', 'Honours and pupils']],
-['Essay: The popularity of Indian dance abroad.', ['Uday Shankar and Menaka', 'Tours after independence', 'Families, schools, universities', 'Artists abroad, chances and dangers']],
-['Essay: Dance and the other arts.', ['The chain in the Vishnudharmottara Purana', 'Song, instruments, painting, sculpture, literature', 'Rasa joins them']],
-['Essay: Kavitta and Thumri in Kathak.', ['What each one is', 'A table of the differences', 'Why each matters', 'An example of each']]],
+['Compare the hastas of the Natyashastra and the Abhinaya Darpana.', ['24 and 13 against 28 and 23, and the nritta hastas', 'Hastas found in only one of them', 'Uses: theatre and dance', 'Extra groups in the Abhinaya Darpana'], 2],
+['Describe Odissi, Kuchipudi and Mohiniyattam.', ['Origin and territory', 'Content: the main items', 'Costume', 'Instruments'], 2],
+['How did laya and taal begin, and why do they matter in Kathak?', ['Laya in nature', 'Damaru, tandava and lasya in tradition', 'Natyashastra, Sangita Ratnakara, theka', 'Tatkar, sam, layakari, padhant'], 2],
+['Explain lokdharmi and natyadharmi with examples from Kathak.', ['Lokdharmi: close to daily life', 'Natyadharmi: stylised, by the rules of the stage', 'One line of a thumri shown in both ways'], 1],
+['Essay: Pt. Birju Maharaj.', ['Family, childhood, gurus', 'Teaching, Kathak Kendra, Kalashram', 'His art: rhythm, thumri, group works, films', 'Honours and pupils'], 3],
+['Essay: The popularity of Indian dance abroad.', ['Uday Shankar and Menaka', 'Tours after independence', 'Families, schools, universities', 'Artists abroad, chances and dangers'], 3],
+['Essay: Dance and the other arts.', ['The chain in the Vishnudharmottara Purana', 'Song, instruments, painting, sculpture, literature', 'Rasa joins them'], 3],
+['Essay: Kavitta and Thumri in Kathak.', ['What each one is', 'A table of the differences', 'Why each matters', 'An example of each'], 3]],
 taal:[['choti-sawari', 'theka'], ['shikhar', 'theka'], ['matta', 'theka'], ['raas', 'theka'], ['raas', 'dugun'], ['matta', 'dugun'], ['shikhar', 'dugun']]}
   ];
 

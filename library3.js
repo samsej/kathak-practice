@@ -1,10 +1,10 @@
 // The learning library, part 3: chapters added from the parts of the Abhinaya Darpana and Natyashastra that the first two files leave out.
-// Each entry carries everything one chapter needs: text, verses, the one-at-a-time section, reading, recap, quiz and videos.
+// Each entry carries everything one chapter needs: text, verses, the one-at-a-time section, reading, recap and videos.
 {
 const cards = rows => '<dl class="cards">' + rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('') + '</dl>';
 const chapter = (section, after, c) => {
-  const list = LIBRARY.find(s => s.id === section).chapters, {id, title, body, verses, steps, sanskrit, more, quiz} = c;
-  list.splice(list.findIndex(x => x.id === after) + 1, 0, {id, title, body, quiz, videos:[]});
+  const list = LIBRARY.find(s => s.id === section).chapters, {id, title, body, verses, steps, sanskrit, more} = c;
+  list.splice(list.findIndex(x => x.id === after) + 1, 0, {id, title, body, videos:[]});
   if (verses) VERSES[id] = verses; if (sanskrit) SANSKRIT[id] = sanskrit; if (steps) STEPS[id] = {...steps, ...(sanskrit && {group:id})}; MORE[id] = more;
 };
 // The hands each verse names. Where a photo or painting truly shows the pose it is given in the item itself; the rest is left to the words.
@@ -37,8 +37,7 @@ chapter('mudras', 'gods', {id:'deities', title:'Hands for gods and guardians', b
 <h3>The eight directions</h3>
 <table><thead><tr><th>Direction</th><th>Guardian</th></tr></thead><tbody><tr><td>East</td><td>Indra</td></tr><tr><td>South-east</td><td>Agni</td></tr><tr><td>South</td><td>Yama</td></tr><tr><td>South-west</td><td>Nirriti</td></tr><tr><td>West</td><td>Varuna</td></tr><tr><td>North-west</td><td>Vayu</td></tr><tr><td>North</td><td>Kubera</td></tr><tr><td>North-east</td><td>Ishana, a form of Shiva</td></tr></tbody></table>
 <h3>In Kathak</h3><p>A vandana or a Shiv paran usually shows a god by what the god wears and does: the moon in the hair, the flute, the trunk. The pairs on this page are the formal hands of the book. Exams ask for them, and they mix well with the freer gestures.</p>`,
- recap:['Sixteen deities, each with a pair of hands.','Eight guardians watch the eight directions.','Lakshmi holds Kapittha at the shoulders, and Ganesha at the chest.','Kathak also shows gods through what they carry and do.']},
- quiz:[['Which hands show Vishnu?',['Two Tripatakas','Two Mushtis','Anjali'],0,'Both hands hold Tripataka.'],['Where does Ganesha hold his two Kapitthas?',['Above the head','At the chest','Behind the back'],1,'Lakshmi holds hers at the shoulders.'],['Who guards the east?',['Varuna','Kubera','Indra'],2,'Varuna guards the west and Kubera the north.']]});
+ recap:['Sixteen deities, each with a pair of hands.','Eight guardians watch the eight directions.','Lakshmi holds Kapittha at the shoulders, and Ganesha at the chest.','Kathak also shows gods through what they carry and do.']}});
 
 chapter('mudras', 'deities', {id:'planets', title:'Hands for the nine planets', body:`
 <p>The <i>navagraha</i> are the nine heavenly bodies of Indian astronomy: the sun, the moon, five planets, and Rahu and Ketu, the two points where the moon\'s path crosses the sun\'s. The <i>Abhinaya Darpana</i> gives a pair of hands for each.</p>`,
@@ -56,8 +55,7 @@ chapter('mudras', 'deities', {id:'planets', title:'Hands for the nine planets', 
  more:{html:`
 <h3>A way to remember them</h3><p>Seven of the nine are the days of the week, in order. Say the day, make the hands, and move on. Add Rahu and Ketu at the end.</p>
 <h3>Try it</h3><p>Set a slow Rupak, seven beats, on the <a href="taal.html">practice page</a>. Show one planet on each beat, from Sunday to Saturday.</p>`,
- recap:['Nine bodies: sun, moon, five planets, Rahu and Ketu.','Seven of them name the days of the week.','Chandra: Alapadma and Pataka.','Rahu\'s left hand is the snake\'s head.']},
- quiz:[['How many bodies are in the navagraha?',['Seven','Nine','Twelve'],1,'Nava means nine.'],['Which planet is Shani?',['Saturn','Mars','Venus'],0,'His day is Saturday.'],['Which left hand shows Rahu?',['Alapadma','Mushti','Sarpashirsha'],2,'It is the snake\'s head.']]});
+ recap:['Nine bodies: sun, moon, five planets, Rahu and Ketu.','Seven of them name the days of the week.','Chandra: Alapadma and Pataka.','Rahu\'s left hand is the snake\'s head.']}});
 
 chapter('mudras', 'planets', {id:'family', title:'Hands for the family', body:`
 <p>A story needs people. The <i>Abhinaya Darpana</i> has hands for eleven family relations, called <i>bandhava hastas</i>. In each, Shikhara usually stands for a man and Mrigashirsha for a woman.</p>`,
@@ -78,8 +76,7 @@ chapter('mudras', 'planets', {id:'family', title:'Hands for the family', body:`
 <h3>How the system works</h3><p>Most of these are small sentences, not single signs. First show where the person comes from: the belly for birth, the throat for marriage. Then show Shikhara for a man or Mrigashirsha for a woman.</p>
 <h3>In Kathak</h3><p>In gat bhav you usually become the person instead of naming them. Yashoda is a way of standing. These hands are useful when a character speaks about someone who is not there, as in <i>my mother-in-law is awake</i>, a line that many thumris use.</p>
 <p class="note">The same part of the book also gives hands for the four varnas, the old social classes. We have left them out because they describe caste and not dance. An exam syllabus may still list them, so ask your teacher.</p>`,
- recap:['Eleven relations.','Shikhara for a man, Mrigashirsha for a woman.','Belly for birth, throat for marriage.','In gat bhav you become the person.']},
- quiz:[['Which hand usually stands for a woman in this list?',['Mrigashirsha','Mushti','Suchi'],0,'Shikhara stands for a man.'],['Which two hands show a married couple?',['Two Patakas','Shikhara and Mrigashirsha','Two Suchis'],1,'The left hand holds Shikhara and the right Mrigashirsha.'],['Hamsasya at the throat points to what?',['Hunger','A song','Marriage'],2,'It recalls the marriage thread.']]});
+ recap:['Eleven relations.','Shikhara for a man, Mrigashirsha for a woman.','Belly for birth, throat for marriage.','In gat bhav you become the person.']}});
 
 chapter('anga', 'neck', {id:'brows', title:'Seven movements of the eyebrows', body:`
 <p>The brows are small, but they change a face more than anything else. This list of <i>bhru</i> movements comes from chapter 8 of the <i>Natyashastra</i>, which names seven. Some modern books and websites teach a shorter list of six.</p>`,
@@ -95,8 +92,7 @@ chapter('anga', 'neck', {id:'brows', title:'Seven movements of the eyebrows', bo
  more:{nayaka:['face','Brows and eyes work together. Kathak dancer Tina Tambe.'], html:`
 <h3>In Kathak</h3><p>Rechita is a Kathak dancer\'s friend. One brow, lifted on sam at the end of a tukra, can say <i>did you see that?</i> without a word. In a thumri, chatura belongs to shringara and bhrukuti to the khandita nayika.</p>
 <h3>Practise with a mirror</h3><ol class="steps"><li>Raise both brows for four beats and lower them for four.</li><li>Hold one brow still with a finger and raise the other. Then change.</li><li>Let go of the finger. It may take weeks, and some people can lift only one side.</li><li>Finish with sahaja and let the forehead rest.</li></ol>`,
- recap:['Seven movements in the Natyashastra.','Both brows up can mean wonder, joy or anger.','Knitted brows mean fury.','Rechita, one brow raised, belongs to pure dance.']},
- quiz:[['Which movement shows blazing anger?',['Sahaja','Bhrukuti','Chatura'],1,'The brows are drawn together.'],['What does sahaja mean?',['Natural','Raised','Crooked'],0,'The brows stay as they are.'],['Which movement does the Natyashastra give to pure dance?',['Patana','Kunchita','Rechita'],2,'One brow is raised with grace.']]});
+ recap:['Seven movements in the Natyashastra.','Both brows up can mean wonder, joy or anger.','Knitted brows mean fury.','Rechita, one brow raised, belongs to pure dance.']}});
 
 chapter('anga', 'brows', {id:'stances', title:'Ten stances and six ways of standing', body:`
 <p>The <i>Abhinaya Darpana</i> lists ten <i>mandalas</i>, stances with a set place for the feet, knees and hands. It then gives six <i>sthanakas</i>, simple ways to stand or sit. Kathak is danced mostly upright, but its poses, parans and stories borrow many of these.</p>`,
@@ -124,8 +120,7 @@ chapter('anga', 'brows', {id:'stances', title:'Ten stances and six ways of stand
 <h3>About the pictures</h3><p>The 3D hands are the ones each verse names. For the legs and the line of the body, follow the words, and let your teacher correct you.</p>
 <h3>In Kathak</h3><p>Look for the archer in Rama or Arjuna pieces, the crossed feet of Krishna in a murali gat, and the drop to one knee on the last sam of a paran. Between them, Kathak returns to its own upright stance.</p>
 <p>Warm up first, and do not hold a deep stance if your knees hurt.</p>`,
- recap:['Ten mandalas and six sthanakas.','Alidha is the archer.','Svastika, the crossed stance, suits Krishna with his flute.','Kathak itself stays mostly upright.']},
- quiz:[['Which stance shows an archer?',['Alidha','Samapada','Brahma'],0,'The left hand holds the bow and the right draws the string.'],['Which stance is used for a sage in meditation on one leg?',['Ayata','Ekapada','Prerita'],1,'Eka is one and pada is foot.'],['How is Kathak mostly danced?',['Sitting','In a deep bend','Upright'],2,'It borrows the deeper stances for poses and stories.']]});
+ recap:['Ten mandalas and six sthanakas.','Alidha is the archer.','Svastika, the crossed stance, suits Krishna with his flute.','Kathak itself stays mostly upright.']}});
 
 chapter('anga', 'turns', {id:'steps', title:'Eight steps and five leaps', body:`
 <p>A <i>chari</i> is a way of moving the feet, and an <i>utplavana</i> is a leap. The <i>Abhinaya Darpana</i> lists eight of the first and five of the second.</p>`,
@@ -151,8 +146,7 @@ chapter('anga', 'turns', {id:'steps', title:'Eight steps and five leaps', body:`
 <h3>Try it</h3><ol class="steps"><li>Strike with the flat foot, right and left, for four beats.</li><li>Strike with the heel only for four beats.</li><li>Strike with the toes only for four beats.</li><li>Mix them: flat, heel, flat, toes.</li></ol>
 <p>Leap only on a floor with some give, and land softly with bent knees.</p>
 <p class="note">The descriptions of the leaps are very short in the text. Teachers read them in different ways.</p>`,
- recap:['Eight charis and five utplavanas.','Kuttana, the strike, is nearest to tatkar.','Sarana glides and Vegini runs.','Ashva is the leap of the horse.']},
- quiz:[['Which step strikes the ground?',['Sarana','Kuttana','Chalana'],1,'With the heel, the toes or the whole sole.'],['What is an utplavana?',['A leap','A glance','A drum'],0,'The Abhinaya Darpana lists five.'],['Sarana moves like which creature?',['A horse','A peacock','A leech'],2,'One heel is drawn along the ground to the other.']]});
+ recap:['Eight charis and five utplavanas.','Kuttana, the strike, is nearest to tatkar.','Sarana glides and Vegini runs.','Ashva is the leap of the horse.']}});
 
 chapter('rasa', 'passing-moods', {id:'styles', title:'Natural or stylised: the ways to stage a feeling', body:`
 <p>The <i>Natyashastra</i> asks one more question. You know the feeling. Now, in what manner will you show it? It offers two <i>dharmis</i>, or practices, and four <i>vrittis</i>, or styles.</p>`,
@@ -168,8 +162,7 @@ chapter('rasa', 'passing-moods', {id:'styles', title:'Natural or stylised: the w
 <table><thead><tr><th>Manner</th><th>Region</th><th>Styles it prefers</th></tr></thead><tbody><tr><td>Avanti</td><td>West and centre, such as Malwa and Saurashtra</td><td>Sattvati and Kaishiki</td></tr><tr><td>Dakshinatya</td><td>South</td><td>Kaishiki, with much song and dance</td></tr><tr><td>Panchali</td><td>North, such as Panchala and Shurasena</td><td>Sattvati and Arabhati</td></tr><tr><td>Odra Magadhi</td><td>East, such as Magadha and Vanga</td><td>Bharati and Kaishiki</td></tr></tbody></table>
 <p>Braj, the land of Krishna, lies in old Shurasena. These are ideas about theatre from long before Kathak, so do not read them as a map of today\'s dances.</p>
 <h3>Try it</h3><p>Drink a glass of water. First, with a real glass. Then with an empty hand, in time with eight beats, so that a person across the room can tell it is cold. You have crossed from lokadharmi to natyadharmi.</p>`,
- recap:['Lokadharmi is natural. Natyadharmi is stylised.','Four vrittis: graceful, noble, fierce, verbal.','Each vritti is traced to one Veda.','Gat bhav is natyadharmi through and through.']},
- quiz:[['An empty hand holds an imagined flute. Which practice is this?',['Lokadharmi','Natyadharmi'],1,'The stage has its own language.'],['Which style suits shringara?',['Kaishiki','Arabhati','Bharati'],0,'It is the graceful style.'],['Arabhati is full of what?',['Quiet talk','Fighting and leaping','Sleep'],1,'It suits fury, fear and disgust.']]});
+ recap:['Lokadharmi is natural. Natyadharmi is stylised.','Four vrittis: graceful, noble, fierce, verbal.','Each vritti is traced to one Veda.','Gat bhav is natyadharmi through and through.']}});
 
 chapter('taal', 'laya', {id:'ten-pranas', title:'The ten life breaths of taal', body:`
 <p>Theory books say that a taal lives through ten things, its <i>dasha prana</i>. The list is old, and some of the ten are hardly used today. Kathak exams often ask for them, so here they are in Hindustani terms.</p>`,
@@ -190,8 +183,7 @@ chapter('taal', 'laya', {id:'ten-pranas', title:'The ten life breaths of taal', 
 <table><thead><tr><th>Yati</th><th>Three lines of bols</th></tr></thead><tbody><tr><td>Sama</td><td>takita takita<br>takita takita<br>takita takita</td></tr><tr><td>Srotogata</td><td>takita<br>takita takita<br>takita takita takita</td></tr><tr><td>Gopuchcha</td><td>takita takita takita<br>takita takita<br>takita</td></tr><tr><td>Mridanga</td><td>takita<br>takita takita takita<br>takita</td></tr><tr><td>Damaru</td><td>takita takita takita<br>takita<br>takita takita takita</td></tr></tbody></table>
 <p class="note">Older books define yati by speed, slow to fast or fast to slow. Dancers usually explain it by length, as here.</p>
 <h3>Try it</h3><p>Say the gopuchcha lines over Teentaal and finish with a tihai. You have the beginning of a composition.</p>`,
- recap:['Ten pranas, from time to expansion.','A clap is an action with sound, and khali is silent.','Five jatis: 3, 4, 5, 7 and 9.','Yati is the shape of a piece.']},
- quiz:[['Which kind of kriya is khali?',['Silent','With sound'],0,'It is nihshabda.'],['How many counts are in khanda jati?',['Three','Five','Nine'],1,'Tisra is 3 and sankirna is 9.'],['Which yati narrows like a cow\'s tail?',['Sama','Srotogata','Gopuchcha'],2,'Srotogata does the opposite and grows like a river.']]});
+ recap:['Ten pranas, from time to expansion.','A clap is an action with sound, and khali is silent.','Five jatis: 3, 4, 5, 7 and 9.','Yati is the shape of a piece.']}});
 
 // Four more single hands from the same book, and more books, added to chapters that already exist.
 MORE['single-hand'].html += `

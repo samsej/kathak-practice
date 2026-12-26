@@ -143,7 +143,8 @@ table{border-collapse:collapse;width:100%;background:var(--card);line-height:1.4
 #quiz fieldset{border:1px solid var(--edge);background:var(--card);border-radius:18px;padding:18px 20px 14px;margin:0 0 16px}legend{float:left;width:100%;font-weight:700;font-size:18.5px;padding:0;margin-bottom:10px;line-height:1.35}legend+*{clear:both}
 fieldset button{display:flex;width:100%;text-align:left;font-weight:500;margin-bottom:8px;border-radius:14px;padding:8px 16px;background:var(--row);border-color:var(--line)}
 fieldset button:disabled{cursor:default;color:var(--ink);opacity:1}fieldset .right{background:var(--right);border-color:var(--right);color:var(--on)!important}fieldset .wrong{background:var(--fill);border-color:var(--fill);color:var(--on)!important}fieldset p{margin:4px 0 0}
-#score{font:600 28px/1.2 var(--big)}
+#score{font:600 28px/1.2 var(--big)}#end .o{display:flex;flex-wrap:wrap;gap:10px}#end .o button:first-child{background:var(--fill);border-color:var(--fill);color:var(--on)}#end{margin-top:20px}#end p{margin:0 0 12px}
+.grades{display:flex;gap:8px;margin:14px 0 10px;scroll-margin-top:90px}.grades button{padding:4px 18px;min-height:44px}.grades [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--on)}.grades .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#quiz{scroll-margin-top:80px}
 /* the syllabus */
 #cards.levels{grid-template-columns:repeat(4,minmax(0,1fr))}#cards.levels .count{margin:auto 12px 8px}#cards .meter{margin:0 12px 14px}.then{font-size:32px;font-weight:600;margin-top:44px}#lib .then+p{margin-top:6px}
 .meter{height:9px;border-radius:5px;background:var(--panel);border:1px solid var(--edge);overflow:hidden}.meter i{display:block;height:100%;background:var(--accent)}#so{max-width:420px;margin-bottom:20px}#open #so .count{margin:0 0 6px}
@@ -186,9 +187,8 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <footer><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p><p>Your progress, recitation scores and history stay in this browser<span data-acc>, and there is no login</span>. <a href="privacy.html">Privacy</a>. Videos belong to the dancers and channels named beside them, and play from YouTube. Photographs and paintings come from Wikimedia Commons, with the maker and licence under each one.</p>
 <p>Verses follow the texts at <a href="https://sanskritdocuments.org">sanskritdocuments.org</a>. The meanings, drawings and lessons are our own. The verses are read by the voice built into your device.</p>
 <p>The dance has many schools. Where this site and your teacher differ, follow your teacher. Hand model: MakeHuman, CC0, on the joints of the WebXR generic hand, © 2019 Amazon, MIT licence.</p></footer>
-<script src="library1.js?v=17"></script>
+<script src="library1.js?v=18"></script>
 <script src="library2.js?v=17"></script>
-<script src="quizzes.js?v=17"></script>
 <script src="videos.js?v=16"></script>
 <script src="mudras.js?v=17"></script>
 <script src="speak.js?v=17"></script>
@@ -199,29 +199,31 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <script src="more.js?v=17"></script>
 <script src="face.js?v=18"></script>
 <script src="clips.js?v=17"></script>
-<script src="library3.js?v=17"></script>
+<script src="library3.js?v=18"></script>
 <script src="reading1.js?v=2"></script>
 <script src="reading2.js?v=2"></script>
 <script src="reading3.js?v=2"></script>
 <script src="syllabus1.js?v=3"></script>
 <script src="syllabus2.js?v=3"></script>
 <script src="syllabus3.js?v=2"></script>
-<script src="hub1.js?v=1"></script>
-<script src="hub2.js?v=1"></script>
-<script src="hub3.js?v=1"></script>
+<script src="hub1.js?v=2"></script>
+<script src="hub2.js?v=2"></script>
+<script src="hub3.js?v=2"></script>
 <script src="taals.js?v=6"></script>
-<script src="topics1.js?v=1"></script>
-<script src="topics2.js?v=1"></script>
-<script src="topics3.js?v=1"></script>
-<script src="topics4.js?v=1"></script>
-<script src="hub.js?v=2"></script>
-<script src="course.js?v=1"></script>
+<script src="topics1.js?v=2"></script>
+<script src="topics2.js?v=2"></script>
+<script src="topics3.js?v=2"></script>
+<script src="topics4.js?v=2"></script>
+<script src="hub.js?v=3"></script>
+<script src="course.js?v=2"></script>
 <script src="read.js?v=10"></script>
-<script src="find.js?v=29"></script>
+<script src="find.js?v=30"></script>
 <script src="app.js?v=3"></script>
-<script src="log.js?v=3"></script>
+<script src="log.js?v=4"></script>
 <script src="cloud.js?v=4"></script>
 <script src="gate.js?v=2"></script>
+<script src="questions.js?v=1"></script>
+<script src="asks.js?v=1"></script>
 <script>
 {
 const app = document.getElementById('app'), $ = s => app.querySelector(s), KEY = Log.key('kathak-library');
@@ -282,13 +284,13 @@ const kind = s => s.course ? 'Syllabus topics' : HUB.kinds[s.kind][0];
 // a page of the library that was opened from a level of the syllabus leads back to that level
 const crumb = s => { const l = level(cameFrom()), on = l && l.papers.some(p => p.lines.some(x => x.to.some(t => t.split('--')[0] === s.id))); return (on ? `<a class="back" href="#syllabus--${l.id}">← Back to ${l.name}</a>` : '') + (s.course ? trail(['syllabus', 'Syllabus'], s.name) : trail(['library', 'Library'], ['library--' + s.kind, kind(s)], s.name)); };
 const kept = () => Log.who() ? 'Your progress is saved to your account' : 'Your progress is kept in this browser';
-const score = s => st.best[s.id] == null ? '' : `Best score: ${st.best[s.id]} of ${Math.min(10, s.quiz.length)}`;
+const PRACTICE = l => `syllabus--${l.id}--practice`, score = s => Asks.status(st.best, s.id), marks = l => Asks.status(st.best, PRACTICE(l));
 function section(s) {
   document.title = s.name + ' · Kathak practice';
   const had = s.chapters.filter(c => st.read[id(s, c)]).length, next = had && s.chapters.find(c => !st.read[id(s, c)]) || s.chapters[0];
   app.innerHTML = `<section id="sec" class="band">${crumb(s)}<div id="open"><img src="${cover(s)}" width="800" height="500" alt=""><div><p class="over">${kind(s)}</p><h1>${s.name}</h1><span lang="hi">${s.hi}</span><p>${s.blurb}</p>${counts(s)}<div class="o"><a class="go" href="#${id(s, next)}">${next === s.chapters[0] ? 'Start reading' : 'Continue reading'} →</a><small>${had ? `You have read ${had} of ${s.chapters.length}` : kept()}</small></div></div></div>
     <div class="two-up"><div class="box"><h2>Chapters</h2><ol id="chap">${s.chapters.map((c, i) => `<li><a href="#${id(s, c)}"><i>${i + 1}</i><span><b>${c.name}</b><span>${c.line}</span></span>${!Gate.chapter(s.id, c.id) ? Gate.LOCK : st.read[id(s, c)] ? '<em>Read</em>' : ''}</a></li>`).join('')}</ol></div>
-    <div class="box"><h2>Quizzes</h2><div class="quizrow"><a href="#${s.id}--${CHECK}">${ASK}<span><b>Knowledge Check</b><span>Multiple choice${score(s) ? '. ' + score(s) : ''}</span></span>${Gate.quiz() ? '<em>Start</em>' : Gate.LOCK}</a></div></div></div></section>`;
+    <div class="box"><h2>Quizzes</h2><div class="quizrow"><a href="#${s.id}--${CHECK}">${ASK}<span><b>Knowledge Check</b><span>${score(s) || 'Easy, medium and hard sets'}</span></span>${Gate.quiz() ? '<em>Start</em>' : Gate.LOCK}</a></div></div></div></section>`;
 }
 
 // --- the syllabus: seven levels, each line with its links and a tick (the lines are in course.js) ---
@@ -322,33 +324,38 @@ function levelPage(l) {
   const i = COURSE.levels.indexOf(l), nx = COURSE.levels[i + 1];
   app.innerHTML = `<section id="sec" class="band">${trail(['syllabus', 'Syllabus'], l.name)}<div id="open"><img src="img/${l.image}.webp" width="560" height="350" alt=""><div><p class="over">Level ${i + 1} of ${COURSE.levels.length}</p><h1>${l.name}</h1><span lang="hi">${l.hi}</span><p>${l.blurb}</p><div id="so"></div><div class="o"><a class="go" href="#syllabus--${l.id}--practice">Exam practice →</a><small>${kept()}</small></div></div></div>
     <div class="two-up"><div>${l.papers.map(p => `<div class="box paper"><h2>${p.name}</h2><ul class="lines2">${p.lines.map(x => `<li data-line="${x.id}"><button role="checkbox" aria-labelledby="ln-${x.id}"></button><div><p id="ln-${x.id}">${x.text}</p><div class="chips">${x.to.map(chip).join('')}</div>${x.wait ? `<p class="wait">${x.wait}</p>` : ''}</div></li>`).join('')}</ul></div>`).join('')}</div>
-    <div class="aside"><div class="box"><h2>Exam practice</h2><div class="quizrow"><a href="#syllabus--${l.id}--practice">${PEN}<span><b>Definitions, questions, notation</b><span>${l.ask.split(' ').length} definitions, ${l.write.length} written questions, ${l.taal.length} taals to write</span></span>${Gate.quiz() ? '<em>Start</em>' : Gate.LOCK}</a></div></div>
+    <div class="aside"><div class="box"><h2>Exam practice</h2><div class="quizrow"><a href="#syllabus--${l.id}--practice">${PEN}<span><b>Questions, definitions, notation</b><span>${marks(l) || 'Easy, medium and hard sets on this level'}</span></span>${Gate.quiz() ? '<em>Start</em>' : Gate.LOCK}</a></div></div>
     <div class="box"><h2>All levels</h2><ol id="chap">${COURSE.levels.map((x, j) => `<li><a href="#syllabus--${x.id}"${x === l ? ' aria-current="page"' : ''}><i>${j + 1}</i><span><b>${x.name}</b><span>${share(x).say}</span></span></a></li>`).join('')}</ol></div></div></div></section>`;
   const show = () => { $('#so').innerHTML = `<p class="count">${share(l).say}</p>${meter(l)}`; app.querySelectorAll('[data-line]').forEach(e => { const on = done(l, all(l).find(x => x.id === e.dataset.line)); e.classList.toggle('on', on); e.querySelector('button').setAttribute('aria-checked', on); }); };
   $('.two-up').onclick = e => { const b = e.target.closest('[role=checkbox]'); if (!b) return; const x = all(l).find(x => x.id === b.closest('li').dataset.line); st.tick[l.id + '.' + x.id] = done(l, x) ? -Date.now() : Date.now(); save(); show(); };
   show();
 }
-// --- exam practice: say or write the answer first, then open it ---
+// --- exam practice: ten questions to choose from, then three to say or write. Both follow the grade of the set ---
 function practice(l) {
   document.title = `Exam practice, ${l.name} · Kathak practice`;
   const head = `<section id="sec" class="band">${trail(['syllabus', 'Syllabus'], ['syllabus--' + l.id, l.name], 'Exam practice')}<article><h1>Exam practice<span>${l.name}</span></h1>`;
   if (!Gate.quiz()) { app.innerHTML = head + '<section></section></article></section>'; Gate.fill($('article>section'), `Exam practice for ${l.name}`, './' + location.hash); return; }
-  const terms = l.ask.split(' ').map(k => COURSE.terms[k]), hide = (q, a, say) => `<details class="ask"><summary><span>${q}</span><em>${say}</em></summary><div>${a}</div></details>`;
-  const taal = ([k, how]) => { const t = TAALS.find(x => x.id === k); return hide(`Write ${t.name} ${COURSE.how[how]}.`, how === 'theka' ? LIKHIT.one(t) : how === 'dugun' ? LIKHIT.facts(t) + LIKHIT.rows(t, 2) : SYLLABUS['laya-' + how].html, 'Show the notation'); };
-  app.innerHTML = head + `<p>Take pen and paper. Write or say your answer first, and open ours only then.${COURSE.form(l) ? ' ' + COURSE.form(l) : ''}</p>
-    <nav class="chips"><a class="chip" href="#x-def">Definitions</a><a class="chip" href="#x-write">Written questions</a><a class="chip" href="#x-taal">Taal notation</a></nav>
-    <h2 id="x-def">Definitions</h2><p class="note">Define each word in one or two sentences.</p>${terms.map(t => hide(t.name, `<p>${t.say}</p>`, 'Show')).join('')}
-    <h2 id="x-write">Written questions</h2><p class="note">A good answer has these points. Put them into your own sentences.</p>${l.write.map(([q, a]) => hide(q, `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`, 'Show the points')).join('')}
-    <h2 id="x-taal">Taal notation</h2><p class="note">Write the name, matras, vibhags, taali, khaali and theka, with all the signs.</p>${l.taal.map(taal).join('')}
+  // what is to be said or written: q the question, html the answer, g its grade
+  const hide = (q, a, say, g) => ({q, g, html:`<details class="ask"><summary><span>${q}</span><em>${say}</em></summary><div>${a}</div></details>`});
+  const terms = l.ask.split(' ').map(k => COURSE.terms[k]).map(t => hide(t.name, `<p>${t.say}</p>`, 'Show', 1)), written = l.write.map(([q, a, g]) => hide(q, `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`, 'Show the points', g));
+  const taals = l.taal.map(([k, how]) => { const t = TAALS.find(x => x.id === k); return hide(`Write ${t.name} ${COURSE.how[how]}.`, how === 'theka' ? LIKHIT.one(t) : how === 'dugun' ? LIKHIT.facts(t) + LIKHIT.rows(t, 2) : SYLLABUS['laya-' + how].html, 'Show the notation', how === 'theka' ? 1 : how === 'dugun' || how === 'aadhi' ? 2 : 3); });
+  // n of a list, of this grade first and otherwise of the nearest one
+  const some = (list, g, n) => { const out = []; for (const h of [g, g - 1, g - 2, g + 1, g + 2]) out.push(...Asks.pick(list.filter(x => x.g === h), n - out.length)); return out; };
+  const define = x => ({...x, html:x.html.replace('<span>', '<span>Define: ')}), three = g => g === 1 ? [...Asks.pick(terms, 2).map(define), ...some(written, 1, 1)] : g === 2 ? [...Asks.pick(terms, 1).map(define), ...some(written, 2, 1), ...some(taals, 2, 1)] : [...some(written, 3, 1), ...some(taals, 3, 2)];
+  app.innerHTML = head + `<p>Each set has ten questions on this level, and three to say or write.${COURSE.form(l) ? ' ' + COURSE.form(l) : ''}</p><section id="quiz"></section>
+    <details class="more"><summary>All the definitions, written questions and notation of this level</summary>
+    <h3>Definitions</h3><p class="note">Define each word in one or two sentences.</p>${terms.map(x => x.html).join('')}
+    <h3>Written questions</h3><p class="note">A good answer has these points. Put them into your own sentences.</p>${written.map(x => x.html).join('')}
+    <h3>Taal notation</h3><p class="note">Write the name, matras, vibhags, taali, khaali and theka, with all the signs.</p>${taals.map(x => x.html).join('')}</details>
     ${all(l).some(x => x.wait) ? '<p class="wait">Compositions to write in notation will follow when the teacher’s notation has arrived.</p>' : ''}
-    <nav id="way" aria-label="The way on"><span></span><a class="go" href="#syllabus--${l.id}">Back to ${l.name} →</a></nav></article></section>`;
-  $('article .chips').onclick = e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); $(a.getAttribute('href')).scrollIntoView(); };      // the address stays that of the page
+    <nav id="way" aria-label="The way on"><span>${marks(l)}</span><a class="go" href="#syllabus--${l.id}">Back to ${l.name} →</a></nav></article></section>`;
+  sets({key:PRACTICE(l), name:'Exam practice, ' + l.name, pool:Asks.level(l), status:() => marks(l), then:three});
 }
 
 // --- a chapter: the menu on the left, the lesson on the right ---
 const side = (s, c) => `<p class="over">${kind(s)}</p><h2><a href="#${s.id}">${s.name}</a></h2><span lang="hi">${s.hi}</span><p class="tip">${Gate.shut() ? 'The first chapters are open to everyone. An account opens the rest.' : kept() + '.'}</p>
   <h3>Chapters</h3><ol>${s.chapters.map((x, i) => `<li${st.read[id(s, x)] ? ' class="had"' : ''}><a href="#${id(s, x)}"${x === c ? ' aria-current="page"' : ''}><i>${i + 1}</i>${x.name}</a></li>`).join('')}</ol>
-  <h3>Quizzes</h3><ul><li><a href="#${s.id}--${CHECK}"${c ? '' : ' aria-current="page"'}>${ASK}<span>Knowledge Check<span>${score(s) || 'Multiple choice'}</span></span></a></li></ul>
+  <h3>Quizzes</h3><ul><li><a href="#${s.id}--${CHECK}"${c ? '' : ' aria-current="page"'}>${ASK}<span>Knowledge Check<span>${score(s) || 'Easy, medium, hard'}</span></span></a></li></ul>
   <h3 class="dim">${s.course ? 'Other topics' : 'Other sections'}</h3><ul>${LIBRARY.filter(x => x !== s && x.course === s.course).map(x => `<li><a href="#${x.id}">${x.name}<small>${x.chapters.length} ch</small></a></li>`).join('')}</ul>`;
 const frame = (s, c, body) => {
   app.innerHTML = `<div id="sec" class="band">${crumb(s)}<div id="read"><nav class="side" aria-label="Chapters">${side(s, c)}</nav><article>${body}</article></div>
@@ -394,26 +401,40 @@ function way(s, c) {
   $('#nx').onclick = had1;
   $('#rd').onclick = () => { if (read) { delete st.read[key]; save(); } else had1(); app.querySelectorAll('.side ol').forEach(o => o.children[i].classList.toggle('had', !read)); way(s, c); $('#rd').focus({preventScroll:true}); };
 }
-// --- the quiz of a section: ten of its questions, others each time ---
-const mix = l => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+// --- sets of ten questions in three grades (asks.js). A pass, or the wish for the next set, leads to the next grade ---
+// {key: where the best results are kept, name, pool, status: a line on what was passed, then(g): more to say or write after the ten}
+function sets({key, link = key, name, pool, status, then}) {
+  const box = $('#quiz'), {GRADES, PASS} = Asks, set = g => `${GRADES[g - 1].toLowerCase()} set`;
+  const start = (g, turn) => {
+    let done = 0, right = 0; const qs = Asks.set(pool, g), more = then?.(g) || [], up = Math.min(3, g + 1), on = `<button data-g="${up}">${g < 3 ? `Next set: ${GRADES[up - 1]}` : 'Next set: more hard questions'}</button>`, again = g < 3 ? `<button data-g="${g}">Another ${set(g)}</button>` : '';
+    box.innerHTML = `<div class="grades" role="group" aria-label="Difficulty">${GRADES.map((x, i) => `<button data-g="${i + 1}" aria-pressed="${i + 1 === g}">${x}${Asks.passed(st.best, key, i + 1) ? '<span> ✓<span class="sr"> passed</span></span>' : ''}</button>`).join('')}</div>
+      <p class="note">${PASS} of ${qs.length} right is a pass, and the next set is harder.</p>
+      ${qs.map((q, i) => `<fieldset data-q="${i}"><legend>${i + 1}. ${q.q}</legend>${q.o.map((o, j) => `<button data-o="${j}">${o.t}</button>`).join('')}<p role="status"></p></fieldset>`).join('')}
+      ${more.length ? `<h2>Say or write</h2><p class="note">Answer aloud or on paper first, then open ours. These are not scored.</p>${more.map(x => x.html).join('')}` : ''}<div id="end" role="status"><div class="o">${on}</div></div>`;
+    box.querySelectorAll('.ask').forEach((d, i) => d.ontoggle = () => Asks.told(more[i], true));
+    if (turn) { box.scrollIntoView({behavior:'instant'}); box.querySelector('[aria-pressed=true]').focus({preventScroll:true}); }
+    box.onclick = e => {
+      const to = e.target.closest('[data-g]'); if (to) return start(+to.dataset.g, true);
+      const b = e.target.closest('fieldset button'); if (!b) return;
+      const f = b.closest('fieldset'), q = qs[f.dataset.q], ok = q.o[b.dataset.o].ok;
+      f.querySelectorAll('button').forEach((x, j) => { x.disabled = true; if (q.o[j].ok) x.classList.add('right'); });
+      if (!ok) b.classList.add('wrong');
+      f.querySelector('p').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.why;
+      done++; right += ok; Asks.told(q, ok);
+      if (done < qs.length) return;
+      const at = key + ':' + g; st.best[at] = Math.max(st.best[at] ?? 0, right); save(); Log.add('quiz', {key:link, name:`${name}, ${GRADES[g - 1].toLowerCase()}`, right, of:qs.length}); $('#way span').textContent = status();
+      const won = right >= PASS;
+      $('#end').innerHTML = `<p id="score">You got ${right} of ${qs.length}.</p><p>${won ? g < 3 ? `You passed the ${set(g)}. The next one is harder.` : 'You passed the hard set.' : `${PASS} are needed to pass. Read the answers above, then try other questions.`}</p><div class="o">${won ? on + again : `<button data-g="${g}">Try another ${set(g)}</button>${g < 3 ? on : ''}`}</div>`;
+    };
+  };
+  start(Asks.next(st.best, key));
+}
 function quiz(s) {
   document.title = `Knowledge Check, ${s.name} · Kathak practice`; open = null;
-  let done = 0, right = 0;
-  const qs = mix(s.quiz).slice(0, 10).map(q => ({q:q[0], why:q[3], o:mix(q[1].map((t, i) => ({t, ok:i === q[2]})))})), row = s.course ? topics : main, at = row.indexOf(s), ns = at < 0 ? null : row[at + 1], end = s.course ? ['syllabus', 'the syllabus'] : ['library', 'the library'];
-  frame(s, null, `<p class="over nth">Quiz</p><h1>Knowledge Check</h1><p>${qs.length} questions on ${s.name}. Choose an answer to see at once whether it is right.</p><section id="quiz">${qs.map((q, i) => `<fieldset data-q="${i}"><legend>${i + 1}. ${q.q}</legend>${q.o.map((o, j) => `<button data-o="${j}">${o.t}</button>`).join('')}<p role="status"></p></fieldset>`).join('')}<div id="end" role="status"></div></section>
+  const row = s.course ? topics : main, at = row.indexOf(s), ns = at < 0 ? null : row[at + 1], end = s.course ? ['syllabus', 'the syllabus'] : ['library', 'the library'];
+  frame(s, null, `<p class="over nth">Quiz</p><h1>Knowledge Check</h1><p>Ten questions on ${s.name}. Choose an answer to see at once whether it is right.</p><section id="quiz"></section>
     <nav id="way" aria-label="The way on"><span>${score(s)}</span><a id="bk" href="#${s.id}">← All chapters</a><a class="go" id="nx" href="#${ns ? ns.id : end[0]}">${ns ? 'Next section: ' + ns.name : 'Back to ' + end[1]} →</a></nav>`);
-  $('#quiz').onclick = e => {
-    const b = e.target.closest('fieldset button'); if (!b) return;
-    const f = b.closest('fieldset'), q = qs[f.dataset.q], ok = q.o[b.dataset.o].ok;
-    f.querySelectorAll('button').forEach((x, j) => { x.disabled = true; if (q.o[j].ok) x.classList.add('right'); });
-    if (!ok) b.classList.add('wrong');
-    f.querySelector('p').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.why;
-    done++; right += ok;
-    if (done < qs.length) return;
-    st.best[s.id] = Math.max(st.best[s.id] ?? 0, right); save(); Log.add('quiz', {key:s.id + '--' + CHECK, name:s.name, right, of:qs.length}); $('#way span').textContent = score(s);
-    $('#end').innerHTML = `<p id="score">You got ${right} of ${qs.length}.</p><button id="again">Try again with other questions</button>`;
-    $('#again').onclick = () => { quiz(s); scrollTo({top:0, behavior:'instant'}); };
-  };
+  sets({key:s.id, link:s.id + '--' + CHECK, name:s.name, pool:Asks.of(s), status:() => score(s)});
 }
 
 // --- items as slides: a picture, a hand or a moving face on the left; the verse, how it is done and what it is for on the right ---
@@ -535,7 +556,7 @@ function route() {
   // another item of the page that is already open: turn to it and keep the page
   if (c && item && open === c && $('article')) return to();
   live++; Sanskrit.stop(); open = slide = null; reading?.stop(); const may = c ? Gate.chapter(s.id, c.id) : b !== CHECK || Gate.quiz(); reading = c && may ? Log.timed('chapter', {key:id(s, c), name:c.name, in:s.name}, 10) : null;
-  if (a === 'progress') { document.title = 'My progress · Kathak practice'; Log.page(app, LIBRARY.filter(x => !x.course).map(x => ({id:x.id, name:x.name, of:x.chapters.length, read:x.chapters.filter(y => st.read[id(x, y)]).length, best:st.best[x.id], ask:Math.min(10, x.quiz.length)})), COURSE.levels.map(l => ({id:'syllabus--' + l.id, name:l.name, of:all(l).length, read:all(l).filter(x => done(l, x)).length}))); } else
+  if (a === 'progress') { document.title = 'My progress · Kathak practice'; Log.page(app, LIBRARY.filter(x => !x.course).map(x => ({id:x.id, name:x.name, of:x.chapters.length, read:x.chapters.filter(y => st.read[id(x, y)]).length, quiz:score(x)})), COURSE.levels.map(l => ({id:'syllabus--' + l.id, name:l.name, of:all(l).length, read:all(l).filter(x => done(l, x)).length, quiz:marks(l)}))); } else
   if (a === 'syllabus') l ? item === 'practice' ? practice(l) : levelPage(l) : syllabus(); else
   s && !may ? closed(s, c) : c ? chapter(s, c) : s ? b === CHECK ? quiz(s) : section(s) : a === 'library' ? library(HUB.kinds[b] && b) : home();
   document.querySelector('#top a[href$="#library"]').toggleAttribute('aria-current', !!s && !s.course || a === 'library'); document.querySelector('#top a[href$="#syllabus"]').toggleAttribute('aria-current', !!s?.course || a === 'syllabus'); document.querySelector('#top a[href$="#progress"]').toggleAttribute('aria-current', a === 'progress');

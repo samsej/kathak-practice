@@ -1,7 +1,7 @@
 // The library's 11 sections and their chapters, in the order of the syllabus the teacher asked for. The wording is our own.
 // HUB.section(id, category, name, Devanagari, description)      starts a section
 // HUB.chapter(id, name, Devanagari, one line, text, {old, read, watch})      adds a chapter to it
-//   old:  the chapter of library1-3.js that it grew from: old addresses lead here, and its videos, clip and quiz are used
+//   old:  the chapter of library1-3.js that it grew from: old addresses lead here, and its videos and clip are used
 //   watch: another chapter whose videos and clip belong here, or '' for none (normally those of `old`, once in a section)
 //   read: the long lesson from reading1-3.js that stands at the end as further reading
 // The text, one block a line:
@@ -713,15 +713,4 @@ The songs are **borgeets**, many of them by Sankardev and Madhavdev.
 - violin
 - harmonium
 `, 'Sattriya: cream and gold silk with a red waistcloth.');
-HUB.list.at(-1).quiz = [
-['Which dance is known for the half-sitting stance araimandi?',['Bharatanatyam','Kathak','Manipuri'],0,'Kathak stands upright, and Manipuri moves in rounded lines.'],
-['In which dance does the performer stand on the rim of a brass plate?',['Odissi','Kuchipudi','Sattriya'],1,'The item is called tarangam.'],
-['What does a green face mean in Kathakali?',['A noble character','A demoness','A hunter'],0,'It is called paccha. Rama, Krishna and Arjuna wear it.'],
-['Which dance grew up in the monasteries of Assam?',['Manipuri','Odissi','Sattriya'],2,'The monasteries are called sattras.'],
-['What is tribhanga?',['A pose with three bends','A drum','A kind of song'],0,'Neck, waist and knee bend. It is the best-known pose of Odissi.'],
-['Which music does Kathak use?',['Carnatic','Hindustani','Borgeet'],1,'Tabla, sarangi and harmonium are typical.'],
-['Which dance comes from Kerala and is almost all lasya?',['Mohiniyattam','Bharatanatyam','Kathakali'],0,'Kathakali is also from Kerala, but it is a powerful dance drama.'],
-['Who staged the Ras Lila in Manipur, by tradition in 1779?',['Sankardev','King Bhagyachandra','Swathi Thirunal'],1,'He is said to have seen it in a dream.'],
-['What is a bani in Bharatanatyam closest to in Kathak?',['A gharana','A tihai','A theka'],0,'Both are schools of style handed down from guru to student.'],
-['Who founded Kalakshetra in 1936?',['T. Balasaraswati','Rukmini Devi Arundale','Vallathol'],1,'Vallathol founded Kerala Kalamandalam in 1930.']];
 }

@@ -15,7 +15,7 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `hub.js`: turns that text into `LIBRARY`, and leads older addresses to the chapter that took their place (`HUB.find`)
 - `img/cover-*.webp`: the picture of each section. `img/nayika-*.webp`, `img/rasa-*.webp`: the slides of the eight nayikas and nine rasas; `img/kind-*`, `mood-*`, `sattvika-*`, `order-*`: the kinds of nayika, the passing moods, the involuntary signs and the pieces of a recital (`OWN` in `index.html`). All were made with AI for this site
 - `library1.js`, `library2.js`: the earlier chapters. They are no longer shown themselves. `hub.js` takes their videos, quiz questions and sources (`old:` in the hub files)
-- `quizzes.js`: three questions for each chapter
+- `questions.js`: every question of the quizzes and the exam practice, by chapter and in three grades; `asks.js` makes the sets
 - `videos.js`: YouTube videos for each chapter. To add one, copy a line and change the video id, title, credit, length and note
 - `syllabus1.js`, `syllabus2.js`, `syllabus3.js`: the words for the slides of `steps.js` (how, what for, in Kathak) and longer passages that a hub chapter calls in with `~items`, `~html`, `~def`
 - `more.js`: recaps, called in with `~recap`, and older text

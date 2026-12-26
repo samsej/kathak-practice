@@ -183,21 +183,21 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
   </section>
 </main>
 <footer><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p><p>Space plays and stops, the arrow keys step one beat. Thekas follow common Hindustani teaching and can vary by gharana. Tabla and ghungroo sounds are synthesised, padhants are recordings. The hands and feet are AI-generated pictures made with Google Flow.</p></footer>
-<script src="taals.js?v=6"></script>
-<script src="padhants.js?v=4"></script>
+<script src="taals.js?v=7"></script>
+<script src="padhants.js?v=5"></script>
 <script src="notation.js?v=10"></script>
 <script src="sound.js?v=5"></script>
 <script src="stage.js?v=8"></script>
 <script src="foot.js?v=9"></script>
 <script src="speak.js?v=17"></script>
 <script src="read.js?v=10"></script>
-<script src="find.js?v=30"></script>
+<script src="find.js?v=31"></script>
 <script src="app.js?v=3"></script>
 <script src="log.js?v=4"></script>
 <script src="cloud.js?v=4"></script>
-<script src="gate.js?v=2"></script>
+<script src="gate.js?v=3"></script>
 <script src="listen.js?v=3"></script>
-<script src="rehearse.js?v=5"></script>
+<script src="rehearse.js?v=6"></script>
 <script>
 {
 const $ = id => document.getElementById(id), KEY = 'kathak-taal';
@@ -341,7 +341,7 @@ function layout() {
     $('grid').innerHTML = two ? [0, 1].map(c => `<div class="av"><h3>Avartan ${c + 1}</h3><div>${block(c)}</div></div>`).join('') : block(0);
     $('grid').className = two ? 'pair' : '';
   }
-  $('notep').textContent = (pad ? `The recording leads: every beat of ${pad.name} is tied to the hands at any tempo. ${sheet ? `An arc joins the bols said in one beat. ×1, ×2 and so on are the claps, 0 is khali. ${taal.signs ? 'A line stands before each clap and khali' : 'A line closes each vibhag'} and a double line closes the avartan.` : 'The boxes show the theka, not the words being recited.'} The recitation lands on sam of the last cycle, the music finishes that cycle, and it starts again. ` : '')
+  $('notep').textContent = (pad ? `The recording leads: every beat of ${pad.name} is tied to the hands at any tempo. ${sheet ? `An arc joins the bols said in one beat. ×1, ×2 and so on are the claps, 0 is khali. ${taal.signs ? 'A line stands before each clap and khali' : 'A line closes each vibhag'} and a double line closes the avartan.` : 'The boxes show the theka, not the words being recited: its written notation is still to come, and with it the rehearsal with the mic.'} The recitation lands on sam of the last cycle, the music finishes that cycle, and it starts again. ` : '')
     + (!pad && speed() !== 1 ? (speed() < 1 ? 'At half speed each bol fills two beats, so one theka takes two avartans. ' : `The theka is said ${speed()} times in one avartan, and an arc joins the bols of one beat. `) + 'The claps stay on the beat. ' : '')
     + (feet() ? (taal.syl ? 'R and L are the whole sole of the right and left foot, and heel or h is the heel alone. ' : 'R and L are the right and left foot. For this taal the feet simply take turns. ') + 'Schools differ, so follow the tatkar you were taught. ' : '') + taal.note;
   paint(at);
@@ -535,7 +535,7 @@ Rehearse.start({
   log: d => Log.add('recite', {taal:taal.id, pad:pad?.id, name:pad ? `${taal.name}, ${pad.name}` : taal.name, bpm, ...d}),
   play: () => { at = 0; if (!chosen) cyc = 0; chosen = false; play(0); },
   // how much is recited: a nrutya to its last written bol, a taal for so many rounds
-  whole: () => !!pad, beats: rounds => pad ? lastSaid() - (chosen || playing ? cyc : 0) * taal.n : rounds * taal.n,
+  whole: () => !!pad, can: () => !pad || !!sheet, beats: rounds => pad ? lastSaid() - (chosen || playing ? cyc : 0) * taal.n : rounds * taal.n,
   where: (c, i, from, rounds) => pad ? `Avartan ${c + 1} of ${span()}, beat ${i + 1}` : `Round ${Math.min(rounds, c - from + 1)} of ${rounds}, beat ${i + 1} of ${taal.n}`, name: () => pad ? pad.name : taal.name, words,
   cell: (c, i) => $('grid').querySelector(`[data-c="${sheet || $('grid').className === 'pair' ? c % span() : 0}"][data-i="${i}"]`),
   bol: (c, i) => sheet ? bolAt(i, c) : bolsAt(c * taal.n + i).map(b => b[script()]).join(' '),

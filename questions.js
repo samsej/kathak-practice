@@ -2,6 +2,8 @@
 //   # section--chapter, or section--chapter--item: the questions below belong there. # @level: only that level of the syllabus asks them
 //   grade | question | the right answer | wrong | wrong | why | where else it belongs, with a space between the places
 //   grade: 1 easy, a word or a fact that stands out on the page; 2 medium, a detail or a difference; 3 hard, a finer detail, a list or a sum
+//   # %level, or %level:1 and %level:2 for its two papers: facts that past papers of the examination asked (November 2024, April 2025)
+//   grade | a statement | True | False | | why      a line with two answers is a true or false question
 // The answers are mixed before they are shown, so the right one always stands first here. Every answer is on a page of this site.
 window.QUESTIONS = String.raw`
 # foundations--origination
@@ -952,7 +954,6 @@ window.QUESTIONS = String.raw`
 2 | Which three taals of our list have 15 matras? | Gaj-jhampa, Choti Sawari, Pancham Sawari | Raas, Dhamaar, Matta | Shikhar, Matta, Raas | Shikhar has 17, Matta 18, Raas 13 and Dhamaar 14. | @visharad-purna
 3 | On which beats are the khalis of Matta? | 3, 9 and 17 | 4, 9 and 11 | 5, 11 and 13 | The other six vibhags begin with a clap. | @visharad-purna
 3 | In dugun of Rupak, where does the second theka begin? | Halfway through beat 4 | On beat 4 | On beat 5 | Seven bols take three and a half beats. | @madhyama-purna
-3 | Which rare taals have no khali? | Choti Sawari and Shikhar | Matta and Raas | Gaj-jhampa and Dhamaar | Each of their vibhags begins with a clap. | @visharad-purna
 3 | On which beats is Raas taal clapped? | 1, 5, 7 and 11 | 1, 5, 9 and 13 | 1, 6 and 11 | Khali falls on 3 and 9. | taal:raas
 # @prarambhik
 1 | How many vibhags has Teentaal? | 4 | 2 | 6 | Each has four matras.
@@ -977,4 +978,280 @@ window.QUESTIONS = String.raw`
 3 | In dugun of Jhaptaal, on which beat does the second theka begin? | 6 | 5 | 8 | Ten bols fill five beats.
 # @madhyama-pratham
 3 | In dugun of Ektaal, on which beat does the second theka begin? | 7 | 6 | 5 | Twelve bols fill six beats.
+# %madhyama-purna
+1 | Which hand in this list needs both hands? | Svastika | Kapittha | Arala | It is a samyukta hasta: two hands crossed at the wrists.
+1 | Which language gave Kathak the word aamad? | Persian | Marathi | Tamil | It means coming, or entry.
+1 | Which book did Nandikeshvara write? | Abhinaya Darpana | Natyashastra | Dasharupaka | Bharata wrote the Natyashastra, and Dhananjaya the Dasharupaka.
+1 | Which gharana did Birju Maharaj belong to? | Lucknow | Jaipur | Raigarh | He was the son of Achchan Maharaj.
+1 | Whose court made Kathak flourish in Lucknow? | Wajid Ali Shah's | Amir Khusrau's | Chakradhar Singh's | Chakradhar Singh was the patron of Raigarh.
+1 | What does nikas mean in gat nikas? | Coming out, moving ahead | Sitting down | Speaking | The dancer comes forward with a gait and a pose.
+1 | How many kinds of abhinaya are there? | 4 | 3 | 9 | Angika, vachika, aharya and sattvika.
+1 | How many head movements does the Abhinaya Darpana list? | 9 | 4 | 28 | It lists 8 glances and 4 movements of the neck.
+1 | How many single hands does the Abhinaya Darpana list? | 28 | 23 | 13 | 23 is the number of its joined hands.
+1 | Who is meant by Natwar, the best of dancers? | Krishna | Ganesha | Rama | So natwari bols are Krishna's dance bols.
+1 | Which hands show the flute? | Two Mrigashirshas | Two Patakas | Two Alapadmas | They are held beside the lips.
+1 | From which state does Bhangra come? | Punjab | Assam | Gujarat | Bihu is from Assam and Garba from Gujarat.
+1 | In which river did the snake Kaliya live? | Yamuna | Ganga | Narmada | Krishna danced on his hoods.
+1 | Which saint-poet was blind and sang of Krishna's childhood? | Surdas | Tulsidas | Tukaram | His songs are collected in the Sursagar.
+1 | Which gharana did Achchan Maharaj belong to? | Lucknow | Jaipur | Banaras | He was the eldest son of Kalika Prasad.
+2 | In a composition, what does khanda jati mean? | Five syllables in one matra | Three syllables in one matra | Nine syllables in one matra | Tisra has 3, chatusra 4, mishra 7 and sankirna 9.
+2 | How many jatis are there in all? | 5 | 3 | 7 | Tisra, chatusra, khanda, mishra and sankirna.
+2 | Whose children were Jai Kumari and Ram Gopal? | Jailal's | Achchan Maharaj's | Hanuman Prasad's | Jailal belonged to the Jaipur gharana.
+2 | Murali, matki and ghunghat are names of what? | Gats | Parans | Jatis | Flute, pot and veil: each names what the gat shows.
+2 | What was the real name of Lachhu Maharaj? | Baijnath Prasad | Jagannath Prasad | Shambhunath | Jagannath was Achchan Maharaj, and Shambhunath was Shambhu Maharaj.
+2 | Which joined hand is used for worship and a wedding blessing? | Katakavardhana | Utsanga | Shakata | Two Katakamukhas are crossed at the wrists.
+2 | Which main limbs does a dancer count as anga? | Head, hands, chest, sides, hips, feet | Eyes, brows, lips, chin | Neck, arms, back, knees | They are six. The eyes and brows are upangas.
+2 | To which abhinaya does padhant belong? | Vachika | Aharya | Sattvika | It uses the voice.
+2 | Which of these is a sattvika bhava? | Vepathu | Rati | Krodha | Vepathu is trembling. Rati and krodha are sthayibhavas.
+2 | What is the Indian name of the harmonium? | Samvadini | Sarod | Mridanga | Many syllabuses use this name.
+2 | In which compositions do sounds of nature, such as birds and bells, appear? | Parmelu | Theka | Tatkar | Parmelu mixes bols of different sources.
+2 | Which taal in this list is loved for light and semi-classical music? | Keherwa | Dhamaar | Jhaptaal | It has eight matras, 4 + 4.
+2 | How many claps has Rupak? | 2 | 3 | 1 | They fall on 4 and 6. Its first beat is khaali. Tevra also has 7 matras, but 3 claps.
+2 | Which brow movement goes with anger and wonder? | Utkshepa | Sahaja | Chatura | Sahaja is natural, and Chatura is gentle and loving.
+2 | Which gharana likes bhajans more than thumris? | Jaipur | Lucknow | Banaras | Its patrons were Rajput kings who loved devotion.
+2 | Which joined hand can show a demon? | Shakata | Dola | Karkata | It is made from two Bhramaras.
+2 | What does ladi grow from? | Tatkar | A thumri | A kavitta | One set of tatkar bols is worked out in many patterns.
+2 | What marks a gat palta? | The turn that changes one image or person into another | A long sum of numbers | A song without words | Palta means turning over.
+2 | What does thaat show? | An elegant standing pose, with small movements | A fast run across the stage | A dialogue with the tabla | It opens the nritta of a recital.
+2 | Which joined hand follows Dola in the list of the Abhinaya Darpana? | Pushpaputa | Anjali | Shankha | Then comes Utsanga.
+2 | Which older name is given to Bharatanatyam? | Dasi Attam, or Sadir | Mohiniyattam | Krishnattam | Temple dancers danced it.
+2 | Who was called Abhinaya Chakravarti, emperor of abhinaya? | Shambhu Maharaj | Jailal | Narayan Prasad | He could show one line of a thumri in many ways.
+2 | Which musician was a tabla player? | Zakir Hussain | Amir Khan | Ghulam Ali | Amir Khan and Ghulam Ali were singers.
+2 | Which joined hand shows a pair of birds? | Bherunda | Garuda | Karkata | Two Kapitthas are joined at the wrists.
+2 | Which single hand shows rain clouds, a river and the night? | Pataka | Shikhara | Mushti | The fingers can also flutter down as rain.
+2 | From which drum do the bols of a paran come? | Pakhawaj | Sitar | Dholak | Dha kita taka dhumakita is typical.
+2 | Which word names three-quarter speed? | Pauni | Aadhi | Aadi | Aadhi is one half and aadi is one and a half.
+2 | You say six bols in four matras. Which laya is it? | Aadi | Kuadi | Biadi | Six in four is one and a half.
+2 | You say five bols in four matras. Which laya is it? | Kuadi | Aadi | Pauni | Five in four is one and a quarter.
+3 | Which three bols fall on matra 4 of Rupak in tigun? | Na Dhi Na | Ti Ti Na | Na Ti Ti | Matra 4 has the bols 10, 11 and 12. After the 7 bols of the first theka these are bols 3, 4 and 5 of the second.
+2 | To which jati does Rupak belong? | Mishra | Khanda | Tisra | Seven is 3 + 4, the mishra count.
+2 | Which gharana was Gopi Krishna's family from? | Banaras | Jaipur | Raigarh | Sukhdev Maharaj was his grandfather.
+2 | Who was the first famous Indian dancer to tour Europe and America with a company of his own? | Uday Shankar | Durga Lal | Kundanlal Gangani | He had danced with Anna Pavlova before.
+2 | Which artist was a tabla player? | Kishan Maharaj | Jaikishan Maharaj | Tirath Ram Azad | He came from Banaras.
+2 | Bend the ring finger inward from Padmakosha. Which hand do you get? | Kangula | Alapadma | Mukula | It shows a small round fruit or a bell.
+3 | An aamad begins with pakhawaj bols such as "dha taka thunga". What is it called? | Paranjudi Aamad | Sada Aamad | Kavitta | It is an aamad joined to a paran.
+3 | Which jati is "takita taka taka"? | Mishra | Khanda | Chatusra | Count the syllables: 3 + 2 + 2 is 7.
+3 | Which jati is "taka takita"? | Khanda | Mishra | Tisra | 2 + 3 is 5.
+3 | Which jati is "takadimi taka takita"? | Sankirna | Mishra | Chatusra | 4 + 2 + 3 is 9.
+3 | "Titikata gadigana dha" is said three times and ends on sam. What is it? | A tihaai | A theka | A baant | The bols are from the pakhawaj, but three times the same is a tihaai.
+3 | How long is a tihaai of three times 5 matras with pauses of 1? | 17 matras | 15 matras | 16 matras | 15 for the phrases and 2 for the pauses.
+3 | Which matras does a full avartan of Teentaal in tigun take? | 5 and 1/3 | 8 | 4 | 16 divided by 3.
+3 | In pauni laya, how many bols do you say in 16 matras? | 12 | 20 | 8 | Three bols in four matras.
+2 | A chakkardar tihaai and a nauhakka are the same thing. | False | True | | A nauhakka brings the same dha nine times. A chakkardar is a whole tukda with its tihaai, three times.
+1 | There are three kinds of abhinaya. | False | True | | There are four.
+1 | The vibhags of Dadra are 4 + 4. | False | True | | They are 3 + 3. Keherwa has 4 + 4.
+1 | In Bhatkhande notation, X marks the khaali. | False | True | | X marks sam and 0 marks khaali.
+2 | The Lucknow gharana is known for long, heavy todas and parans. | False | True | | It is known for grace, bhava and thumri. The heavy parans belong to Jaipur.
+2 | Madhya laya is twice as fast as vilambit laya. | True | False | | And drut is twice as fast as madhya, so four times vilambit.
+2 | Dadra belongs to the tisra jati. | True | False | | Its vibhags have three matras each.
+2 | Lachhu Maharaj composed the dances of Mughal-e-Azam. | True | False | | He also worked for Mahal and Pakeezah.
+1 | Indian music has five jatis. | True | False | | Tisra, chatusra, khanda, mishra, sankirna.
+2 | Hari Prasad was a dancer of the Lucknow gharana. | False | True | | He and his brother Hanuman Prasad belonged to Jaipur.
+1 | Bihu is a classical dance. | False | True | | It is a folk dance of Assam. Sattriya is Assam's classical dance.
+2 | Samta Prasad was a Kathak dancer. | False | True | | He was a tabla player from Banaras.
+1 | Aamad means entry. | True | False | | It is a Persian word.
+2 | Angika, vachika, aharya and sattvika are the kinds of nartana. | False | True | | They are the kinds of abhinaya. Nritta, nritya and natya are the kinds of nartana.
+1 | The main limbs of the body are called upanga. | False | True | | They are anga. Upangas are the small parts of the face.
+2 | Song, instruments and dance together are called sangeet. | True | False | | Gayan, vadan and nartan.
+2 | Natwari, parmelu and chakkardar are kinds of toda. | True | False | | They differ in their bols and in their form.
+1 | Graceful movement without meaning or feeling is called nritya. | False | True | | It is nritta. Nritya has meaning and feeling.
+1 | Dadra has its khaali on matra 4. | True | False | | Its clap is on 1.
+2 | Gopi Krishna played the leading role in Jhanak Jhanak Payal Baaje. | True | False | | The film is from 1955.
+2 | Lasya is linked with Parvati, and tandava with Shiva. | True | False | | Parvati taught lasya to Usha.
+1 | Avalokita is a movement of the neck. | False | True | | It is a glance: the eyes look down.
+2 | In kuadi laya you say five bols in four matras. | True | False | | That is 1 and 1/4.
+2 | In aadi laya you say seven bols in four matras. | False | True | | That is biadi. Aadi has six in four.
+1 | Teentaal has its khaali on matra 9. | True | False | | Claps fall on 1, 5 and 13.
+2 | Jailal and Sundar Prasad were brothers. | True | False | | They were sons of Chunnilal, of the Jaipur gharana.
+1 | Matsya, Kurma and Varaha are both avatars and joined hands. | True | False | | Fish, tortoise and boar.
+2 | Narayan Prasad belonged to the Lucknow gharana. | False | True | | He was a son of Hanuman Prasad of Jaipur.
+2 | Biadi laya means one and three quarters. | True | False | | Seven bols in four matras.
+1 | A tihaai is a phrase said three times. | True | False | | It normally ends on sam.
+# %visharad-pratham:1
+2 | Which drumming announces a Kathakali performance in the evening? | Kelikottu | Purappadu | Thodayam | Purappadu is the dance that introduces the characters. | dances--kathakali
+1 | What did Brahma teach to Bharata? | The Natya Veda | The Rigveda | The Samaveda | Bharata taught it to his hundred sons.
+1 | Which laya puts seven bols into four matras? | Biadi | Aadi | Kuadi | It is 1 and 3/4.
+1 | How many sanchari bhavas are there? | 33 | 28 | 49 | 49 is the number of all bhavas together.
+3 | To which dance does Batu Nritya belong? | Odissi | Kathakali | Mohiniyattam | It is a pure dance in honour of Batuka Bhairava, a form of Shiva. | dances--odissi
+2 | Which pair belongs to the dances of Manipur? | Lai Haraoba and Raas Lila | Varnam and Tillana | Purappadu and Kelikottu | Lai Haraoba, the feast of the gods, is the older one. | dances--manipuri
+2 | Whose wife was Renuka, the mother of Parashurama? | Jamadagni's | Vasishtha's | Valmiki's | He was a sage, and his cow was stolen. | katha--dashavatar-katha
+2 | Which joined hand is two Chaturas, one on the other, with the forefingers pointing down? | Khatva | Varaha | Bherunda | The fingers are the legs of a bed.
+2 | Which nayika is married and loves another man? | Parakiya | Svakiya | Samanya | Svakiya is true to her husband. | nayika--nayika-classifications
+3 | Who made Kathakali known as a dancer and teacher in the 20th century? | Guru Gopinath | Kelucharan Mohapatra | Bipin Singh | Mohapatra danced Odissi, and Bipin Singh Manipuri. | dances--kathakali
+2 | Which demon stole the Vedas in the story of Matsya? | Hayagriva | Hiranyaksha | Bali | The fish brought them back from the sea. | katha--dashavatar-katha--matsya
+1 | What is the half-sitting basic stance of Bharatanatyam called? | Araimandi | Chauka | Tribhanga | Chauka and tribhanga belong to Odissi. | dances--bharatanatyam
+2 | Which of these is an example of a Dhiraprashanta nayaka? | Gautama Buddha | Ravana | Krishna in the raas | He is calm and at peace. Ravana is Dhiroddhata. | nayika--nayaka-personality
+3 | Which kriya makes a sound? | Sannipata | Vikshepa | Avapa | Both hands clap together. The other two are silent. | taal
+2 | Which demoness belongs to the story of Prahlada and Narasimha? | Holika | Putana | Shurpanakha | She sat in the fire with him, and only she burned. | katha--dashavatar-katha--narasimha
+3 | How many aksharas long is pluta? | 12 | 8 | 4 | That is three times laghu, so books also say 3 matras. | taal
+2 | Which feeling is the sthayibhava of vira rasa? | Utsaha | Krodha | Vismaya | Krodha belongs to raudra and vismaya to adbhuta. | rasa--sthayibhava
+2 | What did the tortoise carry in the story of Kurma? | Mount Mandara | The Earth | The Vedas | Gods and demons churned the ocean with it. | katha--dashavatar-katha--kurma
+2 | Which of these kriyas is silent? | Vikshepa | Shampa | Tala | Shampa and tala are claps with one hand. | taal
+2 | Which item belongs to Bharatanatyam? | Varnam | Purappadu | Tarangam | Tarangam is Kuchipudi, danced on a brass plate. | dances--bharatanatyam
+2 | Which musician was a tabla player? | Swapan Chaudhuri | Jasraj | Nikhil Banerjee | Jasraj was a singer and Nikhil Banerjee played the sitar.
+2 | Which composition belongs to the family of parans and todas made from many kinds of bols? | Parmelu | Theka | Lehra | It mixes pakhawaj, tabla and dance bols and sounds of nature.
+3 | In which chapter of the Natyashastra does Bharata explain rasa? | The sixth | The first | The eighth | The seventh is about bhava. | texts--natyashastra rasa--rasa
+2 | Which hand holds a flower between the thumb and two fingers? | Katakamukha | Mushti | Pataka | It is a single hand. Two of them crossed make Katakavardhana.
+2 | Bharata treats rasa in detail in the eighth chapter of the Natyashastra. | False | True | | It is the sixth. The eighth is about the head, eyes and face. | texts--natyashastra
+3 | Nandikeshvara added shanta as the ninth rasa. | False | True | | Udbhata is named first for it, and Abhinavagupta explained it. | rasa--rasa
+2 | A carefree, gentle nayaka who loves the arts is Dhiraprashanta. | False | True | | He is Dhiralalita. | nayika--nayaka-personality
+2 | Guru Purnima falls on the full moon of Ashvin. | False | True | | It falls in Ashadha, in June or July. | vichar--guru-shishya
+2 | Tillana in the south is close to tarana in the north. | True | False | | Both sing syllables without ordinary meaning.
+2 | Guru Bipin Singh is a name of Kathakali. | False | True | | He was a great guru of Manipuri. | dances--manipuri
+3 | Borgeet is the singing of Manipuri dance. | False | True | | Borgeets are songs of Sattriya, from Assam. | dances--manipuri
+2 | Chenda and maddalam accompany Bharatanatyam. | False | True | | They are drums of Kathakali. Bharatanatyam has the mridangam. | dances--kathakali dances--bharatanatyam
+2 | A green face in Kathakali shows a wicked character. | False | True | | Green, paccha, is for noble heroes such as Rama and Krishna. | dances--kathakali
+3 | Kathakali grew out of Ramanattam. | True | False | | Krishnanattam was a rival form at the court of Calicut. | dances--kathakali
+2 | Slow walking and ghee are uses of Chatura. | True | False | | It also shows gold, musk and the face.
+2 | A rooster and a calf are shown with Sandamsha. | False | True | | They are shown with Tamrachuda.
+1 | Abhisarika goes out to meet her beloved. | True | False | | She may go in the dark, in the moonlight or by day. | nayika--ashtanayika--abhisar
+2 | Khandita is angry because her beloved comes home with the signs of another woman. | True | False | | He has broken his word. | nayika--ashtanayika--khandita
+2 | Proshitapatika's beloved is far away on a journey. | True | False | | She waits and counts the days. | nayika--ashtanayika--proshita
+2 | Vipralabdha is happy because her beloved has arrived. | False | True | | He did not come to the meeting place, and she feels deceived. | nayika--ashtanayika--vipra
+1 | Varaha lifted the Earth out of the water. | True | False | | He is the boar. | katha--dashavatar-katha--varaha
+2 | Narasimha killed Hiranyakashipu at noon in the open field. | False | True | | It was at twilight on the threshold, because of the demon's boon. | katha--dashavatar-katha--narasimha
+2 | The ten pranas of taal include kaala, marga, kriya and yati. | True | False | | The others are anga, graha, jati, kala, laya and prastara. | taal
+3 | Laghu is always four aksharas in every jati. | False | True | | Laghu changes with the jati: 3, 4, 5, 7 or 9. | taal
+1 | Manipuri dancers wear ghungroo to make a loud rhythm. | False | True | | Their steps are soft, and they wear no ghungroo. | dances--manipuri
+1 | The Kathakali actor speaks his own dialogue. | False | True | | Singers sing the text, and the actor shows it with hands and face. | dances--kathakali
+2 | Dhirodatta is noble, brave and firm. | True | False | | Rama is the usual example. | nayika--nayaka-personality
+1 | A shishya thanks the guru on Guru Purnima. | True | False | | It is the full moon of Ashadha. | vichar--guru-shishya
+2 | Hasya has laughter as its sthayibhava. | True | False | | The sthayibhava is called hasa. | rasa--sthayibhava
+# %visharad-pratham:2
+2 | Who was the guru of Kundanlal Gangani? | Narayan Prasad | Shambhu Maharaj | Durga Lal | Narayan Prasad was also his mother's brother. | jivani--kundanlal-gangani
+2 | Who is praised in the old stories as a master of the rudra veena? | Ravana | Rama | Arjuna | He sang and played for Shiva.
+3 | Which title did Raja Chakradhar Singh receive for his art? | Sangeet Samrat | Nritya Samragni | Natraj | It means emperor of music. The Viceroy is said to have given it in the 1930s. | jivani--chakradhar-singh
+2 | Which dancer was also a trained singer and pakhawaj player? | Durga Lal | Sitara Devi | Lachhu Maharaj | He knew each composition from the inside. | jivani--durga-lal
+2 | Which ruler of Gwalior made dhrupad popular in the 15th century? | Raja Man Singh Tomar | Wajid Ali Shah | Chakradhar Singh | He ruled from 1486 to 1516. | katha--gayan-shaili
+2 | Which town is most famous for kajri? | Mirzapur | Mathura | Jaipur | It is sung in the rains. | katha--gayan-shaili
+2 | Whose pen name in thumris was Akhtarpiya? | Wajid Ali Shah's | Bindadin Maharaj's | Birju Maharaj's | Birju Maharaj signed as Brijshyam. | jivani--wajid-ali-shah
+3 | Which book was written at the court of Raja Chakradhar Singh? | Nartan Sarvasvam | Bani | Sangita Ratnakara | Bani was written by Wajid Ali Shah. | jivani--chakradhar-singh
+1 | Which song uses syllables such as dir dir and tana, without ordinary meaning? | Tarana | Thumri | Chaiti | Its Carnatic cousin is the tillana. | katha--gayan-shaili
+3 | Which of these is a bani, an old school of dhrupad? | Nauhar | Gwalior | Chaturang | The four banis are Gauhar, Dagar, Khandar and Nauhar. | katha--gayan-shaili
+2 | Who called Sitara Devi the empress of dance? | Rabindranath Tagore | Jawaharlal Nehru | Wajid Ali Shah | She was about sixteen when she danced before him. | jivani--sitara-devi
+3 | From whom did Gopi Krishna also learn Bharatanatyam? | Govindaraj Pillai | T. Balasaraswati | Guru Gopinath | It helped him to mix styles for the screen. | jivani--gopi-krishna
+3 | Which film with a dancer in the leading role did Gopi Krishna compose dances for? | Naache Mayuri | Mother India | Pakeezah | It tells of a dancer who loses a leg and dances again. | jivani--gopi-krishna
+2 | Which song joins khyal, tarana, sargam and drum bols? | Chaturang | Dhrupad | Ashtapadi | Chatur is four. | katha--gayan-shaili
+2 | Which song is made from the bols of the pakhawaj or tabla? | Tirvat | Hori | Kajri | Your syllabus writes tilwat, and some books trivat. | katha--gayan-shaili
+2 | In which month is chaiti sung? | Chaitra | Shravan | Phalgun | Kajri belongs to the rains, and hori to Phalgun. | katha--gayan-shaili
+2 | What do vibhavas do? | They cause and kindle a feeling | They show a feeling on the face | They count the taal | Alambana is the person, uddipana the setting. | rasa--vibhava
+2 | What are anubhavas? | The visible signs of a feeling | The causes of a feeling | The passing moods | A glance, a tear, a step back. | rasa--anubhava
+2 | Which form is laag-daant about? | A friendly contest of two artists | A slow bhajan | A pose with three bends | One gives a pattern and the other answers. | padhati--visharad-terms
+1 | What is tribhanga? | A pose with three bends | A tihaai with three pauses | A taal with three claps | Neck, waist and knee. | padhati--visharad-terms
+2 | Raja Chakradhar Singh was born on Krishna Janmashtami. | False | True | | He was born on Ganesh Chaturthi, which Raigarh still keeps with the Chakradhar Samaroh. | jivani--chakradhar-singh
+2 | Kavitta is above all a speciality of the Lucknow gharana. | False | True | | It is loved most in Jaipur. | padhati--visharad-terms
+2 | A question and answer between dancer and drummer is called anulom-pratilom. | False | True | | It is sawal-jawab. Anulom and pratilom are about laya and order. | padhati--visharad-terms
+2 | Tears and trembling can be anubhavas. | True | False | | They are the sattvika ones, which come by themselves. | rasa--anubhava
+2 | Odissi often dances the ashtapadis of the Gita Govinda. | True | False | | They were sung in the temple of Jagannath in Puri. | katha--gayan-shaili
+1 | There are 33 vyabhichari bhavas. | True | False | | They come and go like waves. | rasa--vyabhichari-bhava
+1 | A tihaai may begin on any matra. | True | False | | Its length decides where it has to begin.
+3 | Wajid Ali Shah describes gats in his book Bani. | True | False | | It is from his later years near Calcutta. | jivani--wajid-ali-shah
+2 | Sukhdev Maharaj was the father of Gopi Krishna. | False | True | | He was his grandfather, and the father of Sitara Devi. | jivani--gopi-krishna
+2 | Bindadin Maharaj wrote the thumri "Babul mora". | False | True | | Wajid Ali Shah wrote it when he had to leave Lucknow. | jivani--wajid-ali-shah
+2 | The Gita Govinda was written in the 15th century. | False | True | | Jayadeva wrote it in the 12th. | katha--gayan-shaili
+3 | Nishkrama is a kriya with sound. | False | True | | It is silent. Shampa, tala, dhruva and sannipata have sound. | taal
+2 | Katakavardhana can show worship and a wedding. | True | False | | It also shows a coronation.
+3 | Raibenshe is a folk dance of Kashmir. | False | True | | It comes from Bengal, and was a dance of warriors. | vichar--loknritya
+2 | A bedam tihaai has a pause between its phrases. | False | True | | Bedam means without a breath. With a pause it is damdar. | padhati--visharad-terms
+2 | Hori songs belong to Holi. | True | False | | Krishna, Radha and colours are their subject. | katha--gayan-shaili
+2 | Sitara Devi belonged to the Banaras gharana. | True | False | | Her father was Sukhdev Maharaj. | jivani--sitara-devi
+2 | The Raigarh gharana took from both Lucknow and Jaipur. | True | False | | Masters of both taught at one court. | kathak--raigarh
+1 | Durga Lal was a pupil of Sundar Prasad. | True | False | | He danced the leading role in Ghanashyam. | jivani--durga-lal
+2 | Wajid Ali Shah ruled Jaipur. | False | True | | He ruled Awadh, with Lucknow as its capital. | jivani--wajid-ali-shah
+1 | Raas and Rahas are the same word in two forms. | True | False | | The Rahas was Wajid Ali Shah's own staging. | vichar--raas-kathak
+2 | Good memory is one of the ten inner qualities of a dancer. | True | False | | It is part of medha. | vichar--nartak-gun-dosh
+# %visharad-purna:1
+3 | Who wrote the Bharatabhashya? | Nanyadeva | Dhananjaya | Sharngadeva | He was a king of Mithila, about 1100, and wrote on the Natyashastra. | texts--beyond-the-classics
+2 | Which old word names singers who told the Ramayana? | Kushilava | Vidushaka | Sutradhara | Tradition links it with Kusha and Lava, the sons of Rama. | katha--prachin-kaal
+1 | Which epic is the longest of India? | Mahabharata | Ramayana | Gita Govinda | It has about 100,000 verses. | katha--mahakavya
+1 | How many parvas has the Mahabharata? | 18 | 7 | 12 | Seven is the number of kandas in the Ramayana. | katha--mahakavya
+2 | How many main Puranas are there? | 18 | 10 | 24 | The Bhagavata and the Shiva Purana are among the best known. | katha--puranic-dance
+2 | Which god and which colour belong to adbhuta rasa? | Brahma, yellow | Vishnu, blue-green | Yama, grey | Vishnu belongs to shringara and Yama to karuna. | rasa--rasa
+1 | Which nayika is named by jaati? | Chitrini | Khandita | Uttama | Khandita is a situation and uttama a prakriti. | katha--nayika-jaati
+2 | How many skandhas, books, has the Bhagavata Purana? | 12 | 18 | 7 | The tenth tells the life of Krishna. | katha--mahakavya
+2 | Which god is shown with Tripataka in both hands? | Vishnu | Indra | Shiva | For Indra the two Tripatakas are crossed.
+1 | How many dharmis are there in the performance of natya? | 2 | 3 | 5 | Lokadharmi and natyadharmi. | rasa--dharmi
+2 | In which book is the seventh chapter about dance? | Sangita Ratnakara | Dasharupaka | Gita Govinda | Sharngadeva wrote it in the 13th century. | texts--beyond-the-classics
+2 | Who gave the rasa sutra, the short rule of how rasa arises? | Bharata | Abhinavagupta | Jayadeva | Abhinavagupta wrote the great commentary on it. | rasa--rasa
+3 | Which dance is linked with the Odra Magadhi style of the Natyashastra? | Odissi | Kuchipudi | Mohiniyattam | Odra is an old name for Odisha. | dances--odissi
+3 | What are the bols of Mohiniyattam called? | Vaittari | Sollukattu | Natwari | Sollukattu belongs to Bharatanatyam. | dances--mohiniyattam
+3 | Chinta, smriti, vyadhi and jadata serve which rasa best? | Karuna | Hasya | Vira | Worry, memory, illness and numbness belong to grief. | rasa--vyabhichari-bhava
+1 | Which dance made Sanjukta Panigrahi famous? | Odissi | Kathakali | Kuchipudi | She was a pupil of Kelucharan Mohapatra. | dances--odissi
+2 | Which two hands show Manmatha, the god of love? | Shikhara and Katakamukha | Tripataka and Suchi | Arala and Ardhapataka | One holds the bow, and the other draws the string.
+2 | On which matra is the khaali of Shikhar taal? | 7 | 9 | 13 | Its vibhags are 6 + 6 + 2 + 3, and claps fall on 1, 13 and 15.
+2 | Which music goes with Mohiniyattam? | Sopana sangeet | Borgeet | Haveli sangeet | It is the slow temple singing of Kerala. | dances--mohiniyattam
+2 | By what is a nayika called Mugdha, Madhya or Praudha? | Her age and experience | Her situation | Her nature | It is the division by aayu. | nayika--nayika-classifications
+2 | Which Kuchipudi item is danced on the rim of a brass plate? | Tarangam | Varnam | Pallavi | The dancer may also carry a pot of water. | dances--kuchipudi
+2 | Which poet founded the Kerala Kalamandalam? | Vallathol Narayana Menon | Siddhendra Yogi | Jayadeva | It revived Kathakali and Mohiniyattam. | dances--mohiniyattam
+3 | Which of these hands is in the Abhinaya Darpana and not in the Natyashastra? | Trishula | Pataka | Mukula | Ardhapataka, Mayura, Chandrakala and Simhamukha are also only there. | katha--hasta-tulana
+2 | Which rasa grows from utsaha, energy? | Vira rasa | Shanta rasa | Bibhatsa rasa | Its god is Indra and its colour a pale gold. | rasa--rasa
+2 | The Natyashastra lists 28 nritta hastas. | False | True | | It gives a list of 30. The Abhinaya Darpana has 28 single hands and 13 nritta hastas. | katha--hasta-tulana
+2 | Vallathol made Kuchipudi popular. | False | True | | He worked for Kathakali and Mohiniyattam. | dances--mohiniyattam
+2 | A nayika who adorns herself and waits for her beloved is Virahotkanthita. | False | True | | She is Vasakasajja. Virahotkanthita is worried because he is late. | nayika--ashtanayika--vasaka
+2 | Sambalpuri saris belong to Kuchipudi. | False | True | | They are woven in Odisha and worn for Odissi. | dances--odissi
+3 | Jnata yauvana and ajnata yauvana are kinds of Mugdha. | True | False | | One knows that she is growing up, and the other does not. | nayika--nayika-classifications
+2 | The hand Trishula is not in the list of the Natyashastra. | True | False | | It belongs to the Abhinaya Darpana. | katha--hasta-tulana
+3 | The Sangita Ratnakara is also called Saptadhyayi. | True | False | | It has seven chapters. | texts--beyond-the-classics
+2 | Vikshepa is a kriya with sound. | False | True | | It is silent.
+2 | The love of Shakuntala and Dushyanta is an example of adbhuta rasa. | False | True | | It is shringara. | rasa--rasa
+1 | Valmiki wrote the Mahabharata. | False | True | | Vyasa is its poet. Valmiki wrote the Ramayana. | katha--mahakavya
+1 | Svakiya is true to her husband. | True | False | | Parakiya loves another, and Samanya belongs to everyone. | nayika--nayika-classifications
+2 | Kalahantarita sends her beloved away and is sorry afterwards. | True | False | | Kalaha is a quarrel. | nayika--ashtanayika--kalaha
+1 | Svadhinapatika rules her husband's heart. | True | False | | He stays at her side. | nayika--ashtanayika--svadhina
+2 | Padmini is the elephant type. | False | True | | Padmini is the lotus. Hastini is the elephant. | katha--nayika-jaati
+2 | Uttama, Madhyama and Adhama are kinds by prakriti. | True | False | | Prakriti is nature. | nayika--nayika-classifications
+2 | Jayadeva wrote the Gita Govinda in Hindi. | False | True | | He wrote in Sanskrit. | katha--mahakavya
+2 | The Dancing Girl of Mohenjo-daro is made of bronze. | True | False | | She is about ten centimetres high. | katha--prachin-kaal
+2 | Tradition links the word taal with tandava and lasya. | True | False | | Ta from tandava and la from lasya. | padhati--laya-taal-udgam
+1 | Kuchipudi comes from Andhra Pradesh. | True | False | | It has the name of a village. | dances--kuchipudi
+2 | Chauka is a basic stance of Odissi. | True | False | | The other is tribhanga. | dances--odissi
+2 | Matta taal has its khaalis on 3, 9 and 17. | True | False | | It has 18 matras in nine pairs.
+2 | Raas taal has 14 matras. | False | True | | It has 13. Dhamaar has 14.
+# %visharad-purna:2
+2 | Which hands show Lakshmi? | Two Kapitthas at the shoulders | Two Tripatakas | Two Ardhachandras | They hold her lotuses.
+1 | Which avatar of Vishnu is the seventh? | Rama | Balarama | Parashurama | Parashurama is the sixth. Lists then differ.
+1 | Which fraction is kuadi laya? | 1 and 1/4 | 3/4 | 1 and 3/4 | Pauni is 3/4 and biadi 1 and 3/4.
+2 | In which year did Birju Maharaj receive the Sangeet Natak Akademi Award? | 1964 | 1986 | 1998 | In 1986 he received the Padma Vibhushan. | jivani--birju-maharaj
+3 | A nayika goes to Krishna through a dark, stormy night in the rains. What is she called? | Krishnabhisarika | Shuklabhisarika | Vasakasajja | She wears dark clothes so that nobody sees her. Shuklabhisarika goes in the moonlight.
+2 | What is a cyclorama? | The large curtain or wall behind the stage | A lamp that follows one dancer | A microphone on the floor | With light it becomes a sky. | vichar--manch-takneek
+3 | What fills a bol-baant thumri? | Play with laya | Long silence | Many characters | Bol-banav thumri is slow and full of bhava. | vichar--kavitta-thumri
+1 | Which work is called the Adi Kavya, the first poem? | Ramayana | Mahabharata | Gita Govinda | And Valmiki is the Adi Kavi.
+2 | How many karanas does the Natyashastra describe? | 108 | 64 | 32 | They are carved in the temple of Chidambaram.
+3 | Which book did Maharana Kumbha of Mewar write? | Sangita Raja | Sangita Ratnakara | Nartan Sarvasvam | It is a large work of the 15th century. | texts--beyond-the-classics
+1 | How many matras has Shikhar taal? | 17 | 15 | 18 | Its vibhags are 6 + 6 + 2 + 3.
+2 | Which hands show Brahma? | Left Chatura, right Hamsasya | Two Mushtis | Left Suchi, right Kapittha | Chatura holds the book, and Hamsasya teaches.
+2 | In which gharana is kavitta danced most? | Jaipur | Lucknow | Banaras | Narayan Prasad was a master of it. | vichar--kavitta-thumri
+2 | Which name did Birju Maharaj use in his own thumris? | Brijshyam | Akhtarpiya | Sanad Piya | His real name was Brijmohan. | jivani--birju-maharaj
+2 | On which matras are the khaalis of Matta taal? | 3, 9 and 17 | 2, 4 and 6 | 5, 9 and 13 | The taal has 18 matras.
+2 | Which drum dance is the heart of Manipuri? | Pung Cholom | Kelikottu | Jhumur | The dancers play the pung while they leap.
+3 | Which hands show Kubera, the god of wealth? | Padma and Gada | Mukula and Kapittha | Pasha and Suchi | The left holds a lotus and the right a club.
+1 | To which abhinaya do costumes belong? | Aharya | Angika | Vachika | Make-up and ornaments belong to it too.
+2 | How many yatis are there? | 5 | 4 | 7 | Sama, srotogata, mridanga, pipilika and gopuchcha.
+2 | What does prakash yojana mean on the stage? | The plan of the lights | The sound system | The painted set | Prakash is light. | vichar--manch-takneek
+2 | Which uncle and father trained Birju Maharaj? | Achchan, Lachhu and Shambhu Maharaj | Jailal and Sundar Prasad | Sukhdev and Kishan Maharaj | Achchan was his father. | jivani--birju-maharaj
+2 | Where did Krishna Kumar open his school in 1947? | Bareilly | Baroda | Bombay | He belonged to the line of Janki Prasad. | jivani--krishna-kumar
+2 | Who was the best known pupil of Mohanrao Kalyanpurkar? | Rohini Bhate | Saswati Sen | Sitara Devi | She taught in Pune. | jivani--mohanrao-kalyanpurkar
+2 | Uday Shankar's way of dancing is called creative or modern Indian dance. | True | False | | He made it from many sources, without one classical style. | vichar--videsh-mein
+2 | Kalki is shown with a right Pataka and a left Ardhapataka. | False | True | | The left hand holds Tripataka. | mudras--dashavatara-hasta
+2 | The Banaras gharana is known for natwari bols, the bols of the dance itself. | True | False | | It uses fewer tabla and pakhawaj bols. | jivani--krishna-kumar
+3 | Uma Dogra is a senior pupil of Mohanrao Kalyanpurkar. | False | True | | She is a pupil of Durga Lal.
+2 | Kangula shows a betel nut and a water lily. | True | False | | It also shows a small bell.
+2 | A Dhiralalita nayaka is carefree and loves the arts. | True | False | | Krishna in the raas is an example.
+2 | "Nirtat dhang" is a kajri. | False | True | | It is a song of Krishna's dance by Bindadin Maharaj. Kajris are songs of the rains.
+1 | Balarama is shown with a right Pataka and a left Mushti. | True | False | | The fist holds his plough. | mudras--dashavatara-hasta
+2 | Parvati is shown with two Ardhachandras. | True | False | | One is raised and one is lowered.
+2 | Indra is shown with two Tripatakas crossed at the wrists. | True | False | | He guards the east.
+2 | Yama guards the north. | False | True | | He guards the south. The north belongs to Kubera.
+2 | Vayu, the wind, guards the north-west. | True | False | | Agni guards the south-east.
+2 | Thumri must be danced in one strict speed with one meaning for each word. | False | True | | That is nearer to kavitta. In a thumri one line is shown in many ways. | vichar--kavitta-thumri
+2 | Kavitta is spoken in taal and danced with its picture. | True | False | | Each word has its beat. | vichar--kavitta-thumri
+2 | In the Vishnudharmottara Purana, painting cannot be understood without dance. | True | False | | The sage leads the king from sculpture to song. | vichar--kala-sambandh
+2 | Madame Menaka took Kathak ballets to Europe in the 1930s. | True | False | | She won prizes in Berlin in 1936. | vichar--videsh-mein
+2 | Sundar Prasad was a brother of Jailal. | True | False | | Both were sons of Chunnilal. | jivani--sundar-prasad
+1 | Kalashram is the school of Birju Maharaj. | True | False | | He opened it after he retired in 1998. | jivani--birju-maharaj
+1 | Lokadharmi is the way of daily life. | True | False | | Natyadharmi is the way of the stage. | rasa--dharmi
+2 | A flute shown with empty hands is lokadharmi. | False | True | | It is natyadharmi, the language of the stage. | rasa--dharmi
+1 | Matsya is the first of the ten avatars. | True | False | | The fish saves the Vedas. | katha--dashavatar-katha
+2 | Vamana asked King Bali for three steps of land. | True | False | | Two steps covered earth and heaven. | katha--dashavatar-katha--vamana
+2 | Side light flattens the body of a dancer. | False | True | | It gives depth. | vichar--manch-takneek
 `;

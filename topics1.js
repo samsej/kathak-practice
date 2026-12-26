@@ -233,15 +233,15 @@ C('rare-taals', 'The Rarer Taals', 'अप्रचलित ताल', 'Gaj-jh
 The Visharad papers ask for taals you will seldom hear in a concert. They have uneven groups or many claps, and a tihai that works in Teentaal will not fit here. Learn to clap each one before you learn a single composition in it.
 ~pic guru-student | Clap first. The bols come afterwards.
 # Gaj-Jhampa, 15 Matras
-*Gaja* is the elephant. The groups are 4 + 4 + 3 + 4, and the short third group gives the cycle its swaying step.
+*Gaja* is the elephant. The groups are 4 + 4 + 3 + 4, and the short third group gives the cycle its swaying step. Some books, and it seems the examination too, write 4 + 4 + 4 + 3. Ask your teacher.
 ~html likhit-gajjhampa
 # Choti Sawari, 15 Matras
-The "small sawari" also has 15 matras. Here it is in groups of 4 + 4 + 4 + 3, with a clap on each group and no khali.
+The "small sawari" also has 15 matras. Here it is in groups of 4 + 4 + 4 + 3, with a clap on each group. An examination paper of 2025 counts a **khali** in this taal, so ask your teacher which matra your centre waves on.
 ~html likhit-choti-sawari
 # Shikhar, 17 Matras
 *Shikhar* is a mountain peak. Seventeen is a prime number, so nothing divides it evenly.
 ~html likhit-shikhar
-Some books group the same bols as 6 + 6 + 2 + 3, with a khali on beat 7.
+The groups are 6 + 6 + 2 + 3, with claps on **1, 13 and 15** and the khali on **7**. Some books group the same bols as 4 + 4 + 3 + 2 + 4, without a khali.
 # Matta, 18 Matras
 *Matta* is one who is drunk with joy. It has nine vibhags of two matras, six claps and three khalis, on beats **3, 9 and 17**.
 ~html likhit-matta
@@ -251,15 +251,15 @@ Some books group the same bols as 6 + 6 + 2 + 3, with a khali on beat 7.
 | Dhamaar | 14 | 5 + 2 + 3 + 4 | 1, 6, 11 | 8 |
 | Gaj-jhampa | 15 | 4 + 4 + 3 + 4 | 1, 5, 12 | 9 |
 | Pancham Sawari | 15 | 3 + 2 + 2 + 2 + 2 + 4 | 1, 4, 8, 12 | 6, 10 |
-| Choti Sawari | 15 | 4 + 4 + 4 + 3 | 1, 5, 9, 13 | none |
-| Shikhar | 17 | 4 + 4 + 3 + 2 + 4 | 1, 5, 9, 12, 14 | none |
+| Choti Sawari | 15 | 4 + 4 + 4 + 3 | 1, 5, 9, 13 | ask your teacher |
+| Shikhar | 17 | 6 + 6 + 2 + 3 | 1, 13, 15 | 7 |
 | Matta | 18 | nine groups of 2 | 1, 5, 7, 11, 13, 15 | 3, 9, 17 |
 # Ask Your Teacher
 Rare taals are written in more than one way. The theka of **Choti Sawari** differs most from book to book, so ask your teacher for the one your centre uses.
 # Try It
 Open each of them on the [taal practice page](taal.html) and keep the claps with the hands you see there. Ten cycles without a mistake, and you are ready for the bols.
 > 15 is Gaj-jhampa and both Sawaris, 17 is Shikhar, 18 is Matta.
-`, {src:[['DigiTabla, list of taals','https://digitabla.com/reference/tals-and-thekas/extended-list/'],['Tabla Theka, Gaj Jhampa','https://tablatheka.com/2022/07/gaj-jhampa-taal-15-beats.html']]});
+`, {src:[['DigiTabla, list of taals','https://digitabla.com/reference/tals-and-thekas/extended-list/'],['Swar Ganga, Shikhar','https://www.swarganga.org/taals/73/Shikhar'],['Tabla Theka, Gaj Jhampa','https://tablatheka.com/2022/07/gaj-jhampa-taal-15-beats.html']]});
 
 
 // ---------- the written taals: made from taals.js, so that both pages always agree ----------

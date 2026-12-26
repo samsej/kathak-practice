@@ -1,6 +1,6 @@
 // Makes the sets of the quizzes and of the exam practice from questions.js. A set has ten questions of one grade; a pass, or a wish
 // for the next set, leads to the next grade. Questions about hands, movements, taals and terms are also made here from the site's own lists.
-// A question: {g: 1 to 3, q, o: [right, wrong, wrong], why, to: [places], kind}. Of one kind, a set takes three at most while there are others.
+// A question: {g: 1 to 3, q, o: [right, wrong, wrong], why, to: [places], kind, tf: true or false, past: asked by past papers}. Of one kind, a set takes three at most while there are others.
 window.Asks = (() => {
   const SIZE = 10, PASS = 7, GRADES = ['Easy', 'Medium', 'Hard'];
   const mix = l => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
@@ -13,7 +13,7 @@ window.Asks = (() => {
     const out = []; let at = [];
     for (const l of QUESTIONS.trim().split('\n')) {
       if (l[0] === '#') { at = l.slice(2).trim().split(' '); continue; }
-      const [g, q, r, a, b, why, more = ''] = l.split(' | '); out.push({g:+g, q, o:[r, a, b], why, to:[...at, ...more.split(' ').filter(Boolean)]});
+      const [g, q, r, a, b = '', why, more = ''] = l.replace(' | | ', ' |  | ').split(' | '); const tf = !b; out.push({g:+g, q:tf ? 'True or false? ' + q : q, tf, past:at.some(x => x[0] === '%'), o:[r, a, b].filter(Boolean), why, to:[...at, ...more.split(' ').filter(Boolean)]});
     }
     return out;
   };
@@ -58,10 +58,12 @@ window.Asks = (() => {
   // --- from the taals: how many, how divided, which bol, dugun, tihaai ---
   const numbers = (n, ...l) => { const o = [n]; for (const x of [...l, n + 1, n - 1, n + 2, n + 3]) if (o.length < 3 && x > 0 && !o.includes(x)) o.push(x); return o.map(String); };
   const say = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l.at(-1) : String(l[0]);
+  const open = /^(claps|khali|divide|vibhag)(choti-sawari|gajjhampa)$/;             // the books do not agree, so nothing is asked until the teacher has said
+  const COMMON = ['teentaal', 'jhaptaal', 'ektaal', 'rupak', 'dadra', 'kaharwa'];
   function taals() {
     const out = [], lines = t => t.vib.map(v => v.length).join(' + '), bols = t => t.beats.map(b => b.bol[0]), theka = t => t.theka.replace(/(^| )S(?=[A-Z ]|$)/g, '$1–').replace(/ \| /g, ', ');
     TAALS.forEach((t, i) => {
-      const {n, name} = t, to = ['taal:' + t.id], add = (g, kind, q, o, why) => out.push({g, q, o, why, to, kind}), at = f => t.beats.flatMap((b, j) => b.j === 0 && f(b.mark) ? [j + 1] : []);
+      const {n, name} = t, to = ['taal:' + t.id], add = (g, kind, q, o, why) => open.test(kind + t.id) || out.push({g, q, o, why, to, kind}), at = f => t.beats.flatMap((b, j) => b.j === 0 && f(b.mark) ? [j + 1] : []);
       const claps = at(m => m !== '0'), khali = at(m => m === '0'), near = TAALS.filter(x => x !== t && lines(x) !== lines(t)).sort((a, b) => Math.abs(a.n - n) - Math.abs(b.n - n) || TAALS.indexOf(a) - TAALS.indexOf(b)), b = bols(t);
       add(1, 'count', `How many matras has ${name}?`, numbers(n, near.find(x => x.n !== n).n, n + 2), `Its vibhags are ${lines(t)}.`);
       add(1, 'vibhag', `How many vibhags has ${name}?`, numbers(t.vib.length), `They have ${lines(t)} matras.`);
@@ -71,6 +73,12 @@ window.Asks = (() => {
       add(3, 'theka', `Which taal has this theka? ${theka(t)}`, [name, ...near.slice(0, 2).map(x => x.name)], `It has ${n} matras.`);
       // the bol of a beat, where two other bols of the taal can be told from it
       for (const k of [Math.floor(n / 2) + 1, n - 1]) { const o = [...new Set(b.filter(x => x !== b[k]))]; if (o.length > 1) add(3, 'bol', `Which bol falls on matra ${k + 1} of ${name}?`, [b[k], o[k % o.length], o[(k + 1) % o.length]], `The theka is ${theka(t)}.`); }
+      // two matras of the theka in a faster laya: which taal, which laya
+      for (const [k, laya] of [[2, 'dugun'], [3, 'tigun'], [4, 'chaugun']]) if (COMMON.includes(t.id) && 2 * k <= n + 2) {
+        const says = [0, 1].map(m => Array.from({length:k}, (_, j) => b[(m * k + j) % n]).join(' ')).join(', '), x = near.find(y => COMMON.includes(y.id));
+        add(3, 'solve', `A comma ends a matra. Which taal and laya is “${says}”?`, [`${name}, ${laya}`, `${name}, ${laya === 'tigun' ? 'dugun' : 'tigun'}`, `${x.name}, ${laya}`], `The theka of ${name} begins ${b.slice(0, 4).join(' ')}, and ${k} of its bols stand in one matra.`);
+      }
+      if (COMMON.includes(t.id)) { const m = 1 + Math.floor(n / 3) , three = m => [0, 1, 2].map(j => b[(3 * m + j) % n]).join(' '), o = [...new Set(b.map((_, j) => three(j)))].filter(x => x !== three(m)); if (o.length > 1) add(3, 'solve', `In tigun of ${name}, which bols stand in matra ${m + 1}?`, [three(m), o[0], o[1]], `They are the bols ${3 * m + 1} to ${3 * m + 3}, counted through the theka again and again.`); }
       const two = k => `${b[(2 * k) % n]} ${b[(2 * k + 1) % n]}`;
       if (n % 2 === 0) add(2, 'dugun', `In dugun of ${name}, on which matra does the second theka begin?`, numbers(n / 2 + 1, n / 2, n / 2 + 2), `${n} bols fill ${n / 2} matras.`);
       add(3, 'dugun', `How many bols do you write for one avartan of ${name} in dugun?`, numbers(2 * n, n, n + 4), `Two bols in each of the ${n} matras.`);
@@ -87,9 +95,9 @@ window.Asks = (() => {
   // all that one level of the syllabus asks: the pages it links to, its taals and its terms
   function level(l) {
     if (levels.has(l.id)) return levels.get(l.id);
-    const lines = l.papers.flatMap(p => p.lines), links = [...new Set(lines.flatMap(x => x.to))], tihaai = lines.some(x => /tihaai/i.test(x.text)), double = l.taal.filter(x => x[1] === 'dugun').map(x => 'taal:' + x[0]);
-    const mine = q => q.to.some(t => t === '@' + l.id || links.some(k => k.startsWith('taal:') ? t === k.split('--')[0] : t === k || t.startsWith(k + '--')));
-    const pool = all().filter(q => mine(q) && (q.kind !== 'tihaai' || tihaai) && (q.kind !== 'dugun' || double.some(t => q.to.includes(t))));
+    const lines = l.papers.flatMap(p => p.lines), late = COURSE.levels.indexOf(l) > 3, links = [...new Set(lines.flatMap(x => x.to))], tihaai = lines.some(x => /tihaai/i.test(x.text)), double = l.taal.filter(x => x[1] === 'dugun').map(x => 'taal:' + x[0]);
+    const mine = q => q.to.some(t => t === '@' + l.id || t.startsWith('%' + l.id) || links.some(k => k.startsWith('taal:') ? t === k.split('--')[0] : t === k || t.startsWith(k + '--')));
+    const pool = all().filter(q => mine(q) && (q.kind !== 'tihaai' || tihaai) && (q.kind !== 'solve' || late) && (q.kind !== 'dugun' || double.some(t => q.to.includes(t))));
     const terms = l.ask.split(' ').map(k => COURSE.terms[k]), names = terms.map(t => t.name), says = terms.map(t => t.say);
     const blank = t => t.name.split(/[ ,]+/).filter(w => w.length > 3 && !/^(laya|hasta|bheda|bhava|abhinaya|nritya|paran|tihaai)$/i.test(w)).reduce((s, w) => s.replace(new RegExp(w, 'gi'), '…'), t.say);
     terms.forEach((t, i) => {
@@ -111,7 +119,20 @@ window.Asks = (() => {
     const l = pick(pool.filter(q => q.g === g), Infinity), out = [], kinds = {};
     for (const q of l) if (out.length < SIZE && (!q.kind || (kinds[q.kind] ||= 0) < 3)) { out.push(q); if (q.kind) kinds[q.kind]++; }
     for (const q of l) if (out.length < SIZE && !out.includes(q)) out.push(q);
-    return mix(out).map(q => ({...q, o:mix(q.o.map((t, i) => ({t, ok:!i})))}));
+    return mix(out).map(shown);
+  }
+  const shown = q => ({...q, o:q.tf ? ['True', 'False'].map(t => ({t, ok:t === q.o[0]})) : mix(q.o.map((t, i) => ({t, ok:!i})))});
+
+  // --- a paper: every part takes its own questions, those that follow past papers first ---
+  const SOLVE = ['solve', 'layakari', 'dugun', 'tihaai', 'bol'];
+  function paper(l, n, parts) {
+    const used = new Set(), all = level(l), part = `%${l.id}` + (PAPERS[l.id].length > 1 ? `:${n + 1}` : ''), other = q => q.past && !q.to.includes(part);
+    return parts.map(({kind, ask}) => {
+      if (!['choose', 'tf', 'solve'].includes(kind)) return null;
+      const fits = q => !used.has(q) && !other(q) && (kind === 'tf' ? q.tf : kind === 'solve' ? SOLVE.includes(q.kind) : !q.tf && !SOLVE.includes(q.kind) && !/^term/.test(q.kind || '')), pool = all.filter(fits);
+      const first = pick(pool.filter(q => q.past), kind === 'tf' ? ask : Math.ceil(ask * .6)), out = [...first, ...pick(pool.filter(q => !first.includes(q) && q.g > 1), ask - first.length)];
+      out.forEach(q => used.add(q)); return mix(out).map(shown);
+    });
   }
 
   // --- how far a student is: best[key:1], best[key:2] and best[key:3] hold the best result of each grade ---
@@ -121,5 +142,5 @@ window.Asks = (() => {
     const p = [1, 2, 3].filter(g => passed(best, key, g)), tried = [3, 2, 1].find(g => best[key + ':' + g] != null);
     return p.length ? 'Passed: ' + p.map(g => GRADES[g - 1].toLowerCase()).join(', ') : tried ? `Best score ${best[key + ':' + tried]} of ${SIZE}, ${GRADES[tried - 1].toLowerCase()}` : best[key] != null ? `Best score ${best[key]} of ${SIZE}` : '';
   };
-  return {SIZE, PASS, GRADES, all, of, level, set, pick, told, passed, next, status};
+  return {SIZE, PASS, GRADES, all, of, level, set, paper, pick, told, passed, next, status};
 })();

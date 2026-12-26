@@ -271,6 +271,7 @@ body.reciting #reh{position:sticky;top:8px;z-index:4}body.reh #play{display:none
   // another taal, nrutya or tempo was chosen while the panel is open
   let shown = '';
   function fresh() {
+    if (page && !on) { button.hidden = !page.can(); if (button.hidden && !panel.hidden) shut(); }       // a recording without written bols cannot be marked
     if (!page || panel.hidden || on) return; const id = page.id();
     if (id !== shown) { shown = id; hush(); tape = null; clear(); face('set'); fine(); ready(); ensure().catch(() => {}); } else if (q('.res').hidden && !q('.say').textContent.startsWith('No score')) ready();
   }

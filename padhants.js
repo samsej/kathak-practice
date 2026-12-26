@@ -27,4 +27,15 @@ window.PADHANTS = {raas: [
   {id:'pancham-sawari-sada-toda', name:'Sada Toda', bpm:85, cycles:4},
   {id:'pancham-sawari-thaat', name:'Thaat', bpm:75, cycles:7},
   {id:'pancham-sawari-tatkaar', name:'Tatkaar and Tihaai', bpm:55, cycles:11, double:4}
+], ektaal: [
+  {id:'ektaal-aamad', name:'Aamad', bpm:90, cycles:4},
+  {id:'ektaal-chakradaar-paran', name:'Chakradaar Paran', bpm:110, cycles:6},
+  {id:'ektaal-chakradaar-toda', name:'Chakradaar Toda', bpm:85, cycles:6},
+  {id:'ektaal-gintii-tihaai', name:'Gintii Tihaai', bpm:90, cycles:5},
+  {id:'ektaal-kavitta', name:'Kavitta', bpm:120, cycles:7},
+  {id:'ektaal-ladi', name:'Ladi', bpm:85, cycles:5},
+  {id:'ektaal-paranjudi-aamad', name:'Paranjudi Aamad', bpm:65, cycles:5},
+  {id:'ektaal-sada-paran', name:'Sada Paran', bpm:90, cycles:4},
+  {id:'ektaal-sada-toda', name:'Sada Toda', bpm:90, cycles:5},
+  {id:'ektaal-thaat', name:'Thaat', bpm:60, cycles:9}
 ]};

@@ -66,7 +66,7 @@ function build() {
     for (const p of PADHANTS[t.id] || []) put(2, `${p.name}, ${t.name}`, 'Nrutya recording', beat(`${t.id}--${p.id}`), 'nrutya nritya padhant');
   }
   put(3, 'Syllabus', 'Seven examination levels', lib('syllabus'), 'exam examination level');
-  for (const l of COURSE.levels) { const at = 'syllabus--' + l.id; put(3, l.name, 'Syllabus level', lib(at), l.hi + ' syllabus exam level', `${l.blurb} ${l.papers.flatMap(p => p.lines.map(x => x.text)).join('. ')}`); put(2, `Exam practice, ${l.name}`, 'Syllabus', lib(at + '--practice'), 'exam examination question paper'); }
+  for (const l of COURSE.levels) { const at = 'syllabus--' + l.id; put(3, l.name, 'Syllabus level', lib(at), l.hi + ' syllabus exam level', `${l.blurb} ${l.papers.flatMap(p => p.lines.map(x => x.text)).join('. ')}`); put(2, `Exam practice, ${l.name}`, 'Syllabus', lib(at + '--practice'), 'exam examination question practice past paper'); }
   for (const s of LIBRARY) {
     put(3, s.name, s.course ? 'Syllabus topics' : 'Library section', lib(s.id), `${s.hi} ${s.also || ''}`, s.blurb);
     for (const c of s.chapters) {

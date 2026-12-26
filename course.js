@@ -75,7 +75,7 @@ hastas | Sanyukta hastas, details and uses: Anjali, Kapot, Karkat, Swastik, Dola
 gatbhav | A systematic narration of the incidents and situations in a Gatbhava | katha--gatbhav-katha
 poets | Sage poets: Saint Surdas, Saint Meerabai | jivani--surdas jivani--meerabai
 `)}, {name:'Notation', lines:lines(`
-compositions | Notations of compositions from Teental, Jhaptaal and Ektaal | padhati--taal-likhit taal:teentaal taal:jhaptaal taal:ektaal | The thekas are here. ${COMING}
+compositions | Notations of compositions from Teental, Jhaptaal and Ektaal | padhati--taal-likhit taal:teentaal taal:jhaptaal taal:ektaal taal:ektaal--ektaal-aamad taal:ektaal--ektaal-paranjudi-aamad taal:ektaal--ektaal-sada-toda taal:ektaal--ektaal-chakradaar-toda taal:ektaal--ektaal-sada-paran taal:ektaal--ektaal-chakradaar-paran taal:ektaal--ektaal-kavitta taal:ektaal--ektaal-ladi taal:ektaal--ektaal-gintii-tihaai taal:ektaal--ektaal-thaat | All ten Ektaal pieces are here as recordings. Their written notation, and Teental and Jhaptaal, are coming from the teacher.
 `)}], ask:'nritta nritya natya tandava lasya greeva shiro loknritya aadhunik samyukta gatbhav aamad paran kavitta chakkardar', write:[
 ['Explain nritta, nritya and natya with examples from Kathak.', ['Nritta: pure dance, tatkar, tukda', 'Nritya: dance with meaning, thumri, gat bhav', 'Natya: drama, a dance drama', 'Compare all three in one table'], 1],
 ['Give the distinctive features of the Lucknow and Jaipur gharana.', ['Lucknow: nazakat, bhava, thumri, soft line', 'Jaipur: strong tatkar, layakari, parans, bhajans, chakkars', 'Patrons and places', 'Main artists of each'], 2],
@@ -96,7 +96,7 @@ lives | Biographies: Pt. Acchan Maharaj, Pt. Shambhu Maharaj, Pt. Lachhu Maharaj
 benefits | Physical, psychological and intellectual benefits of Kathak | vichar--kathak-labh
 `)}, {name:'Notation', lines:lines(`
 layakari | Write Teental in Aadhi (½), Pauni (¾), Kuadi (1¼), Aadi (1½) and Biadi (1¾) | padhati--layakari-teentaal
-compositions | Notations from Teental, Rupak and Ektaal | padhati--taal-likhit taal:teentaal taal:rupak taal:ektaal | The thekas are here. ${COMING}
+compositions | Notations from Teental, Rupak and Ektaal | padhati--taal-likhit taal:teentaal taal:rupak taal:ektaal taal:ektaal--ektaal-aamad taal:ektaal--ektaal-paranjudi-aamad taal:ektaal--ektaal-sada-toda taal:ektaal--ektaal-chakradaar-toda taal:ektaal--ektaal-sada-paran taal:ektaal--ektaal-chakradaar-paran taal:ektaal--ektaal-kavitta taal:ektaal--ektaal-ladi taal:ektaal--ektaal-gintii-tihaai taal:ektaal--ektaal-thaat | All ten Ektaal pieces are here as recordings. Their written notation, and Teental and Rupak, are coming from the teacher.
 `)}], ask:'abhinaya angika vachika sattvika aharya tandava lasya drishti bhru layakari aadhi pauni kuadi aadi biadi', write:[
 ['Compare the mandir and the darbar tradition of Kathak.', ['Purpose, audience and place', 'Pieces: vandana and bhajan, aamad and thumri', 'Music and dress', 'How both live on in a recital today'], 3],
 ['Explain the four kinds of abhinaya with examples.', ['Angika: body and hands', 'Vachika: word and song', 'Aharya: dress and ornament', 'Sattvika: feeling that shows of itself'], 1],
@@ -282,7 +282,7 @@ devahasta | Deva hasta | A pair of hands that names a god or goddess, often by w
 
   const HOW = {theka:'in barabar laya', dugun:'in dugun', aadhi:'in aadhi laya, ½', pauni:'in pauni laya, ¾', kuadi:'in kuadi laya, 1¼', aadi:'in aadi laya, 1½', biadi:'in biadi laya, 1¾'};
   // how the examination is held, as the published papers show it
-  const PAPER = {'visharad-pratham':1, 'visharad-purna':1, 'madhyama-pratham':2};
-  const FORM = {1:'Past Visharad papers had 75 marks and three hours: short questions and true or false first, then short notes, then compositions in notation, and one long essay. In notation, write the taal with its matras, vibhags, taali, khaali and theka first.', 2:'In past years this paper was held online for two hours with objective questions: fill in the blank, choose, true or false, one word.'};
+  const PAPER = {'visharad-pratham':1, 'visharad-purna':1, 'madhyama-pratham':2, 'madhyama-purna':3};
+  const FORM = {1:'Past Visharad papers had 75 marks and three hours: short questions and true or false first, then short notes, then compositions in notation, and one long essay. In notation, write the taal with its matras, vibhags, taali, khaali and theka first.', 2:'In past years this paper was held online for two hours with objective questions: fill in the blank, choose, true or false, one word.', 3:'The paper of November 2024 had 100 marks and two hours: fill in the blank, choose, true or false, one word, and a few sums on taal and laya.'};
   return {levels:LEVELS, terms:TERMS, how:HOW, form:l => FORM[PAPER[l.id]] || ''};
 })();

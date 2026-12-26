@@ -145,6 +145,7 @@ fieldset button{display:flex;width:100%;text-align:left;font-weight:500;margin-b
 fieldset button:disabled{cursor:default;color:var(--ink);opacity:1}fieldset .right{background:var(--right);border-color:var(--right);color:var(--on)!important}fieldset .wrong{background:var(--fill);border-color:var(--fill);color:var(--on)!important}fieldset p{margin:4px 0 0}
 #score{font:600 28px/1.2 var(--big)}#end .o{display:flex;flex-wrap:wrap;gap:10px}#end .o button:first-child{background:var(--fill);border-color:var(--fill);color:var(--on)}#end{margin-top:20px}#end p{margin:0 0 12px}
 .grades{display:flex;gap:8px;margin:14px 0 10px;scroll-margin-top:90px}.grades button{padding:4px 18px;min-height:44px}.grades [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--on)}.grades .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#quiz{scroll-margin-top:80px}
+.paper [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--on)}.task{padding:10px 16px}.task p{margin:0;font-weight:700}.task select{font:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--edge);background:var(--card);color:var(--ink);padding:0 10px}.papers{margin:14px 0}.facts{margin:0}.facts dt{font-weight:700;margin-top:12px}.facts dd{margin:0}
 /* the syllabus */
 #cards.levels{grid-template-columns:repeat(4,minmax(0,1fr))}#cards.levels .count{margin:auto 12px 8px}#cards .meter{margin:0 12px 14px}.then{font-size:32px;font-weight:600;margin-top:44px}#lib .then+p{margin-top:6px}
 .meter{height:9px;border-radius:5px;background:var(--panel);border:1px solid var(--edge);overflow:hidden}.meter i{display:block;height:100%;background:var(--accent)}#so{max-width:420px;margin-bottom:20px}#open #so .count{margin:0 0 6px}
@@ -209,27 +210,28 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <script src="hub1.js?v=2"></script>
 <script src="hub2.js?v=2"></script>
 <script src="hub3.js?v=2"></script>
-<script src="taals.js?v=6"></script>
-<script src="topics1.js?v=2"></script>
+<script src="taals.js?v=7"></script>
+<script src="topics1.js?v=3"></script>
 <script src="topics2.js?v=2"></script>
 <script src="topics3.js?v=2"></script>
 <script src="topics4.js?v=2"></script>
 <script src="hub.js?v=3"></script>
-<script src="course.js?v=2"></script>
+<script src="course.js?v=3"></script>
 <script src="read.js?v=10"></script>
-<script src="find.js?v=30"></script>
+<script src="find.js?v=31"></script>
 <script src="app.js?v=3"></script>
 <script src="log.js?v=4"></script>
 <script src="cloud.js?v=4"></script>
-<script src="gate.js?v=2"></script>
-<script src="questions.js?v=2"></script>
-<script src="asks.js?v=1"></script>
+<script src="gate.js?v=3"></script>
+<script src="questions.js?v=3"></script>
+<script src="papers.js?v=1"></script>
+<script src="asks.js?v=2"></script>
 <script>
 {
 const app = document.getElementById('app'), $ = s => app.querySelector(s), KEY = Log.key('kathak-library');
 let st;
 const load = () => { st = {read:{}, best:{}, seen:{}, tick:{}}; try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) for (const k in st) st[k] = o[k] || {}; } catch {} };
-load(); addEventListener('kathak-synced', () => { load(); if (/^#(progress|syllabus)/.test(location.hash) && !location.hash.endsWith('--practice') && !document.querySelector('#lgc:disabled')) route(); });      // the account had news from another device
+load(); addEventListener('kathak-synced', () => { load(); if (/^#(progress|syllabus)/.test(location.hash) && !/--(practice|paper(-2)?)$/.test(location.hash) && !document.querySelector('#lgc:disabled')) route(); });      // the account had news from another device
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); dispatchEvent(new Event('kathak-log')); } catch {} };
 const id = (s, c) => s.id + '--' + c.id, CHECK = 'knowledge-check';
 // what was read before the library was put in its present order counts for the chapter that took its place
@@ -284,6 +286,7 @@ const kind = s => s.course ? 'Syllabus topics' : HUB.kinds[s.kind][0];
 // a page of the library that was opened from a level of the syllabus leads back to that level
 const crumb = s => { const l = level(cameFrom()), on = l && l.papers.some(p => p.lines.some(x => x.to.some(t => t.split('--')[0] === s.id))); return (on ? `<a class="back" href="#syllabus--${l.id}">← Back to ${l.name}</a>` : '') + (s.course ? trail(['syllabus', 'Syllabus'], s.name) : trail(['library', 'Library'], ['library--' + s.kind, kind(s)], s.name)); };
 const kept = () => Log.who() ? 'Your progress is saved to your account' : 'Your progress is kept in this browser';
+const papers = l => (window.PAPERS[l.id] || []).map((p, i, all) => ({...p, i, key:`syllabus--${l.id}--paper${i ? '-2' : ''}`, name:'Practice paper' + (all.length > 1 ? ' ' + 'I'.repeat(i + 1) : '')}));
 const PRACTICE = l => `syllabus--${l.id}--practice`, score = s => Asks.status(st.best, s.id), marks = l => Asks.status(st.best, PRACTICE(l));
 function section(s) {
   document.title = s.name + ' · Kathak practice';
@@ -324,7 +327,7 @@ function levelPage(l) {
   const i = COURSE.levels.indexOf(l), nx = COURSE.levels[i + 1];
   app.innerHTML = `<section id="sec" class="band">${trail(['syllabus', 'Syllabus'], l.name)}<div id="open"><img src="img/${l.image}.webp" width="560" height="350" alt=""><div><p class="over">Level ${i + 1} of ${COURSE.levels.length}</p><h1>${l.name}</h1><span lang="hi">${l.hi}</span><p>${l.blurb}</p><div id="so"></div><div class="o"><a class="go" href="#syllabus--${l.id}--practice">Exam practice →</a><small>${kept()}</small></div></div></div>
     <div class="two-up"><div>${l.papers.map(p => `<div class="box paper"><h2>${p.name}</h2><ul class="lines2">${p.lines.map(x => `<li data-line="${x.id}"><button role="checkbox" aria-labelledby="ln-${x.id}"></button><div><p id="ln-${x.id}">${x.text}</p><div class="chips">${x.to.map(chip).join('')}</div>${x.wait ? `<p class="wait">${x.wait}</p>` : ''}</div></li>`).join('')}</ul></div>`).join('')}</div>
-    <div class="aside"><div class="box"><h2>Exam practice</h2><div class="quizrow"><a href="#syllabus--${l.id}--practice">${PEN}<span><b>Questions, definitions, notation</b><span>${marks(l) || 'Easy, medium and hard sets on this level'}</span></span>${Gate.quiz() ? '<em>Start</em>' : Gate.LOCK}</a></div></div>
+    <div class="aside"><div class="box"><h2>Exam practice</h2><div class="quizrow"><a href="#syllabus--${l.id}--practice">${PEN}<span><b>Questions, definitions, notation</b><span>${marks(l) || 'Easy, medium and hard sets on this level'}</span></span>${Gate.quiz() ? '<em>Start</em>' : Gate.LOCK}</a>${papers(l).map(paperLink).join('')}</div></div>
     <div class="box"><h2>All levels</h2><ol id="chap">${COURSE.levels.map((x, j) => `<li><a href="#syllabus--${x.id}"${x === l ? ' aria-current="page"' : ''}><i>${j + 1}</i><span><b>${x.name}</b><span>${share(x).say}</span></span></a></li>`).join('')}</ol></div></div></div></section>`;
   const show = () => { $('#so').innerHTML = `<p class="count">${share(l).say}</p>${meter(l)}`; app.querySelectorAll('[data-line]').forEach(e => { const on = done(l, all(l).find(x => x.id === e.dataset.line)); e.classList.toggle('on', on); e.querySelector('button').setAttribute('aria-checked', on); }); };
   $('.two-up').onclick = e => { const b = e.target.closest('[role=checkbox]'); if (!b) return; const x = all(l).find(x => x.id === b.closest('li').dataset.line); st.tick[l.id + '.' + x.id] = done(l, x) ? -Date.now() : Date.now(); save(); show(); };
@@ -342,7 +345,8 @@ function practice(l) {
   // n of a list, of this grade first and otherwise of the nearest one
   const some = (list, g, n) => { const out = []; for (const h of [g, g - 1, g - 2, g + 1, g + 2]) out.push(...Asks.pick(list.filter(x => x.g === h), n - out.length)); return out; };
   const define = x => ({...x, html:x.html.replace('<span>', '<span>Define: ')}), three = g => g === 1 ? [...Asks.pick(terms, 2).map(define), ...some(written, 1, 1)] : g === 2 ? [...Asks.pick(terms, 1).map(define), ...some(written, 2, 1), ...some(taals, 2, 1)] : [...some(written, 3, 1), ...some(taals, 3, 2)];
-  app.innerHTML = head + `<p>Each set has ten questions on this level, and three to say or write.${COURSE.form(l) ? ' ' + COURSE.form(l) : ''}</p><section id="quiz"></section>
+  app.innerHTML = head + `<p>Each set has ten questions on this level, and three to say or write.${COURSE.form(l) ? ' ' + COURSE.form(l) : ''}</p>${papers(l).length ? `<div class="quizrow papers">${papers(l).map(paperLink).join('')}</div>` : ''}<section id="quiz"></section>
+    ${asked(l)}
     <details class="more"><summary>All the definitions, written questions and notation of this level</summary>
     <h3>Definitions</h3><p class="note">Define each word in one or two sentences.</p>${terms.map(x => x.html).join('')}
     <h3>Written questions</h3><p class="note">A good answer has these points. Put them into your own sentences.</p>${written.map(x => x.html).join('')}
@@ -350,6 +354,43 @@ function practice(l) {
     ${all(l).some(x => x.wait) ? '<p class="wait">Compositions to write in notation will follow when the teacher’s notation has arrived.</p>' : ''}
     <nav id="way" aria-label="The way on"><span>${marks(l)}</span><a class="go" href="#syllabus--${l.id}">Back to ${l.name} →</a></nav></article></section>`;
   sets({key:PRACTICE(l), name:'Exam practice, ' + l.name, pool:Asks.level(l), status:() => marks(l), then:three});
+}
+
+// --- a practice paper in the form of the real one (papers.js): answer first, then finish and see the marks ---
+const paperLink = p => `<a href="#${p.key}">${PEN}<span><b>${p.name}</b><span>${st.best[p.key] != null ? `Best: ${st.best[p.key]} of ${shortOf(p)} marks for the short questions` : `${marksOf(p)} marks, ${p.minutes / 60} hours, like the real examination`}</span></span>${Gate.quiz() ? '<em>Start</em>' : Gate.LOCK}</a>`;
+const marksOf = p => p.parts.reduce((n, x) => n + x.of * x.each, 0), shortOf = p => p.parts.reduce((n, x) => n + (x.list ? 0 : x.of * x.each), 0);
+// what past papers of this level asked, as facts to revise
+const asked = l => { const list = Asks.level(l).filter(q => q.past && q.to.some(t => t.startsWith('%' + l.id))); return list.length ? `<details class="more"><summary>What past papers asked: ${list.length} facts to revise</summary><p class="note">Put together from the papers of November 2024 and April 2025, in our own words.</p><dl class="facts">${list.map(q => `<dt>${q.q.replace('True or false? ', '')}</dt><dd><b>${q.o[0]}.</b> ${q.why}</dd>`).join('')}</dl></details>` : ''; };
+function paper(l, p) {
+  document.title = `${p.name}, ${l.name} · Kathak practice`;
+  const head = `<section id="sec" class="band">${trail(['syllabus', 'Syllabus'], ['syllabus--' + l.id, l.name], p.name)}<article><h1>${p.name}<span>${l.name}</span></h1>`;
+  if (!Gate.quiz()) { app.innerHTML = head + '<section></section></article></section>'; Gate.fill($('article>section'), `${p.name} for ${l.name}`, './' + location.hash); return; }
+  const qs = Asks.paper(l, p.i, p.parts), sum = marksOf(p), num = x => x.list ? 'write' : 'pick', picks = {};
+  const link = a => `<p><a href="${a}">${a.startsWith('taal') ? 'Hear it, and see its notation where we have it' : 'See the notation'}</a></p>`;
+  app.innerHTML = head + `<p>${sum} marks, ${p.minutes / 60} hours. The parts and the marks are those of the real examination, and the questions are new each time. Where the real paper has blanks to fill or asks for one word, here you choose the answer. You can change an answer until you finish. If you answer more than asked, the best ones count.</p><div id="quiz" class="paper">
+    ${p.parts.map((x, i) => `<h2>${i + 1}. ${x.name}</h2><p class="note">${x.of * x.each} marks. Answer any ${x.of} of ${x.ask}.${x.list ? ' Write on paper, and give yourself marks at the end.' : ''}</p>${x.list ? x.list.map(([q, a], j) => `<div class="ask task" data-w="${i}.${j}"><p>${j + 1}. ${q}</p><div hidden>${typeof a === 'string' ? link(a) : `<ul>${a.map(y => `<li>${y}</li>`).join('')}</ul>`}<label>My marks <select><option value="">not written</option>${Array.from({length:x.each + 1}, (_, k) => `<option>${k}</option>`).join('')}</select> of ${x.each}</label></div></div>`).join('')
+      : qs[i].map((q, j) => `<fieldset data-q="${i}.${j}"><legend>${j + 1}. ${q.q.replace('True or false? ', '')}</legend>${q.o.map((o, k) => `<button aria-pressed="false" data-o="${k}">${o.t}</button>`).join('')}<p role="status"></p></fieldset>`).join('')}`).join('')}
+    <div id="end" role="status"><p id="left"></p><div class="o"><button id="fin">Finish and see the marks</button></div></div></div>
+    <nav id="way" aria-label="The way on"><span></span><a class="go" href="#${PRACTICE(l)}">Exam practice, ${l.name} →</a></nav></article></section>`;
+  let over = false; const box = $('#quiz'), got = {}, short = shortOf(p), total = Object.values(qs).filter(Boolean).flat().length;
+  const left = () => { $('#left').textContent = `${Object.keys(picks).length} of ${total} short questions answered.`; }; left();
+  const best = (l, n) => l.sort((a, b) => b - a).slice(0, n).reduce((a, b) => a + b, 0);
+  const tally = () => p.parts.map((x, i) => x.list ? best([...box.querySelectorAll(`[data-w^="${i}."] select`)].map(s => +s.value || 0), x.of) : got[i]);
+  const result = () => { const t = tally(), all = t.reduce((a, b) => a + b, 0); $('#end').innerHTML = `<p id="score">${all} of ${sum} marks</p><ul>${p.parts.map((x, i) => `<li>${x.name}: ${t[i]} of ${x.of * x.each}</li>`).join('')}</ul>${p.parts.some(x => x.list) ? '<p>Look at the written parts above and give yourself marks, or let your teacher do it. The sum follows.</p>' : ''}<div class="o"><button id="new">A new paper</button></div>`; };
+  box.onchange = () => over && result();
+  box.onclick = e => {
+    if (e.target.closest('#new')) { paper(l, p); return scrollTo({top:0, behavior:'instant'}); }
+    const b = e.target.closest('fieldset button');
+    if (b && !over) { const f = b.closest('fieldset'), on = b.getAttribute('aria-pressed') !== 'true'; f.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b && on)); if (on) picks[f.dataset.q] = +b.dataset.o; else delete picks[f.dataset.q]; return left(); }
+    if (!e.target.closest('#fin')) return;
+    over = true;
+    p.parts.forEach((x, i) => { if (x.list) return; let n = 0; qs[i].forEach((q, j) => {
+      const f = box.querySelector(`[data-q="${i}.${j}"]`), k = picks[i + '.' + j], ok = k != null && q.o[k].ok; n += ok; if (k != null) Asks.told(q, ok);
+      f.querySelectorAll('button').forEach((y, m) => { y.disabled = true; if (q.o[m].ok) y.classList.add('right'); else if (m === k) y.classList.add('wrong'); });
+      f.querySelector('p').textContent = (k == null ? 'Not answered. ' : ok ? 'Correct. ' : 'Not quite. ') + q.why; }); got[i] = Math.min(n, x.of) * x.each; });
+    box.querySelectorAll('.task>div').forEach(d => d.hidden = false);
+    const n = Object.values(got).reduce((a, b) => a + b, 0); st.best[p.key] = Math.max(st.best[p.key] ?? 0, n); save(); Log.add('quiz', {key:p.key, name:`${p.name}, ${l.name}`, right:n, of:short}); result();
+  };
 }
 
 // --- a chapter: the menu on the left, the lesson on the right ---
@@ -557,7 +598,7 @@ function route() {
   if (c && item && open === c && $('article')) return to();
   live++; Sanskrit.stop(); open = slide = null; reading?.stop(); const may = c ? Gate.chapter(s.id, c.id) : b !== CHECK || Gate.quiz(); reading = c && may ? Log.timed('chapter', {key:id(s, c), name:c.name, in:s.name}, 10) : null;
   if (a === 'progress') { document.title = 'My progress · Kathak practice'; Log.page(app, LIBRARY.filter(x => !x.course).map(x => ({id:x.id, name:x.name, of:x.chapters.length, read:x.chapters.filter(y => st.read[id(x, y)]).length, quiz:score(x)})), COURSE.levels.map(l => ({id:'syllabus--' + l.id, name:l.name, of:all(l).length, read:all(l).filter(x => done(l, x)).length, quiz:marks(l)}))); } else
-  if (a === 'syllabus') l ? item === 'practice' ? practice(l) : levelPage(l) : syllabus(); else
+  if (a === 'syllabus') l ? item === 'practice' ? practice(l) : papers(l).some(p => p.key === `${a}--${b}--${item}`) ? paper(l, papers(l).find(p => p.key.endsWith('--' + item))) : levelPage(l) : syllabus(); else
   s && !may ? closed(s, c) : c ? chapter(s, c) : s ? b === CHECK ? quiz(s) : section(s) : a === 'library' ? library(HUB.kinds[b] && b) : home();
   document.querySelector('#top a[href$="#library"]').toggleAttribute('aria-current', !!s && !s.course || a === 'library'); document.querySelector('#top a[href$="#syllabus"]').toggleAttribute('aria-current', !!s?.course || a === 'syllabus'); document.querySelector('#top a[href$="#progress"]').toggleAttribute('aria-current', a === 'progress');
   scrollTo({top:0, behavior:'instant'}); to(true);

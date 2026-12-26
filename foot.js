@@ -67,9 +67,9 @@ window.FootStage = (() => {
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(z, 0, 0, z, 0, (drop - TOP) * z); g.imageSmoothingQuality = 'high';
       if (state.ring) {
         const {foot:f, heel, k} = state.ring, side = f === left ? -1 : 1, r = (heel ? 150 : 215) * (.55 + .5 * k);
-        g.globalAlpha = (1 - k) * .95; g.strokeStyle = '#ffd66b'; g.lineWidth = 9 * K * 1.6 * (1 - k * .5); g.beginPath(); g.ellipse(mid + side * (view === 'front' ? 385 : heel ? 235 : 330) * K, FLOOR[view][heel ? 1 : 0] * K, r, r * .42, 0, 0, 7); g.stroke();
+        g.globalAlpha = (1 - k) * .95; g.strokeStyle = '#e2a72e'; g.lineWidth = 9 * K * 1.6 * (1 - k * .5); g.beginPath(); g.ellipse(mid + side * (view === 'front' ? 385 : heel ? 235 : 330) * K, FLOOR[view][heel ? 1 : 0] * K, r, r * .42, 0, 0, 7); g.stroke();
       }
-      g.globalAlpha = 1; g.fillStyle = '#ffd66b'; g.font = `${Math.max(62, 17 * Math.min(2, devicePixelRatio || 1) / z)}px "Rozha One",Georgia,serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.globalAlpha = 1; g.fillStyle = '#a8135a'; g.font = `${Math.max(62, 17 * Math.min(2, devicePixelRatio || 1) / z)}px "Rozha One",Georgia,serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
       const far = Math.min(mid - 34, 730 * K); for (const f of ['R', 'L']) g.fillText(f, mid + (f === left ? -1 : 1) * far, (view === 'front' ? 1260 : 1230) * K);
       foot(state[left], mid, false); foot(state[left === 'R' ? 'L' : 'R'], mid, true); g.globalAlpha = 1;
     }

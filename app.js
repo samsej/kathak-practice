@@ -4,7 +4,7 @@ const css = document.createElement('style');
 css.textContent = `
 #hero p[data-app]{margin:12px 0 0}[data-install]{font:inherit;font-size:16px;font-weight:500;color:inherit;background:none;border:0;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .installed [data-app]{display:none}
-#install{border:0;padding:20px 24px 24px;width:min(460px,calc(100vw - 32px));border-radius:12px;background:var(--bg);color:var(--ink)}#install::backdrop{background:#02191bb0}
+#install{border:0;padding:20px 24px 24px;width:min(460px,calc(100vw - 32px));border-radius:12px;background:var(--bg);color:var(--ink)}#install::backdrop{background:#b9a6c780}
 #install h2{font-size:28px;margin:0 0 10px}#install p{margin:0 0 12px}#install ol{margin:0 0 14px;padding-left:24px}#install li{margin:0 0 6px;padding-left:4px}#install svg{width:20px;height:20px;vertical-align:-3px}
 #install .fine{font-size:15px;color:var(--soft)}#install button{font:inherit;font-weight:700;min-height:48px;padding:8px 20px;border:1.5px solid var(--line);border-radius:8px;background:none;color:inherit;cursor:pointer}
 .nonet{margin:8px 0;padding:10px 14px;border-radius:8px;background:var(--panel);color:var(--ink);font-size:16px}`;

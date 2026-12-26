@@ -119,7 +119,7 @@ window.Stage = (() => {
       if (t === 0 || t === 1) for (const [n, a] of o.gold) {
         const up = n.startsWith('up'); g.save(); g.globalAlpha = a; put(g, o, up ? UP : DOWN); g.drawImage(gilded(n), ...AT[up ? n : 'open']); g.restore();
       }
-      if (ring) { const {k, at, r} = ring; g.globalAlpha = (1 - k) * .95; g.strokeStyle = '#ffd66b'; g.lineWidth = 11 * (1 - k * .5); g.beginPath(); g.arc(at[0], at[1], r * (.35 + .65 * k), 0, 7); g.stroke(); g.globalAlpha = 1; }
+      if (ring) { const {k, at, r} = ring; g.globalAlpha = (1 - k) * .95; g.strokeStyle = '#e2a72e'; g.lineWidth = 11 * (1 - k * .5); g.beginPath(); g.arc(at[0], at[1], r * (.35 + .65 * k), 0, 7); g.stroke(); g.globalAlpha = 1; }
     }
   };
 })();

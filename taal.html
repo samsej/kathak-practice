@@ -483,7 +483,7 @@ function look() {
 for (const k of ['mine', 'facing']) $(k).onclick = () => { views[feet() ? 'feet' : 'hands'] = k; look(); };
 function wait(text) { let w = $('wait'); if (!text) return w?.remove(); if (!w) { w = document.createElement('p'); w.id = 'wait'; $('hands').append(w); } w.textContent = text; }
 const HANDS = ['img/taalhand-left.webp?v=2', 'img/taalhand-open.webp?v=2', 'img/taalhand-turn-1.webp?v=2', 'img/taalhand-turn-2.webp?v=2', 'img/taalhand-turn-3.webp?v=2', 'img/taalhand-turn-4.webp?v=2', 'img/taalhand-up-open.webp?v=2', 'img/taalhand-up-ready.webp?v=2', 'img/taalhand-up-little.webp?v=2', 'img/taalhand-up-ring.webp?v=2', 'img/taalhand-up-middle.webp?v=2', 'img/taalhand-up-index.webp?v=2'];   // sw.js finds these and the next line too
-const FEET = ['img/feet-front-flat.webp?v=3', 'img/feet-front-heel.webp?v=3', 'img/feet-front-lift.webp?v=3', 'img/feet-back-flat.webp?v=3', 'img/feet-back-heel.webp?v=3', 'img/feet-back-lift.webp?v=3'];
+const FEET = ['img/feet-front-flat.webp?v=4', 'img/feet-front-heel.webp?v=4', 'img/feet-front-lift.webp?v=4', 'img/feet-back-flat.webp?v=4', 'img/feet-back-heel.webp?v=4', 'img/feet-back-lift.webp?v=4'];
 let arriving;
 async function showHands() {
   if (Stage.ok) return;

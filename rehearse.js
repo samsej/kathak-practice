@@ -126,7 +126,7 @@ body.reciting #reh{position:sticky;top:8px;z-index:4}body.reh #play{display:none
   const rest = () => { on = false; run = null; clearInterval(clock); Listen.close(); mic = null; };
   function shut() { rest(); clear(); hush(); tape = null; document.body.classList.remove('reh', 'reciting'); panel.hidden = live.hidden = true; label('Rehearse with the mic'); button.setAttribute('aria-expanded', false); }
   // bring the panel into view, below the picture where that stays pinned on a phone
-  const look = () => { const s = $('#stage'); panel.style.scrollMarginTop = (getComputedStyle(s).position === 'sticky' ? s.offsetHeight + (parseFloat(getComputedStyle(s).top) || 0) : 0) + 16 + 'px'; panel.scrollIntoView({block:innerWidth < 700 ? 'start' : 'nearest', behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); };
+  const look = () => { panel.style.scrollMarginTop = [document.querySelector('#stage'), document.querySelector('#bar')].filter(x => x && getComputedStyle(x).position === 'sticky').reduce((n, x) => n + x.offsetHeight, 0) + 16 + 'px'; panel.scrollIntoView({block:innerWidth < 700 ? 'start' : 'nearest', behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); };
   button.onclick = () => { if (on) return page.stop(); if (performance.now() - ended < 1500) return; page.stop();   // a press meant as Stop, just after the end, must not hide the score
     clear(); hush(); tape = null; shown = page.id(); face('set'); fine(); ready(); look(); ensure().catch(() => {}); };
   q('.shut').onclick = () => { shut(); button.focus(); };

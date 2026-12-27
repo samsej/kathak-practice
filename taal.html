@@ -96,7 +96,19 @@ input[type=range]{flex:1;min-height:44px;accent-color:var(--accent);min-width:90
 button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:var(--deep)}
 #more select{width:100%}
 #more label{display:block;font-weight:500;margin-top:10px}
-@media(min-width:700px){#hands{align-self:stretch;height:auto;min-height:min(50vh,470px)}#hands canvas{position:absolute;inset:0}}
+/* Computers and tablets: hands and player lie low and stay on top, and the notation scrolls under them. --st is the height of the stage, --pin that of both (pinned() below) */
+@media(min-width:700px) and (min-height:501px){
+ html{scroll-padding-top:calc(var(--pin,290px) + 12px)}
+ #stage{position:sticky;top:0;z-index:5;grid-template-columns:minmax(510px,7fr) minmax(0,8fr);height:clamp(196px,30vh,310px);gap:0 12px}
+ #say{padding:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:repeat(6,auto);gap:0 28px;align-content:center;align-items:center}
+ #pick{grid-area:1/1/3/2}#mode{grid-area:3/1/5/2;margin:8px 0}#views{grid-area:5/1/7/2;margin:0;flex-wrap:nowrap}#pick label.f{margin:0;max-width:290px}#stage #views button{min-height:40px;padding:2px 12px;flex:1}#mode{width:100%}#stage #mode button{flex:1}
+ #bol,#bol.long{grid-area:1/2/3/3;font-size:clamp(44px,8vh,72px);line-height:1.1;min-height:1.1em}#bol.long{font-size:clamp(24px,2.3vw,34px);line-height:1.5}
+ #count{grid-area:3/2;font-size:15px;line-height:1.3}#move{grid-area:4/2;margin:0;font-size:21px}#how{grid-area:5/2/7/3;margin:2px 0 0;font-size:15.5px;line-height:1.35;height:4.05em;min-height:0;overflow:hidden;max-width:none}
+ #hands{align-self:stretch;height:auto;min-height:0}#hands canvas{position:absolute;inset:0}
+ #bar{position:sticky;top:calc(var(--st,196px) - 1px);z-index:5;padding-block:8px;gap:8px 20px;box-shadow:0 3px 10px rgb(var(--shade)/.14)}#play{min-height:46px}
+ body.reciting #reh{top:calc(var(--pin,290px) + 6px)!important}
+}
+@media(min-width:700px) and (max-width:999px) and (min-height:501px){#stage{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}#how{display:none}#say{gap:0 18px}#pick label.f{max-width:250px}#pick label.f>span{display:none}#hands{margin-right:0}}
 /* Phones: the hands stay on top, the player stays at the bottom, and the notation scrolls between them. */
 @media(max-width:699px),(max-height:500px) and (orientation:landscape){
  body{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
@@ -188,7 +200,7 @@ button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:va
 <script src="stage.js?v=9"></script>
 <script src="foot.js?v=9"></script>
 <script src="speak.js?v=17"></script>
-<script src="read.js?v=10"></script>
+<script src="read.js?v=11"></script>
 <script src="find.js?v=35"></script>
 <script src="app.js?v=3"></script>
 <script src="log.js?v=5"></script>
@@ -196,7 +208,7 @@ button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:va
 <script src="me.js"></script>
 <script src="gate.js?v=5"></script>
 <script src="listen.js?v=3"></script>
-<script src="rehearse.js?v=6"></script>
+<script src="rehearse.js?v=7"></script>
 <script>
 {
 const $ = id => document.getElementById(id), KEY = 'kathak-taal' + (Dance.kathak ? '' : '-bn'), KATHAK = Dance.kathak;
@@ -281,14 +293,14 @@ function paint(i, extra, part = 0) {
   $('move').textContent = g === 'rest' ? 'Hold' : g.startsWith('up-') ? `Palm up, ${name(g).toLowerCase()}` + (b.j ? '' : ' (khali)') : name(g) + (b.g ? '' : g === 'clap' ? ' (tali)' : b.mark === '0' && !b.j ? ' (khali)' : '');
   $('how').textContent = how(i);
 }
-// On a phone the notation moves up by itself, so the beat being played and the line after it stay in view.
+// The notation moves up by itself under the hands, so the beat being played and the line after it stay in view.
 const phone = matchMedia('(max-width:699px),(max-height:500px) and (orientation:landscape)');
 let hold = 0;                                              // a finger on the page wins for a few seconds
 for (const e of ['touchstart', 'touchmove', 'wheel']) addEventListener(e, ev => { if (!ev.target.closest?.('#bar,#stage')) hold = performance.now() + 4000; }, {passive:true});
 for (const e of ['focusin', 'change']) addEventListener(e, ev => { if (ev.target.matches?.('select') && !ev.target.closest('#lead')) hold = performance.now() + 8000; });
 function follow(now) {
-  const cell = document.querySelector('.b.on'); if (!cell || !phone.matches || (!now && performance.now() < hold)) return;
-  const side = innerWidth > innerHeight, top = side ? 0 : $('stage').getBoundingClientRect().height, end = side ? innerHeight : (Rehearse.on ? document.querySelector('#reh .now') : $('bar')).getBoundingClientRect().top;
+  const cell = document.querySelector('.b.on'); if (!cell || (!now && performance.now() < hold)) return;
+  const side = innerWidth > innerHeight, computer = !phone.matches, rest = Rehearse.on && document.querySelector('#reh'), top = computer ? (rest || $('bar')).getBoundingClientRect().bottom : side ? 0 : $('stage').getBoundingClientRect().height, end = computer || side ? innerHeight : (Rehearse.on ? document.querySelector('#reh .now') : $('bar')).getBoundingClientRect().top;
   const cells = [...$('grid').querySelectorAll('.b')], here = cell.getBoundingClientRect();
   if (!now && $('grid').getBoundingClientRect().bottom < top) return;   // reading the settings below: leave the page alone
   const after = cells.slice(cells.indexOf(cell)).find(c => c.getBoundingClientRect().top > here.top + 9);
@@ -564,6 +576,8 @@ if (!KATHAK) {
 const small = matchMedia('(max-width:699px),(max-height:500px) and (orientation:landscape)'), choice = document.querySelector('label[for=taal]');
 const settle = () => small.matches ? document.querySelector('#top .home').after(choice) : $('pick').append(choice);
 settle(); small.addEventListener('change', settle);
+// how much of the page the hands and the player cover on a computer
+const pinned = new ResizeObserver(() => { const s = $('stage').offsetHeight, r = document.documentElement.style; r.setProperty('--st', s + 'px'); r.setProperty('--pin', s + $('bar').offsetHeight + 'px'); }); pinned.observe($('stage')); pinned.observe($('bar'));
 const told = () => { $('said').innerHTML = Gate.say('taal'); }; told(); addEventListener('kathak-class', told);
 sheet = read(); controls(); layout(); linked(); frame();
 if (feet()) showFeet().then(look);

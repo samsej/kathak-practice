@@ -74,7 +74,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 function mark(el, turned) {
   document.querySelector('.reading')?.classList.remove('reading'); if (!el) return;
   el.classList.add('reading'); if (performance.now() < hold) return;
-  const r = (turned ? el.closest('.deck') : el).getBoundingClientRect(), low = (bar ? bar.getBoundingClientRect().top : innerHeight) - 14, pin = document.querySelector('#stage'), top = pin && getComputedStyle(pin).position === 'sticky' ? pin.offsetHeight + 14 : 70;
+  const r = (turned ? el.closest('.deck') : el).getBoundingClientRect(), low = (bar ? bar.getBoundingClientRect().top : innerHeight) - 14, pin = [document.querySelector('#stage'), document.querySelector('#bar')].filter(x => x && getComputedStyle(x).position === 'sticky').reduce((n, x) => n + x.offsetHeight, 0), top = pin ? pin + 14 : 70;
   if (r.top < top || r.bottom > low) scrollTo({top:scrollY + r.top - (r.height > low - top - 80 ? top + 10 : top + (low - top - r.height) / 3), behavior:calm.matches ? 'auto' : 'smooth'});
 }
 const hush = () => { run++; clearTimeout(timer); const busy = synth.speaking || synth.pending; if (busy) { window.Sanskrit?.stop(); synth.cancel(); } return busy; };

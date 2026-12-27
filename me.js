@@ -45,7 +45,21 @@
   // a row for each class, taught or attended; anyone else with an account may start one
   const plain = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const news = c => [c.todo && `${c.todo} to do`, c.unread && `${c.unread} new ${c.unread === 1 ? 'message' : 'messages'}`].filter(Boolean).join(', ');
-  const classes = () => Cloud.groups().map(c => Who.site() && c.role !== 'student' ? row('group', 'Be the guru of ' + plain(c.name), news(c) || 'Students, lessons, messages, fees', `href="${TO}#class--${c.id}"`) : row('group', plain(c.name), c.role === 'student' ? news(c) || 'Guidance, messages, lessons, report cards' : c.unread ? news(c) : 'Students, lessons, messages, fees', `href="${TO}#class--${c.id}"`)).join('') || row('group', 'Start a class', 'For gurus: students, lessons, report cards', `href="${TO}#class"`);
+  const classes = () => Cloud.groups().filter(c => c.role === 'student' || !Who.site()).map(c => row('group', plain(c.name), c.role === 'student' ? news(c) || 'Guidance, messages, lessons, report cards' : c.unread ? news(c) : 'Students, lessons, messages, fees', `href="${TO}#class--${c.id}"`)).join('') || (Who.roles().length ? '' : row('group', 'Start a class', 'For gurus: students, lessons, report cards', `href="${TO}#class"`));
+  // with whose eyes the site is seen. An admin who also teaches is the owner of the site or the guru of a class; every teacher can look as a batch or a visitor does
+  const OWNER = () => Cloud.owner?.() ? 'Site owner' : 'Admin';
+  function eyes() {
+    const admin = !!Cloud.admin?.(), taught = Cloud.groups().filter(c => c.role !== 'student'); if (!admin && !taught.length) return '';
+    const a = Who.as(), t = Who.teacher(), now = Who.guest() ? 'visitor' : a ? `as:${a.id}:${a.batch}` : t ? 'guru:' + t.id : 'site', opt = (v, n) => `<option value="${plain(v)}"${v === now ? ' selected' : ''}>${plain(n)}</option>`, sets = taught.flatMap(c => (c.batches || []).map(b => opt(`as:${c.id}:${b.name}`, taught.length > 1 ? `${b.name}, ${c.name}` : b.name)));
+    return `<label class="eyes">See the site as<select data-eyes>${admin ? opt('site', OWNER()) : ''}${taught.map(c => opt('guru:' + c.id, (c.role === 'guru' ? 'Guru of ' : 'Teacher of ') + c.name)).join('')}${sets.length ? `<optgroup label="A student of the batch">${sets.join('')}</optgroup>` : ''}${opt('visitor', 'A visitor without an account')}</select></label><hr>`;
+  }
+  function see(v) {
+    const [k, id, ...b] = v.split(':'), front = () => { if (HERE) { history.replaceState(null, '', location.pathname); location.reload(); } else location.href = './'; };
+    if (k === 'visitor' || k === 'as') { sessionStorage.setItem('kathak-as', JSON.stringify(k === 'visitor' ? 'visitor' : {c:id, b:b.join(':')})); return front(); }
+    const was = Who.guest() || Who.as(); sessionStorage.removeItem('kathak-as');
+    if (k === 'site') { Who.be('site'); return front(); }
+    if (HERE) { location.hash = '#class--' + id; if (was) location.reload(); } else location.href = './#class--' + id;
+  }
   // the other dance, for everyone who chooses for themselves; a student of a class has the dance of the class
   const dances = () => Dance.fixed() ? '' : Object.entries(Dance.all).filter(([k]) => k !== Dance.id).map(([k, d]) => row('dance', 'Go to ' + d.name, `You are in ${Dance.name}`, `data-dance="${k}"`)).join('');
   function fill() {
@@ -55,12 +69,11 @@
 <ul class="bells" aria-label="The last seven days">${w.map((x, i) => { const d = new Date(x.d); return `<li${x.on ? ' class="on"' : ''}>${BELL}<span aria-hidden="true">${i === 6 ? 'Today' : d.toLocaleDateString('en', {weekday:'short'})}</span><span hidden>${d.toLocaleDateString('en', {weekday:'long'})}, ${x.on ? 'practised' : 'no practice'}</span></li>`; }).join('')}</ul>
 ${login() && !who ? '<div class="join"><a class="yes" href="account.html?new">Create account</a><a href="account.html">Sign in</a></div>' : ''}</div>
 <div class="faces" role="group" aria-label="Your picture" hidden>${[['', who ? 'My letter' : 'Plain', ''], ...FACES].map(([i, name, what]) => `<button data-face="${i}" aria-pressed="${i === chosen()}"><span class="face"><b>${inside(i)}</b></span><span>${name}${what ? `<small>${what}</small>` : ''}</span></button>`).join('')}</div>
-<div class="list">${go ? row('go', go.how, ' ', `href="${go.to}" class="next"`) : ''}
-<div class="phone">${row('home', Who.student() ? 'Today' : 'Home', '', 'href="./"')}${Who.student()?.level ? row('list', 'My level', '', `href="./#syllabus--${Who.student().level}"`) : row('list', 'Syllabus', '', 'href="./#syllabus"')}<hr></div>
+<div class="list">${who && Cloud.groups ? eyes() : ''}${go ? row('go', go.how, ' ', `href="${go.to}" class="next"`) : ''}
+<div class="phone">${row('home', Who.student() ? 'Today' : 'Home', '', 'href="./"')}${Who.student()?.level ? row('list', 'Syllabus', '', `href="./#syllabus--${Who.student().level}"`) : row('list', 'Syllabus', '', 'href="./#syllabus"')}${dances()}<hr></div>
 ${row('up', 'My progress', 'Recitations, scores, chapters, day by day', `href="${TO}#progress"`)}
 ${who ? row('set', 'My account', 'Name, email and password', 'href="account.html"') : ''}
-${who && Cloud.groups ? classes() : ''}${who && Who.roles().length && !Who.site() ? row('home', Cloud.owner?.() ? 'Be the site owner' : 'Be an admin', 'Leave the class and see the whole site', 'data-role="site"') : ''}
-${dances()}
+${who && Cloud.groups ? classes() : ''}
 ${who && Cloud.admin?.() ? row('ask', 'Questions and answers', 'For teachers: confirm, correct, add', `href="${TO}#admin"`) : ''}
 ${who && Cloud.owner?.() ? row('guide', 'Site guide', 'For you as super admin', `href="${TO}#guide"`) : ''}
 ${matchMedia('(display-mode: standalone)').matches || navigator.standalone ? '' : row('app', 'Install as an app', 'Also works without internet', 'data-install')}
@@ -78,7 +91,6 @@ ${who ? '<hr>' + row('out', 'Sign out', '', 'href="account.html?out"') : ''}</di
   me.onclick = e => { open(!shown()); if (shown() && !e.detail) mine.querySelector('a,.list button').focus(); };        // from the keyboard, go into the menu
   mine.addEventListener('click', e => {
     const f = e.target.closest('[data-face]'), big = e.target.closest('.big-face');
-    if (e.target.closest('[data-role]')) { open(false); Who.be('site'); if (document.documentElement.dataset.page === 'home') location.hash = '#home'; else location.href = './#home'; return; }
     const other = e.target.closest('button[data-dance]'); if (other) return Dance.choose(other.dataset.dance, './');
     if (big) { const box = mine.querySelector('.faces'); box.hidden = !box.hidden; big.setAttribute('aria-expanded', !box.hidden); }
     else if (f) {
@@ -86,6 +98,7 @@ ${who ? '<hr>' + row('out', 'Sign out', '', 'href="account.html?out"') : ''}</di
       mine.querySelectorAll('[data-face]').forEach(b => b.setAttribute('aria-pressed', b === f)); const b = mine.querySelector('.big-face b'); b.innerHTML = inside(f.dataset.face); letter(mine);
     } else if (e.target.closest('a,[data-install]')) open(false);
   });
+  mine.addEventListener('change', e => { if (e.target.matches('[data-eyes]')) { open(false); see(e.target.value); } });
   document.addEventListener('pointerdown', e => { if (shown() && !mine.contains(e.target) && !me.contains(e.target)) open(false); });
   for (const el of [mine, me]) el.addEventListener('keydown', e => { if (e.key === 'Escape' && shown()) { open(false); me.focus(); } e.stopPropagation(); });      // the taal page has keys of its own
   mine.addEventListener('focusout', e => { if (e.relatedTarget && !mine.contains(e.relatedTarget) && e.relatedTarget !== me) open(false); });

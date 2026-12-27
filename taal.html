@@ -23,7 +23,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
 header,main>section,footer{padding-inline:max(16px,calc((100vw - 1240px)/2))}
-header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#top.taal .home{margin-right:10px}#top.taal label.f{margin-right:auto}
+header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 h1{font:400 32px/1.05 var(--big);margin:0}
 h2{font:400 26px/1.1 var(--big);margin:0}
 p{margin:0}
@@ -47,6 +47,7 @@ label.f{display:flex;align-items:center;gap:10px;font-weight:500}
 #wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
 #mode{display:flex;gap:4px;width:fit-content;margin-bottom:14px;padding:4px;border-radius:10px;background:var(--deep)}#stage #mode button{border:0;min-height:40px;padding:4px 18px;font-weight:700;background:none}#stage #mode button[aria-pressed=true]{background:var(--card)}
 #views{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#pick label.f{margin-bottom:16px}#pick select{flex:1;border-color:var(--edge);color:var(--on);background:var(--card)}@media(max-width:699px),(max-height:500px) and (orientation:landscape){#pick,.keys{display:none}}
 #stage button{background:var(--row);border-color:var(--edge);color:var(--on)}
 #stage button[aria-pressed=true]{background:var(--fill);color:var(--on);border-color:var(--fill)}
 #bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-block:16px;background:var(--panel)}
@@ -95,7 +96,6 @@ input[type=range]{flex:1;min-height:44px;accent-color:var(--accent);min-width:90
 button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:var(--deep)}
 #more select{width:100%}
 #more label{display:block;font-weight:500;margin-top:10px}
-footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-width:95ch}
 @media(min-width:700px){#hands{align-self:stretch;height:auto;min-height:min(50vh,470px)}#hands canvas{position:absolute;inset:0}}
 /* Phones: the hands stay on top, the player stays at the bottom, and the notation scrolls between them. */
 @media(max-width:699px),(max-height:500px) and (orientation:landscape){
@@ -133,6 +133,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 <main>
   <section id="stage" aria-label="Hand and foot movement">
     <div id="say">
+      <div id="pick"></div>
       <div id="mode" role="group" aria-label="What to show"><button data-mode="hands" aria-pressed="true">Padhant</button><button data-mode="feet" aria-pressed="false">Tatkar</button></div>
       <div id="bol">Dha</div>
       <p id="count">Beat 1</p>
@@ -157,7 +158,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
       <div id="lead" class="pick" hidden><label for="pad">Nrutya <select id="pad"></select></label><label for="round" id="rounds">Cycle <select id="round"></select></label><button id="own"></button><p id="padsay" role="status"></p></div></div>
     <div id="grid"></div>
   </section>
-  <section id="note"><p id="notep"></p></section>
+  <section id="note"><div id="said"></div><p id="notep"></p></section>
   <section id="more" aria-label="Practice settings">
     <div><h2>Sound</h2>
       <div class="o"><button id="tabla">Tabla</button><button id="feet">Footwork</button><button id="click">Click</button></div>
@@ -174,10 +175,10 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
       <div class="o"><button id="countin">Count me in</button><button id="test">Silent test</button></div>
       <label for="ramp">Get faster each cycle</label>
       <select id="ramp"><option value="0">Keep the tempo steady</option><option value="2">2 beats a minute faster</option><option value="5">5 beats a minute faster</option><option value="10">10 beats a minute faster</option></select>
-      <p>Silent test mutes every second cycle. Keep going, and see if you land on sam together.</p></div>
+      <p>Silent test mutes every second cycle. Keep going, and see if you land on sam together.</p><p class="keys">On a keyboard, Space plays and stops, and the arrow keys step one beat.</p></div>
   </section>
 </main>
-<footer><script src="bar.js" data-foot></script><p>Space plays and stops, the arrow keys step one beat. Thekas follow common Hindustani teaching and can vary by gharana. Tabla and ghungroo sounds are synthesised, padhants are recordings. The hands and feet are AI-generated pictures made with Google Flow.</p></footer>
+<footer><script src="bar.js" data-foot></script></footer>
 <script src="taals.js?v=8"></script>
 <script>if (!Dance.kathak) document.write('<script src="bharata.js?v=1"><\/script>')</script>
 <script src="course.js?v=6"></script>
@@ -193,7 +194,7 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 <script src="log.js?v=5"></script>
 <script src="cloud.js?v=10"></script>
 <script src="me.js"></script>
-<script src="gate.js?v=4"></script>
+<script src="gate.js?v=5"></script>
 <script src="listen.js?v=3"></script>
 <script src="rehearse.js?v=6"></script>
 <script>
@@ -558,8 +559,12 @@ if (!KATHAK) {
   $('speed').innerHTML = '<option value="0.5">0.5× Half</option><option value="1">1× First speed</option><option value="2">2× Second speed</option><option value="4">4× Third speed</option>';
   $('steps').innerHTML = '<option value="0">Same as the syllables</option><option value="0.5">1 step in 2 counts</option><option value="1">First speed, 1 step</option><option value="2">Second speed, 2 steps</option><option value="4">Third speed, 4 steps</option>';
   $('fw').querySelector('p').textContent = 'Speed, beside the tempo, changes the syllables and the feet together. Pick a footwork speed here to keep the syllables steady while the feet double.';
-  document.querySelector('footer p').textContent = 'Space plays and stops, the arrow keys step one count. The cymbals and ankle bells are synthesised. The hands and feet are AI-generated pictures made with Google Flow. Schools show some talas in different ways, so your teacher has the last word.';
 }
+// the choice of the taal stands beside the hands; a phone has it in the bar, where the hands need the room
+const small = matchMedia('(max-width:699px),(max-height:500px) and (orientation:landscape)'), choice = document.querySelector('label[for=taal]');
+const settle = () => small.matches ? document.querySelector('#top .home').after(choice) : $('pick').append(choice);
+settle(); small.addEventListener('change', settle);
+const told = () => { $('said').innerHTML = Gate.say('taal'); }; told(); addEventListener('kathak-class', told);
 sheet = read(); controls(); layout(); linked(); frame();
 if (feet()) showFeet().then(look);
 showHands().then(look);

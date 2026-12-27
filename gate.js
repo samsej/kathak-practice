@@ -11,26 +11,37 @@ window.Gate = (() => {
   const CHAPTERS_OPEN = 2;                                   // this many chapters from the start of the library
   const NOTE = `${Dance.kathak ? 'Teentaal, Dadra, Kaharwa' : 'Adi tala, Rupaka tala'} and the first two chapters of the library are open to everyone.`;      // say here what the two lines above allow
 
-  const tier = () => !window.Cloud?.on ? 'member' : Who.student() ? 'student' : !Log.who() ? 'visitor' : Who.teacher() || Cloud.admin?.() ? 'teacher' : !SUBSCRIPTION || Cloud.paid?.() ? 'member' : 'free';       // no gate where there is no login; offline the copies of this browser count
+  const tier = () => !window.Cloud?.on ? 'member' : Who.student() ? 'student' : !Log.who() || Who.guest?.() ? 'visitor' : Who.teacher() || Cloud.admin?.() ? 'teacher' : !SUBSCRIPTION || Cloud.paid?.() ? 'member' : 'free';       // no gate where there is no login; offline the copies of this browser count
   const shut = () => /visitor|free/.test(tier());
 
   // --- a student of a class: what belongs to the level, and to every level before it ---
   let made, key;
   const GIVEN = 'kathak-given', given = () => { try { return JSON.parse(localStorage.getItem(GIVEN)) || []; } catch { return []; } };      // what a teacher linked to; opening it from there keeps it open
   const give = h => { const x = String(h).replace(/^[^#]*#/, ''); if (/^[\w-]+$/.test(x)) try { localStorage.setItem(GIVEN, JSON.stringify([x, ...given().filter(y => y !== x)].slice(0, 200))); } catch {} };
+  // the first level that asks for a taal or a page, for all of them
+  function mapped(L) {
+    const taals = new Map(), pages = new Map(), put = (m, x, n) => { if (!m.has(x) || m.get(x) > n) m.set(x, n); };
+    const add = (t, n) => { if (t.startsWith('taal:')) return put(taals, t.slice(5).split('--')[0], n); const [a, b] = t.split('--'), f = window.HUB?.find?.(a, b); put(pages, f?.c ? f.s.id + '--' + f.c.id : b ? a + '--' + b : a, n); };
+    L.forEach((l, n) => l.papers.forEach(p => p.lines.forEach(x => x.to.forEach(t => add(t, n))))); return {taals, pages, add};
+  }
+  // the usual contents of a level, before a teacher changes them: which('madhyama-purna')('taal:teentaal'), or ('nayika--ashtanayika')
+  const which = id => { const L = COURSE.levels, i = L.findIndex(l => l.id === id), {taals, pages} = mapped(L); return t => t.startsWith('taal:') ? taals.get(t.slice(5)) <= i : pages.get(t.split('--')[0]) <= i || pages.get(t) <= i; };
   function scope() {                                         // null: nothing to hold back
     const s = Who.student(), L = window.COURSE?.levels, i = s?.level && s.reach !== 'all' && L ? L.findIndex(l => l.id === s.level) : -1; if (i < 0) return null;
     const k = JSON.stringify([s.id, s.batch, s.level, s.reach, s.plan, given()]); if (k === key) return made; key = k;
-    const taals = new Map(), pages = new Map(), put = (m, x, n) => { if (!m.has(x) || m.get(x) > n) m.set(x, n); };
-    const add = (t, n) => { if (t.startsWith('taal:')) return put(taals, t.slice(5).split('--')[0], n); const [a, b] = t.split('--'), f = window.HUB?.find?.(a, b); put(pages, f?.c ? f.s.id + '--' + f.c.id : b ? a + '--' + b : a, n); };
-    L.forEach((l, n) => l.papers.forEach(p => p.lines.forEach(x => x.to.forEach(t => add(t, n)))));
-    for (const x of [...(s.plan || []).map(p => String(p.u)), ...given().map(g => '#' + g)]) { const h = x.replace(/^[^#]*#/, ''); add(/^taal/.test(x) || window.TAALS?.some(t => t.id === h.split('--')[0]) ? 'taal:' + h : h, 0); }
-    return made = {i, level:L[i], closed:s.reach === 'level', taals, pages};
+    const {taals, pages, add} = mapped(L), set = tuned(s), less = new Set(set.less);
+    for (const x of [...(s.plan || []).filter(p => p?.u).map(p => String(p.u)), ...set.more.map(t => t.replace(/^taal:/, 'taal.html#').replace(/^(?!taal\.html)/, '#')), ...given().map(g => '#' + g)]) { const h = x.replace(/^[^#]*#/, ''); add(/^taal/.test(x) || window.TAALS?.some(t => t.id === h.split('--')[0]) ? 'taal:' + h : h, 0); const [p, q] = h.split('--'); less.delete(p + '--' + q); less.delete('taal:' + p); }
+    return made = {i, level:L[i], closed:s.reach === 'level', taals, pages, less};
   }
+  // what the teachers changed for a batch (class.js). It travels in the plan of the batch as one entry {set:{more, less, say}}: more and less are
+  // 'taal:teentaal', 'nayika--ashtanayika' or a line of the syllabus, '.prarambhik.teental'; say is a word from the teacher for each part of the site
+  const tuned = s => { const t = (Array.isArray(s?.plan) ? s.plan : []).find(p => p?.set)?.set || {}, l = x => (Array.isArray(x) ? x : []).filter(y => typeof y === 'string'); return {more:l(t.more), less:l(t.less), say:t.say || {}}; };
+  const line = key => !scope()?.less.has('.' + key);         // false: the teachers took this line of the syllabus away
+  const say = part => { const t = String(tuned(Who.student()).say[part] || '').trim(), i = document.createElement('i'); i.textContent = t; return t ? `<p class="later said"><span><b>From your teacher:</b> ${i.innerHTML}</span></p>` : ''; };
   // 0: belongs to the level or one before it. 1 and more: so many levels ahead. Infinity: not part of any level
   const ahead = n => { const s = scope(); return !s ? 0 : n === undefined ? Infinity : Math.max(0, n - s.i); };
-  const taalAhead = id => { const s = scope(); return s ? ahead(s.taals.get(id)) : 0; };
-  const chapterAhead = (a, b) => { const s = scope(); return s ? ahead(Math.min(s.pages.get(a) ?? 99, s.pages.get(a + '--' + b) ?? 99) === 99 ? undefined : Math.min(s.pages.get(a) ?? 99, s.pages.get(a + '--' + b) ?? 99)) : 0; };
+  const taalAhead = id => { const s = scope(); return !s ? 0 : ahead(s.less.has('taal:' + id) ? undefined : s.taals.get(id)); };
+  const chapterAhead = (a, b) => { const s = scope(); return s ? s.less.has(a + '--' + b) ? Infinity : ahead(Math.min(s.pages.get(a) ?? 99, s.pages.get(a + '--' + b) ?? 99) === 99 ? undefined : Math.min(s.pages.get(a) ?? 99, s.pages.get(a + '--' + b) ?? 99)) : 0; };
   const levelAhead = id => { const s = scope(); return s ? Math.max(0, COURSE.levels.findIndex(l => l.id === id) - s.i) : 0; };
   const held = n => n > 0 && !!scope()?.closed;              // the teachers keep it closed
   const first = () => LIBRARY.flatMap(s => s.chapters.map(c => s.id + '--' + c.id)).slice(0, CHAPTERS_OPEN);
@@ -71,5 +82,5 @@ dialog.gate{border:0;margin:auto;width:min(520px,calc(100vw - 32px));background:
   // a quiet line over a page that lies ahead of the student's level
   const LATER = n => n === Infinity ? 'This is not part of your syllabus. Have a look, and then come back to your own work.' : `This belongs to ${COURSE.levels[scope().i + n]?.name || 'a later level'}, ${n === 1 ? 'the next level' : n + ' levels ahead'}. Have a look, and then come back to your own work.`;
   const later = n => n > 0 && scope() ? `<p class="later"><span>${LATER(n)}</span> <a href="./#home">Today</a></p>` : '';
-  return {tier, shut, taal, chapter, level, quiz, link, fill, ask, give, scope, taalAhead, chapterAhead, levelAhead, later, LOCK, NOTE};
+  return {tier, shut, taal, chapter, level, quiz, link, fill, ask, give, scope, taalAhead, chapterAhead, levelAhead, later, which, line, say, tuned, LOCK, NOTE};
 })();

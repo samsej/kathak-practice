@@ -25,7 +25,7 @@ window.Class = (() => {
 #clsay{position:fixed;z-index:40;left:50%;translate:-50%;bottom:max(18px,env(safe-area-inset-bottom));max-width:min(560px,calc(100vw - 32px));width:max-content;background:var(--right);color:var(--on);border-radius:14px;padding:11px 18px;box-shadow:0 8px 26px rgb(var(--shade)/.3);font-weight:500}#clsay.bad{background:var(--no)}#clsay:empty{display:none}
 #cl .sheet{background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:30px 34px;max-width:820px}#cl .sheet header{display:flex;gap:16px;align-items:center;border-bottom:2px solid var(--edge);padding-bottom:14px;margin-bottom:16px}#cl .sheet header img{width:72px;height:72px;object-fit:contain}#cl .sheet header p{margin:0}#cl .sheet .sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 18px;margin:0 0 18px}#cl .sheet dt{font-size:15px;color:var(--soft)}#cl .sheet dd{margin:0 0 6px;font:400 25px/1.2 var(--big);color:var(--title)}#cl .sheet .said{white-space:pre-line;font-size:18px}
 #cl .num{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--fill);color:var(--on);font:700 14px/1 Mukta,sans-serif;margin-left:7px;box-sizing:border-box}#cl .now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px}#cl .now a{display:flex;flex-direction:column;background:var(--panel);border-radius:14px;padding:11px 16px;text-decoration:none;color:var(--ink);line-height:1.3}#cl .now a:hover{background:var(--row)}#cl .now b{font-size:15px;font-weight:500;color:var(--soft)}#cl .now span{font-weight:700}
-#cl .batch h2{margin-bottom:8px}#cl .reach{border:0;padding:0;margin:4px 0 14px;background:none}#cl .reach legend{font-weight:700;padding:0}#cl .reach .tick{align-items:start;padding:6px 0;margin:0}#cl .reach .tick b{display:block}#cl .ln.pl{grid-template-columns:minmax(0,2.2fr) minmax(0,.8fr) minmax(0,1fr) auto}
+#cl .batch h2{margin-bottom:8px}#cl .part{border:1.5px solid var(--edge);border-radius:14px;margin:0 0 10px;background:var(--card)}#cl .part>*:not(summary){margin-inline:16px}#cl summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;padding:0 16px;font-weight:700}#cl summary::before{content:"›";font-size:22px;color:var(--alta);transition:rotate .15s}#cl details[open]>summary::before{rotate:90deg}#cl summary small{margin-left:auto;font-weight:500;color:var(--soft)}#cl .sub{border-top:1px solid var(--line)}#cl .sub summary{padding:0;font-weight:500}#cl .ticks{columns:3 200px;padding-bottom:10px}#cl .ticks .tick{break-inside:avoid}#cl .part .tick{align-items:start;margin:0;padding:5px 0;font-weight:400}#cl .part h4{margin:14px 0 4px}#cl .reach{border:0;padding:0;margin:4px 0 14px;background:none}#cl .reach legend{font-weight:700;padding:0}#cl .reach .tick{align-items:start;padding:6px 0;margin:0}#cl .reach .tick b{display:block}#cl .ln.pl{grid-template-columns:minmax(0,2.2fr) minmax(0,.8fr) minmax(0,1fr) auto}
 #cl .sides{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 18px;border-bottom:1px solid var(--line)}#cl .sides a{display:flex;align-items:center;min-height:44px;color:var(--soft);font-weight:700;text-decoration:none;border-bottom:3px solid transparent}#cl .sides [aria-current]{color:var(--ink);border-color:var(--accent)}
 #cl .talk{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px;max-width:720px}#cl .talk li{max-width:85%;width:fit-content;background:var(--row);border-radius:16px 16px 16px 4px;padding:9px 15px}#cl .talk .me{justify-self:end;background:var(--deep);color:var(--on);border-radius:16px 16px 4px 16px}#cl .talk .me small{color:var(--on)}#cl .talk .none{background:none;padding:0}#cl .talk p{margin:0;white-space:pre-line;overflow-wrap:anywhere}#cl .talk small{font-size:14px}#cl .say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;max-width:720px;margin-bottom:10px}#cl .say label{margin:0}#cl .say textarea{min-height:56px}#cl .how{width:auto!important;margin:0!important}
 @media(max-width:899px){#cl .three{grid-template-columns:minmax(0,1fr)}}
@@ -67,7 +67,8 @@ window.Class = (() => {
       c = await Cloud.client(); const all = await Cloud.classes(true); if (me !== live) return; if (Who.roles().some(x => !id || x.id === id)) Who.be('class');      // who opens a class is its guru now, not the one who runs the site
       k = all.find(x => x.id === id) || (id ? null : Cloud.group()); if (!k) { if (id && all.length) return location.replace('#class'); return start(); }
       if (Cloud.group()?.id !== k.id) Cloud.choose(k.id);
-      if (k.role !== 'student' && (k.dance || 'kathak') !== Dance.id) try { localStorage.setItem('kathak-dance', k.dance || 'kathak'); return location.reload(); } catch {}      // the class page speaks of the dance of the class if (open?.k !== k.id) { batch = ''; period = ''; open = null; list = []; teachers = []; }
+      if (k.role !== 'student' && (k.dance || 'kathak') !== Dance.id) try { localStorage.setItem('kathak-dance', k.dance || 'kathak'); return location.reload(); } catch {}      // the class page speaks of the dance of the class
+      if (open?.k !== k.id) { batch = ''; period = ''; open = null; list = []; teachers = []; }
       if (k.role === 'student') { frame(MINE.some(x => x[0] === tab) ? tab : ''); scrollTo({top:0, behavior:'instant'}); return await student(me, tab); }
       const [s, t, b] = await Promise.all([every(() => c.from('class_students').select('id,name,batch,level,user_id,joined,left_on').eq('class_id', k.id).order('name').order('id')), c.from('class_teachers').select('user_id,role,name').eq('class_id', k.id).order('added_at').then(need), c.from('class_batches').select('name,level,reach,plan,meets,fee').eq('class_id', k.id).order('name').then(r => soft(r, []))]);
       if (me !== live) return; list = s; teachers = t; sets = b; open = {k:k.id}; if (batch && !batches().includes(batch)) batch = ''; const view = {'':overview, students, batch:batchPage, register, guidance, talk, fees, reports, settings, student:one}[tab] || overview;
@@ -143,7 +144,7 @@ window.Class = (() => {
     const [f, was, att, pr, log, posts, done, cards, days] = await Promise.all([figures(from, now + DAY, id), figures(from - span * DAY, from, id), marks(iso(y.from), today(), id), c.from('class_private').select('code,note').eq('student_id', id).maybeSingle().then(need), c.rpc('student_log', {s:id, f:Math.floor(now - 84 * DAY)}).then(need), c.from('class_posts').select('id,title,due,batch,student_id').eq('class_id', k.id).order('at', {ascending:false}).limit(200).then(need), c.from('class_done').select('post_id').eq('student_id', id).then(need), c.from('class_reports').select('period,shared').eq('student_id', id).order('period', {ascending:false}).then(need), c.from('class_visits').select('day').eq('student_id', id).gte('day', iso(new Date(now - 90 * DAY))).then(need)]);
     if (me !== live) return; const g = f[id], w = was[id], l = att.filter(x => x.day >= iso(new Date(from))), a = areas(s, g, l, span), b = w ? areas(s, w, [], span) : [], r = read(s, g, w, a, l, span), t = tally(att), mine = posts.filter(x => (!x.student_id || x.student_id === id) && (!x.batch || x.batch === s.batch)), had = new Set(done.map(x => x.post_id));
     const up = i => { const d = a[i]?.v != null && b[i]?.v != null && i < 4 ? a[i].v - b[i].v : 0; return Math.abs(d) >= 3 ? `${d > 0 ? 'up' : 'down'} ${Math.abs(d)}` : ''; }, tests = (g?.quizzes || []).filter(q => q.of).map(q => ({...q, v:pct(q.hit, q.of)})).sort((x, y) => x.v - y.v);
-    const L = COURSE.levels.find(x => x.id === levelOf(s)), had2 = new Set(log.read), lines = L ? L.papers.flatMap(x => x.lines) : [], ok = lines.filter(x => { const v = +log.tick[L.id + '.' + x.id] || 0; return v ? v > 0 : !x.wait && x.to.length && x.to.every(z => !z.startsWith('taal:') && HUB.find(...z.split('--'))?.c && had2.has(z.split('--').slice(0, 2).join('--'))); });
+    const L = COURSE.levels.find(x => x.id === levelOf(s)), had2 = new Set(log.read), off = new Set(Gate.tuned(setOf(s.batch)).less), lines = L ? L.papers.flatMap(x => x.lines).filter(x => !off.has(`.${L.id}.${x.id}`)) : [], ok = lines.filter(x => { const v = +log.tick[L.id + '.' + x.id] || 0; return v ? v > 0 : !x.wait && x.to.length && x.to.every(z => !z.startsWith('taal:') && HUB.find(...z.split('--'))?.c && had2.has(z.split('--').slice(0, 2).join('--'))); });
     put(`<p><a href="${at()}">← Everyone</a></p><h2>${esc(s.name)}</h2><p>${[s.batch, level(levelOf(s)), s.left_on ? 'left on ' + full(s.left_on) : s.user_id ? `connected since ${full(s.joined)}` : 'not connected yet', g?.last ? 'last practice ' + ago(g.last) : '', s.user_id ? `signed in on ${days.filter(d => d.day >= iso(new Date(from))).length} of ${span} days` : ''].filter(Boolean).map(x => `<span class="tag">${esc(x)}</span>`).join('')}</p>
       ${s.user_id || s.left_on ? '' : linkBox(s, pr?.code)}
       <div class="pick"><label>Time<select data-set="span">${[[7, 'Last 7 days'], [30, 'Last 30 days'], [90, 'Last 90 days']].map(([v, n]) => `<option value="${v}"${v === span ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div>
@@ -184,12 +185,41 @@ window.Class = (() => {
   const safePlan = b => (Array.isArray(b.plan) ? b.plan : []).filter(x => x && typeof x.u === 'string' && INSIDE.test(x.u));
   const REACH = [['guided', 'Own level first, the rest on request', 'Lessons, library and ' + Dance.taal.toLowerCase() + 's show the level and everything before it. The rest is folded away behind “Look beyond your level”.'], ['level', 'Own level only', 'What comes later stays closed until you move the batch up or link to it.'], ['all', 'Everything', 'No difference between the own level and the rest.']];
   const doLine = (x = {}) => `<div class="ln pl"><label>What<select name="pu"><option value="">Choose</option>${PAGES().map(([g, l]) => `<optgroup label="${esc(g)}">${options(l, x.u)}</optgroup>`).join('')}</select></label><label>Minutes<input name="pm" type="number" min="1" max="240" value="${esc(x.m || '')}"></label><label>Beats a minute<input name="pb" type="number" min="20" max="320" value="${esc(x.bpm || '')}"></label><button type="button" class="text" data-do="unline">Remove</button></div>`;
+  // --- the three parts of the site for one batch: every tick is as the level has it until the teacher changes it. Only the differences are kept, as one more entry
+  // of the plan (gate.js, tuned), so a new level brings its own contents and the teacher's changes stay ---
+  const PARTS = [['taal', Dance.taal], ['syl', 'Syllabus'], ['lib', 'Library']];
+  const tickOf = (key, on, name) => `<label class="tick"><input type="checkbox" data-k="${esc(key)}"${on ? ' checked' : ''}><span>${name}</span></label>`;
+  function parts(level_, set) {
+    const L = COURSE.levels.find(l => l.id === level_), usual = Gate.which(level_), more = new Set(set.more), less = new Set(set.less), on = key => more.has(key) || !less.has(key) && usual(key);
+    const taals = TAALS.map(t => tickOf('taal:' + t.id, on('taal:' + t.id), esc(t.name)));
+    const lines = L.papers.map(p => `<h4>${p.name}</h4>${p.lines.map(x => { const key = `.${L.id}.${x.id}`; return tickOf(key, !less.has(key), x.text); }).join('')}`).join('');
+    const books = LIBRARY.map(s => { const l = s.chapters.map(x => [s.id + '--' + x.id, x.name]), n = l.filter(([key]) => on(key)).length; return `<details class="sub"><summary>${s.name} <small>${n} of ${l.length}</small></summary><div class="ticks">${l.map(([key, name]) => tickOf(key, on(key), name)).join('')}</div></details>`; }).join('');
+    const word = (part, n) => `<label>A word from you at the top of ${n}<input name="say_${part}" maxlength="300" value="${esc(set.say[part])}"></label>`;
+    return PARTS.map(([part, n], i) => `<details class="part"><summary>${n}<small></small></summary>${word(part, n)}<div${i === 0 ? ' class="ticks"' : ''}>${[taals.join(''), lines, books][i]}</div></details>`).join('');
+  }
+  // what is ticked now, against the usual contents of the level
+  function changes(el, level_) {
+    const usual = Gate.which(level_), more = [], less = [], say_ = {};
+    el.querySelectorAll('[data-k]').forEach(x => { const key = x.dataset.k, was = key[0] === '.' || usual(key); if (x.checked && !was) more.push(key); if (!x.checked && was) less.push(key); });
+    for (const [p] of PARTS) { const t = el['say_' + p]?.value.trim(); if (t) say_[p] = t; }
+    return {more, less, say:say_};
+  }
+  const counted = el => el.querySelectorAll('.part').forEach(d => { const l = [...d.querySelectorAll('[data-k]')], n = l.filter(x => x.checked).length; d.querySelector('summary>small').textContent = `${n} of ${l.length}`; d.querySelectorAll('.sub').forEach(s => { const m = [...s.querySelectorAll('[data-k]')]; s.querySelector('summary>small').textContent = `${m.filter(x => x.checked).length} of ${m.length}`; }); });
+  const kept = el => { const box = el.querySelector('#parts'); return box.querySelector('[data-k]') ? changes(el, box.level) : box.kept; };
+  // drawn again when the level or the reach changes. The changes made so far stay
+  function tailor(el, set) {
+    const box = el.querySelector('#parts'), old = box.kept = set || kept(el);
+    if (!el.level.value || el.reach.value === 'all') { box.innerHTML = `<p class="soft">${el.level.value ? 'This batch sees everything. Choose one of the first two above to pick what it sees.' : 'Choose a level first.'}</p>`; return; }
+    box.innerHTML = parts(el.level.value, old); box.level = el.level.value; counted(el);
+  }
   async function batchPage() {
     const b = setOf(which), plan = safePlan(b);
     put(`<p><a href="${at('students')}">← All students</a></p><form class="box form" data-form="batch"><h2>${which ? esc(which) : 'New batch'}</h2><div class="cols"><label>Name<input name="name" required maxlength="40" value="${esc(which)}" placeholder="for example Saturday juniors"></label><label>Level<select name="level">${options(COURSE.levels.map(l => [l.id, l.name]), b.level, 'Not chosen')}</select></label><label>Meets<input name="meets" maxlength="120" value="${esc(b.meets)}" placeholder="for example Saturdays, 10 to 11"></label><label>Usual fee<input name="fee" type="number" min="0" step="0.01" value="${b.fee ?? ''}"></label></div>
       <fieldset class="reach"><legend>What these students see</legend>${REACH.map(([v, n, t]) => `<label class="tick"><input type="radio" name="reach" value="${v}"${v === b.reach ? ' checked' : ''}><span><b>${n}</b><small>${t}</small></span></label>`).join('')}</fieldset>
+      <h3>What the three parts hold for them</h3><p class="soft">Ticked is what the level brings. Untick what should wait, and tick what you want to add.</p><div id="parts"></div>
       <h3>Practise now</h3><p class="soft">This stands first on the students’ page Today, with a tick when it is done. Leave it empty and the site picks from the level.</p><div id="pls">${(plan.length ? plan : [{}]).map(doLine).join('')}</div><button type="button" class="text" data-do="doline">Add another</button>
       <div class="o"><button class="go">Save</button>${which ? `<button type="button" data-do="nobatch">Take the batch apart</button>` : ''}</div></form>`);
+    tailor($('[data-form=batch]'), Gate.tuned(b));
   }
 
   // --- the register ---
@@ -362,7 +392,9 @@ window.Class = (() => {
     if (!await change(() => on ? c.from('attendance').delete().eq('student_id', box.dataset.id).eq('day', day) : c.from('attendance').upsert({class_id:k.id, student_id:box.dataset.id, day, mark:b.dataset.m}, {onConflict:'student_id,day'}), '')) press(old);
   }
   async function set(e) {
-    const el = e.target, v = el.value, w = el.dataset.set; if (!w || !$('#cl')) return;
+    const el = e.target, v = el.value, w = el.dataset.set, form = el.closest('[data-form=batch]');
+    if (form && /^(level|reach)$/.test(el.name)) return tailor(form); if (form && el.dataset.k) return counted(form);
+    if (!w || !$('#cl')) return;
     if (w === 'class') { location.hash = '#class--' + v; return; } if (w === 'span') { span = +v; return again(); } if (w === 'batch') { batch = v; return again(); } if (w === 'period') { period = v; return again(); } if (w === 'fees') { feeMonth = v || today().slice(0, 7); return again(); }
     if (w === 'day') { if (!v) return; day = v > today() ? today() : v; month = day.slice(0, 7); return again(); }
     if (w === 'did') return change(() => c.from('class_days').upsert({class_id:k.id, day, batch, note:v.trim()}, {onConflict:'class_id,day,batch'}));
@@ -389,7 +421,9 @@ window.Class = (() => {
         if (await change(() => el.dataset.id ? c.from('class_posts').update(row).eq('id', el.dataset.id) : c.from('class_posts').insert({class_id:k.id, ...row}), el.dataset.id ? 'Saved.' : 'Your students can see it now.')) { draft = null; again(); }
       }
       if (kind === 'batch') {
-        const plan = [...el.querySelectorAll('.pl')].map(l => { const g = n => l.querySelector(`[name=${n}]`), u = g('pu').value; return u && {u, n:g('pu').selectedOptions[0].textContent, ...(+g('pm').value && {m:+g('pm').value}), ...(+g('pb').value && {bpm:+g('pb').value})}; }).filter(Boolean), name = v('name');
+        const plan = [...el.querySelectorAll('.pl')].map(l => { const g = n => l.querySelector(`[name=${n}]`), u = g('pu').value; return u && {u, n:g('pu').selectedOptions[0].textContent, ...(+g('pm').value && {m:+g('pm').value}), ...(+g('pb').value && {bpm:+g('pb').value})}; }).filter(Boolean), name = v('name'), set = kept(el);
+        if (set.more.length || set.less.length || Object.keys(set.say).length) plan.push({set});
+        if (new TextEncoder().encode(JSON.stringify(plan)).length > 6500) return say('That is more than one batch can hold. Choose a higher level or fewer changes.', true);
         if (name !== which && batches().includes(name)) return say('There is a batch with this name already.', true);
         if (await change(async () => { if (which && which !== name) need(await c.rpc('name_batch', {c:k.id, old:which, fresh:name})); return c.from('class_batches').upsert({class_id:k.id, name, level:x.level.value, reach:x.reach.value, plan, meets:v('meets'), fee:x.fee.value === '' ? null : +x.fee.value}, {onConflict:'class_id,name'}); }, 'Saved. The students see it when they open the site.')) hash(at('students'));
       }

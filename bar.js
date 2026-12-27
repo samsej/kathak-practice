@@ -1,32 +1,37 @@
-// The top bar and the row of links at the foot of every page. This is the only place where they are written:
+// The bar at the top of every page and the footer at the end of it. This is the only place where they are written:
 // a change here shows on all pages, and like theme.css and top.css this file has no version number to raise.
 //   <script src="bar.js" data-page="home"></script>   puts the bar where it stands. data-page: home, taal, account or privacy
-//   <script src="bar.js" data-foot></script>          puts the links where it stands, inside the page's footer
-// The look is in top.css. The picture at the end of the bar and its menu are filled by me.js. taal.html has a bar with the choice of the taal.
+//   <script src="bar.js" data-foot></script>          fills the page's footer: the columns, the sources and the line with privacy
+// The look is in top.css. The picture at the end of the bar and its menu are filled by me.js.
+// The bar is the same for everyone: the dance, and the three parts of the site. A student has Today before them, a guru My class.
 
 // Who is here, and which dance the site shows. Read from this browser's own copies (cloud.js keeps them); the database decides what each may really see.
 //   visitor or individual: Kathak or Bharatanatyam, by their own choice.   student of a class: the dance of the class and nothing else.
-//   teacher: every page, in the dance of the class that is open; 'See it as a batch' (class.js) shows the site as those students see it.
+//   teacher: every page, in the dance of the class that is open.
+//   Teachers and admins can look at the site as a batch or as a visitor does (Who.as, Who.guest): the choice is in the menu of me.js.
 if (!window.Who) {
+  window.SITE = 'Nritya practice';                          // the name of the site in the bar and the footer, the same for both dances
   const get = (k, s = localStorage) => { try { return JSON.parse(s.getItem(k)); } catch { return null; } };
   const groups = () => { const me = get('kathak-who'), c = get('kathak-class'); return me && c?.id === me.id && Array.isArray(c.l) ? c.l : []; };
   // an admin who also teaches is one of two people: the one who runs the site (the usual one, with the site's own name), or the guru of a class. ROLE says which
   const ROLE = 'kathak-role', read = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const roles = () => { const me = get('kathak-who'); return me && read('kathak-admin') === me.id ? groups().filter(c => c.role !== 'student') : []; }, site = () => roles().length > 0 && read(ROLE) !== 'class';
   const be = role => { if (read(ROLE) === role) return; try { localStorage.setItem(ROLE, role); } catch {} dispatchEvent(new Event('kathak-class')); };
-  const group = () => { const l = groups().filter(c => c.role === 'student' || !site()), on = read('kathak-class-on'); return l.find(c => c.id === on) || l[0]; };
+  const group = () => { if (guest()) return; const l = groups().filter(c => c.role === 'student' || !site()), on = read('kathak-class-on'); return l.find(c => c.id === on) || l[0]; };
   const as = () => { const a = get('kathak-as', sessionStorage), c = a && groups().find(c => c.id === a.c && c.role !== 'student'), b = c?.batches?.find(b => b.name === a.b); return b && {...c, ...b, id:c.id, name:c.name, batch:b.name, role:'student', preview:true, student:'', todo:0, unread:0, owed:0, lessons:[]}; };
+  const guest = () => get('kathak-as', sessionStorage) === 'visitor' && !!get('kathak-who');
   const student = () => { const g = group(); return as() || (g?.role === 'student' ? g : null); }, teacher = () => { const g = group(); return g && g.role !== 'student' && !as() ? g : null; };
-  window.Who = {groups, group, as, student, teacher, roles, site, be};
+  window.Who = {groups, group, as, student, teacher, roles, site, be, guest};
 
   const DANCES = {kathak:{name:'Kathak', taal:'Taal', site:'Kathak practice'}, bharatanatyam:{name:'Bharatanatyam', taal:'Tala', site:'Bharatanatyam practice'}};
   // addresses that belong to one dance only: an individual who follows such a link is taken to that dance
   const OWN = h => /^#(syllabus--)?bn-/.test(h) ? 'bharatanatyam' : /^#(kathak|taal|more|padhati|jivani|katha|vichar|syllabus--(prarambhik|praveshika|madhyama|visharad))/.test(h) || /taal(\.html)?$/.test(location.pathname) && h.length > 1 ? 'kathak' : '';
-  const chosen = () => { try { const d = localStorage.getItem('kathak-dance'); return DANCES[d] ? d : ''; } catch { return ''; } }, now = () => Who.student()?.dance || chosen() || group()?.dance || 'kathak';
+  const chosen = () => { try { const d = localStorage.getItem('kathak-dance'); return DANCES[d] ? d : ''; } catch { return ''; } }, own = () => (Who.student() || Who.teacher())?.dance, now = () => own() || chosen() || 'kathak';
+  // the dance is chosen in the bar; the same part of the site opens again in the other dance
   const choose = (d, to) => { try { localStorage.setItem('kathak-dance', d); } catch {} if (to) location.href = to; else location.reload(); };
-  const linked = () => { const d = OWN(location.hash); if (!d || d === now() || Who.student()) return false; try { localStorage.setItem('kathak-dance', d); } catch {} return true; };
+  const linked = () => { const d = OWN(location.hash); if (!d || d === now() || own()) return false; try { localStorage.setItem('kathak-dance', d); } catch {} return true; };
   linked(); const id = DANCES[now()] ? now() : 'kathak';
-  window.Dance = {id, ...DANCES[id], kathak:id === 'kathak', all:DANCES, choose, fixed:() => !!Who.student()}; document.documentElement.dataset.dance = id;
+  window.Dance = {id, ...DANCES[id], kathak:id === 'kathak', all:DANCES, choose, fixed:() => !!own()}; document.documentElement.dataset.dance = id;
   addEventListener('kathak-class', () => { if (now() !== id) location.reload(); }); addEventListener('hashchange', () => { if (linked() && now() !== id) location.reload(); });
 }
 (() => {
@@ -41,41 +46,62 @@ if (!window.Who) {
     group:'<circle cx="8.5" cy="8.500" r="3.2"/><path d="M2.500 19.500c.4-3.6 2.8-5.300 6-5.300s5.600 1.700 6 5.300M15.500 5.600a3.200 3.200 0 0 1 0 6M17.500 14.600c2.300.5 3.700 2.100 4 4.900"/>',
     search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/>',
   };
-  const tw = '<span class="tw">&nbsp;practice</span>';      // left out where there is little room
+  const taal = page === 'taal', tools = page === 'home' || taal;                      // pages with something to read aloud and to search
 
   // [where it leads, its name, its picture, more for the link]
-  // a student of a class begins with Today and has the own level in the place of the whole syllabus; a teacher begins with the class
   const LINKS = () => { const s = Who.student(), t = Who.teacher(); return [
     ...(s ? [[home + '#home', 'Today', 'today', '']] : t ? [[home + '#class--' + t.id, 'My class', 'group', '']] : []),
-    ['taal.html', `${Dance.taal}${tw}`, 'taal', `aria-label="${Dance.taal} practice"${page === 'taal' ? ' aria-current="page"' : ''}`],
-    s?.level ? [home + '#syllabus--' + s.level, 'My level', 'syllabus', 'data-level'] : [home + '#syllabus', 'Syllabus', 'syllabus', ''],
-    [home + '#library', 'Library', 'library', 'aria-label="Library"', 'lib']
+    ['taal.html', Dance.taal, 'taal', `aria-label="${Dance.taal} practice"${taal ? ' aria-current="page"' : ''}`],
+    s?.level ? [home + '#syllabus--' + s.level, 'Syllabus', 'syllabus', 'data-level'] : [home + '#syllabus', 'Syllabus', 'syllabus', ''],
+    [home + '#library', 'Library', 'library', '', 'lib']
   ]; };
-  const FOOT = [['taal.html', Dance.taal + ' practice'], [home + '#syllabus', 'Syllabus'], [home + '#library', 'Library'], [home + '#progress', 'My progress'], ['privacy.html', 'Privacy']];
 
-  if ('foot' in at.dataset) { at.outerHTML = `<nav class="foot" aria-label="More">${FOOT.map(([to, name]) => `<a href="${to}"${to === page + '.html' ? ' aria-current="page"' : ''}>${name}</a>`).join('')}<span data-app><button data-install aria-haspopup="dialog">Install as an app</button></span></nav>`; return; }
+  // --- the footer: [its title, [where a line leads, its name] …] ---
+  const FOOT = () => { const s = Who.student(), t = Who.teacher(); return [
+    [Dance.name, [['taal.html', Dance.taal + ' practice'], [home + '#syllabus', 'Syllabus and exams'], [home + '#library', 'Library']]],
+    ...(s ? [] : [['Library', Object.entries({rasa:'Rasa', foundation:'Foundation', classical:'Classical', abhinaya:'Abhinaya', mudra:'Mudra', bheda:'Bheda'}).map(([k, n]) => [home + '#library--' + k, n])]]),
+    ['For you', [[home + '#progress', 'My progress'], [home + (s || t ? '#class--' + (s || t).id : '#class'), s || t ? 'My class' : 'For gurus: your class'], ['account.html', 'Account']]]
+  ]; };
+  const CREDITS = () => `<p>Thekas follow common Hindustani teaching and can vary by gharana. Tabla, cymbal and ghungroo sounds are synthesised, padhants are recordings. The hands and feet of the taal page are AI-generated pictures made with Google Flow.</p>
+<p>Videos belong to the dancers and channels named beside them, and play from YouTube. Photographs and paintings come from Wikimedia Commons, with the maker and licence under each one.</p>
+<p>Verses follow the texts at <a href="https://sanskritdocuments.org">sanskritdocuments.org</a>. The meanings, drawings and lessons are our own. The verses are read by the voice built into your device.</p>
+<p>Hand model: MakeHuman, CC0, on the joints of the WebXR generic hand, © 2019 Amazon, MIT licence.</p>`;
+  // our own line drawing: rings of petals turned around one point
+  const ring = (n, d) => Array.from({length:n}, (_, i) => `<path transform="rotate(${360 / n * i})" d="${d}"/>`).join('');
+  const MANDALA = () => `<svg class="mandala" viewBox="-200 -200 400 400" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle r="24"/><circle r="66"/><circle r="126"/><circle r="188"/>${ring(12, 'M0-24C15-38 12-54 0-66-12-54-15-38 0-24z')}${ring(16, 'M0-66C22-86 17-110 0-126-17-110-22-86 0-66z')}${ring(24, 'M0-126C21-146 17-172 0-188-17-172-21-146 0-126z')}${ring(24, 'M0-138V-168')}</svg>`;
+  if ('foot' in at.dataset) {
+    const f = at.parentNode; f.classList.add('sitefoot');
+    const paint = () => { f.innerHTML = `${MANDALA()}<div class="cols"><div class="about"><p class="name"><img src="img/icon-192.png" width="44" height="44" alt=""><span>${SITE}</span></p><p>Rhythm, syllabus and library for students of Kathak and Bharatanatyam. The dance has many schools: where this site and your teacher differ, follow your teacher.</p></div>
+${FOOT().map(([name, l]) => `<nav aria-label="${name}"><h2>${name}</h2>${l.map(([to, n]) => `<a href="${to}">${n}</a>`).join('')}${name === 'For you' ? '<span data-app><button data-install aria-haspopup="dialog">Install as an app</button></span>' : ''}</nav>`).join('')}</div>
+<details><summary>Sources and credits</summary>${CREDITS()}</details><div class="last"><span>© ${new Date().getFullYear()} ${SITE}</span><a href="privacy.html">Privacy</a></div>`; };
+    paint(); addEventListener('kathak-class', paint); return;
+  }
 
-  const taal = page === 'taal', tools = page === 'home' || taal;                      // pages with something to read aloud and to search
-  const OURS = `<img src="img/icon-192.png" width="42" height="42" alt=""><span>${Dance.name}${tw}</span>`, logo = `<a class="home" href="${home || '#home'}" aria-label="${Dance.site}, home">${OURS}</a>`;
+  const OURS = `<img src="img/icon-192.png" width="42" height="42" alt=""><span>${SITE}</span>`, logo = `<a class="home" href="${home || '#home'}" aria-label="${SITE}, home">${OURS}</a>`;
   // the class of a signed-in teacher or student puts its logo and name in the place of ours (cloud.js keeps the copy that is read here)
   function brand() {
     const a = document.querySelector('#top .home'), c = Who.group(); if (!a) return;
     document.querySelectorAll('#top .m').forEach((x, i, l) => i ? x.remove() : x.outerHTML = links()); four(); note(); dispatchEvent(new Event('kathak-links'));
-    a.classList.toggle('ours', !!c); if (!c) { a.innerHTML = OURS; a.setAttribute('aria-label', Dance.site + ', home'); return; }
+    const d = document.querySelector('#top .dance'); if (d) d.hidden = Dance.fixed();
+    a.classList.toggle('ours', !!c); if (!c) { a.innerHTML = OURS; a.setAttribute('aria-label', SITE + ', home'); return; }
     const name = document.createElement('span'); name.textContent = c.name; a.replaceChildren(name); a.setAttribute('aria-label', c.name + ', home');
     if (/^data:image\/(png|jpeg|webp);base64,/.test(c.logo)) { const i = new Image(); i.src = c.logo; i.alt = ''; a.prepend(i); }
   }
   const four = () => document.querySelector('#top').classList.toggle('four', LINKS().length > 3);
-  // a teacher who looks at the site as a batch does is told so on every page
+  // whoever looks at the site with other eyes is told so on every page
   function note() {
-    const s = Who.as(); document.querySelector('#asnote')?.remove(); if (!s) return;
-    const p = document.createElement('p'), b = document.createElement('button'), w = document.createElement('span'); p.id = 'asnote'; w.textContent = `You see the site as the batch ${s.batch} does.`; b.textContent = 'Back to teaching';
-    b.onclick = () => { sessionStorage.removeItem('kathak-as'); location.href = './#class--' + s.id + '--students'; if (page === 'home') location.reload(); }; p.append(w, b); document.querySelector('#top').after(p);
+    const s = Who.as(), v = Who.guest(); document.querySelector('#asnote')?.remove(); if (!s && !v) return;
+    const p = document.createElement('p'), b = document.createElement('button'), w = document.createElement('span'); p.id = 'asnote'; w.textContent = v ? 'You see the site as a visitor does.' : `You see the site as the batch ${s.batch} does.`; b.textContent = 'Back to your own view';
+    b.onclick = () => { sessionStorage.removeItem('kathak-as'); location.href = v || Who.site() ? './#home' : './#class--' + s.id + '--students'; if (page === 'home') location.reload(); }; p.append(w, b); document.querySelector('#top').after(p);
   }
   const links = () => LINKS().map(([to, name, pic, more, kind]) => `<a class="m${kind ? ' ' + kind : ''}" href="${to}"${more ? ' ' + more : ''}>${svg(I[pic])}<span>${name}</span></a>`).join('');
-  const buttons = tools ? `<button data-read aria-label="Read this page aloud">${svg(I.read, 2.2)}<span>Read page</span></button><button data-find="search" aria-haspopup="dialog" aria-label="Search">${svg(I.search, 2.4)}<span>Search</span></button>` : '';
+  const buttons = tools ? `<button data-read aria-label="Read this page aloud" title="Read this page aloud">${svg(I.read, 2.2)}<span>Read page</span></button><button data-find="search" aria-haspopup="dialog" aria-label="Search" title="Search">${svg(I.search, 2.4)}<span>Search</span></button>` : '';
   const me = '<button id="me" type="button" aria-label="Your menu"><span class="face"></span></button>';
-  at.outerHTML = taal ? `<header id="top" class="taal"><h1>${Dance.name} ${Dance.taal.toLowerCase()} practice</h1>${logo}<label class="f" for="taal"><span>${Dance.taal}</span><select id="taal" aria-label="${Dance.taal}"></select></label>${links()}${buttons}${me}</header>`
-    : `<nav id="top" aria-label="Main">${logo}${links()}${buttons}${me}</nav>`;
+  // two dances side by side, and on a phone one small list
+  const dance = `<div class="dance"${Dance.fixed() ? ' hidden' : ''}><span role="group" aria-label="Dance">${Object.entries(Dance.all).map(([k, d]) => `<button type="button" data-to="${k}" aria-pressed="${k === Dance.id}">${d.name}</button>`).join('')}</span><select aria-label="Dance">${Object.entries(Dance.all).map(([k, d]) => `<option value="${k}"${k === Dance.id ? ' selected' : ''}>${d.name}</option>`).join('')}</select></div>`;
+  at.outerHTML = taal ? `<header id="top" class="taal"><h1>${Dance.name} ${Dance.taal.toLowerCase()} practice</h1>${logo}<label class="f" for="taal"><span>${Dance.taal}</span><select id="taal" aria-label="${Dance.taal}"></select></label>${dance}${links()}${buttons}${me}</header>`
+    : `<nav id="top" aria-label="Main">${logo}${dance}${links()}${buttons}${me}</nav>`;
+  const box = document.querySelector('#top .dance'), go = d => { if (d === Dance.id) return; const [a] = location.hash.slice(1).split('--'); history.replaceState(null, '', location.pathname + (/^(syllabus|library|progress)$/.test(a) ? '#' + a : '')); Dance.choose(d); };
+  box.onclick = e => { const b = e.target.closest('[data-to]'); if (b) go(b.dataset.to); }; box.querySelector('select').onchange = e => { e.stopPropagation(); go(e.target.value); };
   brand(); addEventListener('kathak-class', brand); addEventListener('kathak-synced', brand);
 })();

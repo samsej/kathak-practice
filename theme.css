@@ -28,6 +28,12 @@
   --on-soft:#4f3a60;   /* quieter text on --stage */
   --ok:#2c6639;        /* "read" marks */
 
+  /* the footer */
+  --foot:#3a2150;      /* its ground, deep plum */
+  --foot-on:#f6eaf3;   /* text on it */
+  --foot-soft:#cdb6da; /* quieter text and the line drawing */
+  --foot-line:#5b3f74; /* thin lines */
+
   /* signals */
   --right:#b9dfc0;     /* a right answer */
   --no:#f3a3a0;        /* a wrong answer in a quiz or a paper */

@@ -40,15 +40,18 @@ button:hover{border-color:var(--ink)}
 .go{background:var(--fill);border-color:var(--fill);color:var(--on)}.go:hover{background:var(--fill-over);border-color:var(--fill-over)}
 .over{font-size:14px;line-height:1.4;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--alta);margin:0}
 /* first page */
-#hero{background:var(--stage);color:var(--on);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:center;overflow:hidden;height:min(64vh,580px);min-height:420px;grid-template-rows:100%;padding-right:0}
+#hero{background:var(--stage);color:var(--on);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:center;overflow:hidden;height:min(44vh,400px);min-height:300px;grid-template-rows:100%;padding-right:0}
 #hero h1{font-size:clamp(42px,6vw,76px)}
 #hero p{font-size:20px;max-width:34ch;margin:16px 0 24px;color:var(--on-soft)}
-#hero .o{display:flex;flex-wrap:wrap;gap:12px}
-#hero .alt{background:none;border-color:var(--edge)}#hero .alt:hover{background:var(--deep)}
-#hero figure{margin:0;height:100%;position:relative}#hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 60%}#hero figure::before{content:"";position:absolute;inset:0 auto -1px -1px;width:26%;background:linear-gradient(90deg,var(--stage),transparent)}#hero small{position:absolute;right:12px;bottom:6px;font-size:13px;text-shadow:0 1px 3px #000}#hero small a{color:#fff}
-#hero .mine{margin:0 0 12px}#hero .which{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 18px;font-size:18px}#hero .which button{min-height:44px;padding:2px 18px;background:none;color:var(--on);border-color:var(--on-soft)}#hero .which [aria-pressed=true]{background:var(--card);border-color:var(--card)}
+#hero figure{margin:0;height:100%;position:relative}#hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 60%}#hero figure::before{content:"";position:absolute;inset:0 auto -1px -1px;width:26%;background:linear-gradient(90deg,var(--stage),transparent)}#hero small{position:absolute;right:12px;bottom:6px;font-size:13px;text-shadow:0 1px 3px #000}#hero small,#hero small a{color:#fff}[data-dance=bharatanatyam] #hero img{object-position:50% 14%}
 .ahead>p{color:var(--soft);margin:4px 0 0}#chap em.ahead{color:var(--soft)}
 #home2{padding-block:40px 60px}#home2 h2{font-size:32px;font-weight:600}
+#doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}#doors.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+#doors a{display:flex;flex-direction:column;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--edge);border-radius:20px;overflow:hidden;box-shadow:0 4px 14px rgb(var(--shade)/.08);transition:translate .2s,box-shadow .2s}#doors a:hover{translate:0 -3px;box-shadow:0 10px 24px rgb(var(--shade)/.17)}
+#doors img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}#doors div{display:flex;flex-direction:column;flex:1;padding:18px 20px 18px}#doors h2{font-size:28px;color:var(--title)}#doors p{margin:6px 0 12px;color:var(--soft);line-height:1.45}#doors b{margin-top:auto;color:var(--alta)}
+#begin{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}#begin li{border-top:3px solid var(--deep);padding-top:12px;display:flex;flex-direction:column;align-items:flex-start}#begin h3{font-size:20px;color:var(--title)}#begin p{margin:6px 0 14px;color:var(--soft);font-size:16.5px;line-height:1.45}#begin .go{margin-top:auto;min-height:44px;padding:4px 18px}#begin .alt{background:none}
+@media(max-width:959px){#begin,#doors.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:699px){#doors,#doors.four{grid-template-columns:minmax(0,1fr);gap:12px}#doors a{display:grid;grid-template-columns:116px minmax(0,1fr)}#doors img{height:100%;aspect-ratio:auto}#doors div{padding:12px 14px}#doors h2{font-size:23px}#doors p{margin:3px 0 6px;font-size:16px;line-height:1.35}#begin{grid-template-columns:minmax(0,1fr)}}
 /* choose a section */
 #lib{padding-block:26px 60px}#lib>p,#home2>p{color:var(--soft);margin:10px 0 0}
 #kinds{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}#kinds a{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 17px;border:1.5px solid var(--edge);border-radius:22px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700}#kinds a:hover{border-color:var(--ink)}#kinds span{color:var(--alta)}
@@ -58,7 +61,7 @@ button:hover{border-color:var(--ink)}
 #cards img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 #cards h2,#cards h3{font:700 17.5px/1.2 var(--big);color:var(--title);margin:12px 12px 3px}#cards span[lang]{color:var(--alta);font-size:15.5px;line-height:1.4;margin:0 12px 14px}
 .count{display:flex;flex-wrap:wrap;gap:2px 14px;margin:auto 12px 14px;font-size:15px;font-weight:500;line-height:1.4;color:var(--soft)}.count span{display:inline-flex;align-items:center;gap:6px}.count svg{width:17px;height:17px;flex:none}
-.beside{margin-top:26px!important}.opento{margin-top:16px!important;font-size:17px}
+.beside{margin-top:26px!important}
 #chap .lock,.quizrow .lock{margin-left:auto;align-self:center}
 /* a section */
 #sec{padding-block:20px 60px}
@@ -156,10 +159,9 @@ fieldset button:disabled{cursor:default;color:var(--ink);opacity:1}fieldset .rig
 .ask{border:1px solid var(--edge);border-radius:14px;background:var(--card);margin:0 0 8px}.ask summary{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:50px;padding:8px 16px;font-weight:700;line-height:1.35;cursor:pointer;list-style:none}.ask summary::-webkit-details-marker{display:none}.ask summary em{font-style:normal;font-weight:500;font-size:15px;color:var(--alta);flex:none}.ask[open] summary em{visibility:hidden}.ask>div{padding:4px 16px 14px;border-top:1px solid var(--line)}.ask p{margin:8px 0 0}.ask ul{margin:8px 0 0}
 /* a taal on paper */
 .likhit td,.likhit th{text-align:center;padding:8px 9px;border:0!important;font-weight:500;white-space:nowrap}.likhit th{font-size:14px;font-weight:500;color:var(--soft)}.likhit .bar{border-left:2px solid var(--ink)!important}.likhit [lang]{font-size:19px;color:var(--title)}.likhit .sign{font-weight:700;color:var(--alta);padding-bottom:12px}.arc{display:inline-block;padding:0 5px 7px;border-bottom:2px solid var(--alta);border-radius:0 0 50% 50%/0 0 12px 12px}.laya [lang]{font-size:17px}.laya .arc{word-spacing:1px}
-footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(--soft)}footer p{max-width:90ch;margin:0 0 6px}
 @media(max-width:1159px){#cards,#cards.levels{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
 @media(max-width:1079px){#read{grid-template-columns:244px minmax(0,1fr);gap:22px}#read>.side{padding:18px 12px}}
-@media(max-width:839px){#read{display:block}#read>.side{display:none}#menu{display:flex}article{margin-inline:auto}footer{padding-bottom:84px}}
+@media(max-width:839px){#read{display:block}#read>.side{display:none}#menu{display:flex}article{margin-inline:auto}}
 @media(max-width:799px){
  html{scroll-padding-top:58px}
  #sec{padding-top:10px}.aside{position:static}.crumb{font-size:15px;margin-bottom:8px}.two-up,#open{grid-template-columns:minmax(0,1fr)}
@@ -176,7 +178,7 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 @media(max-width:599px){
  #cards,#cards.levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.box.paper{padding-inline:10px}.lines2 li{gap:0 4px}
  html{scroll-padding-top:106px}#cards h2,#cards h3{font-size:16px;margin:10px 10px 2px}#cards span[lang]{font-size:14.5px;margin:0 10px 10px}.count{margin-inline:10px}#kinds a{padding:0 14px}
- #hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;height:auto;padding:0}#hero>div{padding:30px 16px 20px}#hero figure{height:250px}#hero figure::before{display:none}#hero p{font-size:18px}
+ #hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;height:auto;padding:0}#hero>div{padding:30px 16px 20px}#hero figure{height:190px}#hero figure::before{display:none}#hero p{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#cards a{transition:none}.turned .it{animation:none}}
 </style>
@@ -184,9 +186,7 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <body>
 <script src="bar.js" data-page="home"></script>
 <main id="app"></main>
-<footer><script src="bar.js" data-foot></script><p>Your progress, recitation scores and history stay in this browser<span data-acc>, and there is no login</span>. Videos belong to the dancers and channels named beside them, and play from YouTube. Photographs and paintings come from Wikimedia Commons, with the maker and licence under each one.</p>
-<p>Verses follow the texts at <a href="https://sanskritdocuments.org">sanskritdocuments.org</a>. The meanings, drawings and lessons are our own. The verses are read by the voice built into your device.</p>
-<p>The dance has many schools. Where this site and your teacher differ, follow your teacher. Hand model: MakeHuman, CC0, on the joints of the WebXR generic hand, © 2019 Amazon, MIT licence.</p></footer>
+<footer><script src="bar.js" data-foot></script></footer>
 <script src="library1.js?v=18"></script>
 <script src="library2.js?v=17"></script>
 <script src="videos.js?v=16"></script>
@@ -223,7 +223,7 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <script src="log.js?v=5"></script>
 <script src="cloud.js?v=10"></script>
 <script src="me.js"></script>
-<script src="gate.js?v=4"></script>
+<script src="gate.js?v=5"></script>
 <script src="questions.js?v=6"></script>
 <script src="papers.js?v=2"></script>
 <script src="asks.js?v=5"></script>
@@ -273,26 +273,29 @@ const forMe = s => s.chapters.filter(c => !Gate.chapterAhead(s.id, c.id)).length
 // what lies beyond the level is folded away, or not there at all when the teachers keep it closed
 const beyond = (what, html) => html && !Gate.scope().closed ? `<details class="more ahead"><summary>Look beyond your level</summary><p>${what}</p>${html}</details>` : '';
 const beside = () => extra.map(s => `<p class="beside">Also here: <a href="#${s.id}">${s.name}</a>, ${s.chapters.length} chapters on history, recital, padhant, theka, music and dress.</p>`).join('');
-const PICK = Object.entries(Dance.all);
+// the three parts of the site. A teacher finds the class before them
+const door = (href, pic, name, line, go) => `<a href="${href}"><img src="${pic}" width="560" height="350" alt=""><div><h2>${name}</h2><p>${line}</p><b>${go} →</b></div></a>`;
 function home() {
-  const t = Who.teacher(), roles = Who.as() ? [] : Who.roles(), safe = x => { const i = document.createElement('i'); i.textContent = x; return i.innerHTML; };
+  const t = Who.teacher(), T = Dance.taal, look = Dance.kathak ? {taal:'tabla-hands', syllabus:t ? 'first-performance' : 'guru-student', library:cover(main[0])} : {taal:'banner-festival', syllabus:'temple-audience', library:'img/cover-texts.webp?v=2'}, chapters = [...main, ...extra].reduce((a, x) => a + x.chapters.length, 0);
   document.title = Dance.site;
-  app.innerHTML = `<section id="hero" class="band"><div><h1>${Dance.site}</h1><p>Keep ${Dance.taal.toLowerCase()} with your hands, and learn the stories and ideas behind the dance.</p>
-    <p class="which"><span>${t || Who.site() ? 'Show' : 'I learn'}</span>${PICK.map(([k, d]) => `<button data-pick="${k}" aria-pressed="${k === Dance.id}">${d.name}</button>`).join('')}</p>
-    ${roles.length ? `<p class="which"><span>You are here as</span><button data-role="" aria-pressed="${Who.site()}">${Cloud.owner() ? 'Site owner' : 'Admin'}</button>${roles.map((c, i) => `<button data-role="${c.id}" aria-pressed="${t?.id === c.id}">Guru of ${safe(c.name)}</button>`).join('')}</p>` : ''}
-    ${t && !roles.length ? `<p class="mine"><a class="go" href="#class--${t.id}">Open my class: ${safe(t.name)}</a></p>` : ''}<div class="o"><a class="go${t && !roles.length ? ' alt' : ''}" href="taal.html">Practise a ${Dance.taal.toLowerCase()}</a><a class="go alt" href="#syllabus">Follow the syllabus</a><a class="go alt" href="#library">Open the library</a></div><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p></div><figure>${Dance.kathak ? `<img src="${shot('ghat', 1280)}" alt="A Kathak dancer in a green and blue dress on the ghats of the Ganga in Varanasi"><small>${credit('ghat')}</small>` : BHARATA.hero(shot, credit)}</figure></section>
-  <section id="home2" class="band"><h2>Syllabus</h2><p>${COURSE.about || 'Seven examination levels, from Prarambhik to Visharad Purna.'}</p>${levels('h3')}<h2 class="then">Library</h2><p>${main.length} sections, ${total} chapters, and a quiz for each section.</p>${tiles('h3', main)}${beside()}</section>`;
-  app.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => b.dataset.pick === Dance.id || Dance.choose(b.dataset.pick));
-  app.querySelectorAll('#hero [data-role]').forEach(b => b.onclick = () => { if (b.dataset.role) location.hash = '#class--' + b.dataset.role; else Who.be('site'); });
-  if (Gate.shut()) $('#hero .o').insertAdjacentHTML('afterend', `<p class="opento">${Gate.NOTE} <a href="account.html?new">Create a free account</a> or <a href="account.html">sign in</a> for the rest.</p>`);
+  app.innerHTML = `<section id="hero" class="band"><div><h1>${Dance.name}</h1><p>Keep ${T.toLowerCase()} with your hands, prepare for your examinations, and read the stories and ideas behind the dance.</p></div><figure>${Dance.kathak ? `<img src="${shot('ghat', 1280)}" alt="A Kathak dancer in a green and blue dress on the ghats of the Ganga in Varanasi"><small>${credit('ghat')}</small>` : BHARATA.hero(shot, credit)}</figure></section>
+  <section id="home2" class="band"><div id="doors"${t ? ' class="four"' : ''}>${t ? door(`#class--${t.id}`, 'img/guru-student.webp', 'My class', `${esc(t.name)}: students, lessons, messages and what each batch learns.`, 'Open') : ''}
+    ${door('taal.html', `img/${look.taal}.webp`, T, `See the hands, hear the ${Dance.kathak ? 'tabla and the padhant' : 'cymbals'}, and practise ${TAALS.length} ${T.toLowerCase()}s at your own speed.`, 'Practise')}
+    ${door('#syllabus', `img/${look.syllabus}.webp`, 'Syllabus', 'Seven examination levels, each with its lines to learn, exam practice and question papers.', 'Prepare')}
+    ${door('#library', look.library, 'Library', `${chapters} chapters on the hands, the feelings, the gurus and the old texts, with a quiz for each section.`, 'Read')}</div>
+    ${Gate.tier() === 'visitor' ? `<h2 class="then">How to begin</h2><ul id="begin">
+      <li><h3>Look around</h3><p>${Gate.NOTE} You need no account for that, and you can change between Kathak and Bharatanatyam at the top.</p></li>
+      <li><h3>Learn on your own</h3><p>A free account opens everything in both dances and keeps your progress on all your devices.</p><a class="go" href="account.html?new">Create an account</a></li>
+      <li><h3>Teach a class</h3><p>Add your students, make batches, and choose what each batch sees in the three parts.</p><a class="go alt" href="account.html?guru">Start a class</a></li>
+      <li><h3>Join your guru’s class</h3><p>Open the personal link your guru sent you. Your class is then the first thing you see here.</p></li></ul>` : ''}</section>`;
 }
-// the first page follows who is here: a student of a class gets Today, everyone else this page; a teacher also finds the way to the class here
-addEventListener('kathak-synced', () => { if (Who.roles().length && $('#hero') && !$('#hero [data-role]') && !Who.as()) route(); });
+const esc = t => { const i = document.createElement('i'); i.textContent = t ?? ''; return i.innerHTML; };
+// the first page follows who is here: a student of a class gets Today, everyone else this page
 addEventListener('kathak-class', () => { if (!location.hash.slice(1).split('--')[0].replace('home', '')) route(); });
 function library(kind) {
   document.title = 'Library · ' + Dance.site;
   const near = Gate.scope(), l = near ? main.filter(forMe) : kind ? main.filter(s => s.kind === kind) : main, on = k => k === kind ? ' aria-current="true"' : '';
-  if (near) return app.innerHTML = `<section id="lib" class="band"><h1>Library</h1><p>For ${near.level.name}, and everything before it.</p>${tiles('h2', [...l, ...extra.filter(forMe)])}${beyond('These sections come later, or are only for those who are curious.', tiles('h2', [...main, ...extra].filter(s => !forMe(s))))}</section>`;
+  if (near) return app.innerHTML = `<section id="lib" class="band"><h1>Library</h1><p>For ${near.level.name}, and everything before it.</p>${Gate.say('lib')}${tiles('h2', [...l, ...extra.filter(forMe)])}${beyond('These sections come later, or are only for those who are curious.', tiles('h2', [...main, ...extra].filter(s => !forMe(s))))}</section>`;
   app.innerHTML = `<section id="lib" class="band"><h1>Choose a section</h1><nav id="kinds" aria-label="Kinds of section"><a href="#library"${on()}>All sections</a>${Object.entries(HUB.kinds).map(([k, [n, hi]]) => `<a href="#library--${k}"${on(k)}>${n} <span lang="hi">${hi}</span></a>`).join('')}</nav>
     <p>${l.length} section${l.length > 1 ? 's' : ''} · pick one to see its chapters</p>${tiles('h2', l)}${kind ? '' : beside()}</section>`;
 }
@@ -312,7 +315,7 @@ function section(s) {
 }
 
 // --- the syllabus: seven levels, each line with its links and a tick (the lines are in course.js) ---
-const level = id => COURSE.levels.find(l => l.id === id), all = l => l.papers.flatMap(p => p.lines), FROM = 'kathak-level';
+const level = id => COURSE.levels.find(l => l.id === id), asks = (l, p) => p.lines.filter(x => Gate.line(l.id + '.' + x.id)), all = l => l.papers.flatMap(p => asks(l, p)), FROM = 'kathak-level';
 const cameFrom = () => { try { return sessionStorage.getItem(FROM); } catch { return null; } };
 // a tick by hand counts: st.tick[key] is the time it was set, or minus the time it was taken away, and the later one wins (cloud.js).
 // Without one, a line is done when every chapter it links to has been read. Taals and sections are never done by themselves.
@@ -342,8 +345,8 @@ const chip = t => { const x = target(t); return `<a class="chip${x.had ? ' had' 
 function levelPage(l) {
   document.title = l.name + ' · ' + Dance.site; try { sessionStorage.setItem(FROM, l.id); } catch {}
   const i = COURSE.levels.indexOf(l), nx = COURSE.levels[i + 1];
-  app.innerHTML = `<section id="sec" class="band">${trail(['syllabus', 'Syllabus'], l.name)}${Gate.later(Gate.levelAhead(l.id))}<div id="open"><img src="img/${l.image}.webp" width="560" height="350" alt=""><div><p class="over">Level ${i + 1} of ${COURSE.levels.length}</p><h1>${l.name}</h1><span lang="hi">${l.hi}</span><p>${l.blurb}</p><div id="so"></div><div class="o"><a class="go" href="#syllabus--${l.id}--practice">Exam practice →</a><small>${kept()}</small></div></div></div>
-    <div class="two-up"><div>${l.papers.map(p => `<div class="box paper"><h2>${p.name}</h2><ul class="lines2">${p.lines.map(x => `<li data-line="${x.id}"><button role="checkbox" aria-labelledby="ln-${x.id}"></button><div><p id="ln-${x.id}">${x.text}</p><div class="chips">${x.to.map(chip).join('')}</div>${x.wait ? `<p class="wait">${x.wait}</p>` : ''}</div></li>`).join('')}</ul></div>`).join('')}</div>
+  app.innerHTML = `<section id="sec" class="band">${trail(['syllabus', 'Syllabus'], l.name)}${Gate.later(Gate.levelAhead(l.id))}${Gate.say('syl')}<div id="open"><img src="img/${l.image}.webp" width="560" height="350" alt=""><div><p class="over">Level ${i + 1} of ${COURSE.levels.length}</p><h1>${l.name}</h1><span lang="hi">${l.hi}</span><p>${l.blurb}</p><div id="so"></div><div class="o"><a class="go" href="#syllabus--${l.id}--practice">Exam practice →</a><small>${kept()}</small></div></div></div>
+    <div class="two-up"><div>${l.papers.filter(p => asks(l, p).length).map(p => `<div class="box paper"><h2>${p.name}</h2><ul class="lines2">${asks(l, p).map(x => `<li data-line="${x.id}"><button role="checkbox" aria-labelledby="ln-${x.id}"></button><div><p id="ln-${x.id}">${x.text}</p><div class="chips">${x.to.map(chip).join('')}</div>${x.wait ? `<p class="wait">${x.wait}</p>` : ''}</div></li>`).join('')}</ul></div>`).join('')}</div>
     <div class="aside"><div class="box"><h2>Exam practice</h2><div class="quizrow"><a href="#syllabus--${l.id}--practice">${PEN}<span><b>Questions, definitions, notation</b><span>${marks(l) || 'Easy, medium and hard sets on this level'}</span></span>${Gate.quiz() ? '<em>Start</em>' : Gate.LOCK}</a>${papers(l).map(paperLink).join('')}</div></div>
     <div class="box"><h2>${Gate.scope() ? 'Your levels so far' : 'All levels'}</h2><ol id="chap">${COURSE.levels.filter(x => !Gate.levelAhead(x.id)).map((x, j) => `<li><a href="#syllabus--${x.id}"${x === l ? ' aria-current="page"' : ''}><i>${j + 1}</i><span><b>${x.name}</b><span>${share(x).say}</span></span></a></li>`).join('')}</ol></div></div></div></section>`;
   const show = () => { $('#so').innerHTML = `<p class="count">${share(l).say}</p>${meter(l)}`; app.querySelectorAll('[data-line]').forEach(e => { const on = done(l, all(l).find(x => x.id === e.dataset.line)); e.classList.toggle('on', on); e.querySelector('button').setAttribute('aria-checked', on); }); };
@@ -644,7 +647,7 @@ function route() {
   if (!a || a === 'home') { if (Who.student()) return later('Today', 'today.js?v=1', 'Today'); }
   if (a === 'admin') return later('Questions and answers', 'admin.js?v=1', 'Admin');
   if (a === 'guide') return later('Site guide', 'guide.js?v=1', 'Guide');
-  if (a === 'class') return later('My class', 'class.js?v=5', 'Class');
+  if (a === 'class') return later('My class', 'class.js?v=6', 'Class');
   if (a === 'progress') { document.title = 'My progress · ' + Dance.site; Log.page(app, LIBRARY.filter(x => !x.course).map(x => ({id:x.id, name:x.name, of:x.chapters.length, read:x.chapters.filter(y => st.read[id(x, y)]).length, quiz:score(x)})), COURSE.levels.map(l => ({id:'syllabus--' + l.id, name:l.name, of:all(l).length, read:all(l).filter(x => done(l, x)).length, quiz:marks(l)}))); } else
   if (a === 'syllabus' && l && !Gate.level(b)) { app.innerHTML = `<section id="sec" class="band"><article><h1>${l.name}</h1><section></section></article></section>`; Gate.fill($('article>section'), l.name, './#' + a + '--' + b); } else
   if (a === 'syllabus') l ? item === 'practice' ? practice(l) : papers(l).some(p => p.key === `${a}--${b}--${item}`) ? paper(l, papers(l).find(p => p.key.endsWith('--' + item))) : levelPage(l) : syllabus(); else

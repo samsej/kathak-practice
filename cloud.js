@@ -117,7 +117,7 @@ window.Cloud = (() => {
   function leave(me = Log.who(), all = false) {
     if (!me) return; const wait = all ? [] : Log.all(me.id).filter(e => e.n);
     if (wait.length) Log.store(wait, me.id); else localStorage.removeItem('kathak-log:' + me.id);
-    localStorage.removeItem('kathak-library:' + me.id); localStorage.removeItem('kathak-sync:' + me.id); localStorage.removeItem('kathak-who'); localStorage.removeItem(ADMIN); localStorage.removeItem(SUPER); localStorage.removeItem(CLASS); localStorage.removeItem(CHOSEN); localStorage.removeItem('kathak-given'); localStorage.removeItem(PLAN); sessionStorage.removeItem('kathak-as'); tell(); dispatchEvent(new Event('kathak-class')); says('idle');
+    localStorage.removeItem('kathak-library:' + me.id); localStorage.removeItem('kathak-sync:' + me.id); localStorage.removeItem('kathak-who'); localStorage.removeItem(ADMIN); localStorage.removeItem(SUPER); localStorage.removeItem(CLASS); localStorage.removeItem(CHOSEN); localStorage.removeItem('kathak-given'); localStorage.removeItem('kathak-role'); localStorage.removeItem(PLAN); sessionStorage.removeItem('kathak-as'); tell(); dispatchEvent(new Event('kathak-class')); says('idle');
   }
   const waiting = () => Log.all().filter(e => e.n).length;
   async function clear() { try { const c = await client(); need(await c.rpc('clear_history')); return true; } catch { return false; } }

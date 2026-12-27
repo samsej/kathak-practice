@@ -2,7 +2,7 @@
    The bar's side padding is set in each page, next to that of the page's own bands. */
 #top{display:flex;gap:4px 8px;align-items:center;padding-block:6px;background:var(--bg);border-bottom:1px solid var(--line)}
 #top a{text-decoration:none}#top .home{font:600 23px/1 Eczar,Georgia,serif;color:var(--title);display:flex;align-items:center;min-height:44px;margin-right:auto;white-space:nowrap}#top .home:hover{color:var(--alta)}
-#top .home.ours{gap:10px;min-width:0;flex:1 1 0;font-size:21px}#top .home.ours img{flex:none;width:42px;height:42px;object-fit:contain;border-radius:9px}#top .home.ours span{overflow:hidden;text-overflow:ellipsis;padding-top:.15em;line-height:1.2}
+#top .home{gap:10px}#top .home img{flex:none;width:42px;height:42px;object-fit:contain;border-radius:9px}#top .home>span{padding-top:.15em}#top .home.ours{min-width:0;flex:1 1 0;font-size:21px}#top .home.ours span{overflow:hidden;text-overflow:ellipsis;padding-top:.15em;line-height:1.2}
 #top .m{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border-radius:22px;box-sizing:border-box;color:var(--ink);font-weight:500;white-space:nowrap}
 #top .m svg{flex:none;width:21px;height:21px;color:var(--alta)}#top .m:hover{background:var(--row)}#top .m[aria-current]{background:var(--deep);color:var(--on);font-weight:700}#top .m[aria-current] svg{color:var(--on)}
 #top [data-read],#top [data-find]{border-radius:22px}#top .m+button{margin-left:6px}

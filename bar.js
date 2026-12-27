@@ -10,10 +10,14 @@
 if (!window.Who) {
   const get = (k, s = localStorage) => { try { return JSON.parse(s.getItem(k)); } catch { return null; } };
   const groups = () => { const me = get('kathak-who'), c = get('kathak-class'); return me && c?.id === me.id && Array.isArray(c.l) ? c.l : []; };
-  const group = () => { const l = groups(); let on; try { on = localStorage.getItem('kathak-class-on'); } catch {} return l.find(c => c.id === on) || l[0]; };
+  // an admin who also teaches is one of two people: the one who runs the site (the usual one, with the site's own name), or the guru of a class. ROLE says which
+  const ROLE = 'kathak-role', read = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const roles = () => { const me = get('kathak-who'); return me && read('kathak-admin') === me.id ? groups().filter(c => c.role !== 'student') : []; }, site = () => roles().length > 0 && read(ROLE) !== 'class';
+  const be = role => { if (read(ROLE) === role) return; try { localStorage.setItem(ROLE, role); } catch {} dispatchEvent(new Event('kathak-class')); };
+  const group = () => { const l = groups().filter(c => c.role === 'student' || !site()), on = read('kathak-class-on'); return l.find(c => c.id === on) || l[0]; };
   const as = () => { const a = get('kathak-as', sessionStorage), c = a && groups().find(c => c.id === a.c && c.role !== 'student'), b = c?.batches?.find(b => b.name === a.b); return b && {...c, ...b, id:c.id, name:c.name, batch:b.name, role:'student', preview:true, student:'', todo:0, unread:0, owed:0, lessons:[]}; };
   const student = () => { const g = group(); return as() || (g?.role === 'student' ? g : null); }, teacher = () => { const g = group(); return g && g.role !== 'student' && !as() ? g : null; };
-  window.Who = {groups, group, as, student, teacher};
+  window.Who = {groups, group, as, student, teacher, roles, site, be};
 
   const DANCES = {kathak:{name:'Kathak', taal:'Taal', site:'Kathak practice'}, bharatanatyam:{name:'Bharatanatyam', taal:'Tala', site:'Bharatanatyam practice'}};
   // addresses that belong to one dance only: an individual who follows such a link is taken to that dance
@@ -52,12 +56,12 @@ if (!window.Who) {
   if ('foot' in at.dataset) { at.outerHTML = `<nav class="foot" aria-label="More">${FOOT.map(([to, name]) => `<a href="${to}"${to === page + '.html' ? ' aria-current="page"' : ''}>${name}</a>`).join('')}<span data-app><button data-install aria-haspopup="dialog">Install as an app</button></span></nav>`; return; }
 
   const taal = page === 'taal', tools = page === 'home' || taal;                      // pages with something to read aloud and to search
-  const logo = `<a class="home" href="${home || '#home'}" aria-label="${Dance.site}, home">${Dance.name}${tw}</a>`;
+  const OURS = `<img src="img/icon-192.png" width="42" height="42" alt=""><span>${Dance.name}${tw}</span>`, logo = `<a class="home" href="${home || '#home'}" aria-label="${Dance.site}, home">${OURS}</a>`;
   // the class of a signed-in teacher or student puts its logo and name in the place of ours (cloud.js keeps the copy that is read here)
   function brand() {
     const a = document.querySelector('#top .home'), c = Who.group(); if (!a) return;
     document.querySelectorAll('#top .m').forEach((x, i, l) => i ? x.remove() : x.outerHTML = links()); four(); note(); dispatchEvent(new Event('kathak-links'));
-    a.classList.toggle('ours', !!c); if (!c) { a.innerHTML = Dance.name + tw; a.setAttribute('aria-label', Dance.site + ', home'); return; }
+    a.classList.toggle('ours', !!c); if (!c) { a.innerHTML = OURS; a.setAttribute('aria-label', Dance.site + ', home'); return; }
     const name = document.createElement('span'); name.textContent = c.name; a.replaceChildren(name); a.setAttribute('aria-label', c.name + ', home');
     if (/^data:image\/(png|jpeg|webp);base64,/.test(c.logo)) { const i = new Image(); i.src = c.logo; i.alt = ''; a.prepend(i); }
   }

@@ -45,7 +45,7 @@
   // a row for each class, taught or attended; anyone else with an account may start one
   const plain = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const news = c => [c.todo && `${c.todo} to do`, c.unread && `${c.unread} new ${c.unread === 1 ? 'message' : 'messages'}`].filter(Boolean).join(', ');
-  const classes = () => Cloud.groups().map(c => row('group', plain(c.name), c.role === 'student' ? news(c) || 'Guidance, messages, lessons, report cards' : c.unread ? news(c) : 'Students, lessons, messages, fees', `href="${TO}#class--${c.id}"`)).join('') || row('group', 'Start a class', 'For gurus: students, lessons, report cards', `href="${TO}#class"`);
+  const classes = () => Cloud.groups().map(c => Who.site() && c.role !== 'student' ? row('group', 'Be the guru of ' + plain(c.name), news(c) || 'Students, lessons, messages, fees', `href="${TO}#class--${c.id}"`) : row('group', plain(c.name), c.role === 'student' ? news(c) || 'Guidance, messages, lessons, report cards' : c.unread ? news(c) : 'Students, lessons, messages, fees', `href="${TO}#class--${c.id}"`)).join('') || row('group', 'Start a class', 'For gurus: students, lessons, report cards', `href="${TO}#class"`);
   // the other dance, for everyone who chooses for themselves; a student of a class has the dance of the class
   const dances = () => Dance.fixed() ? '' : Object.entries(Dance.all).filter(([k]) => k !== Dance.id).map(([k, d]) => row('dance', 'Go to ' + d.name, `You are in ${Dance.name}`, `data-dance="${k}"`)).join('');
   function fill() {
@@ -59,7 +59,7 @@ ${login() && !who ? '<div class="join"><a class="yes" href="account.html?new">Cr
 <div class="phone">${row('home', Who.student() ? 'Today' : 'Home', '', 'href="./"')}${Who.student()?.level ? row('list', 'My level', '', `href="./#syllabus--${Who.student().level}"`) : row('list', 'Syllabus', '', 'href="./#syllabus"')}<hr></div>
 ${row('up', 'My progress', 'Recitations, scores, chapters, day by day', `href="${TO}#progress"`)}
 ${who ? row('set', 'My account', 'Name, email and password', 'href="account.html"') : ''}
-${who && Cloud.groups ? classes() : ''}
+${who && Cloud.groups ? classes() : ''}${who && Who.roles().length && !Who.site() ? row('home', Cloud.owner?.() ? 'Be the site owner' : 'Be an admin', 'Leave the class and see the whole site', 'data-role="site"') : ''}
 ${dances()}
 ${who && Cloud.admin?.() ? row('ask', 'Questions and answers', 'For teachers: confirm, correct, add', `href="${TO}#admin"`) : ''}
 ${who && Cloud.owner?.() ? row('guide', 'Site guide', 'For you as super admin', `href="${TO}#guide"`) : ''}
@@ -78,6 +78,7 @@ ${who ? '<hr>' + row('out', 'Sign out', '', 'href="account.html?out"') : ''}</di
   me.onclick = e => { open(!shown()); if (shown() && !e.detail) mine.querySelector('a,.list button').focus(); };        // from the keyboard, go into the menu
   mine.addEventListener('click', e => {
     const f = e.target.closest('[data-face]'), big = e.target.closest('.big-face');
+    if (e.target.closest('[data-role]')) { open(false); Who.be('site'); if (document.documentElement.dataset.page === 'home') location.hash = '#home'; else location.href = './#home'; return; }
     const other = e.target.closest('button[data-dance]'); if (other) return Dance.choose(other.dataset.dance, './');
     if (big) { const box = mine.querySelector('.faces'); box.hidden = !box.hidden; big.setAttribute('aria-expanded', !box.hidden); }
     else if (f) {

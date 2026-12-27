@@ -221,7 +221,7 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <script src="find.js?v=34"></script>
 <script src="app.js?v=3"></script>
 <script src="log.js?v=5"></script>
-<script src="cloud.js?v=9"></script>
+<script src="cloud.js?v=10"></script>
 <script src="me.js"></script>
 <script src="gate.js?v=4"></script>
 <script src="questions.js?v=6"></script>
@@ -275,16 +275,19 @@ const beyond = (what, html) => html && !Gate.scope().closed ? `<details class="m
 const beside = () => extra.map(s => `<p class="beside">Also here: <a href="#${s.id}">${s.name}</a>, ${s.chapters.length} chapters on history, recital, padhant, theka, music and dress.</p>`).join('');
 const PICK = Object.entries(Dance.all);
 function home() {
-  const t = Who.teacher(), own = document.createElement('i'); own.textContent = t?.name || '';
+  const t = Who.teacher(), roles = Who.as() ? [] : Who.roles(), safe = x => { const i = document.createElement('i'); i.textContent = x; return i.innerHTML; };
   document.title = Dance.site;
   app.innerHTML = `<section id="hero" class="band"><div><h1>${Dance.site}</h1><p>Keep ${Dance.taal.toLowerCase()} with your hands, and learn the stories and ideas behind the dance.</p>
-    <p class="which"><span>${t ? 'Show' : 'I learn'}</span>${PICK.map(([k, d]) => `<button data-pick="${k}" aria-pressed="${k === Dance.id}">${d.name}</button>`).join('')}</p>
-    ${t ? `<p class="mine"><a class="go" href="#class--${t.id}">Open my class: ${own.innerHTML}</a></p>` : ''}<div class="o"><a class="go${t ? ' alt' : ''}" href="taal.html">Practise a ${Dance.taal.toLowerCase()}</a><a class="go alt" href="#syllabus">Follow the syllabus</a><a class="go alt" href="#library">Open the library</a></div><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p></div><figure>${Dance.kathak ? `<img src="${shot('ghat', 1280)}" alt="A Kathak dancer in a green and blue dress on the ghats of the Ganga in Varanasi"><small>${credit('ghat')}</small>` : BHARATA.hero(shot, credit)}</figure></section>
+    <p class="which"><span>${t || Who.site() ? 'Show' : 'I learn'}</span>${PICK.map(([k, d]) => `<button data-pick="${k}" aria-pressed="${k === Dance.id}">${d.name}</button>`).join('')}</p>
+    ${roles.length ? `<p class="which"><span>You are here as</span><button data-role="" aria-pressed="${Who.site()}">${Cloud.owner() ? 'Site owner' : 'Admin'}</button>${roles.map((c, i) => `<button data-role="${c.id}" aria-pressed="${t?.id === c.id}">Guru of ${safe(c.name)}</button>`).join('')}</p>` : ''}
+    ${t && !roles.length ? `<p class="mine"><a class="go" href="#class--${t.id}">Open my class: ${safe(t.name)}</a></p>` : ''}<div class="o"><a class="go${t && !roles.length ? ' alt' : ''}" href="taal.html">Practise a ${Dance.taal.toLowerCase()}</a><a class="go alt" href="#syllabus">Follow the syllabus</a><a class="go alt" href="#library">Open the library</a></div><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p></div><figure>${Dance.kathak ? `<img src="${shot('ghat', 1280)}" alt="A Kathak dancer in a green and blue dress on the ghats of the Ganga in Varanasi"><small>${credit('ghat')}</small>` : BHARATA.hero(shot, credit)}</figure></section>
   <section id="home2" class="band"><h2>Syllabus</h2><p>${COURSE.about || 'Seven examination levels, from Prarambhik to Visharad Purna.'}</p>${levels('h3')}<h2 class="then">Library</h2><p>${main.length} sections, ${total} chapters, and a quiz for each section.</p>${tiles('h3', main)}${beside()}</section>`;
   app.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => b.dataset.pick === Dance.id || Dance.choose(b.dataset.pick));
+  app.querySelectorAll('#hero [data-role]').forEach(b => b.onclick = () => { if (b.dataset.role) location.hash = '#class--' + b.dataset.role; else Who.be('site'); });
   if (Gate.shut()) $('#hero .o').insertAdjacentHTML('afterend', `<p class="opento">${Gate.NOTE} <a href="account.html?new">Create a free account</a> or <a href="account.html">sign in</a> for the rest.</p>`);
 }
 // the first page follows who is here: a student of a class gets Today, everyone else this page; a teacher also finds the way to the class here
+addEventListener('kathak-synced', () => { if (Who.roles().length && $('#hero') && !$('#hero [data-role]') && !Who.as()) route(); });
 addEventListener('kathak-class', () => { if (!location.hash.slice(1).split('--')[0].replace('home', '')) route(); });
 function library(kind) {
   document.title = 'Library · ' + Dance.site;
@@ -641,7 +644,7 @@ function route() {
   if (!a || a === 'home') { if (Who.student()) return later('Today', 'today.js?v=1', 'Today'); }
   if (a === 'admin') return later('Questions and answers', 'admin.js?v=1', 'Admin');
   if (a === 'guide') return later('Site guide', 'guide.js?v=1', 'Guide');
-  if (a === 'class') return later('My class', 'class.js?v=4', 'Class');
+  if (a === 'class') return later('My class', 'class.js?v=5', 'Class');
   if (a === 'progress') { document.title = 'My progress · ' + Dance.site; Log.page(app, LIBRARY.filter(x => !x.course).map(x => ({id:x.id, name:x.name, of:x.chapters.length, read:x.chapters.filter(y => st.read[id(x, y)]).length, quiz:score(x)})), COURSE.levels.map(l => ({id:'syllabus--' + l.id, name:l.name, of:all(l).length, read:all(l).filter(x => done(l, x)).length, quiz:marks(l)}))); } else
   if (a === 'syllabus' && l && !Gate.level(b)) { app.innerHTML = `<section id="sec" class="band"><article><h1>${l.name}</h1><section></section></article></section>`; Gate.fill($('article>section'), l.name, './#' + a + '--' + b); } else
   if (a === 'syllabus') l ? item === 'practice' ? practice(l) : papers(l).some(p => p.key === `${a}--${b}--${item}`) ? paper(l, papers(l).find(p => p.key.endsWith('--' + item))) : levelPage(l) : syllabus(); else

@@ -193,7 +193,7 @@ window.Class = (() => {
     const L = COURSE.levels.find(l => l.id === level_), usual = Gate.which(level_), more = new Set(set.more), less = new Set(set.less), on = key => more.has(key) || !less.has(key) && usual(key);
     const taals = TAALS.map(t => tickOf('taal:' + t.id, on('taal:' + t.id), esc(t.name)));
     const lines = L.papers.map(p => `<h4>${p.name}</h4>${p.lines.map(x => { const key = `.${L.id}.${x.id}`; return tickOf(key, !less.has(key), x.text); }).join('')}`).join('');
-    const books = LIBRARY.map(s => { const l = s.chapters.map(x => [s.id + '--' + x.id, x.name]), n = l.filter(([key]) => on(key)).length; return `<details class="sub"><summary>${s.name} <small>${n} of ${l.length}</small></summary><div class="ticks">${l.map(([key, name]) => tickOf(key, on(key), name)).join('')}</div></details>`; }).join('');
+    const books = HUB.inOrder.map(s => { const l = s.chapters.map(x => [s.id + '--' + x.id, x.name]), n = l.filter(([key]) => on(key)).length; return `<details class="sub"><summary>${s.name} <small>${n} of ${l.length}</small></summary><div class="ticks">${l.map(([key, name]) => tickOf(key, on(key), name)).join('')}</div></details>`; }).join('');
     const word = (part, n) => `<label>A word from you at the top of ${n}<input name="say_${part}" maxlength="300" value="${esc(set.say[part])}"></label>`;
     return PARTS.map(([part, n], i) => `<details class="part"><summary>${n}<small></small></summary>${word(part, n)}<div${i === 0 ? ' class="ticks"' : ''}>${[taals.join(''), lines, books][i]}</div></details>`).join('');
   }

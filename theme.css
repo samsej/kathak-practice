@@ -28,6 +28,14 @@
   --on-soft:#4f3a60;   /* quieter text on --stage */
   --ok:#2c6639;        /* "read" marks */
 
+  /* the six steps of the library: the ground of their signs and tags. The text on them is --ink */
+  --step-start:#fbe3b4;     /* foundations: lamp light */
+  --step-body:#f8cfc0;      /* body and hands: sandal */
+  --step-rhythm:#cfdff5;    /* rhythm: evening blue */
+  --step-feeling:#f7c6da;   /* expression: rose */
+  --step-dance:#dccbf0;     /* the dance itself: plum */
+  --step-books:#cfe6d3;     /* old books and other dances: leaf */
+
   /* the footer */
   --foot:#3a2150;      /* its ground, deep plum */
   --foot-on:#f6eaf3;   /* text on it */

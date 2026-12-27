@@ -25,18 +25,18 @@ const LIST = [
   {id:'bn-adi', name:'Adi tala', hi:'आदि ताल', angas:'IOO', jati:'chatusra', fixed:true, say:'Ta ka di mi | Ta ka | ju nu', bpm:70,
    note:'The tala you will dance most. It is Triputa with a laghu of four: 4 + 2 + 2. Count a clap and three fingers, then clap and wave twice.'},
   {id:'bn-rupaka', name:'Rupaka tala', hi:'रूपक ताल', angas:'OI', jati:'chatusra', bpm:70,
-   note:'A drutam and then a laghu. With a laghu of four it has six counts. In music and dance it is often shown shorter, as three beats: clap, clap, wave. That form is in the list too.'},
+   note:'A drutam and then a laghu. With a laghu of four it has six counts. In music and dance it is often shown shorter, as three beats: clap, clap, wave. That form is in the list too. It is not the Hindustani Rupak, which has seven.'},
   {id:'bn-rupaka-3', name:'Rupaka in three beats', hi:'रूपक', groups:[1, 1, 1], moves:['clap', 'clap', 'wave'], say:'Ta | ki | ta', bpm:70,
    note:'The everyday way to keep Rupaka: clap, clap, wave. Each of these beats holds four small counts, twelve in all.'},
   {id:'bn-eka', name:'Eka tala', hi:'एक ताल', angas:'I', jati:'chatusra', bpm:70,
-   note:'One laghu and nothing else. Chatusra Eka with its four counts is the first tala for adavus and for speaking the jatis. In Tisra jati it carries the first Alarippu.'},
+   note:'One laghu and nothing else. Chatusra Eka with its four counts is the first tala for adavus and for speaking the jatis. In Tisra jati it carries the first Alarippu. It is not the Hindustani Ektaal, which has twelve.'},
   {id:'bn-misra-chapu', name:'Misra Chapu', hi:'मिश्र चापु', groups:[3, 2, 2], say:'Ta ki ta | Ta ka | di mi', bpm:150,
-   note:'Seven quick counts, 3 + 4, with claps on 1, 4 and 6. Many teachers show the first group with the palm turned up, or give it two waves. Follow yours.'},
+   note:'Seven quick counts, 3 + 4, with claps on 1, 4 and 6. Many teachers clap the first group with the palm turned up, once or on counts 1 and 2. Follow yours.'},
   {id:'bn-khanda-chapu', name:'Khanda Chapu', hi:'खण्ड चापु', groups:[2, 1, 2], say:'Ta ka | Ta | ki ta', bpm:140,
    note:'Five quick counts, 2 + 3, with claps on 1, 3 and 4. Some teachers clap only on 1 and 3, or put a wave in. Follow yours.'},
   {id:'bn-dhruva', name:'Dhruva tala', hi:'ध्रुव ताल', angas:'IOII', jati:'chatusra', bpm:80, note:'The longest of the seven: laghu, drutam, laghu, laghu. In Chatusra jati 4 + 2 + 4 + 4 make 14 counts.'},
   {id:'bn-matya', name:'Matya tala', hi:'मठ्य ताल', angas:'IOI', jati:'chatusra', bpm:80, note:'The same forwards and backwards: laghu, drutam, laghu. In Chatusra jati it has 10 counts.'},
-  {id:'bn-jhampa', name:'Jhampa tala', hi:'झम्प ताल', angas:'IUO', jati:'misra', bpm:80, note:'The only one of the seven with an anudrutam, a single clap. Its usual form is Misra jati: 7 + 1 + 2 make 10 counts.'},
+  {id:'bn-jhampa', name:'Jhampa tala', hi:'झम्प ताल', angas:'IUO', jati:'misra', bpm:80, note:'The only one of the seven with an anudrutam, a single clap. Its usual form is Misra jati: 7 + 1 + 2 make 10 counts. The Hindustani Jhaptaal also has ten, but divides them 2 + 3 + 2 + 3.'},
   {id:'bn-triputa', name:'Triputa tala', hi:'त्रिपुट ताल', angas:'IOO', jati:'tisra', bpm:80, note:'Laghu and two drutams. Its usual form is Tisra jati, 3 + 2 + 2, seven counts. In Chatusra jati it is called Adi tala.'},
   {id:'bn-ata', name:'Ata tala', hi:'अट ताल', angas:'IIOO', jati:'khanda', bpm:80, note:'Two laghus and two drutams. Its usual form is Khanda jati: 5 + 5 + 2 + 2 make 14 counts. Many great varnams of the concert stage are set to it.'}
 ];
@@ -52,7 +52,7 @@ BHARATA.course = (lines, hands) => {
   const LEVELS = [
 {id:'bn-prarambhik', name:'Prarambhik', hi:'प्रारम्भिक', blurb:'The salutation, the first adavus in three speeds, and the first gestures.', image:'bhumi-pranam', papers:[p('To dance', `
 namaskriya | Namaskriya, the salutation, and vyayama, the exercises | bn-adavu--namaskriya foundations--bhumi-pranam
-adavus | Seven groups of adavus, four steps of each, in three speeds: Tatta, Natta, Metta, Tatta Kuditta Metta, Tirmanam, Kuditta Metta and Visharu | bn-adavu--first-adavus bn-adavu--adavu taal:bn-adi taal:bn-eka
+adavus | Seven groups of adavus, four steps of each, in three speeds: Tatta, Natta, Metta, Tatta Kuditta Metta, Tirmanam, Kuditta Metta and Visharu | bn-adavu--first-adavus bn-adavu--adavu bn-adavu--nritta-hastas taal:bn-adi taal:bn-eka
 `), p('To say', `
 hastas | Asamyuta hastas of the Abhinaya Darpana, without their uses | mudras--asamyukta-hasta
 pada | Pada bheda of the Natyashastra: Udghattita and Sama | bn-adavu--araimandi
@@ -153,7 +153,7 @@ nayaka | Kinds of nayaka | nayika--nayaka-personality nayika--nayaka-in-relation
 kinds | Kinds of nayika | nayika--nayika-classifications
 talas | The Carnatic tala system: 7 talas, 35 and 175 | bn-tala--sapta-tala taal:bn-dhruva taal:bn-matya taal:bn-jhampa taal:bn-triputa taal:bn-ata
 karana | Karana and Angahara | bn-katha--karana
-compare | Carnatic and Hindustani rhythm: sollu, jati, hand, gati, tirmanam, graha | bn-tala--compare
+compare | Carnatic and Hindustani rhythm: sollu, jati, hand, gati, tirmanam, graha | bn-tala--compare bn-tala--same-names
 `), p('To dance and say', `
 opening | Todaya Mangalam, Mallari or Pushpanjali | bn-margam--pushpanjali
 jatiswaram | Jatiswaram in another tala than Rupaka | bn-margam--jatiswaram | ${YOURS}
@@ -190,6 +190,11 @@ impromptu | One line of a song, shown at once in abhinaya and in nritta | dimens
 ['Explain the image of Nataraja.', ['The drum: creation', 'The fire: ending', 'The open palm: do not fear', 'The raised foot: grace', 'The dwarf under the foot: ignorance', 'The ring of flames: the moving world'], 2],
 ['Compare the stage of the Natyashastra with a stage of today.', ['Three shapes and three sizes of playhouse', 'The green room behind, the stage in front', 'Lamps and daylight, or electric light and sound', 'What stayed: the audience must see the face'], 3]], taal:[['bn-ata', 'dugun'], ['bn-misra-chapu', 'dugun']]}
   ];
+  // another examination body uses the same names for its levels. What it asks for, as far as we have read it: shown folded away on the page of the level
+  const PUNE = (blurb, l) => `<p>Gandharva Mahavidyalaya, <b>Pune</b>, holds examinations of its own. Its levels have the same names, but the contents differ. ${blurb} Ask your teacher which body your centre belongs to.</p><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`, OTHER = {
+    'bn-madhyama-pratham':PUNE('Its syllabus of 2025 asks at this level for:', ['<b>To dance:</b> an <a href="#bn-margam--alarippu">Alarippu</a> in Tisra or Misra jati, and a whole <a href="#bn-margam--jatiswaram">Jatiswaram</a> in Rupaka tala', '<b>To say:</b> the korvais of the Jatiswaram and its swaras with the tala, and fourteen <a href="#mudras--asamyukta-hasta">asamyuta hastas</a> with shloka and viniyoga', '<b>To write:</b> the way <a href="#bn-natya--history">from the devadasis to today</a>, the other <a href="#dances">classical styles</a>, classical and <a href="#bn-katha--folk">folk dance</a> compared, one korvai and one Alarippu <a href="#bn-tala--notation">in notation</a>']),
+    'bn-madhyama-purna':PUNE('Its syllabus of 2025 asks at this level for:', ['<b>To dance:</b> a <a href="#bn-margam--shabdam">Shabdam</a>, and a <a href="#bn-margam--tillana">Tillana</a> in Adi tala with korvais in the five jatis', '<b>To say:</b> the 23 <a href="#mudras--samyukta-hasta">samyuta hastas</a> with viniyoga, the <a href="#bn-tala--sapta-tala">seven talas</a> in all five jatis, and the words, korvais, raga and composer of your items', '<b>To write:</b> nritta and nritya, the Carnatic tala system and its <a href="#bn-tala--compare">comparison with the Hindustani</a>, the <a href="#bn-margam--margam">margam</a>, the lives of the <a href="#bn-natya--quartet">Quartet</a>, Rukmini Devi and Balasaraswati, <a href="#bn-natya--patra">natyakrama and patra prana</a> with their shlokas, and one korvai in notation'])};
+  for (const l of LEVELS) l.other = OTHER[l.id];
   const TERMS = Object.fromEntries(`
 bn-adavu | Adavu | The smallest unit of Bharatanatyam: a stance, a movement of the feet and a movement of the hands, fitted to spoken syllables.
 bn-araimandi | Araimandi | The half-sitting stance with the feet turned out and the knees opened to the sides.

@@ -3,7 +3,8 @@
 {
 const S = (id, kind, name, hi, blurb, cover, course) => { HUB.section(id, kind, name, hi, blurb); Object.assign(HUB.list.at(-1), {cover}, course && {course:true}); };
 const C = (id, name, hi, line, text, src) => HUB.chapter(id, name, hi, line, text, {src});
-const WIKI = ['Bharatanatyam, Wikipedia', 'https://en.wikipedia.org/wiki/Bharatanatyam'], SADIR = ['Sadir Attam, Indian Culture portal', 'https://indianculture.gov.in/stories/sadir-attam-bharatanatyam'], PATH = ['Syllabus of the examination body', 'https://abgmvm.org/'], TALA = ['Tala, Wikipedia', 'https://en.wikipedia.org/wiki/Tala_(music)'];
+const WIKI = ['Bharatanatyam, Wikipedia', 'https://en.wikipedia.org/wiki/Bharatanatyam'], SADIR = ['Sadir Attam, Indian Culture portal', 'https://indianculture.gov.in/stories/sadir-attam-bharatanatyam'], PATH = ['Syllabus of the examination body for Bharatanatyam', 'https://abgmvm.org/wp-content/uploads/2024/12/भरतनाट्यम.pdf'], TALA = ['Tala, Wikipedia', 'https://en.wikipedia.org/wiki/Tala_(music)'], GARLAND = ['David Nelson, Karnatak Tala, Garland Encyclopedia', 'https://music.arts.uci.edu/abauer/148_2018/readings/Nelson_Karnatak_Tala_India_Garland.pdf'],
+  SADIR32 = ['From Sadir to Bharata Natyam, Madras Musings', 'https://madrasmusings.com/Vol%2023%20No%2018/sadir-to-bharata-natyam.html'], ADAVUS = ['Adavus and sollukattus of Kalakshetra, a study of 2020', 'https://arxiv.org/pdf/2004.11994'], ACT = ['The act of 1947, Wikipedia', 'https://en.wikipedia.org/wiki/Devadasi_Abolition_Act'];
 
 // ---------- 1 ----------
 S('bn-natya', 'classical', 'All about Bharatanatyam', 'भरतनाट्यम्', 'The name, the history from temple to stage, the gurus and banis, the music and the dress.', 'dance-bharatanatyam');
@@ -18,7 +19,7 @@ Teachers explain the name with its syllables:
 | Ra | Raga | melody |
 | Ta | Tala | rhythm |
 | Natyam | Natya | dance and drama |
-Others connect it with **Bharata**, the sage of the *Natyashastra*. Both explanations are taught. The name itself is young. It spread in the **1930s**. Before that the dance was called **sadir**, **dasi attam** or **chinna melam**.
+Others connect it with **Bharata**, the sage of the *Natyashastra*. Both explanations are taught. The name itself is young. The **Music Academy** in Madras used it from **1931** on and took it up formally at its conference of December **1932**. Before that the dance was called **sadir**, **dasi attam** or **chinna melam**.
 # Six Things You See
 - **Araimandi**, the half-sitting stance
 - **Adavus**, clear units of footwork, arms and eyes
@@ -31,7 +32,7 @@ By tradition it is a **solo** dance. One dancer holds the stage for a whole reci
 # The Music
 The music is **Carnatic**. The songs are in Tamil, Telugu, Sanskrit, Kannada and Malayalam.
 > Bhava, raga, tala, and natyam. Home: Tamil Nadu. Music: Carnatic. Stance: araimandi.
-`, [WIKI, SADIR]);
+`, [WIKI, SADIR, SADIR32]);
 
 C('devadasi', 'The Devadasi Tradition', 'देवदासी', 'The women who kept the dance alive for centuries.', `
 **Deva** is god and **dasi** is a servant. A **devadasi** was a woman who was given to a temple in a ceremony and served it for life with dance and music. In the Tamil country the word was **devaradiyar**.
@@ -46,11 +47,11 @@ A ceremony, the **pottukattu**, tied a devadasi to the temple. She was thought t
 # The Dance Masters
 The men of these families were musicians and teachers. The teacher who conducted the dance was the **nattuvanar**. Most of the great gurus of the 20th century came from such families.
 # Decline
-Under colonial rule temples and courts lost their wealth, and the women lost their support. Many were poor, and some were exploited. Reformers fought against the custom. In **1947** the Madras presidency forbade the dedication of women to temples by law. The law ended a real wrong, and it also took the dance from the families who had kept it.
+Under colonial rule temples and courts lost their wealth, and the women lost their support. Many were poor, and some were exploited. Reformers fought against the custom. **Muthulakshmi Reddi**, a doctor and member of the council, first proposed a law in **1930**. In **October 1947** the Madras presidency forbade the dedication of women to temples. The law ended a real wrong, and it also took the dance from the families who had kept it.
 # How to Write About It
 Use respectful words. These women were artists. Say both things: what they gave to the art, and what was done to them.
 > Devadasis served the temple with dance. Their nattuvanars taught. Dedication ended by law in 1947.
-`, [SADIR, WIKI]);
+`, [SADIR, WIKI, ACT]);
 
 C('history', 'From Sadir to Bharatanatyam', 'सादिर से भरतनाट्यम्', 'Two thousand years in short steps.', `
 No single person invented this dance. It grew in temples and courts, nearly disappeared, and was brought back on a new stage.
@@ -64,7 +65,7 @@ The Nayaka and then the Maratha rulers of **Thanjavur** loved music and dance. H
 @ crisis | Crisis | संकट | about 1890 to 1930 | palm-leaves
 A campaign against the dance of the devadasis, the **anti-nautch movement**, emptied the stages. Many families gave up the art.
 @ revival | Revival | पुनर्जागरण | from about 1930 | first-performance
-In Madras the lawyer **E. Krishna Iyer** defended the dance, and even danced it himself. The **Music Academy** invited hereditary dancers. **Rukmini Devi** danced in public in 1935 and founded **Kalakshetra** in 1936. The name **Bharatanatyam** took the place of sadir.
+In Madras the lawyer **E. Krishna Iyer** defended the dance, and even danced it himself. The **Music Academy** invited hereditary dancers from **1931** on, and in December **1932**, after a public quarrel about the *nautch*, it spoke for the dance under the name **Bharatanatyam**. **Rukmini Devi** danced in public in 1935 and founded **Kalakshetra** in 1936.
 @ today | Today | आज | the present | all-dances
 It is taught in schools and universities on every continent. Dancers add new themes, groups and stage design, and the margam is still its heart.
 ~end
@@ -78,13 +79,13 @@ It is taught in schools and universities on every continent. Dancers add new the
 # Two Views
 **Rukmini Devi** wanted to clean and frame the art. **Balasaraswati** held that nothing in it needed cleaning, and that shringara is its soul. Both were great, and an essay should name both.
 > Temple, court, crisis, revival. Quartet in the 19th century, new name in the 1930s, Kalakshetra in 1936.
-`, [SADIR, WIKI]);
+`, [SADIR, WIKI, SADIR32]);
 
 C('quartet', 'The Thanjavur Quartet', 'तंजौर चतुष्टय', 'Four brothers who gave the recital its order.', `
 **Chinnayya, Ponnayya, Sivanandam** and **Vadivelu** were brothers from a family of dance masters. They worked at the court of **Thanjavur** in the first half of the 19th century, under the Maratha rulers, and studied music with the great composer **Muthuswami Dikshitar**.
 # The Four
 | Brother | Remembered for |
-| Chinnayya | the eldest, a dance master who also served the court of Mysore |
+| Chinnayya | the eldest, who went to the court of **Mysore** and composed tillanas there |
 | Ponnayya | the composer, with many songs, jatiswarams and varnams |
 | Sivanandam | the dance master who stayed at Thanjavur |
 | Vadivelu | the youngest, who went to **Swati Thirunal** in Travancore and helped to bring the **violin** into Carnatic music |
@@ -107,8 +108,8 @@ The great nattuvanar of **Pandanallur**. Rukmini Devi, Ram Gopal and Mrinalini S
 She learned from Mylapore Gowri Ammal and Meenakshi Sundaram Pillai, danced in public in **1935** and founded **Kalakshetra** in **1936**. She made dance dramas, among them a series on the Ramayana, and renewed costume and stage. She also worked for the protection of animals.
 @ bala | T. Balasaraswati | टी. बालसरस्वती | 1918 to 1984 | close-face
 She came from seven generations of musicians and dancers in the family of **Veena Dhanammal**. Her guru was **Kandappa Pillai**. In **abhinaya** she had no equal, and she often sang while she danced. She taught in the United States too.
-@ kamala | Kamala Laxman | कमला लक्ष्मण | born 1934 | dance-bharatanatyam
-Known as Baby Kamala and Kumari Kamala. Pupil of **Vazhuvoor Ramaiah Pillai**. Through many films she took the dance into every house in the south.
+@ kamala | Kamala Laxman | कमला लक्ष्मण | 1934 to 2025 | dance-bharatanatyam
+Known as Baby Kamala and later as **Kumari Kamala**; the syllabus writes Kamala Lakshman. Pupil of Kattumannarkoil Muthukumara Pillai and of **Vazhuvoor Ramaiah Pillai**. In nearly a hundred films she took the dance into every house in the south. She received the Padma Bhushan in 1970, moved to New York in 1980 and taught there. She died in November 2025.
 @ vazhuvoor | Vazhuvoor Ramaiah Pillai | वझुवूर रामय्या पिल्लै | 1910 to 1991 | guru-student
 The guru of the **Vazhuvoor** bani, with soft lines, leaps and poses.
 @ yamini | Yamini Krishnamurthy | यामिनी कृष्णमूर्ति | 1940 to 2024 | angika-queen
@@ -117,13 +118,13 @@ A star of the stage from the late 1950s on, in Bharatanatyam and Kuchipudi, with
 Dancer and scholar. She rebuilt the movement of the **108 karanas** from the text and the temple sculptures.
 ~end
 # More Names
-- **C. V. Chandrasekhar**, dancer, teacher and scholar from Kalakshetra
+- **C. V. Chandrasekhar** (1935 to 2024), dancer, teacher and scholar from Kalakshetra
 - **V. P. and Shanta Dhananjayan**, a couple who showed the strength of the male dancer
 - **Mrinalini Sarabhai**, founder of Darpana in Ahmedabad
 - **Alarmel Valli**, **Malavika Sarukkai**, **Chitra Visweswaran** and **Leela Samson**, leading dancers and teachers
 - **Rama Vaidyanathan** and **Priyadarsini Govind**, stars of the present stage
 > Krishna Iyer defended, Rukmini Devi founded, Balasaraswati moved hearts, Kamala made it known.
-`, [WIKI, ['Balasaraswati, Wikipedia', 'https://en.wikipedia.org/wiki/Balasaraswati'], ['Rukmini Devi Arundale, Wikipedia', 'https://en.wikipedia.org/wiki/Rukmini_Devi_Arundale']]);
+`, [WIKI, ['Balasaraswati, Wikipedia', 'https://en.wikipedia.org/wiki/Balasaraswati'], ['Kumari Kamala, Wikipedia', 'https://en.wikipedia.org/wiki/Kumari_Kamala'], ['C. V. Chandrasekhar, Wikipedia', 'https://en.wikipedia.org/wiki/C._V._Chandrasekhar'], ['Rukmini Devi Arundale, Wikipedia', 'https://en.wikipedia.org/wiki/Rukmini_Devi_Arundale']]);
 
 C('banis', 'The Banis', 'बानी', 'Schools of style, each named after a place or a house.', `
 A **bani** is a school of style. It is handed from guru to pupil, and each one has its own way with the same adavus. The syllabus calls them gharanas.
@@ -325,11 +326,20 @@ Every adavu is practised in **three speeds**, the **trikala**. The second is twi
 | Second | 2 steps |
 | Third | 4 steps |
 # How Many Are There?
-Books count differently, and each bani has its own list. Do not learn a number. Learn the groups your guru teaches, with their names and syllables.
+Books count differently, and each bani has its own list. A study of the teaching at **Kalakshetra** counts **15 groups with 58 adavus**. Other teachers speak of thirteen groups, or of ten. The examination syllabus asks for the groups of the next two chapters. Learn the ones your guru teaches, with their names and syllables.
+# One Step, Several Names
+| In the syllabus | You may also hear |
+| Tatta | Tattadavu, Tattu adavu |
+| Natta | Nattadavu, Nattu adavu |
+| Tatta Kuditta Metta | Tatti Kuditta Mettu |
+| Kuditta Metta | Kudittu Mettu, Kutta adavu |
+| Sarikkal | Sarukkal, Sarukku |
+| Tirmanam | Tirmana, Theermanam |
+| Tatti Metta | Tattu Mettu |
 # Try It
-Speak *Tai ya tai* and strike right, left, right, left in araimandi. Open [Eka tala](taal.html#bn-eka) at a slow tempo and keep one step on each count. Then two.
+Speak *Tai ya tai hi* and strike right, left, right, left in araimandi, one strike on each syllable. Open [Eka tala](taal.html#bn-eka) at a slow tempo and keep one step on each count. Then two.
 > Stance, feet, hands, eyes, on spoken syllables, in three speeds.
-`, [WIKI]);
+`, [WIKI, ADAVUS]);
 
 C('first-adavus', 'The First Seven Groups', 'प्रथम अडवु', 'The adavus of Prarambhik, with their syllables.', `
 Prarambhik asks for **seven groups, four steps of each, in three speeds**. The syllables below are those of the syllabus. Your school may say them a little differently, so learn the ones of your guru too.
@@ -386,6 +396,31 @@ Strike flat, then toe and heel, in groups of three, four, five, seven and nine. 
 Use the [tala practice page](taal.html#bn-eka) and choose the jati there.
 > Hand, slide, ending, knee, leap, and the steps under the abhinaya.
 `, [PATH]);
+
+C('nritta-hastas', 'The Hands of the Adavus', 'नृत्त हस्त', 'Which hands you hold while the feet speak, and the thirteen hands for pure dance.', `
+In nritta the hands tell no story. They finish the line of the arm. Still they have names, and the examiner may stop you and ask for one.
+~pic pataka | Pataka: the flat hand of the first steps.
+# The First Position: Natyarambham
+**Natyarambham** means the beginning of the dance. The arms are stretched to the sides at the height of the shoulders, the elbows a little lifted and bent, the palms in **pataka** or **tripataka**, turned outward. The back carries the arms, not the shoulders.
+# Hands You Meet First
+| Hand | Where you often meet it |
+| **Pataka** | stretched arms, wide sweeps |
+| **Tripataka** | Natyarambham and the diagonals of many adavus |
+| **Katakamukha** | at the chest, before the arm opens |
+| **Alapadma** | at the end of the stretched arm, the hand opens like a lotus |
+| **Shikhara** | Shikhara adavu, and hands at the waist |
+Schools choose different hands for the same step. Write down the ones of your guru beside each adavu.
+# Thirteen Hands for Nritta
+The *Abhinaya Darpana* names thirteen of its hands as fit for pure dance:
+| One hand | Both hands |
+| Pataka, Kapittha, Shikhara, Hamsasya, Alapadma | Svastika, Dola, Anjali, Katakavardhana, Shakata, Pasha, Kilaka, Kurma |
+The *Natyashastra* has a separate, longer list of thirty nritta hastas. More is on the page [Hastas in Two Books](#bn-katha--hasta-tulana).
+# Five Directions
+In practice the hands move up, down, to the right, to the left and in front of the body. The **eyes** go with the leading hand.
+# Try It
+Dance one Natta adavu very slowly and name the hand aloud at every count.
+> Natyarambham first. In nritta a hand finishes a line, in abhinaya it says a word.
+`, [PATH, ['The Mirror of Gesture, Wisdom Library', 'https://www.wisdomlib.org/hinduism/book/the-mirror-of-gesture/d/doc143260.html']]);
 
 C('korvai', 'Jati, Korvai and Tirmanam', 'जति, कोरवै, तीर्मानम्', 'How small units become a dance.', `
 Letters make words, and words make sentences. In nritta an **adavu** is a letter, a **jati** or a **korvai** is a sentence, and the **tirmanam** is the full stop.
@@ -626,6 +661,29 @@ A **Mangalam** or a last shloka thanks the gods, the guru, the musicians and the
 > Quick, bright and sculptural, with one line of words near the end.
 `, [WIKI]);
 
+C('arangetram', 'Salangai Puja and Arangetram', 'अरंगेत्रम्', 'The two days a pupil never forgets.', `
+Between the first class and the first recital lie many years. Two ceremonies mark the way.
+~pic guru-student | The guru gives the bells and later leads the pupil to the stage.
+# Salangai Puja
+The **salangai** are the ankle bells. In the **salangai puja** they are laid before the deity and blessed, and the pupil receives them from the hand of the guru. From then on the pupil dances with bells. Usually a few items of the margam are shown that day. When it takes place is for the guru to decide.
+# Arangetram
+**Arangu** is the stage and **etram** is climbing: the **arangetram** is the first full solo recital. In Kannada and Telugu it is called **rangapravesha**, entering the stage. The guru presents the pupil to the public.
+| | |
+| Program | a margam, from the opening item to the Tillana and the Mangalam |
+| Length | often two to three hours, with short breaks to change costume |
+| Musicians | live: nattuvangam, voice, mridangam, violin or flute |
+| When | after many years of training, when the guru says that the pupil is ready |
+# What It Is and What It Is Not
+It is a **beginning** and no final examination. After it the dancer may perform alone and, with experience, teach. It is separate from the levels of the examination body: you can pass those without an arangetram.
+Today some celebrations have grown very large. The art needs none of that. A pupil, a guru, a lamp and good musicians are enough.
+# How to Prepare
+- the whole margam without a stop, for breath and strength
+- every song: raga, tala, composer, words, meaning
+- rehearsals with the musicians, not only with a recording
+- sleep, food and water in the last week
+> Bells from the guru, then the climb to the stage. A beginning, not an end.
+`, [['Arangetram, Wikipedia', 'https://en.wikipedia.org/wiki/Arangetram_(dance)'], WIKI]);
+
 C('composers', 'Poets and Composers', 'कवि और वाग्गेयकार', 'Thirteen names whose songs we dance.', `
 Visharad Purna asks for **thirteen** poets and composers. For each one learn time, place, language, signature and one song.
 ~slides The thirteen
@@ -769,6 +827,27 @@ Khanda in Eka needs care: five syllables sit evenly on one clap. Do not hurry th
 > 3, 4, 5, 7, 9: Tisra, Chatusra, Khanda, Misra, Sankirna.
 `, [TALA, PATH]);
 
+C('same-names', 'Same Name, Another Tala', 'समान नाम, भिन्न ताल', 'Why the talas of Bharatanatyam are not the taals of Kathak.', `
+Rupaka and Rupak, Eka and Ektaal, Jhampa and Jhaptaal: the names are cousins. The cycles are not the same. Bharatanatyam is danced to **Carnatic** talas and Kathak to **Hindustani** taals.
+# Side by Side
+| Carnatic | Counts | Hindustani | Counts |
+| **Rupaka** | 2 + 4 = 6, often shown as 3 | **Rupak** | 3 + 2 + 2 = 7, begins with a wave |
+| **Eka** | 4, one laghu | **Ektaal** | 12, in six parts of 2 |
+| **Jhampa** | 7 + 1 + 2 = 10 | **Jhaptaal** | 2 + 3 + 2 + 3 = 10 |
+| **Adi** | 4 + 2 + 2 = 8 | **Teentaal** | 4 + 4 + 4 + 4 = 16 |
+| **Misra Chapu** | 3 + 2 + 2 = 7 | **Rupak** | 3 + 2 + 2 = 7 |
+The last row is the closest pair: seven quick counts, grouped alike. The hand and the drum still speak differently.
+# What Makes a Tala
+- A **Carnatic** tala is known by its **angas**: which parts it has, and how the hand shows them. The drummer is free.
+- A **Hindustani** taal is known by its **theka**, the fixed line of the tabla, with its **tali** and its empty beat.
+- Two Carnatic talas may have the same number of counts and be different: **Matya** is 4 + 2 + 4 and Misra **Jhampa** is 7 + 1 + 2, both ten.
+# What You Can Carry Over
+Steady laya, three speeds, the groups of 3, 4, 5, 7 and 9, and a phrase said three times that lands on the first count. Whoever learns both dances learns rhythm once and the hand twice.
+# In Class
+When someone says *Rupak*, ask which one. Count it aloud together before the first step.
+> A tala is known by its angas, a taal by its theka. The same name proves nothing.
+`, [TALA, GARLAND]);
+
 C('chapu', 'The Chapu Talas', 'चापु ताल', 'Two quick talas that do not belong to the seven.', `
 **Chapu** talas come from folk music. They are fast, uneven and full of life. The hand claps and does not count fingers.
 | Tala | Counts | Grouped | Claps |
@@ -783,7 +862,7 @@ Many musicians show the first group of Misra Chapu with the **palm up**, once or
 # Speak Them
 Misra Chapu: *Ta ki ta Ta ka di mi*. Khanda Chapu: *Ta ka Ta ki ta*. Hear both: [Misra Chapu](taal.html#bn-misra-chapu), [Khanda Chapu](taal.html#bn-khanda-chapu).
 > Misra is 3 + 4, Khanda is 2 + 3.
-`, [TALA, ['Tala in Carnatic music, CompMusic', 'https://compmusic.upf.edu/examples-taala-carnatic']]);
+`, [TALA, ['Tala in Carnatic music, CompMusic', 'https://compmusic.upf.edu/examples-taala-carnatic'], GARLAND]);
 
 C('dasha-prana', 'The Ten Pranas of Tala', 'ताल दशप्राण', 'What makes a tala live.', `
 The old theory names **ten life breaths** of tala.
@@ -1099,6 +1178,7 @@ BHARATA.questions = String.raw`
 1 | What does the word devadasi mean? | Servant of god | Daughter of a king | Teacher of dance | Deva is god and dasi is a servant.
 2 | What was the ceremony called that tied a devadasi to the temple? | Pottukattu | Arangetram | Salangai puja | Arangetram is the first full recital of a pupil.
 2 | Who conducted the dance and taught it in these families? | The nattuvanar | The bhagavata | The sutradhara | He led with cymbals and spoken syllables. | bn-natya--music
+3 | Who first proposed a law against dedication, in 1930? | Muthulakshmi Reddi | Rukmini Devi | Balasaraswati | She was a doctor and a member of the council.
 3 | In which year did the Madras presidency forbid the dedication of women to temples? | 1947 | 1936 | 1910 | The law came after long work by reformers.
 3 | Which king brought about four hundred women to serve the temple of Thanjavur? | Rajaraja Chola | Serfoji II | Swati Thirunal | An inscription of the early 11th century names them.
 # bn-natya--history
@@ -1170,6 +1250,11 @@ BHARATA.questions = String.raw`
 2 | What does the foot do in the Sarikkal adavu? | It slides | It kicks high | It stays on the heel | One foot is placed and the other slides up to it.
 2 | Which adavu runs under the abhinaya in Shabdam and Varnam? | Tatti Metta | Mandi | Shikhara | Strike flat, then toe and heel.
 3 | After what is the Shikhara adavu named? | A hand gesture | A village | A drum | In shikhara the thumb stands upright on a fist.
+# bn-adavu--nritta-hastas
+1 | What do the hands do in nritta? | They finish the line of the arm | They tell a story | They keep the tala | Words belong to abhinaya.
+2 | What is Natyarambham? | The first position, with the arms stretched to the sides | The last verse of a recital | A tala of seven counts | The name means the beginning of the dance.
+2 | Which hand opens like a lotus at the end of the arm? | Alapadma | Shikhara | Pataka | It is among the hands you meet first in the adavus.
+3 | How many hands does the Abhinaya Darpana name for pure dance? | Thirteen | Thirty | Twenty-eight | The Natyashastra has a list of thirty. | bn-katha--hasta-tulana
 # bn-adavu--korvai
 1 | What is a korvai? | Adavus strung together to fill the tala | A love song | The cymbals | A tirmanam closes it.
 2 | How often is the phrase of a tirmanam usually danced? | Three times | Once | Seven times | So the rhythm closes on the first count.
@@ -1218,6 +1303,10 @@ BHARATA.questions = String.raw`
 1 | Which item closes the margam with bright pure dance? | Tillana | Shabdam | Padam | A Mangalam may follow.
 2 | To which form of the north is the Tillana related? | Tarana | Dhrupad | Kajri | Both are sung on rhythmic syllables.
 3 | Whose famous Tillana is in raga Dhanashree? | Swati Thirunal | Kshetrayya | Jayadeva | He was king of Travancore. | bn-margam--composers
+# bn-margam--arangetram
+1 | What is an arangetram? | The first full solo recital of a pupil | A kind of adavu | A song for the audience | The word means climbing the stage.
+1 | What does a pupil receive in the salangai puja? | The ankle bells | The cymbals | A certificate | Salangai are the ankle bells. | bn-natya--aharya
+2 | What is an arangetram called in Kannada and Telugu? | Rangapravesha | Mangalam | Namaskriya | It means entering the stage.
 # bn-margam--composers
 2 | Whose signature is Muvva Gopala? | Kshetrayya | Purandaradasa | Swati Thirunal | Krishna of the village Muvva.
 2 | Who is called the father of Carnatic music? | Purandaradasa | Papanasam Sivan | Jayadeva | He arranged its first lessons.
@@ -1249,6 +1338,11 @@ BHARATA.questions = String.raw`
 2 | Which jati is Ta ka ta ki ta? | Khanda | Misra | Sankirna | 2 + 3 make 5.
 2 | How many syllables has Sankirna jati? | 9 | 7 | 5 | 4 + 5 make 9.
 2 | How is Misra jati divided? | 3 + 4 | 2 + 3 | 4 + 5 | Ta ki ta, ta ka di mi.
+# bn-tala--same-names
+1 | How many counts has the Hindustani Rupak? | 7 | 6 | 3 | The Carnatic Rupaka has 2 + 4 = 6.
+2 | By what is a Carnatic tala known? | By its angas | By its theka | By its raga | A Hindustani taal is known by its theka. | bn-tala--compare
+2 | Jhampa and Jhaptaal both have ten counts and are divided alike. | False | True | | Jhampa is 7 + 1 + 2 and Jhaptaal 2 + 3 + 2 + 3.
+3 | Which two Carnatic talas both have ten counts in their usual form? | Matya and Jhampa | Dhruva and Ata | Eka and Adi | 4 + 2 + 4 and 7 + 1 + 2. | bn-tala--sapta-tala
 # bn-tala--chapu
 2 | How many counts has Khanda Chapu? | 5 | 7 | 8 | 2 + 3.
 2 | How is Misra Chapu grouped? | 3 + 4 | 4 + 4 | 2 + 3 | It has seven counts.

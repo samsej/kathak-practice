@@ -54,14 +54,22 @@ button:hover{border-color:var(--ink)}
 @media(max-width:699px){#doors,#doors.four{grid-template-columns:minmax(0,1fr);gap:12px}#doors a{display:grid;grid-template-columns:116px minmax(0,1fr)}#doors img{height:100%;aspect-ratio:auto}#doors div{padding:12px 14px}#doors h2{font-size:23px}#doors p{margin:3px 0 6px;font-size:16px;line-height:1.35}#begin{grid-template-columns:minmax(0,1fr)}}
 /* choose a section */
 #lib{padding-block:26px 60px}#lib>p,#home2>p{color:var(--soft);margin:10px 0 0}
-#kinds{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}#kinds a{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 17px;border:1.5px solid var(--edge);border-radius:22px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700}#kinds a:hover{border-color:var(--ink)}#kinds span{color:var(--alta)}
-#kinds a[aria-current]{background:var(--deep);border-color:var(--deep);color:var(--on)}#kinds a[aria-current] span{color:var(--on)}
-#cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:28px}
-#cards a{color:inherit;text-decoration:none;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--edge);border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgb(var(--shade)/.08);transition:translate .2s,box-shadow .2s}#cards a:hover{translate:0 -3px;box-shadow:0 10px 24px rgb(var(--shade)/.17)}
-#cards img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-#cards h2,#cards h3{font:700 17.5px/1.2 var(--big);color:var(--title);margin:12px 12px 3px}#cards span[lang]{color:var(--alta);font-size:15.5px;line-height:1.4;margin:0 12px 14px}
+#kinds{display:flex;flex-wrap:wrap;gap:8px 6px;margin:18px 0 0}#kinds a{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 17px;border:1.5px solid var(--edge);border-radius:22px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700}#kinds a:hover{border-color:var(--ink)}#kinds a{padding-inline:7px 13px}#kinds a:first-child{padding-left:17px}
+#kinds i,.sign{display:grid;place-items:center;flex:none;border-radius:50%;background:var(--step);color:var(--ink)}#kinds i{width:30px;height:30px}#kinds svg{width:20px;height:20px}
+#kinds a[aria-current]{background:var(--deep);border-color:var(--deep);color:var(--on)}
+/* the steps: what each is about on the left, its sections on the right */
+.shelf{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px 28px;align-items:start;margin-top:26px;padding-top:26px;border-top:2px solid var(--step)}.shelf .cards{margin:0;grid-template-columns:repeat(4,minmax(0,1fr))}.shelf .tag{display:none}
+.shelf .about{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:center}.shelf .about>p{grid-column:1/-1;margin:0;color:var(--soft);line-height:1.45}.sign{width:58px;height:58px}.sign svg{width:34px;height:34px}
+.shelf .over{margin:0}.shelf h2{font-size:23px;line-height:1.15}.shelf h2 a{color:var(--title);text-decoration:none}.shelf h2 a:hover{text-decoration:underline}.shelf .about [lang]{color:var(--alta)}
+.tag{display:inline-flex;align-items:center;gap:7px;width:fit-content;margin:0;padding:3px 12px 3px 8px;border-radius:14px;background:var(--step);color:var(--ink);font-size:14.5px;font-weight:700;line-height:1.4}.tag svg{width:19px;height:19px;flex:none}.cards .tag{margin:10px 12px 0}
+.asked{margin:-8px 12px 14px;font-size:15px;line-height:1.35;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:28px}
+@media(max-width:1159px){.shelf .cards{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+@media(max-width:1099px){.shelf{grid-template-columns:minmax(0,1fr)}.shelf .about{grid-template-columns:auto minmax(0,1fr)}}
+.cards a{color:inherit;text-decoration:none;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--edge);border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgb(var(--shade)/.08);transition:translate .2s,box-shadow .2s}.cards a:hover{translate:0 -3px;box-shadow:0 10px 24px rgb(var(--shade)/.17)}
+.cards img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.cards h2,.cards h3{font:700 17.5px/1.2 var(--big);color:var(--title);margin:12px 12px 3px}.cards span[lang]{color:var(--alta);font-size:15.5px;line-height:1.4;margin:0 12px 14px}
 .count{display:flex;flex-wrap:wrap;gap:2px 14px;margin:auto 12px 14px;font-size:15px;font-weight:500;line-height:1.4;color:var(--soft)}.count span{display:inline-flex;align-items:center;gap:6px}.count svg{width:17px;height:17px;flex:none}
-.beside{margin-top:26px!important}
 #chap .lock,.quizrow .lock{margin-left:auto;align-self:center}
 /* a section */
 #sec{padding-block:20px 60px}
@@ -150,7 +158,7 @@ fieldset button:disabled{cursor:default;color:var(--ink);opacity:1}fieldset .rig
 .grades{display:flex;gap:8px;margin:14px 0 10px;scroll-margin-top:90px}.grades button{padding:4px 18px;min-height:44px}.grades [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--on)}.grades .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#quiz{scroll-margin-top:80px}
 .task{padding:10px 16px}.task p{margin:0;font-weight:700}.task select{font:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--edge);background:var(--card);color:var(--ink);padding:0 10px}.papers{margin:14px 0}.facts{margin:0}.facts dt{font-weight:700;margin-top:12px}.facts dd{margin:0}
 /* the syllabus */
-#cards.levels{grid-template-columns:repeat(4,minmax(0,1fr))}#cards.levels .count{margin:auto 12px 8px}#cards .meter{margin:0 12px 14px}.then{font-size:32px;font-weight:600;margin-top:44px}#lib .then+p{margin-top:6px}
+.cards.levels{grid-template-columns:repeat(4,minmax(0,1fr))}.cards.levels .count{margin:auto 12px 8px}.cards .meter{margin:0 12px 14px}.then{font-size:32px;font-weight:600;margin-top:44px}#lib .then+p{margin-top:6px}
 .meter{height:9px;border-radius:5px;background:var(--panel);border:1px solid var(--edge);overflow:hidden}.meter i{display:block;height:100%;background:var(--accent)}#so{max-width:420px;margin-bottom:20px}#open #so .count{margin:0 0 6px}
 .aside,.two-up>div:not(.box){display:grid;gap:20px;align-content:start}.aside{position:sticky;top:76px}.lines2{list-style:none;margin:0;padding:0}.lines2 li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 8px;padding:14px 0;border-top:1px solid var(--line)}.lines2 li:first-child{border:0;padding-top:0}.lines2 p{margin:0;font-weight:500;line-height:1.45;padding-top:9px}
 .lines2 [role=checkbox]{width:44px;height:44px;min-height:0;padding:0;border:0;background:none;justify-content:center}.lines2 [role=checkbox]::before{content:"";width:26px;height:26px;border:2px solid var(--edge);border-radius:8px;background:var(--card)}.lines2 [role=checkbox]:hover::before{border-color:var(--ink)}.lines2 .on [role=checkbox]::before{background:var(--ok) linear-gradient(#0000,#0000);border-color:var(--ok)}.lines2 .on [role=checkbox]::after{content:"";position:absolute;width:7px;height:13px;border:solid var(--card);border-width:0 3px 3px 0;rotate:45deg;translate:0 -2px}
@@ -159,7 +167,7 @@ fieldset button:disabled{cursor:default;color:var(--ink);opacity:1}fieldset .rig
 .ask{border:1px solid var(--edge);border-radius:14px;background:var(--card);margin:0 0 8px}.ask summary{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:50px;padding:8px 16px;font-weight:700;line-height:1.35;cursor:pointer;list-style:none}.ask summary::-webkit-details-marker{display:none}.ask summary em{font-style:normal;font-weight:500;font-size:15px;color:var(--alta);flex:none}.ask[open] summary em{visibility:hidden}.ask>div{padding:4px 16px 14px;border-top:1px solid var(--line)}.ask p{margin:8px 0 0}.ask ul{margin:8px 0 0}
 /* a taal on paper */
 .likhit td,.likhit th{text-align:center;padding:8px 9px;border:0!important;font-weight:500;white-space:nowrap}.likhit th{font-size:14px;font-weight:500;color:var(--soft)}.likhit .bar{border-left:2px solid var(--ink)!important}.likhit [lang]{font-size:19px;color:var(--title)}.likhit .sign{font-weight:700;color:var(--alta);padding-bottom:12px}.arc{display:inline-block;padding:0 5px 7px;border-bottom:2px solid var(--alta);border-radius:0 0 50% 50%/0 0 12px 12px}.laya [lang]{font-size:17px}.laya .arc{word-spacing:1px}
-@media(max-width:1159px){#cards,#cards.levels{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+@media(max-width:1159px){.cards,.cards.levels{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
 @media(max-width:1079px){#read{grid-template-columns:244px minmax(0,1fr);gap:22px}#read>.side{padding:18px 12px}}
 @media(max-width:839px){#read{display:block}#read>.side{display:none}#menu{display:flex}article{margin-inline:auto}}
 @media(max-width:799px){
@@ -176,11 +184,11 @@ fieldset button:disabled{cursor:default;color:var(--ink);opacity:1}fieldset .rig
  .tree li li::before{display:block;top:0;left:0;right:auto;width:13px;height:28px;border:solid var(--edge)!important;border-width:0 0 2px 2px!important}.tree li li::after{display:block;top:0;left:0;width:0;height:100%;border:0;border-left:2px solid var(--edge)}.tree li li:last-child::after{display:none}.tree ul ul::before{display:none}
 }
 @media(max-width:599px){
- #cards,#cards.levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.box.paper{padding-inline:10px}.lines2 li{gap:0 4px}
- html{scroll-padding-top:106px}#cards h2,#cards h3{font-size:16px;margin:10px 10px 2px}#cards span[lang]{font-size:14.5px;margin:0 10px 10px}.count{margin-inline:10px}#kinds a{padding:0 14px}
+ .cards,.cards.levels,.shelf .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.box.paper{padding-inline:10px}.lines2 li{gap:0 4px}
+ html{scroll-padding-top:106px}.cards h2,.cards h3{font-size:16px;margin:10px 10px 2px}.cards span[lang]{font-size:14.5px;margin:0 10px 10px}.count,.asked{margin-inline:10px}#kinds{gap:6px}#kinds a{padding-right:13px}
  #hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;height:auto;padding:0}#hero>div{padding:30px 16px 20px}#hero figure{height:190px}#hero figure::before{display:none}#hero p{font-size:18px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#cards a{transition:none}.turned .it{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cards a{transition:none}.turned .it{animation:none}}
 </style>
 </head>
 <body>
@@ -214,11 +222,11 @@ fieldset button:disabled{cursor:default;color:var(--ink);opacity:1}fieldset .rig
 <script src="topics2.js?v=2"></script>
 <script src="topics3.js?v=2"></script>
 <script src="topics4.js?v=2"></script>
-<script>if (!Dance.kathak) document.write('<script src="bharata.js?v=1"><\/script><script src="bharata2.js?v=1"><\/script>')</script>
-<script src="hub.js?v=4"></script>
+<script>if (!Dance.kathak) document.write('<script src="bharata.js?v=2"><\/script><script src="bharata2.js?v=2"><\/script>')</script>
+<script src="hub.js?v=5"></script>
 <script src="course.js?v=6"></script>
 <script src="read.js?v=10"></script>
-<script src="find.js?v=34"></script>
+<script src="find.js?v=35"></script>
 <script src="app.js?v=3"></script>
 <script src="log.js?v=5"></script>
 <script src="cloud.js?v=10"></script>
@@ -237,7 +245,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); dispat
 const id = (s, c) => s.id + '--' + c.id, CHECK = 'knowledge-check';
 // what was read before the library was put in its present order counts for the chapter that took its place
 for (const k of Object.keys(st.read)) { const [a, b] = k.split('--'), f = HUB.find(a, b), to = f?.c && id(f.s, f.c); if (to !== k) { delete st.read[k]; if (to) st.read[to] = 1; } }
-const main = LIBRARY.filter(s => !s.extra && !s.course), topics = LIBRARY.filter(s => s.course), extra = LIBRARY.filter(s => s.extra), total = main.reduce((a, s) => a + s.chapters.length, 0);
+const topics = LIBRARY.filter(s => s.course), total = LIBRARY.reduce((a, s) => a + s.chapters.length, 0);
 const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const BOOK = svg('<path d="M5 21V5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2v1"/>'), ASK = svg('<circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 1 1 3.9 2.7c-.8.4-1.2.9-1.2 1.8M12 16.8v.1"/>'), LIST = svg('<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.1M4.5 12h.1M4.5 18h.1"/>');
 
@@ -267,22 +275,25 @@ Sanskrit.onVoices(() => app.querySelectorAll('.ear').forEach(b => b.hidden = !Sa
 // --- first page, library and sections ---
 const cover = s => s.cover ? `img/${s.cover}.webp` : `img/cover-${s.extra ? 'performance' : s.id}.webp?v=2`;
 const counts = s => `<p class="count"><span>${BOOK}${s.chapters.length} chapters</span> <span>${ASK}1 quiz</span></p>`;
-const tiles = (h, l) => `<div id="cards">${l.map(s => `<a href="#${s.id}"><img src="${cover(s)}" width="800" height="500" alt=""><${h}>${s.name}</${h}><span lang="hi">${s.hi}</span>${forMe(s) && Gate.scope() ? `<p class="count"><span>${BOOK}${forMe(s)} of ${s.chapters.length} for you</span></p>` : counts(s)}</a>`).join('')}</div>`;
+const tiles = (h, l) => `<div class="cards">${l.map(s => `<a href="#${s.id}" style="--step:var(--step-${s.shelf.id})"><img src="${cover(s)}" width="800" height="500" alt=""><span class="tag">${svg(s.shelf.pic)}${s.shelf.name}</span><${h}>${s.name}</${h}><span lang="hi">${s.hi}</span>${forMe(s) && Gate.scope() ? `<p class="count"><span>${BOOK}${forMe(s)} of ${s.chapters.length} for you</span></p>` : counts(s)}${firstAsked(s) ? `<p class="asked">Exams: from ${firstAsked(s).name}</p>` : ''}</a>`).join('')}</div>`;
 // for a student of a class: how many chapters of a section belong to the level; for everyone else all of them
 const forMe = s => s.chapters.filter(c => !Gate.chapterAhead(s.id, c.id)).length;
 // what lies beyond the level is folded away, or not there at all when the teachers keep it closed
 const beyond = (what, html) => html && !Gate.scope().closed ? `<details class="more ahead"><summary>Look beyond your level</summary><p>${what}</p>${html}</details>` : '';
-const beside = () => extra.map(s => `<p class="beside">Also here: <a href="#${s.id}">${s.name}</a>, ${s.chapters.length} chapters on history, recital, padhant, theka, music and dress.</p>`).join('');
+// the first level of the syllabus that asks for something of a section: the tag on its card
+const firstAsked = s => COURSE.levels.find(l => l.papers.some(p => p.lines.some(x => x.to.some(t => !t.startsWith('taal:') && t.split('--')[0] === s.id))));
+// the library in its steps (SHELVES in bar.js), each with its sign and colour. keep: which sections to show
+const shelves = (list, keep = () => true) => `<div class="shelves">${list.map(x => [x, x.sections.filter(keep)]).filter(([, l]) => l.length).map(([x, l]) => `<section class="shelf" style="--step:var(--step-${x.id})"><div class="about"><span class="sign">${svg(x.pic)}</span><div><p class="over">Step ${x.n}</p><h2><a href="#library--${x.id}">${x.name}</a></h2><span lang="hi">${x.hi}</span></div><p>${x.say}</p></div>${tiles('h3', l)}</section>`).join('')}</div>`;
 // the three parts of the site. A teacher finds the class before them
 const door = (href, pic, name, line, go) => `<a href="${href}"><img src="${pic}" width="560" height="350" alt=""><div><h2>${name}</h2><p>${line}</p><b>${go} →</b></div></a>`;
 function home() {
-  const t = Who.teacher(), T = Dance.taal, look = Dance.kathak ? {taal:'tabla-hands', syllabus:t ? 'first-performance' : 'guru-student', library:cover(main[0])} : {taal:'banner-festival', syllabus:'temple-audience', library:'img/cover-texts.webp?v=2'}, chapters = [...main, ...extra].reduce((a, x) => a + x.chapters.length, 0);
+  const t = Who.teacher(), T = Dance.taal, look = Dance.kathak ? {taal:'tabla-hands', syllabus:t ? 'first-performance' : 'guru-student', library:cover(LIBRARY[0])} : {taal:'banner-festival', syllabus:'temple-audience', library:'img/cover-texts.webp?v=2'};
   document.title = Dance.site;
   app.innerHTML = `<section id="hero" class="band"><div><h1>${Dance.name}</h1><p>Keep ${T.toLowerCase()} with your hands, prepare for your examinations, and read the stories and ideas behind the dance.</p></div><figure>${Dance.kathak ? `<img src="${shot('ghat', 1280)}" alt="A Kathak dancer in a green and blue dress on the ghats of the Ganga in Varanasi"><small>${credit('ghat')}</small>` : BHARATA.hero(shot, credit)}</figure></section>
   <section id="home2" class="band"><div id="doors"${t ? ' class="four"' : ''}>${t ? door(`#class--${t.id}`, 'img/guru-student.webp', 'My class', `${esc(t.name)}: students, lessons, messages and what each batch learns.`, 'Open') : ''}
     ${door('taal.html', `img/${look.taal}.webp`, T, `See the hands, hear the ${Dance.kathak ? 'tabla and the padhant' : 'cymbals'}, and practise ${TAALS.length} ${T.toLowerCase()}s at your own speed.`, 'Practise')}
     ${door('#syllabus', `img/${look.syllabus}.webp`, 'Syllabus', 'Seven examination levels, each with its lines to learn, exam practice and question papers.', 'Prepare')}
-    ${door('#library', look.library, 'Library', `${chapters} chapters on the hands, the feelings, the gurus and the old texts, with a quiz for each section.`, 'Read')}</div>
+    ${door('#library', look.library, 'Library', `${total} chapters on the hands, the feelings, the gurus and the old texts, with a quiz for each section.`, 'Read')}</div>
     ${Gate.tier() === 'visitor' ? `<h2 class="then">How to begin</h2><ul id="begin">
       <li><h3>Look around</h3><p>${Gate.NOTE} You need no account for that, and you can change between Kathak and Bharatanatyam at the top.</p></li>
       <li><h3>Learn on your own</h3><p>A free account opens everything in both dances and keeps your progress on all your devices.</p><a class="go" href="account.html?new">Create an account</a></li>
@@ -294,22 +305,22 @@ const esc = t => { const i = document.createElement('i'); i.textContent = t ?? '
 addEventListener('kathak-class', () => { if (!location.hash.slice(1).split('--')[0].replace('home', '')) route(); });
 function library(kind) {
   document.title = 'Library · ' + Dance.site;
-  const near = Gate.scope(), l = near ? main.filter(forMe) : kind ? main.filter(s => s.kind === kind) : main, on = k => k === kind ? ' aria-current="true"' : '';
-  if (near) return app.innerHTML = `<section id="lib" class="band"><h1>Library</h1><p>For ${near.level.name}, and everything before it.</p>${Gate.say('lib')}${tiles('h2', [...l, ...extra.filter(forMe)])}${beyond('These sections come later, or are only for those who are curious.', tiles('h2', [...main, ...extra].filter(s => !forMe(s))))}</section>`;
-  app.innerHTML = `<section id="lib" class="band"><h1>Choose a section</h1><nav id="kinds" aria-label="Kinds of section"><a href="#library"${on()}>All sections</a>${Object.entries(HUB.kinds).map(([k, [n, hi]]) => `<a href="#library--${k}"${on(k)}>${n} <span lang="hi">${hi}</span></a>`).join('')}</nav>
-    <p>${l.length} section${l.length > 1 ? 's' : ''} · pick one to see its chapters</p>${tiles('h2', l)}${kind ? '' : beside()}</section>`;
+  const near = Gate.scope(), one = HUB.shelves.find(x => x.id === kind || x.was.includes(kind)), on = x => x === one ? ' aria-current="true"' : '';
+  if (near) return app.innerHTML = `<section id="lib" class="band"><h1>Library</h1><p>For ${near.level.name}, and everything before it.</p>${Gate.say('lib')}${shelves(HUB.shelves, forMe)}${beyond('These sections come later, or are only for those who are curious.', shelves(HUB.shelves, s => !forMe(s)))}</section>`;
+  app.innerHTML = `<section id="lib" class="band"><h1>Library</h1><p>Six steps, in the order in which a student usually meets them. Follow them, or open what you need today.</p><nav id="kinds" aria-label="Steps of the library"><a href="#library"${on()}>All steps</a>${HUB.shelves.map(x => `<a href="#library--${x.id}"${on(x)} style="--step:var(--step-${x.id})"><i>${svg(x.pic)}</i>${x.name}</a>`).join('')}</nav>
+    ${shelves(one ? [one] : HUB.shelves)}</section>`;
 }
 const trail = (...l) => `<nav class="crumb" aria-label="Where you are">${l.map(x => Array.isArray(x) ? `<a href="#${x[0]}">${x[1]}</a>` : `<b>${x}</b>`).join('<i aria-hidden="true">/</i>')}</nav>`;
-const kind = s => s.course ? 'Syllabus topics' : HUB.kinds[s.kind][0];
+const kind = s => s.shelf.name;
 // a page of the library that was opened from a level of the syllabus leads back to that level
-const crumb = s => { const l = level(cameFrom()), on = l && l.papers.some(p => p.lines.some(x => x.to.some(t => t.split('--')[0] === s.id))); return (on ? `<a class="back" href="#syllabus--${l.id}">← Back to ${l.name}</a>` : '') + (s.course ? trail(['syllabus', 'Syllabus'], s.name) : trail(['library', 'Library'], ['library--' + s.kind, kind(s)], s.name)); };
+const crumb = s => { const l = level(cameFrom()), on = l && l.papers.some(p => p.lines.some(x => x.to.some(t => t.split('--')[0] === s.id))); return (on ? `<a class="back" href="#syllabus--${l.id}">← Back to ${l.name}</a>` : '') + trail(['library', 'Library'], ['library--' + s.shelf.id, kind(s)], s.name); };
 const kept = () => Log.who() ? 'Your progress is saved to your account' : 'Your progress is kept in this browser';
 const papers = l => (window.PAPERS[l.id] || []).map((p, i, all) => ({...p, i, key:`syllabus--${l.id}--paper${i ? '-2' : ''}`, name:'Practice paper' + (all.length > 1 ? ' ' + 'I'.repeat(i + 1) : '')}));
 const PRACTICE = l => `syllabus--${l.id}--practice`, score = s => Asks.status(st.best, s.id), marks = l => Asks.status(st.best, PRACTICE(l));
 function section(s) {
   document.title = s.name + ' · ' + Dance.site;
   const had = s.chapters.filter(c => st.read[id(s, c)]).length, next = s.chapters.find(c => !st.read[id(s, c)] && !Gate.chapterAhead(s.id, c.id)) || s.chapters[0];
-  app.innerHTML = `<section id="sec" class="band">${crumb(s)}<div id="open"><img src="${cover(s)}" width="800" height="500" alt=""><div><p class="over">${kind(s)}</p><h1>${s.name}</h1><span lang="hi">${s.hi}</span><p>${s.blurb}</p>${counts(s)}<div class="o"><a class="go" href="#${id(s, next)}">${next === s.chapters[0] ? 'Start reading' : 'Continue reading'} →</a><small>${had ? `You have read ${had} of ${s.chapters.length}` : kept()}</small></div></div></div>
+  app.innerHTML = `<section id="sec" class="band">${crumb(s)}<div id="open"><img src="${cover(s)}" width="800" height="500" alt=""><div><p class="tag" style="--step:var(--step-${s.shelf.id})">${svg(s.shelf.pic)}Step ${s.shelf.n} · ${kind(s)}</p><h1>${s.name}</h1><span lang="hi">${s.hi}</span><p>${s.blurb}</p>${counts(s)}<div class="o"><a class="go" href="#${id(s, next)}">${next === s.chapters[0] ? 'Start reading' : 'Continue reading'} →</a><small>${had ? `You have read ${had} of ${s.chapters.length}` : kept()}</small></div></div></div>
     <div class="two-up"><div class="box"><h2>Chapters</h2><ol id="chap">${s.chapters.map((c, i) => `<li><a href="#${id(s, c)}"><i>${i + 1}</i><span><b>${c.name}</b><span>${c.line}</span></span>${!Gate.chapter(s.id, c.id) ? Gate.LOCK : st.read[id(s, c)] ? '<em>Read</em>' : Gate.chapterAhead(s.id, c.id) ? '<em class="ahead">Later</em>' : ''}</a></li>`).join('')}</ol></div>
     <div class="box"><h2>Quizzes</h2><div class="quizrow"><a href="#${s.id}--${CHECK}">${ASK}<span><b>Knowledge Check</b><span>${score(s) || 'Easy, medium and hard sets'}</span></span>${Gate.quiz() ? '<em>Start</em>' : Gate.LOCK}</a></div></div></div></section>`;
 }
@@ -323,13 +334,13 @@ const chapterOf = t => t.startsWith('taal:') ? null : HUB.find(...t.split('--'))
 const done = (l, x) => { const t = st.tick[l.id + '.' + x.id]; return t ? t > 0 : !x.wait && x.to.length > 0 && x.to.every(t => { const c = chapterOf(t); return c && st.read[c]; }); };
 const share = l => { const a = all(l), n = a.filter(x => done(l, x)).length; return {n, of:a.length, say:n ? `${n} of ${a.length} done` : `${a.length} lines to learn`}; };
 const meter = l => { const {n, of} = share(l); return `<div class="meter" role="img" aria-label="${n} of ${of} done"><i style="width:${100 * n / of}%"></i></div>`; };
-const levels = (h, l = COURSE.levels) => `<div id="cards" class="levels">${l.map(l => `<a href="#syllabus--${l.id}"><img src="img/${l.image}.webp" width="560" height="350" alt=""><${h}>${COURSE.levels.indexOf(l) + 1}. ${l.name}</${h}><span lang="hi">${l.hi}</span><p class="count">${share(l).say}</p>${meter(l)}</a>`).join('')}</div>`;
+const levels = (h, l = COURSE.levels) => `<div class="cards levels">${l.map(l => `<a href="#syllabus--${l.id}"><img src="img/${l.image}.webp" width="560" height="350" alt=""><${h}>${COURSE.levels.indexOf(l) + 1}. ${l.name}</${h}><span lang="hi">${l.hi}</span><p class="count">${share(l).say}</p>${meter(l)}</a>`).join('')}</div>`;
 window.Levels = {all, done, share, meter, target};               // for today.js
 function syllabus() {
   document.title = 'Syllabus · ' + Dance.site; const near = Gate.scope();
   if (near) return app.innerHTML = `<section id="lib" class="band"><h1>Your syllabus</h1><p>You are learning ${near.level.name}.</p>${levels('h2', COURSE.levels.slice(0, near.i + 1).reverse())}${near.i < COURSE.levels.length - 1 ? beyond('The levels that follow yours.', levels('h2', COURSE.levels.slice(near.i + 1))) : ''}</section>`;
   app.innerHTML = `<section id="lib" class="band"><h1>Syllabus</h1><p>${COURSE.intro || 'The seven levels of the Akhil Bharatiya Gandharva Mahavidyalaya. Pick yours, open each line, and tick it when it is done.'}</p>${levels('h2')}
-    ${topics.length ? `<h2 class="then">Topics for the examinations</h2><p>What the syllabus asks for and the library does not cover.</p>${tiles('h3', topics)}` : ''}</section>`;
+    ${topics.length ? `<h2 class="then">Topics for the examinations</h2><p>The sections of the library that were written for the questions of the examiners.</p>${tiles('h3', topics)}` : ''}</section>`;
 }
 // the name of a link: the taal, the recording, the chapter or the hasta it leads to
 function target(t) {
@@ -346,7 +357,7 @@ function levelPage(l) {
   document.title = l.name + ' · ' + Dance.site; try { sessionStorage.setItem(FROM, l.id); } catch {}
   const i = COURSE.levels.indexOf(l), nx = COURSE.levels[i + 1];
   app.innerHTML = `<section id="sec" class="band">${trail(['syllabus', 'Syllabus'], l.name)}${Gate.later(Gate.levelAhead(l.id))}${Gate.say('syl')}<div id="open"><img src="img/${l.image}.webp" width="560" height="350" alt=""><div><p class="over">Level ${i + 1} of ${COURSE.levels.length}</p><h1>${l.name}</h1><span lang="hi">${l.hi}</span><p>${l.blurb}</p><div id="so"></div><div class="o"><a class="go" href="#syllabus--${l.id}--practice">Exam practice →</a><small>${kept()}</small></div></div></div>
-    <div class="two-up"><div>${l.papers.filter(p => asks(l, p).length).map(p => `<div class="box paper"><h2>${p.name}</h2><ul class="lines2">${asks(l, p).map(x => `<li data-line="${x.id}"><button role="checkbox" aria-labelledby="ln-${x.id}"></button><div><p id="ln-${x.id}">${x.text}</p><div class="chips">${x.to.map(chip).join('')}</div>${x.wait ? `<p class="wait">${x.wait}</p>` : ''}</div></li>`).join('')}</ul></div>`).join('')}</div>
+    <div class="two-up"><div>${l.papers.filter(p => asks(l, p).length).map(p => `<div class="box paper"><h2>${p.name}</h2><ul class="lines2">${asks(l, p).map(x => `<li data-line="${x.id}"><button role="checkbox" aria-labelledby="ln-${x.id}"></button><div><p id="ln-${x.id}">${x.text}</p><div class="chips">${x.to.map(chip).join('')}</div>${x.wait ? `<p class="wait">${x.wait}</p>` : ''}</div></li>`).join('')}</ul></div>`).join('')}${l.other ? `<details class="more"><summary>The other examination body, in Pune</summary>${l.other}</details>` : ''}</div>
     <div class="aside"><div class="box"><h2>Exam practice</h2><div class="quizrow"><a href="#syllabus--${l.id}--practice">${PEN}<span><b>Questions, definitions, notation</b><span>${marks(l) || 'Easy, medium and hard sets on this level'}</span></span>${Gate.quiz() ? '<em>Start</em>' : Gate.LOCK}</a>${papers(l).map(paperLink).join('')}</div></div>
     <div class="box"><h2>${Gate.scope() ? 'Your levels so far' : 'All levels'}</h2><ol id="chap">${COURSE.levels.filter(x => !Gate.levelAhead(x.id)).map((x, j) => `<li><a href="#syllabus--${x.id}"${x === l ? ' aria-current="page"' : ''}><i>${j + 1}</i><span><b>${x.name}</b><span>${share(x).say}</span></span></a></li>`).join('')}</ol></div></div></div></section>`;
   const show = () => { $('#so').innerHTML = `<p class="count">${share(l).say}</p>${meter(l)}`; app.querySelectorAll('[data-line]').forEach(e => { const on = done(l, all(l).find(x => x.id === e.dataset.line)); e.classList.toggle('on', on); e.querySelector('button').setAttribute('aria-checked', on); }); };
@@ -434,7 +445,7 @@ function paper(l, p) {
 const side = (s, c) => `<p class="over">${kind(s)}</p><h2><a href="#${s.id}">${s.name}</a></h2><span lang="hi">${s.hi}</span><p class="tip">${Gate.shut() ? 'The first chapters are open to everyone. An account opens the rest.' : kept() + '.'}</p>
   <h3>Chapters</h3><ol>${s.chapters.map((x, i) => `<li${st.read[id(s, x)] ? ' class="had"' : ''}><a href="#${id(s, x)}"${x === c ? ' aria-current="page"' : ''}><i>${i + 1}</i>${x.name}</a></li>`).join('')}</ol>
   <h3>Quizzes</h3><ul><li><a href="#${s.id}--${CHECK}"${c ? '' : ' aria-current="page"'}>${ASK}<span>Knowledge Check<span>${score(s) || 'Easy, medium, hard'}</span></span></a></li></ul>
-  <h3 class="dim">${s.course ? 'Other topics' : 'Other sections'}</h3><ul>${LIBRARY.filter(x => x !== s && x.course === s.course).map(x => `<li><a href="#${x.id}">${x.name}<small>${x.chapters.length} ch</small></a></li>`).join('')}</ul>`;
+  <h3 class="dim">Other sections</h3><ul>${HUB.inOrder.filter(x => x !== s).map(x => `<li><a href="#${x.id}">${x.name}<small>${x.chapters.length} ch</small></a></li>`).join('')}</ul>`;
 const frame = (s, c, body) => {
   app.innerHTML = `<div id="sec" class="band">${crumb(s)}<div id="read"><nav class="side" aria-label="Chapters">${side(s, c)}</nav><article>${body}</article></div>
     <button id="menu" aria-haspopup="dialog" aria-label="Chapters and sections">${LIST}</button><dialog id="side" aria-label="Chapters and sections"><button>Close</button><nav class="side">${side(s, c)}</nav></dialog></div>`;
@@ -506,7 +517,7 @@ function sets({key, link = key, name, pool, status, then}) {
 }
 function quiz(s) {
   document.title = `Knowledge Check, ${s.name} · ${Dance.site}`; open = null;
-  const row = s.course ? topics : main, at = row.indexOf(s), ns = at < 0 ? null : row[at + 1], end = s.course ? ['syllabus', 'the syllabus'] : ['library', 'the library'];
+  const row = HUB.inOrder, ns = row[row.indexOf(s) + 1], end = ['library', 'the library'];
   frame(s, null, `<p class="over nth">Quiz</p><h1>Knowledge Check</h1><p>Ten questions on ${s.name}. Choose an answer to see at once whether it is right, and try again when it is not.</p><section id="quiz"></section>
     <nav id="way" aria-label="The way on"><span>${score(s)}</span><a id="bk" href="#${s.id}">← All chapters</a><a class="go" id="nx" href="#${ns ? ns.id : end[0]}">${ns ? 'Next section: ' + ns.name : 'Back to ' + end[1]} →</a></nav>`);
   sets({key:s.id, link:s.id + '--' + CHECK, name:s.name, pool:Asks.of(s), status:() => score(s)});
@@ -633,12 +644,12 @@ function later(title, file, name) {
 let reading = null;                                        // how long the open chapter has been in view
 // the place in the bar that is open now
 function light() {
-  const [a] = location.hash.slice(1).split('--'), s = LIBRARY.find(x => x.id === a), on = {library:!!s && !s.course || a === 'library', syllabus:!!s?.course || a === 'syllabus', home:!a || a === 'home', class:a === 'class'};
+  const [a] = location.hash.slice(1).split('--'), s = LIBRARY.find(x => x.id === a), on = {library:!!s || a === 'library', syllabus:a === 'syllabus', home:!a || a === 'home', class:a === 'class'};
   document.querySelectorAll('#top .m').forEach(x => { const k = x.hash.slice(1).split('--')[0]; if (k && !/taal/.test(x.pathname)) on[k] ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'); });
 }
 addEventListener('kathak-links', light);
 function route() {
-  const [a, b, item] = decodeURIComponent(location.hash.slice(1)).split('--'), l = a === 'syllabus' && level(b), f = a === 'syllabus' ? null : b === CHECK ? {s:LIBRARY.find(x => x.id === a)} : HUB.find(a, b, item), s = f?.s, c = f?.c;
+  const [a, b, item] = decodeURIComponent(location.hash.slice(1)).split('--'), l = a === 'syllabus' && level(b), f = a === 'syllabus' || a === 'library' ? null : b === CHECK ? {s:LIBRARY.find(x => x.id === a)} : HUB.find(a, b, item), s = f?.s, c = f?.c;
   if (c && c.id !== b) history.replaceState(null, '', `#${id(s, c)}${item ? '--' + item : ''}`);      // an address from before the chapters were rearranged
   const to = quick => { const d = item && slide?.(item, true); if (d) d.scrollIntoView({behavior:quick ? 'instant' : 'auto', block:'nearest'}); };
   // another item of the page that is already open: turn to it and keep the page
@@ -647,11 +658,11 @@ function route() {
   if (!a || a === 'home') { if (Who.student()) return later('Today', 'today.js?v=1', 'Today'); }
   if (a === 'admin') return later('Questions and answers', 'admin.js?v=1', 'Admin');
   if (a === 'guide') return later('Site guide', 'guide.js?v=1', 'Guide');
-  if (a === 'class') return later('My class', 'class.js?v=6', 'Class');
+  if (a === 'class') return later('My class', 'class.js?v=7', 'Class');
   if (a === 'progress') { document.title = 'My progress · ' + Dance.site; Log.page(app, LIBRARY.filter(x => !x.course).map(x => ({id:x.id, name:x.name, of:x.chapters.length, read:x.chapters.filter(y => st.read[id(x, y)]).length, quiz:score(x)})), COURSE.levels.map(l => ({id:'syllabus--' + l.id, name:l.name, of:all(l).length, read:all(l).filter(x => done(l, x)).length, quiz:marks(l)}))); } else
   if (a === 'syllabus' && l && !Gate.level(b)) { app.innerHTML = `<section id="sec" class="band"><article><h1>${l.name}</h1><section></section></article></section>`; Gate.fill($('article>section'), l.name, './#' + a + '--' + b); } else
   if (a === 'syllabus') l ? item === 'practice' ? practice(l) : papers(l).some(p => p.key === `${a}--${b}--${item}`) ? paper(l, papers(l).find(p => p.key.endsWith('--' + item))) : levelPage(l) : syllabus(); else
-  s && !may ? closed(s, c) : c ? chapter(s, c) : s ? b === CHECK ? quiz(s) : section(s) : a === 'library' ? library(HUB.kinds[b] && b) : home();
+  s && !may ? closed(s, c) : c ? chapter(s, c) : s ? b === CHECK ? quiz(s) : section(s) : a === 'library' ? library(b) : home();
   light();
   scrollTo({top:0, behavior:'instant'}); to(true); anew = false;
 }

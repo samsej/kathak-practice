@@ -34,6 +34,23 @@ if (!window.Who) {
   window.Dance = {id, ...DANCES[id], kathak:id === 'kathak', all:DANCES, choose, fixed:() => !!own()}; document.documentElement.dataset.dance = id;
   addEventListener('kathak-class', () => { if (now() !== id) location.reload(); }); addEventListener('hashchange', () => { if (linked() && now() !== id) location.reload(); });
 }
+// The library in the order in which a student meets it. The library page, its menus, the search window, a class and the footer all read this list:
+// to move a section, move its id (hub1.js to hub3.js, topics1.js to topics4.js, bharata2.js). was: the kinds of older addresses, #library--rasa.
+// The colour of a step is --step-<id> in theme.css; pic is a drawing on 24 by 24.
+window.SHELVES ||= [
+  {id:'start', name:'Foundations', hi:'मूलाधार', say:'Where dance comes from, and its three dimensions.', was:['foundation'], has:['foundations', 'dimensions'],
+   pic:'<path d="M3.500 13h17c-.6 4-3.700 6.300-8.500 6.300S4.100 17 3.500 13zM12 10.500c-2.300-1.500-2-3.700 0-6.500 2 2.800 2.300 5 0 6.500z"/>'},
+  {id:'body', name:'Anga and Hasta', hi:'अंग और हस्त', say:'The body and the hands: what you practise from the first class.', was:['mudra', 'bheda'], has:['bn-adavu', 'mudras', 'anga'],
+   pic:'<path d="M7.500 12.500V6.300a1.400 1.400 0 0 1 2.800 0M10.300 11V4.400a1.400 1.400 0 0 1 2.800 0V11M13.100 11V5.300a1.400 1.400 0 0 1 2.800 0v6.200M15.900 11.500V7.600a1.400 1.400 0 0 1 2.800 0v6.900c0 3.900-2.400 6.500-6 6.500-3 0-4.400-1.500-5.700-3.900l-2.300-4.200c-.8-1.600 1.200-2.700 2.200-1.400l.6 1"/>'},
+  {id:'rhythm', name:Dance.kathak ? 'Laya and Taal' : 'Laya and Tala', hi:'लय और ताल', say:'How rhythm is counted, shown with the hand and written.', was:[], has:['bn-tala', 'taal', 'padhati'],
+   pic:'<ellipse cx="12" cy="7" rx="7.500" ry="3.200"/><path d="M4.500 7c.2 5 1 9.500 3 12.200 1.300 1 7.700 1 9 0 2-2.700 2.800-7.200 3-12.200M7 9.500l2 10M17 9.500l-2 10"/>'},
+  {id:'feeling', name:'Abhinaya and Rasa', hi:'अभिनय और रस', say:'Expression: feelings, characters and the stories you tell.', was:['abhinaya', 'rasa'], has:['abhinaya', 'rasa', 'nayika', 'katha', 'bn-katha'],
+   pic:'<path d="M2.500 12.500C5 8.700 8.200 6.800 12 6.800s7 1.900 9.500 5.700c-2.500 3.300-5.700 5-9.500 5s-7-1.700-9.500-5z"/><circle cx="12" cy="12.300" r="2.700"/><path d="M3.500 6.500C6 4.200 8.800 3.200 12 3.200s6 1 8.500 3.300"/>'},
+  {id:'dance', name:Dance.name, hi:Dance.kathak ? 'कथक' : 'भरतनाट्यम्', say:`Your own dance: its history, its ${Dance.kathak ? 'gharanas' : 'banis'}, its gurus and the items of a recital.`, was:['classical'], has:['bn-natya', 'bn-margam', 'more', 'kathak', 'jivani'],
+   pic:'<path d="M6.500 16.500c0-1 .8-1.500.8-3V11a4.700 4.700 0 0 1 9.400 0v2.500c0 1.500.8 2 .8 3zM12 6.300V3.500M12 16.500v2.300"/><circle cx="12" cy="20" r="1.300"/>'},
+  {id:'books', name:'Shastra and Parampara', hi:'शास्त्र और परम्परा', say:'The old books, the other classical dances, and dance in society.', was:[], has:['texts', 'dances', 'vichar'],
+   pic:'<path d="M3 6.500h18v4H3zM3 13.500h18v4H3zM8.500 4.500v15M15.500 4.500v15"/>'}
+];
 (() => {
   const at = document.currentScript, root = document.documentElement, page = root.dataset.page ||= at.dataset.page, home = page === 'home' ? '' : './';
   const svg = (d, w = 1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -59,7 +76,7 @@ if (!window.Who) {
   // --- the footer: [its title, [where a line leads, its name] …] ---
   const FOOT = () => { const s = Who.student(), t = Who.teacher(); return [
     [Dance.name, [['taal.html', Dance.taal + ' practice'], [home + '#syllabus', 'Syllabus and exams'], [home + '#library', 'Library']]],
-    ...(s ? [] : [['Library', Object.entries({rasa:'Rasa', foundation:'Foundation', classical:'Classical', abhinaya:'Abhinaya', mudra:'Mudra', bheda:'Bheda'}).map(([k, n]) => [home + '#library--' + k, n])]]),
+    ...(s ? [] : [['Library', SHELVES.map(x => [home + '#library--' + x.id, x.name])]]),
     ['For you', [[home + '#progress', 'My progress'], [home + (s || t ? '#class--' + (s || t).id : '#class'), s || t ? 'My class' : 'For gurus: your class'], ['account.html', 'Account']]]
   ]; };
   const CREDITS = () => `<p>Thekas follow common Hindustani teaching and can vary by gharana. Tabla, cymbal and ghungroo sounds are synthesised, padhants are recordings. The hands and feet of the taal page are AI-generated pictures made with Google Flow.</p>

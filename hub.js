@@ -2,7 +2,6 @@
 // The older chapters in library1.js to library3.js stay as the store of videos and sources that the new ones draw on.
 {
 const OLD = new Map(LIBRARY.flatMap(s => s.chapters.map(c => [c.id, {c, s}])));
-HUB.kinds = {rasa:['Rasa', 'रस'], foundation:['Foundation', 'मूलाधारा'], classical:['Classical', 'शास्त्रीय'], abhinaya:['Abhinaya', 'अभिनय'], mudra:['Mudra', 'मुद्रा'], bheda:['Bheda', 'भेद']};
 
 const inline = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
 // text to blocks: {t:'html', html} {t:'head', name, n} {t:'slides', name, items:[{id, name, hi, means, pic, html}]} {t:'pic'|'photo', id, cap} {t:'verse'|'def'|'html-of'|'recap', id, n} {t:'items', id, only}
@@ -53,6 +52,10 @@ for (const s of HUB.list) {
 const KATHAK = 'kathak taal more padhati jivani katha vichar'.split(' ');
 window.LIBRARY = HUB.list.filter(s => Dance.kathak ? !s.id.startsWith('bn-') : !KATHAK.includes(s.id));
 if (!Dance.kathak) window.LIBRARY = [...LIBRARY.filter(s => s.id.startsWith('bn-')), ...LIBRARY.filter(s => !s.id.startsWith('bn-'))];      // its own sections first
+// the steps of SHELVES (bar.js) with the sections of this dance in them. A section that no step names goes to the last one, so nothing can get lost
+HUB.shelves = SHELVES.map((x, i) => ({...x, n:i + 1, sections:x.has.map(k => LIBRARY.find(s => s.id === k)).filter(Boolean)}));
+for (const s of LIBRARY) { s.shelf = HUB.shelves.find(x => x.sections.includes(s)); if (!s.shelf) (s.shelf = HUB.shelves.at(-1)).sections.push(s); }
+HUB.inOrder = HUB.shelves.flatMap(x => x.sections);
 LIBRARY.find(s => s.id === 'nayika').also = 'heroes and heroines';
 
 // Where an address leads. Older addresses named a chapter that has since been split up or moved: #anga--stances--aindra is now in #anga--sthanaka-bheda.

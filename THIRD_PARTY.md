@@ -121,3 +121,9 @@ Photographs and paintings load from Wikimedia Commons and stay under their own l
 
 `tabla.wav` is made from recordings by dio_333 on freesound.org, released as CC0 (public domain): sounds 130404 (ge), 130415 and 130429 (te, re),
 130423 and 130424 (ke), 130421 and 130422 (na, tin), and 130419 (tun), taken from the sample collection of Sonic Pi. Shaped with `tools/tabla_strokes.py`.
+
+# Pose and hand tracking
+
+The folder `coach/` holds `@mediapipe/tasks-vision` 0.10.21 and the models "Pose landmarker (full)" and "Hand landmarker" of
+[MediaPipe](https://github.com/google-ai-edge/mediapipe), Copyright The MediaPipe Authors, under the
+[Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). Unchanged, but for the line that names a source map.

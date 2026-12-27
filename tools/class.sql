@@ -211,6 +211,24 @@ create table if not exists public.class_live_seats (
   primary key (live_id, student_id)
 );
 
+-- === since 27 December, evening: practice with AI (coach.js) ===
+-- a pose or mudra that a teacher held before the camera: where the joints were (numbers, worked out on the teacher's device), what to look at, and,
+-- if the teacher wished, a small picture. The student's own device compares; nothing about the student's practice is stored
+create table if not exists public.class_poses (
+  id uuid primary key default gen_random_uuid(),
+  class_id uuid not null references public.classes on delete cascade,
+  kind text not null check (kind in ('pose','hand')),
+  name text not null check (char_length(name) between 1 and 60),
+  note text not null default '' check (char_length(note) <= 300),
+  marks jsonb not null check (jsonb_typeof(marks) = 'object' and char_length(marks::text) <= 6000),
+  parts text[] not null default '{}' check (parts <@ array['arms','legs','body']),
+  strict smallint not null default 2 check (strict between 1 and 3),
+  pic text not null default '' check (pic = '' or (char_length(pic) < 80000 and pic ~ '^data:image/jpeg;base64,[A-Za-z0-9+/=]+$')),
+  by_name text not null default '',
+  at timestamptz not null default now()
+);
+create index if not exists class_poses_class on public.class_poses (class_id, at);
+
 -- === who is who ===
 create or replace function public.teaches(c uuid) returns boolean language sql stable security definer set search_path = '' as
   $$ select exists (select 1 from public.class_teachers where class_id = c and user_id = auth.uid()) $$;
@@ -232,7 +250,7 @@ create or replace function public.may_film(n text, part text) returns boolean la
     and case part when 'put' then not v.ready and public.my_seat(v.student_id) and public.attends(v.class_id) when 'use' then public.my_seat(v.student_id) or public.teaches(v.class_id) else false end) $$;
 
 do $$ declare t text; p record; begin
-  foreach t in array array['classes','class_teachers','class_students','class_private','class_invites','class_days','attendance','class_posts','class_done','class_reports','class_batches','class_fees','class_talk','class_visits','class_videos','class_video_notes','class_live','class_live_seats'] loop
+  foreach t in array array['classes','class_teachers','class_students','class_private','class_invites','class_days','attendance','class_posts','class_done','class_reports','class_batches','class_fees','class_talk','class_visits','class_videos','class_video_notes','class_live','class_live_seats','class_poses'] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('revoke all on public.%I from anon, authenticated', t);
     for p in select policyname from pg_policies where schemaname = 'public' and tablename = t loop execute format('drop policy %I on public.%I', p.policyname, t); end loop;
@@ -251,6 +269,7 @@ grant select, insert (class_id, student_id, body) on public.class_talk to authen
 grant select on public.class_visits to authenticated;
 grant select, insert (id, class_id, student_id, title, u, note, secs, bytes, kind), delete on public.class_videos to authenticated;
 grant select, insert (video_id, t, tag, body, x, y), delete on public.class_video_notes to authenticated;
+grant select, insert (class_id, kind, name, note, marks, parts, strict, pic), delete on public.class_poses to authenticated;
 
 create policy see on public.classes for select to authenticated using (public.teaches(id) or public.attends(id));
 create policy set on public.classes for update to authenticated using (public.is_guru(id)) with check (public.is_guru(id));
@@ -278,6 +297,8 @@ create policy teach on public.class_visits for select to authenticated using (pu
 create policy see   on public.class_videos for select to authenticated using (public.teaches(class_id) or public.my_seat(student_id));
 create policy send  on public.class_videos for insert to authenticated with check (public.my_seat(student_id) and public.attends(class_id));
 create policy drop_ on public.class_videos for delete to authenticated using (public.teaches(class_id) or public.my_seat(student_id));
+create policy teach on public.class_poses for all to authenticated using (public.teaches(class_id)) with check (public.teaches(class_id));
+create policy learn on public.class_poses for select to authenticated using (public.attends(class_id));
 create policy teach on public.class_video_notes for all to authenticated using (public.my_video(video_id, 'teach')) with check (public.my_video(video_id, 'teach'));
 create policy told  on public.class_video_notes for select to authenticated using (public.my_video(video_id, 'told'));
 -- the store of the files: private, 50 MB a file. Outside Supabase (a test database) there is none
@@ -401,6 +422,15 @@ begin
   if not (t or public.my_seat(s)) then raise exception 'not yours'; end if;
   update public.class_talk set seen = now() where student_id = s and seen is null and teacher <> t;
 end $$;
+-- five poses and five mudras for each class, while this is on trial
+create or replace function public.pose_new() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  perform 1 from public.classes where id = new.class_id for update;
+  if (select count(*) from public.class_poses where class_id = new.class_id and kind = new.kind) >= 5 then raise exception 'five at most'; end if;
+  new.by_name := coalesce((select name from public.class_teachers where class_id = new.class_id and user_id = auth.uid()), ''); return new;
+end $$;
+drop trigger if exists pose_new on public.class_poses;
+create trigger pose_new before insert on public.class_poses for each row execute function public.pose_new();
 -- === the live class ===
 -- the student's own place in a live class that is open and meant for them; null for everybody else
 create or replace function public.live_seat(l uuid) returns uuid language sql stable security definer set search_path = '' as $$
@@ -551,6 +581,7 @@ create or replace function public.my_classes() returns jsonb language sql stable
     select 1 o, c.name n, jsonb_build_object('id', c.id, 'name', c.name, 'logo', c.logo, 'year_start', c.year_start, 'goal', c.goal, 'role', t.role, 'dance', c.dance, 'money', c.money,
       'batches', (select coalesce(jsonb_agg(jsonb_build_object('name', b.name, 'level', b.level, 'reach', b.reach, 'plan', b.plan) order by b.name), '[]') from public.class_batches b where b.class_id = c.id),
       'unread', (select count(*) from public.class_talk m where m.class_id = c.id and m.seen is null and not m.teacher),
+      'coach', (select count(*) from public.class_poses p where p.class_id = c.id),
       'live', (select jsonb_build_object('id', v.id, 'batch', v.batch) from public.class_live v where v.class_id = c.id and v.host = auth.uid() and v.ended is null and v.started > now() - interval '12 hours' order by v.started desc limit 1),
       'videos', (select count(*) from public.class_videos v where v.class_id = c.id and v.ready and v.kept and v.reviewed is null),
       'students', (select count(*) from public.class_students s where s.class_id = c.id and s.left_on is null)) j
@@ -559,6 +590,7 @@ create or replace function public.my_classes() returns jsonb language sql stable
     select 2, c.name, jsonb_build_object('id', c.id, 'name', c.name, 'logo', c.logo, 'year_start', c.year_start, 'goal', c.goal, 'role', 'student', 'seat', s.id, 'student', s.name, 'joined', s.joined, 'dance', c.dance, 'money', c.money,
       'batch', s.batch, 'level', coalesce(nullif(s.level, ''), b.level, ''), 'reach', coalesce(b.reach, 'guided'), 'plan', coalesce(b.plan, '[]'), 'meets', coalesce(b.meets, ''),
       'unread', (select count(*) from public.class_talk m where m.student_id = s.id and m.seen is null and m.teacher),
+      'coach', (select count(*) from public.class_poses p where p.class_id = c.id),
       'live', (select jsonb_build_object('id', v.id, 'by', v.by_name) from public.class_live v where v.class_id = c.id and v.ended is null and v.beat > now() - interval '1 minute' and (v.batch = '' or v.batch = s.batch) order by v.started desc limit 1),
       'videos', (select count(*) from public.class_videos v where v.student_id = s.id and v.reviewed is not null and v.seen is null),
       'owed', (select count(*) from public.class_fees f where f.student_id = s.id and f.paid is null and (f.due is null or f.due <= current_date + 7)),
@@ -603,9 +635,9 @@ begin
 end $$;
 
 do $$ declare f text; begin
-  for f in select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname in ('teaches','is_guru','attends','my_seat','for_me','new_code','seat_change','seat_new','teacher_gone','signed_by','make_class','delete_class','invite_teacher','set_teacher','look_join','join_class','unlink_student','post_done','talk_by','talk_seen','here_today','name_batch','my_classes','num','my_video','may_film','video_new','video_note_by','video_ready','video_answer','video_seen','video_gone','live_seat','live_host','live_member','live_start','live_end','live_room','live_answer','live_out','live_knock','live_look','live_leave','class_figures','student_log') loop
+  for f in select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname in ('teaches','is_guru','attends','my_seat','for_me','new_code','seat_change','seat_new','teacher_gone','signed_by','make_class','delete_class','invite_teacher','set_teacher','look_join','join_class','unlink_student','post_done','talk_by','talk_seen','here_today','name_batch','my_classes','num','my_video','may_film','video_new','video_note_by','video_ready','video_answer','video_seen','video_gone','pose_new','live_seat','live_host','live_member','live_start','live_end','live_room','live_answer','live_out','live_knock','live_look','live_leave','class_figures','student_log') loop
     execute 'revoke all on function ' || f || ' from public, anon, authenticated';
-    if f !~ '(new_code|seat_change|seat_new|teacher_gone|signed_by|talk_by|num|video_new|video_note_by)\(' then execute 'grant execute on function ' || f || ' to authenticated'; end if;
+    if f !~ '(new_code|seat_change|seat_new|teacher_gone|signed_by|talk_by|num|video_new|video_note_by|pose_new)\(' then execute 'grant execute on function ' || f || ' to authenticated'; end if;
   end loop;
 end $$;
 grant execute on function public.look_join(text) to anon;

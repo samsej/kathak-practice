@@ -1,4 +1,4 @@
-// Tabla, footwork and click sounds, all synthesised, plus the beat clock.
+// The tabla (recorded strokes, tabla.wav), footwork, cymbal and click sounds (synthesised), plus the beat clock.
 // Beats are scheduled on the audio clock ahead of time, so screen work can never move them.
 window.Sound = (() => {
   let ctx, bank, bus;
@@ -10,6 +10,14 @@ window.Sound = (() => {
     const n = d.length, tail = n * .35;                   // every stroke dies away to nothing, so no end is ever cut
     for (let i = 0; i < n; i++) d[i] = d[i] / m * (.5 - .5 * Math.cos(Math.PI * Math.min(1, (n - i) / tail)));
     return b;
+  }
+  // The strokes of a real tabla, one after the other in one file: 16 bits, one channel. name: [first sample, how many]. Made by tools/tabla_strokes.py
+  const CUTS = {na:[0,22400], tin:[22400,35200], tu:[57600,41600], te:[99200,4480], re:[103680,4480], ke:[108160,2496], ge:[110656,41600]}, WAV = 44;
+  let real = null;                                         // the samples, once they are here. Without them (a first visit that lost its connection) the strokes below are used
+  const tabla = fetch(document.querySelector('link[href^="tabla.wav"]')?.href || 'tabla.wav').then(r => { if (!r.ok) throw Error('tabla ' + r.status); return r.arrayBuffer(); }).then(a => { real = {x:new Int16Array(a, WAV), r:new DataView(a).getUint32(24, true)}; if (bank) strokes(); }).catch(e => console.warn(e));
+  function strokes() {
+    for (const [k, [from, n]] of Object.entries(CUTS)) { const b = ctx.createBuffer(1, n, real.r), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = real.x[from + i] / 32768; bank[k] = b; }
+    LEVEL = {...LEVEL, ...REAL};
   }
   // A struck head is a set of ringing tones and nothing else: noise in a stroke is heard as hiss or scratch.
   // parts: [multiple of f, loudness, seconds to fade]. The black patch makes the dayan's open tones true harmonics;
@@ -51,15 +59,27 @@ window.Sound = (() => {
       tick: render(.2, head(1870, [[1,.5,.03],[1.52,.4,.022],[2.09,.3,.015],[2.76,.2,.01]])),
       click: render(.06, (d, r) => { for (let i = 0; i < d.length; i++) d[i] = Math.sin(TAU * 1100 * i / r) * Math.exp(-i / r / .012); })
     };
+    if (real) strokes();
   }
   const STROKES = {D:['ge','na'], H:['ge','tin'], N:['na'], I:['tin'], U:['tu'], G:['ge'], K:['ke'], T:['te'], R:['re'], _:[], C:['ring'], c:['ring'], w:['tick'], t:['tick']};
-  const LEVEL = {ge:.75, na:.5, tin:.5, tu:.55, te:.3, re:.28, ke:.4, foot:.42, heel:.34, click:.4, ring:.2, tick:.13};
+  const REAL = {ge:.62, na:.6, tin:.48, tu:.52, te:.88, re:.62, ke:.54};      // the recorded strokes, balanced by measured loudness
+  let LEVEL = {ge:.75, na:.5, tin:.5, tu:.55, te:.3, re:.28, ke:.4, foot:.42, heel:.34, click:.4, ring:.2, tick:.13};
   const DRUM = {na:0, tin:0, tu:0, te:0, re:0, ge:1, ke:1};   // right drum, left drum
   let kit, out, ring = [];                                         // the stroke still sounding on each
-  function hit(name, t, g = 1, rate = 1) {
+  // Which strokes of one bol are played: a hand cannot place them closer than about a twentieth of a second, and closer strokes are heard as a buzz.
+  // So a very fast TiRaKiTa keeps Ti and Ki, as a player would. The open, ringing strokes come first. gap: seconds from one place to the next
+  const NEAR = .05;
+  function played(a, gap) {
+    const keep = [], shut = c => 'TRK'.includes(c);
+    a.map((c, k) => k).filter(k => a[k] !== '_').sort((p, q) => shut(a[p]) - shut(a[q]) || p - q).forEach(k => { if (keep.every(j => Math.abs(j - k) * gap >= NEAR - 1e-6)) keep.push(k); });
+    return keep.sort((p, q) => p - q);
+  }
+  // hold: the ringing of the left drum is stopped after this long, so that fast bols stay apart
+  function hit(name, t, g = 1, rate = 1, hold = 0) {
     const s = ctx.createBufferSource(), v = ctx.createGain(), drum = DRUM[name];
     if (drum !== undefined) { ring[drum]?.setTargetAtTime(0, t, .006); ring[drum] = v.gain; }   // the hand that strikes stills the last stroke
     s.buffer = bank[name]; s.playbackRate.value = rate; v.gain.value = LEVEL[name] * g;
+    if (hold && name === 'ge') v.gain.setTargetAtTime(0, t + hold, .05);
     s.connect(v).connect(kit); s.start(t);
   }
   // Strokes, steps and clicks have their own way out, so they never touch the recording. When many land together the
@@ -134,7 +154,7 @@ window.Sound = (() => {
   function make() { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)({latencyHint:'interactive'}); build(); } }
 
   return {
-    load, parts,
+    load, parts, played,
     get ctx() { make(); return ctx; },                      // listen.js hears on the same clock
     get running() { return !!bus; },
     // what the ear hears now, on the audio clock
@@ -146,7 +166,7 @@ window.Sound = (() => {
     start(o) {
       halt();
       make();
-      const ready = ctx.resume();
+      const ready = Promise.all([ctx.resume(), real ? 0 : Promise.race([tabla, new Promise(ok => setTimeout(ok, 1500))])]);
       const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -10; comp.ratio.value = 4;
       bus = ctx.createGain(); bus.gain.value = .9; bus.connect(comp).connect(ctx.destination);
       out = ctx.createGain(); kit = drums(out); out.connect(ctx.destination); if (o.rec) out.gain.value = .7;
@@ -167,7 +187,7 @@ window.Sound = (() => {
             if (rec && !over && !s.hush) voice(rec, beat, next, dur, run, fast ? .5 : 1);
             if ((s.tabla || over) && !s.hush) for (const [w, at, len] of parts(all, rec ? 1 : s.speed)) {
               const q = o.taal.beats[w % o.taal.n], loud = w % o.taal.n === 0 ? (i || at ? 1 : 1.15) : q.j === 0 ? 1 : .82, a = [...q.bol[2]];
-              a.forEach((c, k) => { const x = at + k * len / a.length; if (x > -1e-6 && x < 1 - 1e-6) STROKES[c].forEach(n => hit(n, next + x * dur, loud * (k ? .8 : 1))); });
+              for (const k of played(a, len * dur / a.length)) { const x = at + k * len / a.length; if (x > -1e-6 && x < 1 - 1e-6) STROKES[a[k]].forEach(n => hit(n, next + x * dur, loud * (k ? .85 : 1), 1, len * dur < .4 ? Math.max(.1, len * dur * 1.1) : 0)); }
             }
             if (s.feet) for (const [w, at] of parts(all, s.steps)) {
               const f = o.taal.steps[w % o.taal.n]; if (f !== '-' && at > -1e-6) hit(f[1] ? 'heel' : 'foot', next + at * dur, w % o.taal.n === 0 ? 1.1 : at ? .7 : .85, f[0] === 'R' ? 1 : 1.05);

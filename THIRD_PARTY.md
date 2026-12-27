@@ -116,3 +116,8 @@ Photographs and paintings load from Wikimedia Commons and stay under their own l
 ## Accounts
 
 `supabase.js` is [supabase-js](https://github.com/supabase/supabase-js) 2.121.0, unchanged, MIT licence, Copyright (c) 2020 Supabase.
+
+# Tabla strokes
+
+`tabla.wav` is made from recordings by dio_333 on freesound.org, released as CC0 (public domain): sounds 130404 (ge), 130415 and 130429 (te, re),
+130423 and 130424 (ke), 130421 and 130422 (na, tin), and 130419 (tun), taken from the sample collection of Sonic Pi. Shaped with `tools/tabla_strokes.py`.

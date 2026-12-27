@@ -99,10 +99,10 @@ button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:va
 /* Computers and tablets: hands and player lie low and stay on top, and the notation scrolls under them. --st is the height of the stage, --pin that of both (pinned() below) */
 @media(min-width:700px) and (min-height:501px){
  html{scroll-padding-top:calc(var(--pin,290px) + 12px)}
- #stage{position:sticky;top:0;z-index:5;grid-template-columns:minmax(510px,7fr) minmax(0,8fr);height:clamp(196px,30vh,310px);gap:0 12px}
+ #stage{position:sticky;top:0;z-index:5;grid-template-columns:minmax(510px,7fr) minmax(0,8fr);height:clamp(230px,41vh,440px);gap:0 12px}
  #say{padding:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:repeat(6,auto);gap:0 28px;align-content:center;align-items:center}
- #pick{grid-area:1/1/3/2}#mode{grid-area:3/1/5/2;margin:8px 0}#views{grid-area:5/1/7/2;margin:0;flex-wrap:nowrap}#pick label.f{margin:0;max-width:290px}#stage #views button{min-height:40px;padding:2px 12px;flex:1}#mode{width:100%}#stage #mode button{flex:1}
- #bol,#bol.long{grid-area:1/2/3/3;font-size:clamp(44px,8vh,72px);line-height:1.1;min-height:1.1em}#bol.long{font-size:clamp(24px,2.3vw,34px);line-height:1.5}
+ #pick{grid-area:1/1/3/2}#mode{grid-area:3/1/5/2;margin:clamp(8px,2vh,20px) 0}#views{grid-area:5/1/7/2;margin:0;flex-wrap:nowrap}#pick label.f{margin:0;max-width:290px}#stage #views button{min-height:40px;padding:2px 12px;flex:1}#mode{width:100%}#stage #mode button{flex:1}
+ #bol,#bol.long{grid-area:1/2/3/3;font-size:clamp(46px,10vh,92px);line-height:1.1;min-height:1.1em}#bol.long{font-size:clamp(24px,2.3vw,34px);line-height:1.5}
  #count{grid-area:3/2;font-size:15px;line-height:1.3}#move{grid-area:4/2;margin:0;font-size:21px}#how{grid-area:5/2/7/3;margin:2px 0 0;font-size:15.5px;line-height:1.35;height:4.05em;min-height:0;overflow:hidden;max-width:none}
  #hands{align-self:stretch;height:auto;min-height:0}#hands canvas{position:absolute;inset:0}
  #bar{position:sticky;top:calc(var(--st,196px) - 1px);z-index:5;padding-block:8px;gap:8px 20px;box-shadow:0 3px 10px rgb(var(--shade)/.14)}#play{min-height:46px}

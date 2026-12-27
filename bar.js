@@ -18,7 +18,7 @@ if (!window.Who) {
   const roles = () => { const me = get('kathak-who'); return me && read('kathak-admin') === me.id ? groups().filter(c => c.role !== 'student') : []; }, site = () => roles().length > 0 && read(ROLE) !== 'class';
   const be = role => { if (read(ROLE) === role) return; try { localStorage.setItem(ROLE, role); } catch {} dispatchEvent(new Event('kathak-class')); };
   const group = () => { if (guest()) return; const l = groups().filter(c => c.role === 'student' || !site()), on = read('kathak-class-on'); return l.find(c => c.id === on) || l[0]; };
-  const as = () => { const a = get('kathak-as', sessionStorage), c = a && groups().find(c => c.id === a.c && c.role !== 'student'), b = c?.batches?.find(b => b.name === a.b); return b && {...c, ...b, id:c.id, name:c.name, batch:b.name, role:'student', preview:true, student:'', todo:0, unread:0, owed:0, lessons:[]}; };
+  const as = () => { const a = get('kathak-as', sessionStorage), c = a && groups().find(c => c.id === a.c && c.role !== 'student'), b = c?.batches?.find(b => b.name === a.b); return b && {...c, ...b, id:c.id, name:c.name, batch:b.name, role:'student', preview:true, student:'', todo:0, unread:0, videos:0, owed:0, lessons:[]}; };
   const guest = () => get('kathak-as', sessionStorage) === 'visitor' && !!get('kathak-who');
   const student = () => { const g = group(); return as() || (g?.role === 'student' ? g : null); }, teacher = () => { const g = group(); return g && g.role !== 'student' && !as() ? g : null; };
   window.Who = {groups, group, as, student, teacher, roles, site, be, guest};

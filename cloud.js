@@ -100,6 +100,19 @@ window.Cloud = (() => {
   }
   const choose = id => { localStorage.setItem(CHOSEN, id); const g = groups().find(x => x.id === id); if (g && g.role !== 'student') localStorage.setItem('kathak-dance', g.dance || 'kathak'); dispatchEvent(new Event('kathak-class')); };
 
+  // --- the videos of a class (video.js). A file goes before its row does, because a file without a row belongs to nobody.
+  // by: {student_id} or {class_id}. Before a student, a class or an account is deleted ---
+  const reel = v => `${v.class_id}/${v.student_id}/${v.id}.${v.kind}`;
+  async function unfilm(by) {
+    const c = await client(), [col, id] = Object.entries(by)[0], r = await c.from('class_videos').select('id,class_id,student_id,kind').eq(col, id).eq('kept', true).limit(1000);
+    if (r.error && /^(PGRST205|42P01)$/.test(r.error.code)) return; const l = need(r);      // the tables are not there yet
+    for (let i = 0; i < l.length; i += 100) need(await c.storage.from('class-videos').remove(l.slice(i, i + 100).map(reel)));
+  }
+  // everything that would lose its owner with this account: the own videos, and those of a class without another teacher
+  async function unfilmAll() {
+    const c = await client(); for (const k of await classes(true)) { if (k.role === 'student') { await unfilm({student_id:k.seat}); continue; } const t = need(await c.from('class_teachers').select('user_id').eq('class_id', k.id)); if (t.length < 2) await unfilm({class_id:k.id}); }
+  }
+
   // --- the paid plan, for the day when Gate.SUBSCRIPTION is true. Only the server writes the table plans ---
   const PLAN = 'kathak-plan', paid = () => { const p = get(PLAN); return !!p && p.id === who()?.id && p.plan !== 'free' && (!p.until || new Date(p.until) > Date.now()); };
   async function plan() { const c = await client(), id = who()?.id, p = need(await c.from('plans').select('plan,until').maybeSingle()); if (id && who()?.id === id) set(PLAN, {id, ...(p || {plan:'free'})}); }
@@ -137,5 +150,5 @@ window.Cloud = (() => {
     addEventListener('storage', e => { if (e.key === 'kathak-who' && JSON.parse(e.oldValue || 'null')?.id !== JSON.parse(e.newValue || 'null')?.id) location.reload(); });      // another tab signed in or out
     if (!/account(\.html)?$/.test(location.pathname)) later(1500);
   }
-  return {on, CAPTCHA, client, who, sync, enter, bring, before, leave, waiting, clear, line, content, admin, owner, teach, need, groups, group, classes, choose, paid, get state() { return state; }, get note() { return note; }, get at() { return at; }};
+  return {on, CAPTCHA, client, who, sync, enter, bring, before, leave, waiting, clear, line, content, admin, owner, teach, need, groups, group, classes, choose, reel, unfilm, unfilmAll, store:{url:URL_ + '/storage/v1/object/class-videos/', key:KEY}, paid, get state() { return state; }, get note() { return note; }, get at() { return at; }};
 })();

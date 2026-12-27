@@ -1,5 +1,5 @@
 // Who may open what. The lists and the rules are here; everything else on the site asks Gate.
-//   visitor      no login: the few taals and chapters below
+//   visitor      no login: every taal with its theka, but no nrutya (recording and notation), and the few chapters below
 //   free         a login without a subscription. Until SUBSCRIPTION is true this is the same as a member
 //   member       a paid plan (table plans, by way of cloud.js): everything of the dance they chose
 //   student      of a class: covered by the class. The own level comes first, and what the batch may see beyond it is the teachers' choice
@@ -7,9 +7,8 @@
 // It only guides people: the site's files are public, so this is not a lock on the content.
 window.Gate = (() => {
   const SUBSCRIPTION = false;                                // true: a login alone opens no more than a visitor sees
-  const TAALS_OPEN = Dance.kathak ? ['teentaal', 'dadra', 'kaharwa'] : ['bn-adi', 'bn-rupaka'];       // ids from taals.js and bharata.js; the first taal there must stay open
   const CHAPTERS_OPEN = 2;                                   // this many chapters from the start of the library
-  const NOTE = `${Dance.kathak ? 'Teentaal, Dadra, Kaharwa' : 'Adi tala, Rupaka tala'} and the first two chapters of the library are open to everyone.`;      // say here what the two lines above allow
+  const NOTE = `Every ${Dance.kathak ? 'taal with its theka' : 'tala'} and the first two chapters of the library are open to everyone.`;      // say here what a visitor may open
 
   const tier = () => !window.Cloud?.on ? 'member' : Who.student() ? 'student' : !Log.who() || Who.guest?.() ? 'visitor' : Who.teacher() || Cloud.admin?.() ? 'teacher' : !SUBSCRIPTION || Cloud.paid?.() ? 'member' : 'free';       // no gate where there is no login; offline the copies of this browser count
   const shut = () => /visitor|free/.test(tier());
@@ -45,12 +44,13 @@ window.Gate = (() => {
   const levelAhead = id => { const s = scope(); return s ? Math.max(0, COURSE.levels.findIndex(l => l.id === id) - s.i) : 0; };
   const held = n => n > 0 && !!scope()?.closed;              // the teachers keep it closed
   const first = () => LIBRARY.flatMap(s => s.chapters.map(c => s.id + '--' + c.id)).slice(0, CHAPTERS_OPEN);
-  const taal = id => shut() ? TAALS_OPEN.includes(id) : !held(taalAhead(id));
+  const taal = id => shut() || !held(taalAhead(id));
+  const padhant = () => !shut();                             // the nrutyas: recordings with their written bols
   const chapter = (s, c) => shut() ? first().includes(s + '--' + c) : !held(chapterAhead(s, c));
   const level = id => !held(levelAhead(id));
   const quiz = () => !shut();
   // the same for an address: taal.html#raas--aamad, #nayika--ashtanayika--khandita. Sections and menus are open to all
-  const link = h => { const [p, x = ''] = h.split('#'), [a, b] = x.split('--'); return !a || (a === 'syllabus' ? !b ? true : level(b) && (!/--(practice|paper(-2)?)$/.test(x) || quiz()) : /taal/.test(p) || window.TAALS?.some(t => t.id === a) ? taal(a) : !b || !LIBRARY.some(s => s.id === a) || chapter(a, b)); };
+  const link = h => { const [p, x = ''] = h.split('#'), [a, b] = x.split('--'); return !a || (a === 'syllabus' ? !b ? true : level(b) && (!/--(practice|paper(-2)?)$/.test(x) || quiz()) : /taal/.test(p) || window.TAALS?.some(t => t.id === a) ? taal(a) && (!b || !Dance.kathak || padhant()) : !b || !LIBRARY.some(s => s.id === a) || chapter(a, b)); };
 
   const LOCK = '<svg class="lock" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Closed"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V7.8a4 4 0 0 1 8 0V11"/></svg>';
   const css = document.createElement('style');
@@ -69,7 +69,7 @@ dialog.gate{border:0;margin:auto;width:min(520px,calc(100vw - 32px));background:
       box.classList.add('gate'); box.innerHTML = `<h2></h2><p>Your teacher opens this when it is time. It is not part of your level yet, so your own practice comes first.</p><div class="o"><a class="yes" href="./#home">Go to Today</a>${no ? '<button>Close</button>' : ''}</div>`;
       box.querySelector('h2').textContent = name + ' comes later'; return box;
     }
-    box.classList.add('gate'); box.innerHTML = `<h2></h2><p>Make an account to open every taal, the recorded padhants, all chapters and the quizzes. It is free, and it keeps your progress on all your devices.</p><small>${NOTE}</small><div class="o"><a class="yes" href="account.html?new">Create an account</a><a href="account.html">Sign in</a>${no ? '<button>Not now</button>' : ''}</div>`;
+    box.classList.add('gate'); box.innerHTML = `<h2></h2><p>Make an account to open ${Dance.kathak ? 'the nrutyas with their recordings and notation, ' : ''}all chapters and the quizzes. It is free, and it keeps your progress on all your devices.</p><small>${NOTE}</small><div class="o"><a class="yes" href="account.html?new">Create an account</a><a href="account.html">Sign in</a>${no ? '<button>Not now</button>' : ''}</div>`;
     box.querySelector('h2').textContent = name + ' opens with an account'; box.querySelectorAll('.o a').forEach(a => a.addEventListener('click', () => keep(at, name))); return box;
   };
   // a window over the page, for the taal page
@@ -82,5 +82,5 @@ dialog.gate{border:0;margin:auto;width:min(520px,calc(100vw - 32px));background:
   // a quiet line over a page that lies ahead of the student's level
   const LATER = n => n === Infinity ? 'This is not part of your syllabus. Have a look, and then come back to your own work.' : `This belongs to ${COURSE.levels[scope().i + n]?.name || 'a later level'}, ${n === 1 ? 'the next level' : n + ' levels ahead'}. Have a look, and then come back to your own work.`;
   const later = n => n > 0 && scope() ? `<p class="later"><span>${LATER(n)}</span> <a href="./#home">Today</a></p>` : '';
-  return {tier, shut, taal, chapter, level, quiz, link, fill, ask, give, scope, taalAhead, chapterAhead, levelAhead, later, which, line, say, tuned, LOCK, NOTE};
+  return {tier, shut, taal, padhant, chapter, level, quiz, link, fill, ask, give, scope, taalAhead, chapterAhead, levelAhead, later, which, line, say, tuned, LOCK, NOTE};
 })();

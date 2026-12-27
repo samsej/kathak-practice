@@ -199,7 +199,7 @@ button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:va
 <script src="log.js?v=5"></script>
 <script src="cloud.js?v=10"></script>
 <script src="me.js"></script>
-<script src="gate.js?v=5"></script>
+<script src="gate.js?v=6"></script>
 <script src="listen.js?v=3"></script>
 <script src="rehearse.js?v=7"></script>
 <script>
@@ -212,7 +212,7 @@ let base = 0;                                              // tempo to go back t
 const find = id => { const t = TAALS.find(t => t.id === id && Gate.taal(id)) || TAALS[0]; return st.theka2 && t.other || (t.jatis ? BHARATA.jati(t, st.jati) : t); };
 let taal = find(st.taal);
 // a padhant leads the beat: it brings its own tempo, and its own choice of extra sounds on top
-const list = () => PADHANTS[taal.id] || [], find2 = () => list().find(p => p.id === st.pad);
+const list = () => PADHANTS[taal.id] || [], find2 = () => Gate.padhant() ? list().find(p => p.id === st.pad) : undefined;      // a visitor has the theka only
 let pad = find2(), rec = null;
 // the written bols of this padhant: sheet[avartan][beat] = [Roman, Devanagari], or null while only the music plays
 let sheet = null;
@@ -298,6 +298,7 @@ function follow(now) {
   const by = here.top - top - 24;
   scrollTo({top:scrollY + by, behavior:calm.matches || Math.abs(by) > innerHeight / 2 ? 'auto' : 'smooth'});
 }
+const pads = () => { if (list().length) $('pad').innerHTML = '<option value="">None, just the theka</option>' + list().map(p => `<option value="${p.id}">${p.name}${Gate.padhant() ? '' : ' 🔒'}</option>`).join(''); $('pad').value = pad ? pad.id : ''; };
 function layout() {
   shown = null; sheet = read();
   $('name').innerHTML = `${taal.name} <span lang="hi">${taal.hi}</span>`;
@@ -306,8 +307,8 @@ function layout() {
   if (both.other) { const d = both.beats.findIndex((b, k) => b.key !== both.other.beats[k].key); $('which').innerHTML = [both, both.other].map((t, k) => `<option value="${k}">${t.beats[d].bol[st.script]} on beat ${d + 1}</option>`).join(''); $('which').value = +!!st.theka2; }
   if (taal.jatis) { $('alt').hidden = false; $('alt').firstChild.textContent = 'Jati '; $('which').innerHTML = Object.entries(taal.jatis).map(([k, n]) => `<option value="${k}">${n}</option>`).join(''); $('which').value = taal.jati; }
   $('lead').hidden = !list().length;
-  if (list().length) $('pad').innerHTML = '<option value="">None, just the theka</option>' + list().map(p => `<option value="${p.id}">${p.name}</option>`).join('');
-  $('pad').value = pad ? pad.id : ''; $('rounds').hidden = $('own').hidden = !pad;
+  pads();
+  $('rounds').hidden = $('own').hidden = !pad;
   if (pad) { $('round').innerHTML = Array.from({length:pad.cycles}, (_, k) => `<option value="${k}">${k + 1} of ${pad.cycles}${k === pad.cycles - 1 ? ', landing' : ''}</option>`).join(''); $('own').textContent = `Recorded tempo, ${pad.bpm}`; }
   // where claps and khalis fall inside a group too, the heading names each one with its beat
   const inside = vi => taal.beats.flatMap((b, k) => b.v !== vi || b.j ? [] : [k === 0 ? 'X  Sam, clap' : b.mark === '0' ? `0  Khali on ${k + 1}` : `${b.mark}  Clap on ${k + 1}`]).join(', ');
@@ -444,15 +445,15 @@ const names = () => {
   $('taal').innerHTML = !near || !mine.length ? TAALS.map(one).join('') : `<optgroup label="Your level">${mine.map(one).join('')}</optgroup>${rest.length ? `<optgroup label="Beyond your level">${rest.map(one).join('')}</optgroup>` : ''}`;
   if (v && [...$('taal').options].some(o => o.value === v)) $('taal').value = v; else if ($('taal').options.length && v) $('taal').value = taal.id;
 };
-names(); for (const e of ['kathak-synced', 'kathak-class']) addEventListener(e, names);
-// a taal that needs an account: say so, and stay with the one that is open
-const refuse = (id, more = '') => { if (Gate.taal(id)) return false; Gate.ask(TAALS.find(t => t.id === id).name, `taal.html#${id}${more && '--' + more}`); return true; };
+names(); for (const e of ['kathak-synced', 'kathak-class']) addEventListener(e, () => { names(); pads(); });
+// a taal the teachers keep closed, or a nrutya without an account: say so, and stay with what is open
+const refuse = (id, more = '') => { const t = TAALS.find(t => t.id === id), p = KATHAK && !Gate.padhant() && PADHANTS[id]?.find(p => p.id === more); if (Gate.taal(id) && !p) return false; Gate.ask(p ? `${p.name} in ${t.name}` : t.name, `taal.html#${id}${more && '--' + more}`); return true; };
 // a new taal or padhant starts from its first sam
 function lead() { chosen = false; pad = find2(); sheet = read(); cyc = at = 0; handsUp = false; $('padsay').textContent = ''; if (pad) Sound.load(`padhants/${pad.id}.mp3`).catch(() => {}); }
 // taal.html#raas opens a taal, taal.html#raas--aamad one of its padhants
 function linked() {
-  const [t, p = ''] = decodeURIComponent(location.hash.slice(1)).replace('choti-sawari', 'pancham-sawari').split('--'); if (!TAALS.some(x => x.id === t)) return;
-  history.replaceState(null, '', location.pathname + location.search); if (refuse(t, p)) return;
+  let [t, p = ''] = decodeURIComponent(location.hash.slice(1)).replace('choti-sawari', 'pancham-sawari').split('--'); if (!TAALS.some(x => x.id === t)) return;
+  history.replaceState(null, '', location.pathname + location.search); if (refuse(t, p)) { if (!Gate.taal(t)) return; p = ''; }      // a visitor who followed a link to a nrutya gets its theka
   stop(); st.taal = t; st.pad = p; if (!KATHAK && p) st.jati = p; taal = find(t); lead(); tempo(st.tempos[key()] || home()); controls(); layout(); still(); show(); scrollTo(0, 0);
 }
 // what the page reader says here (read.js): the taal, then its claps, khali, fingers or steps, shown while they are told
@@ -484,7 +485,7 @@ window.pageStory = () => {
   return out;
 };
 addEventListener('hashchange', linked);
-$('pad').onchange = e => { const on = playing; stop(); st.pad = e.target.value; lead(); tempo(st.tempos[key()] || home()); controls(); layout(); still(); show(); if (on) play(0); };
+$('pad').onchange = e => { if (refuse(taal.id, e.target.value)) { e.target.value = ''; return; } const on = playing; stop(); st.pad = e.target.value; lead(); tempo(st.tempos[key()] || home()); controls(); layout(); still(); show(); if (on) play(0); };
 let chosen = false;                                        // a cycle picked while stopped is where Play begins
 $('round').onchange = e => { const on = playing; cyc = +e.target.value; if (on) play(0, false); else { go(0); chosen = true; } };
 $('own').onclick = () => tempo(pad.bpm);

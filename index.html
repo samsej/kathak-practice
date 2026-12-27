@@ -233,7 +233,7 @@ fieldset button:disabled{cursor:default;color:var(--ink);opacity:1}fieldset .rig
 <script src="log.js?v=5"></script>
 <script src="cloud.js?v=10"></script>
 <script src="me.js"></script>
-<script src="gate.js?v=5"></script>
+<script src="gate.js?v=6"></script>
 <script src="questions.js?v=6"></script>
 <script src="papers.js?v=2"></script>
 <script src="asks.js?v=5"></script>
@@ -349,7 +349,7 @@ function syllabus() {
 function target(t) {
   if (t.startsWith('taal:')) {
     const [id, p] = t.slice(5).split('--'), name = TAALS.find(x => x.id === id).name, words = p && p.replace(id + '-', '').split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
-    return {href:`taal.html#${t.slice(5)}`, name:!words ? name : Dance.kathak ? words : `${words} ${name}`, sort:words && Dance.kathak ? 'rec' : 'taal', open:Gate.taal(id)};
+    return {href:`taal.html#${t.slice(5)}`, name:!words ? name : Dance.kathak ? words : `${words} ${name}`, sort:words && Dance.kathak ? 'rec' : 'taal', open:Gate.link(`taal.html#${t.slice(5)}`)};
   }
   const [a, b, x] = t.split('--'), f = HUB.find(a, b), it = x && HUB.parse(f.c).flatMap(q => q.t === 'slides' ? q.items.map(i => [i.id, i.name]) : q.t === 'items' ? STEPS[q.id].items : []).find(i => i[0] === x);
   return {href:'#' + t, name:it ? it[1] : f.c ? f.c.name : f.s.name, sort:'read', open:!b || Gate.chapter(a, b), had:!!b && !!st.read[a + '--' + b]};

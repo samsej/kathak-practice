@@ -143,7 +143,7 @@ let kill = false; const keep = () => { kill = false; $('#del').textContent = 'De
 $('#delno').onclick = keep;
 $('#del').onclick = async e => {
   if (!kill) { kill = true; e.target.textContent = 'Yes, delete everything'; $('#delno').hidden = false; return say($('#delsay'), 'Are you sure? Your name, email, history and scores will be gone for good.', true); }
-  e.target.disabled = true; const r = await c.rpc('delete_account').then(r => r, x => ({error:x})); e.target.disabled = false; if (r.error) return say($('#delsay'), why(r.error), true);
+  e.target.disabled = true; const r = await Cloud.unfilmAll().then(() => c.rpc('delete_account')).then(r => r, x => ({error:x})); e.target.disabled = false; if (r.error) return say($('#delsay'), why(r.error), true);
   const me = Cloud.who(); localStorage.removeItem('kathak-login'); Cloud.leave(me, true); await c.auth.signOut({scope:'local'}).catch(() => {});
   show('out'); tab(false); say($('#fin'), 'Your account is deleted.');
 };

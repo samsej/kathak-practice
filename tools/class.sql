@@ -147,6 +147,44 @@ create table if not exists public.class_visits (                               -
   primary key (student_id, day)
 );
 
+-- === since 27 December: videos a student sends to the teachers, and what the teachers say about them ===
+-- the file lies in the private store 'class-videos' as <class>/<student>/<id>.<kind>. It is taken away 30 days after the answer; the words stay
+create table if not exists public.class_videos (
+  id uuid primary key default gen_random_uuid(),
+  class_id uuid not null,
+  student_id uuid not null,
+  title text not null check (char_length(btrim(title)) between 1 and 120),
+  u text not null default '' check (char_length(u) <= 200),                     -- the page of this site it belongs to
+  note text not null default '' check (char_length(note) <= 1000),             -- the student's question
+  secs numeric(6,1) not null check (secs > 0 and secs <= 200),
+  bytes int not null check (bytes > 0 and bytes <= 50000000),
+  kind text not null check (kind in ('mp4','webm')),
+  at timestamptz not null default now(),
+  ready boolean not null default false,                                        -- the file has arrived
+  kept boolean not null default true,                                          -- the file is still there
+  say text not null default '' check (char_length(say) <= 4000),               -- the teacher's answer as a whole
+  again boolean not null default false,                                        -- practise, and send it once more
+  by_name text not null default '',
+  reviewed timestamptz,
+  seen timestamptz,                                                            -- when the student read the answer
+  foreign key (student_id, class_id) references public.class_students (id, class_id) on delete cascade
+);
+create index if not exists class_videos_class on public.class_videos (class_id, at);
+create index if not exists class_videos_student on public.class_videos (student_id, at);
+create table if not exists public.class_video_notes (                          -- one moment of a video; x and y are the place of the ring, from 0 to 1
+  id uuid primary key default gen_random_uuid(),
+  video_id uuid not null references public.class_videos on delete cascade,
+  t numeric(6,1) not null check (t >= 0 and t <= 200),
+  tag text not null check (tag in ('good','pose','hands','feet','taal','face','other')),
+  body text not null default '' check (char_length(body) <= 1000),
+  x real check (x between 0 and 1),
+  y real check (y between 0 and 1),
+  by_name text not null default '',
+  at timestamptz not null default now(),
+  check ((x is null) = (y is null))
+);
+create index if not exists class_video_notes_video on public.class_video_notes (video_id, t);
+
 -- === who is who ===
 create or replace function public.teaches(c uuid) returns boolean language sql stable security definer set search_path = '' as
   $$ select exists (select 1 from public.class_teachers where class_id = c and user_id = auth.uid()) $$;
@@ -159,9 +197,16 @@ create or replace function public.my_seat(s uuid) returns boolean language sql s
 -- is something for this batch, or this one student, meant for me?
 create or replace function public.for_me(c uuid, b text, s uuid) returns boolean language sql stable security definer set search_path = '' as
   $$ select exists (select 1 from public.class_students where class_id = c and user_id = auth.uid() and left_on is null and (s is null or s = id) and (b = '' or b = batch)) $$;
+-- a video: 'teach' for a teacher of its class, 'own' for the student who sent it, 'told' for that student once it is answered
+create or replace function public.my_video(v uuid, part text) returns boolean language sql stable security definer set search_path = '' as
+  $$ select exists (select 1 from public.class_videos x where x.id = v and case part when 'teach' then public.teaches(x.class_id) when 'own' then public.my_seat(x.student_id) when 'told' then x.reviewed is not null and public.my_seat(x.student_id) else false end) $$;
+-- the file of a video: 'put' while it is on its way, by the student who sends it; 'use' (watch, remove) by that student and the teachers
+create or replace function public.may_film(n text, part text) returns boolean language sql stable security definer set search_path = '' as
+  $$ select exists (select 1 from public.class_videos v where v.id::text = split_part(split_part(n, '/', 3), '.', 1) and n = v.class_id || '/' || v.student_id || '/' || v.id || '.' || v.kind
+    and case part when 'put' then not v.ready and public.my_seat(v.student_id) and public.attends(v.class_id) when 'use' then public.my_seat(v.student_id) or public.teaches(v.class_id) else false end) $$;
 
 do $$ declare t text; p record; begin
-  foreach t in array array['classes','class_teachers','class_students','class_private','class_invites','class_days','attendance','class_posts','class_done','class_reports','class_batches','class_fees','class_talk','class_visits'] loop
+  foreach t in array array['classes','class_teachers','class_students','class_private','class_invites','class_days','attendance','class_posts','class_done','class_reports','class_batches','class_fees','class_talk','class_visits','class_videos','class_video_notes'] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('revoke all on public.%I from anon, authenticated', t);
     for p in select policyname from pg_policies where schemaname = 'public' and tablename = t loop execute format('drop policy %I on public.%I', p.policyname, t); end loop;
@@ -178,6 +223,8 @@ grant select, insert (class_id, student_id, period, d, shared), update (class_id
 grant select, insert, update, delete on public.class_batches, public.class_fees to authenticated;
 grant select, insert (class_id, student_id, body) on public.class_talk to authenticated;
 grant select on public.class_visits to authenticated;
+grant select, insert (id, class_id, student_id, title, u, note, secs, bytes, kind), delete on public.class_videos to authenticated;
+grant select, insert (video_id, t, tag, body, x, y), delete on public.class_video_notes to authenticated;
 
 create policy see on public.classes for select to authenticated using (public.teaches(id) or public.attends(id));
 create policy set on public.classes for update to authenticated using (public.is_guru(id)) with check (public.is_guru(id));
@@ -202,6 +249,23 @@ create policy own   on public.class_fees for select to authenticated using (publ
 create policy see   on public.class_talk for select to authenticated using (public.teaches(class_id) or public.my_seat(student_id));
 create policy tell  on public.class_talk for insert to authenticated with check (public.teaches(class_id) or (public.my_seat(student_id) and public.attends(class_id)));
 create policy teach on public.class_visits for select to authenticated using (public.teaches((select class_id from public.class_students where id = student_id)));
+create policy see   on public.class_videos for select to authenticated using (public.teaches(class_id) or public.my_seat(student_id));
+create policy send  on public.class_videos for insert to authenticated with check (public.my_seat(student_id) and public.attends(class_id));
+create policy drop_ on public.class_videos for delete to authenticated using (public.teaches(class_id) or public.my_seat(student_id));
+create policy teach on public.class_video_notes for all to authenticated using (public.my_video(video_id, 'teach')) with check (public.my_video(video_id, 'teach'));
+create policy told  on public.class_video_notes for select to authenticated using (public.my_video(video_id, 'told'));
+-- the store of the files: private, 50 MB a file. Outside Supabase (a test database) there is none
+do $$ begin
+  if to_regclass('storage.objects') is null then return; end if;
+  insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values ('class-videos', 'class-videos', false, 50000000, array['video/mp4','video/webm'])
+    on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+  drop policy if exists class_videos_put on storage.objects;
+  drop policy if exists class_videos_see on storage.objects;
+  drop policy if exists class_videos_drop on storage.objects;
+  create policy class_videos_put  on storage.objects for insert to authenticated with check (bucket_id = 'class-videos' and public.may_film(name, 'put'));
+  create policy class_videos_see  on storage.objects for select to authenticated using (bucket_id = 'class-videos' and public.may_film(name, 'use'));
+  create policy class_videos_drop on storage.objects for delete to authenticated using (bucket_id = 'class-videos' and public.may_film(name, 'use'));
+end $$;
 
 -- === what happens by itself ===
 create or replace function public.new_code() returns text language sql volatile set search_path = '' as $$ select replace(gen_random_uuid()::text, '-', '') $$;
@@ -258,7 +322,52 @@ end $$;
 drop trigger if exists talk_by on public.class_talk;
 create trigger talk_by before insert on public.class_talk for each row execute function public.talk_by();
 
+-- the store of the free plan holds 1 GB for the whole site: ten waiting videos for one student, and 900 MB in all
+create or replace function public.video_new() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  perform pg_advisory_xact_lock(727274);
+  if (select count(*) from public.class_videos where student_id = new.student_id and kept and reviewed is null) >= 10 then raise exception 'too many videos'; end if;
+  if (select coalesce(sum(bytes), 0) from public.class_videos where kept) + new.bytes > 900000000 then raise exception 'no room for videos'; end if;
+  return new;
+end $$;
+drop trigger if exists video_new on public.class_videos;
+create trigger video_new before insert on public.class_videos for each row execute function public.video_new();
+create or replace function public.video_note_by() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if (select count(*) from public.class_video_notes where video_id = new.video_id) >= 100 then raise exception 'too many notes'; end if;
+  new.by_name := coalesce((select t.name from public.class_teachers t join public.class_videos v on v.class_id = t.class_id where v.id = new.video_id and t.user_id = auth.uid()), ''); return new;
+end $$;
+drop trigger if exists video_note_by on public.class_video_notes;
+create trigger video_note_by before insert on public.class_video_notes for each row execute function public.video_note_by();
+
 -- === what the page calls ===
+-- the file has arrived: its true size is taken from the store. Only then do the teachers see the video
+create or replace function public.video_ready(v uuid) returns void language plpgsql security definer set search_path = '' as $$
+declare n bigint;
+begin
+  if not public.my_video(v, 'own') then raise exception 'not yours'; end if;
+  select (o.metadata->>'size')::bigint into n from storage.objects o join public.class_videos x on o.name = x.class_id || '/' || x.student_id || '/' || x.id || '.' || x.kind where x.id = v and o.bucket_id = 'class-videos';
+  if n is null then raise exception 'no file'; end if;
+  update public.class_videos set ready = true, bytes = greatest(1, least(n, 50000000)), at = now() where id = v and not ready;
+end $$;
+-- the answer goes to the student, whole; sending it again changes it
+create or replace function public.video_answer(v uuid, words text, once_more boolean) returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.my_video(v, 'teach') then raise exception 'not yours'; end if;
+  update public.class_videos x set say = btrim(words), again = once_more, reviewed = now(), seen = null, by_name = coalesce((select t.name from public.class_teachers t where t.class_id = x.class_id and t.user_id = auth.uid()), '') where x.id = v and x.ready;
+end $$;
+create or replace function public.video_seen(v uuid) returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.my_video(v, 'told') then raise exception 'not yours'; end if;
+  update public.class_videos set seen = now() where id = v and seen is null;
+end $$;
+-- after the file was removed from the store: the words stay, the place is free again
+create or replace function public.video_gone(v uuid) returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if not (public.my_video(v, 'teach') or public.my_video(v, 'own')) then raise exception 'not yours'; end if;
+  if exists (select 1 from storage.objects o join public.class_videos x on o.name = x.class_id || '/' || x.student_id || '/' || x.id || '.' || x.kind where x.id = v and o.bucket_id = 'class-videos') then raise exception 'the file is still there'; end if;
+  update public.class_videos set kept = false where id = v;
+end $$;
 -- the other side's messages in one thread are read now
 create or replace function public.talk_seen(s uuid) returns void language plpgsql security definer set search_path = '' as $$
 declare t boolean := public.teaches((select class_id from public.class_students where id = s));
@@ -356,12 +465,14 @@ create or replace function public.my_classes() returns jsonb language sql stable
     select 1 o, c.name n, jsonb_build_object('id', c.id, 'name', c.name, 'logo', c.logo, 'year_start', c.year_start, 'goal', c.goal, 'role', t.role, 'dance', c.dance, 'money', c.money,
       'batches', (select coalesce(jsonb_agg(jsonb_build_object('name', b.name, 'level', b.level, 'reach', b.reach, 'plan', b.plan) order by b.name), '[]') from public.class_batches b where b.class_id = c.id),
       'unread', (select count(*) from public.class_talk m where m.class_id = c.id and m.seen is null and not m.teacher),
+      'videos', (select count(*) from public.class_videos v where v.class_id = c.id and v.ready and v.kept and v.reviewed is null),
       'students', (select count(*) from public.class_students s where s.class_id = c.id and s.left_on is null)) j
     from public.class_teachers t join public.classes c on c.id = t.class_id where t.user_id = auth.uid()
     union all
     select 2, c.name, jsonb_build_object('id', c.id, 'name', c.name, 'logo', c.logo, 'year_start', c.year_start, 'goal', c.goal, 'role', 'student', 'seat', s.id, 'student', s.name, 'joined', s.joined, 'dance', c.dance, 'money', c.money,
       'batch', s.batch, 'level', coalesce(nullif(s.level, ''), b.level, ''), 'reach', coalesce(b.reach, 'guided'), 'plan', coalesce(b.plan, '[]'), 'meets', coalesce(b.meets, ''),
       'unread', (select count(*) from public.class_talk m where m.student_id = s.id and m.seen is null and m.teacher),
+      'videos', (select count(*) from public.class_videos v where v.student_id = s.id and v.reviewed is not null and v.seen is null),
       'owed', (select count(*) from public.class_fees f where f.student_id = s.id and f.paid is null and (f.due is null or f.due <= current_date + 7)),
       'lessons', (select coalesce(jsonb_agg(jsonb_build_object('day', q.day, 'starts', q.starts, 'plan', q.plan, 'links', q.links) order by q.day, q.starts), '[]') from (select * from public.class_days d where d.class_id = c.id and d.day between current_date - 1 and current_date + 30 and (d.batch = '' or d.batch = s.batch) and (d.starts <> '' or d.plan <> '') order by d.day, d.starts limit 4) q),
       'todo', (select count(*) from public.class_posts p where p.class_id = c.id and (p.student_id is null or p.student_id = s.id) and (p.batch = '' or p.batch = s.batch) and not exists (select 1 from public.class_done d where d.post_id = p.id and d.student_id = s.id)))
@@ -404,9 +515,9 @@ begin
 end $$;
 
 do $$ declare f text; begin
-  for f in select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname in ('teaches','is_guru','attends','my_seat','for_me','new_code','seat_change','seat_new','teacher_gone','signed_by','make_class','delete_class','invite_teacher','set_teacher','look_join','join_class','unlink_student','post_done','talk_by','talk_seen','here_today','name_batch','my_classes','num','class_figures','student_log') loop
+  for f in select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname in ('teaches','is_guru','attends','my_seat','for_me','new_code','seat_change','seat_new','teacher_gone','signed_by','make_class','delete_class','invite_teacher','set_teacher','look_join','join_class','unlink_student','post_done','talk_by','talk_seen','here_today','name_batch','my_classes','num','my_video','may_film','video_new','video_note_by','video_ready','video_answer','video_seen','video_gone','class_figures','student_log') loop
     execute 'revoke all on function ' || f || ' from public, anon, authenticated';
-    if f !~ '(new_code|seat_change|seat_new|teacher_gone|signed_by|talk_by|num)\(' then execute 'grant execute on function ' || f || ' to authenticated'; end if;
+    if f !~ '(new_code|seat_change|seat_new|teacher_gone|signed_by|talk_by|num|video_new|video_note_by)\(' then execute 'grant execute on function ' || f || ' to authenticated'; end if;
   end loop;
 end $$;
 grant execute on function public.look_join(text) to anon;

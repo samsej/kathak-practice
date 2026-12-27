@@ -185,6 +185,32 @@ create table if not exists public.class_video_notes (                          -
 );
 create index if not exists class_video_notes_video on public.class_video_notes (video_id, t);
 
+-- === since 27 December, afternoon: live classes ===
+-- Picture and sound go straight between the guru's device and each student's. Here stand only who is there and the letters with which two devices
+-- find each other (offer and answer); they are removed when the class ends. Nobody reads or writes these tables but through the functions below
+create table if not exists public.class_live (
+  id uuid primary key default gen_random_uuid(),
+  class_id uuid not null references public.classes on delete cascade,
+  batch text not null default '' check (char_length(batch) <= 40),
+  host uuid not null references auth.users on delete cascade,
+  by_name text not null default '',
+  day date not null,                                                           -- the guru's own day, for the register
+  started timestamptz not null default now(),
+  beat timestamptz not null default now(),                                     -- when the guru's page was last heard of
+  ended timestamptz
+);
+create index if not exists class_live_open on public.class_live (class_id) where ended is null;
+create table if not exists public.class_live_seats (
+  live_id uuid not null references public.class_live on delete cascade,
+  student_id uuid not null references public.class_students on delete cascade,
+  key uuid not null,                                                           -- a new one for each try to connect
+  offer text not null default '' check (char_length(offer) <= 60000),
+  answer text not null default '' check (char_length(answer) <= 60000),
+  seen timestamptz not null default now(),
+  sent_out boolean not null default false,                                     -- the guru closed the door for this student
+  primary key (live_id, student_id)
+);
+
 -- === who is who ===
 create or replace function public.teaches(c uuid) returns boolean language sql stable security definer set search_path = '' as
   $$ select exists (select 1 from public.class_teachers where class_id = c and user_id = auth.uid()) $$;
@@ -206,7 +232,7 @@ create or replace function public.may_film(n text, part text) returns boolean la
     and case part when 'put' then not v.ready and public.my_seat(v.student_id) and public.attends(v.class_id) when 'use' then public.my_seat(v.student_id) or public.teaches(v.class_id) else false end) $$;
 
 do $$ declare t text; p record; begin
-  foreach t in array array['classes','class_teachers','class_students','class_private','class_invites','class_days','attendance','class_posts','class_done','class_reports','class_batches','class_fees','class_talk','class_visits','class_videos','class_video_notes'] loop
+  foreach t in array array['classes','class_teachers','class_students','class_private','class_invites','class_days','attendance','class_posts','class_done','class_reports','class_batches','class_fees','class_talk','class_visits','class_videos','class_video_notes','class_live','class_live_seats'] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('revoke all on public.%I from anon, authenticated', t);
     for p in select policyname from pg_policies where schemaname = 'public' and tablename = t loop execute format('drop policy %I on public.%I', p.policyname, t); end loop;
@@ -375,6 +401,66 @@ begin
   if not (t or public.my_seat(s)) then raise exception 'not yours'; end if;
   update public.class_talk set seen = now() where student_id = s and seen is null and teacher <> t;
 end $$;
+-- === the live class ===
+-- the student's own place in a live class that is open and meant for them; null for everybody else
+create or replace function public.live_seat(l uuid) returns uuid language sql stable security definer set search_path = '' as $$
+  select s.id from public.class_live v join public.class_students s on s.class_id = v.class_id and s.user_id = auth.uid() and s.left_on is null and (v.batch = '' or v.batch = s.batch) where v.id = l and v.ended is null $$;
+create or replace function public.live_host(l uuid) returns boolean language sql stable security definer set search_path = '' as
+  $$ select exists (select 1 from public.class_live v where v.id = l and v.host = auth.uid() and v.ended is null and public.teaches(v.class_id)) $$;
+create or replace function public.live_member(l uuid) returns boolean language sql stable security definer set search_path = '' as
+  $$ select public.live_host(l) or public.live_seat(l) is not null $$;
+create or replace function public.live_start(c uuid, b text, d date) returns uuid language plpgsql security definer set search_path = '' as $$
+declare l uuid;
+begin
+  if not public.teaches(c) then raise exception 'not your class'; end if; if abs(d - current_date) > 1 then raise exception 'wrong day'; end if;
+  perform 1 from public.classes where id = c for update;
+  if exists (select 1 from public.class_live where class_id = c and ended is null and host <> auth.uid() and beat > now() - interval '1 minute' and (batch = b or batch = '' or b = '')) then raise exception 'another live class'; end if;
+  delete from public.class_live_seats where live_id in (select id from public.class_live where class_id = c and (ended is not null or host = auth.uid() or batch = b or batch = '' or b = ''));
+  update public.class_live set ended = now() where class_id = c and ended is null and (host = auth.uid() or batch = b or batch = '' or b = '');
+  insert into public.class_live (class_id, batch, host, by_name, day) values (c, b, auth.uid(), coalesce((select name from public.class_teachers where class_id = c and user_id = auth.uid()), ''), d) returning id into l;
+  return l;
+end $$;
+create or replace function public.live_end(l uuid) returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if not exists (select 1 from public.class_live v where v.id = l and public.teaches(v.class_id)) then raise exception 'not your class'; end if;
+  update public.class_live set ended = now() where id = l and ended is null; delete from public.class_live_seats where live_id = l;
+end $$;
+-- the guru's page asks this every two seconds: who is at the door (with an offer) and who is still there
+create or replace function public.live_room(l uuid) returns jsonb language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.live_host(l) then raise exception 'not open'; end if;
+  update public.class_live set beat = now() where id = l and beat < now() - interval '8 seconds';
+  return (select coalesce(jsonb_agg(jsonb_build_object('s', x.student_id, 'name', s.name, 'key', x.key, 'offer', case when x.answer = '' then x.offer else '' end) order by s.name), '[]')
+    from public.class_live_seats x join public.class_students s on s.id = x.student_id where x.live_id = l and not x.sent_out and x.key is not null and x.offer <> '' and x.seen > now() - interval '40 seconds');
+end $$;
+-- the guru lets a student in: the register says present, unless it says something already
+create or replace function public.live_answer(l uuid, s uuid, k uuid, words text) returns boolean language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.live_host(l) then raise exception 'not open'; end if;
+  update public.class_live_seats set answer = words where live_id = l and student_id = s and key = k and not sent_out; if not found then return false; end if;
+  insert into public.attendance (class_id, student_id, day, mark) select v.class_id, s, v.day, 'p' from public.class_live v where v.id = l on conflict do nothing;
+  return true;
+end $$;
+create or replace function public.live_out(l uuid, s uuid) returns void language plpgsql security definer set search_path = '' as $$
+begin if not public.live_host(l) then raise exception 'not open'; end if; update public.class_live_seats set sent_out = true, offer = '', answer = '' where live_id = l and student_id = s; end $$;
+-- a student knocks, with a new key and offer each time
+create or replace function public.live_knock(l uuid, k uuid, words text) returns void language plpgsql security definer set search_path = '' as $$
+declare me uuid := public.live_seat(l);
+begin
+  if me is null then raise exception 'not open'; end if;
+  if exists (select 1 from public.class_live_seats where live_id = l and student_id = me and sent_out) then raise exception 'sent out'; end if;
+  if (select count(*) from public.class_live_seats where live_id = l and student_id <> me and offer <> '' and seen > now() - interval '40 seconds') >= 12 then raise exception 'live class full'; end if;
+  insert into public.class_live_seats (live_id, student_id, key, offer) values (l, me, k, words) on conflict (live_id, student_id) do update set key = excluded.key, offer = excluded.offer, answer = '', seen = now();
+end $$;
+create or replace function public.live_look(l uuid, k uuid) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare me uuid := public.live_seat(l); r record;
+begin
+  if me is null then return jsonb_build_object('open', false); end if;
+  update public.class_live_seats set seen = now() where live_id = l and student_id = me and key = k returning answer, sent_out into r;
+  return jsonb_build_object('open', true, 'here', (select beat > now() - interval '40 seconds' from public.class_live where id = l), 'mine', r.answer is not null and not r.sent_out, 'answer', coalesce(r.answer, ''));
+end $$;
+create or replace function public.live_leave(l uuid, k uuid) returns void language sql security definer set search_path = '' as
+  $$ update public.class_live_seats set offer = '', answer = '' where live_id = l and student_id = public.live_seat(l) and key = k $$;
 -- a student opened the site today; the day of the student's own clock, never far from the server's
 create or replace function public.here_today(d date) returns void language plpgsql security definer set search_path = '' as $$
 begin
@@ -465,6 +551,7 @@ create or replace function public.my_classes() returns jsonb language sql stable
     select 1 o, c.name n, jsonb_build_object('id', c.id, 'name', c.name, 'logo', c.logo, 'year_start', c.year_start, 'goal', c.goal, 'role', t.role, 'dance', c.dance, 'money', c.money,
       'batches', (select coalesce(jsonb_agg(jsonb_build_object('name', b.name, 'level', b.level, 'reach', b.reach, 'plan', b.plan) order by b.name), '[]') from public.class_batches b where b.class_id = c.id),
       'unread', (select count(*) from public.class_talk m where m.class_id = c.id and m.seen is null and not m.teacher),
+      'live', (select jsonb_build_object('id', v.id, 'batch', v.batch) from public.class_live v where v.class_id = c.id and v.host = auth.uid() and v.ended is null and v.started > now() - interval '12 hours' order by v.started desc limit 1),
       'videos', (select count(*) from public.class_videos v where v.class_id = c.id and v.ready and v.kept and v.reviewed is null),
       'students', (select count(*) from public.class_students s where s.class_id = c.id and s.left_on is null)) j
     from public.class_teachers t join public.classes c on c.id = t.class_id where t.user_id = auth.uid()
@@ -472,6 +559,7 @@ create or replace function public.my_classes() returns jsonb language sql stable
     select 2, c.name, jsonb_build_object('id', c.id, 'name', c.name, 'logo', c.logo, 'year_start', c.year_start, 'goal', c.goal, 'role', 'student', 'seat', s.id, 'student', s.name, 'joined', s.joined, 'dance', c.dance, 'money', c.money,
       'batch', s.batch, 'level', coalesce(nullif(s.level, ''), b.level, ''), 'reach', coalesce(b.reach, 'guided'), 'plan', coalesce(b.plan, '[]'), 'meets', coalesce(b.meets, ''),
       'unread', (select count(*) from public.class_talk m where m.student_id = s.id and m.seen is null and m.teacher),
+      'live', (select jsonb_build_object('id', v.id, 'by', v.by_name) from public.class_live v where v.class_id = c.id and v.ended is null and v.beat > now() - interval '1 minute' and (v.batch = '' or v.batch = s.batch) order by v.started desc limit 1),
       'videos', (select count(*) from public.class_videos v where v.student_id = s.id and v.reviewed is not null and v.seen is null),
       'owed', (select count(*) from public.class_fees f where f.student_id = s.id and f.paid is null and (f.due is null or f.due <= current_date + 7)),
       'lessons', (select coalesce(jsonb_agg(jsonb_build_object('day', q.day, 'starts', q.starts, 'plan', q.plan, 'links', q.links) order by q.day, q.starts), '[]') from (select * from public.class_days d where d.class_id = c.id and d.day between current_date - 1 and current_date + 30 and (d.batch = '' or d.batch = s.batch) and (d.starts <> '' or d.plan <> '') order by d.day, d.starts limit 4) q),
@@ -515,7 +603,7 @@ begin
 end $$;
 
 do $$ declare f text; begin
-  for f in select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname in ('teaches','is_guru','attends','my_seat','for_me','new_code','seat_change','seat_new','teacher_gone','signed_by','make_class','delete_class','invite_teacher','set_teacher','look_join','join_class','unlink_student','post_done','talk_by','talk_seen','here_today','name_batch','my_classes','num','my_video','may_film','video_new','video_note_by','video_ready','video_answer','video_seen','video_gone','class_figures','student_log') loop
+  for f in select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname in ('teaches','is_guru','attends','my_seat','for_me','new_code','seat_change','seat_new','teacher_gone','signed_by','make_class','delete_class','invite_teacher','set_teacher','look_join','join_class','unlink_student','post_done','talk_by','talk_seen','here_today','name_batch','my_classes','num','my_video','may_film','video_new','video_note_by','video_ready','video_answer','video_seen','video_gone','live_seat','live_host','live_member','live_start','live_end','live_room','live_answer','live_out','live_knock','live_look','live_leave','class_figures','student_log') loop
     execute 'revoke all on function ' || f || ' from public, anon, authenticated';
     if f !~ '(new_code|seat_change|seat_new|teacher_gone|signed_by|talk_by|num|video_new|video_note_by)\(' then execute 'grant execute on function ' || f || ' to authenticated'; end if;
   end loop;

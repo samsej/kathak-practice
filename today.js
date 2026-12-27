@@ -49,6 +49,7 @@ window.Today = (() => {
     const [n, ...rest] = s.lessons || [], had = w.plan.filter(x => did(x).ok).length, at = (t = '') => `#class--${s.id}${t ? '--' + t : ''}`, left = L ? Levels.all(L).filter(x => !Levels.done(L, x)) : [];
     app.innerHTML = `<section id="td" class="band"><div class="hi"><div><h1>Namaste${s.preview ? '' : ', ' + esc(who?.first || s.student)}</h1><p>${esc([new Date().toLocaleDateString(undefined, {weekday:'long', day:'numeric', month:'long'}), s.batch, L?.name].filter(Boolean).join(' · '))}</p></div></div>
       <div class="g"><div>
+        ${s.live ? `<div class="box next"><h2>Your class is live</h2><p class="when">${esc(s.live.by)} is waiting for you.</p><div class="o"><a class="go" href="${at('live')}">Join now</a></div></div>` : ''}
         ${n ? `<div class="box next"><h2>Next lesson</h2><p class="when">${esc([day(n.day), clock(n.starts)].filter(Boolean).join(', '))}</p>${n.plan ? `<p class="plan">${esc(n.plan)}</p>` : ''}${links(n.links)}${rest.length ? `<small>After that: ${rest.map(x => esc([day(x.day), clock(x.starts)].filter(Boolean).join(', '))).join('; ')}</small>` : ''}</div>` : s.meets ? `<div class="box next"><h2>Your lessons</h2><p class="when">${esc(s.meets)}</p></div>` : ''}
         <div class="box"><h2>Practise now${w.plan.length ? ` <small>${had} of ${w.plan.length} today</small>` : ''}</h2>${w.plan.length ? tasks(w.plan) + (had === w.plan.length ? '<p style="margin-top:12px"><b>All done for today. Well practised.</b></p>' : w.own ? '<p class="soft" style="margin-top:12px">Picked from your level, until your teacher chooses.</p>' : '') : `<p class="soft">Your teacher has not chosen anything yet. <a href="taal.html">Practise a ${Dance.taal.toLowerCase()}</a> meanwhile.</p>`}</div>
         ${ask ? `<div class="box q"><h2>Question of the day</h2><p>${ask.q.q}</p>${ask.o.map((t, i) => `<button data-a="${i}">${t}</button>`).join('')}<p role="status"></p></div>` : ''}
@@ -64,5 +65,7 @@ window.Today = (() => {
       says.textContent = ok ? (first ? 'Correct. ' : 'Yes, now it is right. ') + plain(ask.q.why || '') : 'Not this one. Try again.'; if (first) Asks.told(ask.q, ok); f.dataset.tried = 1;
     };
   }
+  // a live class shows here within half a minute, while the page is in view
+  setInterval(() => { const s = Who.student(); if (s && 'live' in s && !s.preview && !document.hidden && document.querySelector('#td')) Cloud.classes(true).catch(() => {}); }, 25e3);
   return {page, links};
 })();

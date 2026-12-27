@@ -52,7 +52,7 @@ window.Class = (() => {
   const TABS = [['', 'Overview'], ['students', 'Students'], ['register', 'Lessons'], ['guidance', 'Messages'], ['fees', 'Fees'], ['reports', 'Report cards'], ['settings', 'Class']], MINE = [['', 'To do'], ['talk', 'Messages'], ['days', 'Lessons'], ['reports', 'Report cards'], ['about', 'My class']], LIT = {student:'', talk:'guidance', batch:'students'};
   const pic = (x, a = '') => /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(x.logo || '') ? `<img src="${x.logo}" alt=""${a}>` : '';
   const frame = tab => { const all = Cloud.groups(), me = teachers.find(t => t.user_id === Cloud.who()?.id);
-    app.innerHTML = `<section id="cl" class="band"><div class="top">${pic(k)}<div><h1>${esc(k.name)}</h1><p>${k.role === 'student' ? esc(k.student) : `${me?.role === 'guru' ? 'You are the guru' : 'You teach here'}. ${n1(here().length, 'student')}`}</p></div>${all.length > 1 ? `<select data-set="class" aria-label="Class">${options(all.map(x => [x.id, x.name]), k.id)}</select>` : ''}</div>
+    app.innerHTML = `<section id="cl" class="band">${k.role === 'student' ? '' : `<nav class="crumb noprint" aria-label="Where you are"><a href="#home">Home</a><i aria-hidden="true">/</i><b>My class</b></nav>`}<div class="top">${pic(k)}<div><h1>${esc(k.name)}</h1><p>${k.role === 'student' ? esc(k.student) : `${me?.role === 'guru' ? 'You are the guru' : 'You teach here'}. ${n1(here().length, 'student')}`}</p></div>${all.length > 1 ? `<select data-set="class" aria-label="Class">${options(all.map(x => [x.id, x.name]), k.id)}</select>` : ''}</div>
       <nav class="tabs" aria-label="The class">${(k.role === 'student' ? MINE : TABS).map(([t, n]) => `<a href="${at(t)}"${t === tab ? ' aria-current="page"' : ''}>${n}${k.unread && n === 'Messages' ? ` <span class="num">${k.unread}</span>` : ''}</a>`).join('')}</nav><div id="clv"><p>One moment…</p></div></section>`;
     $('.tabs [aria-current]')?.scrollIntoView({block:'nearest', inline:'center', behavior:'instant'}); };
   const put = h => { $('#clv').innerHTML = h; };
@@ -66,7 +66,8 @@ window.Class = (() => {
     try {
       c = await Cloud.client(); const all = await Cloud.classes(true); if (me !== live) return;
       k = all.find(x => x.id === id) || (id ? null : Cloud.group()); if (!k) { if (id && all.length) return location.replace('#class'); return start(); }
-      if (Cloud.group()?.id !== k.id) Cloud.choose(k.id); if (open?.k !== k.id) { batch = ''; period = ''; open = null; list = []; teachers = []; }
+      if (Cloud.group()?.id !== k.id) Cloud.choose(k.id);
+      if (k.role !== 'student' && (k.dance || 'kathak') !== Dance.id) try { localStorage.setItem('kathak-dance', k.dance || 'kathak'); return location.reload(); } catch {}      // the class page speaks of the dance of the class if (open?.k !== k.id) { batch = ''; period = ''; open = null; list = []; teachers = []; }
       if (k.role === 'student') { frame(MINE.some(x => x[0] === tab) ? tab : ''); scrollTo({top:0, behavior:'instant'}); return await student(me, tab); }
       const [s, t, b] = await Promise.all([every(() => c.from('class_students').select('id,name,batch,level,user_id,joined,left_on').eq('class_id', k.id).order('name').order('id')), c.from('class_teachers').select('user_id,role,name').eq('class_id', k.id).order('added_at').then(need), c.from('class_batches').select('name,level,reach,plan,meets,fee').eq('class_id', k.id).order('name').then(r => soft(r, []))]);
       if (me !== live) return; list = s; teachers = t; sets = b; open = {k:k.id}; if (batch && !batches().includes(batch)) batch = ''; const view = {'':overview, students, batch:batchPage, register, guidance, talk, fees, reports, settings, student:one}[tab] || overview;

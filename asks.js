@@ -11,7 +11,7 @@ window.Asks = (() => {
   const mark = t => { let h = 5381; for (const c of t) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
   let own, bank;
   // the questions of the site itself, each with the name by which a teacher's change finds it
-  const base = () => own ||= [...written(), ...hands(), ...moods(), ...taals()].filter((q, i, l) => l.findIndex(x => x.q === q.q) === i).map(q => ({...q, id:'q:' + mark(q.q)}));
+  const base = () => own ||= [...Dance.kathak ? [...written(QUESTIONS), ...hands(), ...moods(), ...taals()] : [...written(BHARATA.questions), ...BHARATA.asks([...written(QUESTIONS), ...hands(), ...moods()]), ...BHARATA.talas(numbers)]].filter((q, i, l) => l.findIndex(x => x.q === q.q) === i).map(q => ({...q, id:'q:' + mark(q.q)}));
   const all = () => bank ||= taught(base());
 
   // --- what teachers changed: {id: {q, o, why, g, to, ok, doubt, hide}}. It is put into pages as HTML later, so every sign that HTML reads is made harmless here ---
@@ -26,9 +26,9 @@ window.Asks = (() => {
     return out;
   }
   addEventListener('kathak-content', () => { bank = null; sections.clear(); levels.clear(); });
-  const written = () => {
+  const written = text => {
     const out = []; let at = [];
-    for (const l of QUESTIONS.trim().split('\n')) {
+    for (const l of text.trim().split('\n')) {
       if (l[0] === '#') { at = l.slice(2).trim().split(' '); continue; }
       const [g, q, r, a, b = '', why, more = ''] = l.replace(' | | ', ' |  | ').split(' | '); const tf = !b; out.push({g:+g[0], doubt:g[1] === '*', q:tf ? 'True or false? ' + q : q, tf, past:at.some(x => x[0] === '%'), o:[r, a, b].filter(Boolean), why, to:[...at, ...more.split(' ').filter(Boolean)]});
     }
@@ -105,7 +105,7 @@ window.Asks = (() => {
   }
 
   // --- the pools ---
-  const RHYTHM = {taal:'teentaal jhaptaal ektaal rupak dhamaar dadra kaharwa', padhati:'gajjhampa shikhar matta raas pancham-sawari', more:'teentaal'};
+  const RHYTHM = {taal:'teentaal jhaptaal ektaal rupak dhamaar dadra kaharwa', padhati:'gajjhampa shikhar matta raas pancham-sawari', more:'teentaal', 'bn-tala':'bn-adi bn-rupaka bn-eka'};
   const sections = new Map(), levels = new Map();
   const of = s => { if (!sections.has(s.id)) { const t = (RHYTHM[s.id] || '').split(' ').map(x => 'taal:' + x); sections.set(s.id, all().filter(q => q.to.some(x => x.split('--')[0] === s.id || t.includes(x)))); } return sections.get(s.id); };
   // all that one level of the syllabus asks: the pages it links to, its taals and its terms

@@ -37,8 +37,8 @@ html:has(#find[open]){overflow:hidden}
 @media(max-height:500px) and (orientation:landscape){[data-find=search]{padding:0;width:44px}[data-find=search] span{display:none}}`;
 document.head.append(css);
 
-const PARTS = ['library1', 'library2', 'videos', 'mudras', 'sanskrit', 'verses', 'steps', 'pictures', 'more', 'clips', 'library3', 'reading1', 'reading2', 'reading3', 'syllabus1', 'syllabus2', 'syllabus3', 'hub1', 'hub2', 'hub3', 'taals', 'topics1', 'topics2', 'topics3', 'topics4', 'hub', 'course', 'padhants'];
-const has = {library1:() => window.LIBRARY, taals:() => window.TAALS, padhants:() => window.PADHANTS};
+const PARTS = ['library1', 'library2', 'videos', 'mudras', 'sanskrit', 'verses', 'steps', 'pictures', 'more', 'clips', 'library3', 'reading1', 'reading2', 'reading3', 'syllabus1', 'syllabus2', 'syllabus3', 'hub1', 'hub2', 'hub3', 'taals', 'topics1', 'topics2', 'topics3', 'topics4', ...(Dance.kathak ? [] : ['bharata', 'bharata2']), 'hub', 'course', 'padhants'];
+const has = {library1:() => window.LIBRARY, taals:() => window.TAALS, padhants:() => window.PADHANTS, course:() => window.COURSE, bharata:() => window.BHARATA};
 const version = document.currentScript.src.split('?')[1] || '';
 let ready, index;
 const load = () => ready ||= (async () => {
@@ -62,7 +62,7 @@ function build() {
   index = [];
   const put = (rank, title, where, href, more = '', text = '') => { const t = fold(title); index.push({rank, title, where, href, t, joined:t.replace(/ /g, ''), more:fold(more), words:text.split(' '), folded:text.split(' ').map(fold)}); };
   for (const t of TAALS) {
-    put(3, t.name, `Taal, ${t.n} beats`, beat(t.id), t.hi + ' taal theka' + (t.id === 'pancham-sawari' ? ' choti chhoti sawari savari' : ''), t.note || '');
+    put(3, t.name, `${Dance.taal}, ${t.n} beats`, beat(t.id), t.hi + ' taal theka' + (t.id === 'pancham-sawari' ? ' choti chhoti sawari savari' : ''), t.note || '');
     for (const p of PADHANTS[t.id] || []) put(2, `${p.name}, ${t.name}`, 'Nrutya recording', beat(`${t.id}--${p.id}`), 'nrutya nritya padhant');
   }
   put(3, 'Syllabus', 'Seven examination levels', lib('syllabus'), 'exam examination level');
@@ -104,15 +104,15 @@ const line = ({x, at}) => {
 };
 
 const box = document.createElement('dialog'); box.id = 'find'; box.setAttribute('aria-label', 'Search and contents');
-box.innerHTML = '<form><input type="search" placeholder="Search taals, padhants, chapters, gestures" aria-label="Search the whole site" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button">Close</button></form><div class="out" tabindex="-1"></div>';
+box.innerHTML = `<form><input type="search" placeholder="${Dance.kathak ? 'Search taals, padhants, chapters, gestures' : 'Search talas, adavus, chapters, gestures'}" aria-label="Search the whole site" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button">Close</button></form><div class="out" tabindex="-1"></div>`;
 document.body.append(box);
 const input = box.querySelector('input'), out = box.querySelector('.out'), wide = matchMedia('(min-width:800px)');
 function contents() {
   const [s0, c0] = page === 'library' ? decodeURIComponent(location.hash.slice(1)).split('--') : [], now = page === 'taal' ? document.getElementById('taal').value : '';
   const block = (name, open, links) => `<details name="toc"${open ? ' class="in"' : ''}${wide.matches || open ? ' open' : ''}><summary>${name}</summary>${links.map(([h, t, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ''}>${t}${lock(h)}</a>`).join('')}</details>`;
-  const sec = LIBRARY.find(s => s.id === s0), at = s0 === 'syllabus' ? ['Syllabus', COURSE.levels.find(l => l.id === shown())?.name] : sec ? [sec.name, sec.chapters.find(c => c.id === shown())?.term] : now ? ['Taal practice', TAALS.find(t => t.id === now)?.name] : null;
+  const sec = LIBRARY.find(s => s.id === s0), at = s0 === 'syllabus' ? ['Syllabus', COURSE.levels.find(l => l.id === shown())?.name] : sec ? [sec.name, sec.chapters.find(c => c.id === shown())?.term] : now ? [Dance.taal + ' practice', TAALS.find(t => t.id === now)?.name] : null;
   out.innerHTML = `<div class="you">${at ? `<p>You are in <b>${at.filter(Boolean).join(', ')}</b></p>` : ''}<a class="all" href="${lib('library')}">Library, with pictures</a></div><div class="toc">` + block('Syllabus', s0 === 'syllabus', COURSE.levels.map(l => [lib('syllabus--' + l.id), l.name, s0 === 'syllabus' && l.id === shown()])) + LIBRARY.map(s => block(s.name, s.id === s0, s.chapters.map(c => [lib(`${s.id}--${c.id}`), c.name, s.id === s0 && c.id === shown()]))).join('')
-    + block('Taal practice', !!now, TAALS.map(t => [beat(t.id), `${t.name}, ${t.n}`, t.id === now])) + '</div>';
+    + block(Dance.taal + ' practice', !!now, TAALS.map(t => [beat(t.id), `${t.name}, ${t.n}`, t.id === now])) + '</div>';
   if (wide.matches) out.querySelectorAll('details').forEach(d => { d.removeAttribute('name'); d.open = true; });
   function shown() { return c0; }
 }

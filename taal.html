@@ -179,29 +179,31 @@ footer{padding-block:18px 28px;font-size:14px;color:var(--soft)}footer p{max-wid
 </main>
 <footer><script src="bar.js" data-foot></script><p>Space plays and stops, the arrow keys step one beat. Thekas follow common Hindustani teaching and can vary by gharana. Tabla and ghungroo sounds are synthesised, padhants are recordings. The hands and feet are AI-generated pictures made with Google Flow.</p></footer>
 <script src="taals.js?v=8"></script>
+<script>if (!Dance.kathak) document.write('<script src="bharata.js?v=1"><\/script>')</script>
+<script src="course.js?v=6"></script>
 <script src="padhants.js?v=5"></script>
 <script src="notation.js?v=11"></script>
-<script src="sound.js?v=5"></script>
-<script src="stage.js?v=8"></script>
+<script src="sound.js?v=6"></script>
+<script src="stage.js?v=9"></script>
 <script src="foot.js?v=9"></script>
 <script src="speak.js?v=17"></script>
 <script src="read.js?v=10"></script>
-<script src="find.js?v=33"></script>
+<script src="find.js?v=34"></script>
 <script src="app.js?v=3"></script>
 <script src="log.js?v=5"></script>
-<script src="cloud.js?v=8"></script>
+<script src="cloud.js?v=9"></script>
 <script src="me.js"></script>
-<script src="gate.js?v=3"></script>
+<script src="gate.js?v=4"></script>
 <script src="listen.js?v=3"></script>
 <script src="rehearse.js?v=6"></script>
 <script>
 {
-const $ = id => document.getElementById(id), KEY = 'kathak-taal';
-const st = {taal:'teentaal', tempos:{}, tabla:true, feet:false, click:false, speed:1, steps:0, mode:'hands', order:'pinky', script:0, countin:false, test:false, ramp:0, pad:'', over:{}};
+const $ = id => document.getElementById(id), KEY = 'kathak-taal' + (Dance.kathak ? '' : '-bn'), KATHAK = Dance.kathak;
+const st = {taal:TAALS[0].id, jati:'', tempos:{}, tabla:true, feet:false, click:false, speed:1, steps:0, mode:'hands', order:'pinky', script:0, countin:false, test:false, ramp:0, pad:'', over:{}};
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY))); } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
 let base = 0;                                              // tempo to go back to after a speed-up run
-const find = id => { const t = TAALS.find(t => t.id === id && Gate.taal(id)) || TAALS[0]; return st.theka2 && t.other || t; };
+const find = id => { const t = TAALS.find(t => t.id === id && Gate.taal(id)) || TAALS[0]; return st.theka2 && t.other || (t.jatis ? BHARATA.jati(t, st.jati) : t); };
 let taal = find(st.taal);
 // a padhant leads the beat: it brings its own tempo, and its own choice of extra sounds on top
 const list = () => PADHANTS[taal.id] || [], find2 = () => list().find(p => p.id === st.pad);
@@ -218,7 +220,7 @@ function read() {
 }
 const script = () => sheet ? st.over.script ?? 1 : st.script;             // written padhants open in Devanagari
 const bolAt = (i, c = cyc) => sheet[c][i]?.[script()] ?? '♪';
-const key = () => pad ? taal.id + ':' + pad.id : taal.id, home = () => pad ? pad.bpm : taal.bpm;
+const key = () => pad ? taal.id + ':' + pad.id : taal.id + (taal.jatis ? '--' + taal.jati : ''), home = () => pad ? pad.bpm : taal.bpm;
 const LAYERS = ['tabla', 'feet', 'click'], sounds = () => pad ? st.over : st;
 let bpm = st.tempos[key()] || home(), cyc = 0, turn = 0, playing = false;       // turn: only the latest press of Play may start the sound
 // speed of the theka (bols a beat) and of the feet; a recording keeps its own. At half speed one theka fills two avartans.
@@ -231,10 +233,11 @@ const STEP = {R:'Right foot', L:'Left foot', Rh:'Right heel', Lh:'Left heel', '-
 let at = 0, queue = [], step = null, shown = null, handsUp = false;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-const NAMES = {clap:'Clap', wave:'Palm up', pinky:'Little finger', ring:'Ring finger', middle:'Middle finger', index:'Index finger'};
+const NAMES = {clap:'Clap', wave:KATHAK ? 'Palm up' : 'Wave, palm up', pinky:'Little finger', ring:'Ring finger', middle:'Middle finger', index:'Index finger', thumb:'Thumb'};
 const name = g => NAMES[g.replace('up-', '')];
 function gesture(i) {
   const b = taal.beats[i];
+  if (b.g) return st.order === 'none' && !/clap|wave/.test(b.g) ? 'rest' : b.g;      // a tala says for itself what the hand does
   const khali = b.mark === '0';                             // palm up, and the thumb counts from the khali beat itself
   if (b.j === 0 && !khali) return 'clap';
   if (st.order === 'none') return khali ? 'wave' : 'rest';
@@ -248,6 +251,7 @@ function howStep(f, sam) {
 }
 function how(i) {
   const g = gesture(i), b = taal.beats[i], sam = i === 0;
+  if (b.g) return g === 'clap' ? `${sam ? 'Sam, the first count. ' : ''}${taal.groups ? '' : taal.angaNames[b.v].split(' ')[0] + '. '}Bring the right palm down on the left palm.` : g === 'wave' ? `${taal.groups ? '' : 'The second count of the drutam. '}Turn the right palm up.` : g === 'rest' ? 'Hold the right hand above the left and feel the count pass.' : `Touch the ${NAMES[g].toLowerCase()} of the right hand to the left palm.`;
   if (b.mark === '0') {
     const turn = b.j ? 'Keep the right palm up' : (sam ? 'Sam and khali together. ' : 'Khali. ') + 'Turn the right palm up';
     return turn + (g === 'wave' ? '. No clap.' : `, and touch its ${name(g).toLowerCase()} with the thumb.`);
@@ -273,7 +277,7 @@ function paint(i, extra, part = 0) {
     const at = Sound.parts(all, pace())[f], said = steps[f] !== '-' && taal.syl?.[mod(at[0])];
     $('move').textContent = STEP[steps[f]] + (said ? ` (${said})` : ''); $('how').textContent = howStep(steps[f], !i && !f); return;
   }
-  $('move').textContent = g === 'rest' ? 'Hold' : g.startsWith('up-') ? `Palm up, ${name(g).toLowerCase()}` + (b.j ? '' : ' (khali)') : name(g) + (g === 'clap' ? ' (tali)' : b.mark === '0' && !b.j ? ' (khali)' : '');
+  $('move').textContent = g === 'rest' ? 'Hold' : g.startsWith('up-') ? `Palm up, ${name(g).toLowerCase()}` + (b.j ? '' : ' (khali)') : name(g) + (b.g ? '' : g === 'clap' ? ' (tali)' : b.mark === '0' && !b.j ? ' (khali)' : '');
   $('how').textContent = how(i);
 }
 // On a phone the notation moves up by itself, so the beat being played and the line after it stay in view.
@@ -296,9 +300,10 @@ function layout() {
   shown = null; sheet = read();
   $('name').innerHTML = `${taal.name} <span lang="hi">${taal.hi}</span>`;
   const cl = taal.marks.filter(m => m !== '0').length, wv = taal.marks.length - cl, s = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-  $('shape').textContent = `${taal.n} beats, grouped ${taal.vib.map(v => v.length).join(' + ')}. ${s(cl, 'clap')}, ${wv ? wv + ' khali' : 'no khali'}.`;
+  $('shape').textContent = !KATHAK ? `${taal.n} counts${taal.vib.length > 1 ? `, ${taal.vib.map(v => v.length).join(' + ')}` : ''}.${taal.groups ? '' : ' ' + taal.angaNames.join(', ') + '.'}` : `${taal.n} beats, grouped ${taal.vib.map(v => v.length).join(' + ')}. ${s(cl, 'clap')}, ${wv ? wv + ' khali' : 'no khali'}.`;
   const both = TAALS.find(t => t.id === taal.id); $('alt').hidden = !both.other;
   if (both.other) { const d = both.beats.findIndex((b, k) => b.key !== both.other.beats[k].key); $('which').innerHTML = [both, both.other].map((t, k) => `<option value="${k}">${t.beats[d].bol[st.script]} on beat ${d + 1}</option>`).join(''); $('which').value = +!!st.theka2; }
+  if (taal.jatis) { $('alt').hidden = false; $('alt').firstChild.textContent = 'Jati '; $('which').innerHTML = Object.entries(taal.jatis).map(([k, n]) => `<option value="${k}">${n}</option>`).join(''); $('which').value = taal.jati; }
   $('lead').hidden = !list().length;
   if (list().length) $('pad').innerHTML = '<option value="">None, just the theka</option>' + list().map(p => `<option value="${p.id}">${p.name}</option>`).join('');
   $('pad').value = pad ? pad.id : ''; $('rounds').hidden = $('own').hidden = !pad;
@@ -324,10 +329,10 @@ function layout() {
   else {
     const wide = {.5:62, 1:62, 2:70, 3:72, 4:72}[speed()], two = span() > 1 && !pad;
     const block = c => { let i = 0; return taal.vib.map((v, vi) => {
-      const m = taal.marks[vi], sam = vi === 0, h = taal.signs ? inside(vi) : m === '0' ? (sam ? '0  Sam, khali' : '0  Khali') : sam ? 'X  Sam, clap' : m + '  Clap';
+      const m = taal.marks[vi], sam = vi === 0, h = !KATHAK ? (taal.groups ? (taal.beats[i].g === 'wave' ? 'Wave' : 'Clap') : taal.angaNames[vi]) : taal.signs ? inside(vi) : m === '0' ? (sam ? '0  Sam, khali' : '0  Khali') : sam ? 'X  Sam, clap' : m + '  Clap';
       return `<div class="v${m === '0' && !taal.signs ? ' kh' : ''}" style="flex:${v.length} 1 ${v.length * wide}px"><h3>${h}</h3><div>` + v.map(() => {
         const b = taal.beats[i], g = gesture(i), all = c * taal.n + i, t = bolsAt(all).map(b => b[st.script]), s = stepsAt(all);
-        const foot = feet() ? (s.length > 1 ? s.join(' ') : s[0] === '-' ? 'hold' : s[0].replace('h', ' heel')) : g === 'rest' ? 'hold' : g === 'wave' ? 'up' : name(g).split(' ')[0];
+        const foot = feet() ? (s.length > 1 ? s.join(' ') : s[0] === '-' ? 'hold' : s[0].replace('h', ' heel')) : g === 'rest' ? 'hold' : g === 'wave' ? (KATHAK ? 'up' : 'Wave') : name(g).split(' ')[0];
         // two bols on a line, or one where they are long
         const per = t.length === 2 && t.join(' ').length > 9 || t.some((x, k) => k % 2 && (t[k - 1] + x).length > 13) ? 1 : 2, lines = []; for (let k = 0; k < t.length; k += per) lines.push(t.slice(k, k + per));
         const long = Math.max(...lines.map(l => l.join(' ').length)), size = long > 13 ? ' class="xs xxs"' : long > 10 ? ' class="xs"' : long > 5 ? ' class="l"' : '';
@@ -338,8 +343,8 @@ function layout() {
     $('grid').className = two ? 'pair' : '';
   }
   $('notep').textContent = (pad ? `The recording leads: every beat of ${pad.name} is tied to the hands at any tempo. ${sheet ? `An arc joins the bols said in one beat. ×1, ×2 and so on are the claps, 0 is khali. ${taal.signs ? 'A line stands before each clap and khali' : 'A line closes each vibhag'} and a double line closes the avartan.${pad.id.startsWith('ektaal-') ? ' This notation is a draft read from the recording, waiting for a teacher to check it.' : ''}` : 'The boxes show the theka, not the words being recited: its written notation is still to come, and with it the rehearsal with the mic.'} The recitation lands on sam of the last cycle, the music finishes that cycle, and it starts again. ` : '')
-    + (!pad && speed() !== 1 ? (speed() < 1 ? 'At half speed each bol fills two beats, so one theka takes two avartans. ' : `The theka is said ${speed()} times in one avartan, and an arc joins the bols of one beat. `) + 'The claps stay on the beat. ' : '')
-    + (feet() ? (taal.syl ? 'R and L are the whole sole of the right and left foot, and heel or h is the heel alone. ' : 'R and L are the right and left foot. For this taal the feet simply take turns. ') + 'Schools differ, so follow the tatkar you were taught. ' : '') + taal.note;
+    + (!pad && speed() !== 1 ? (speed() < 1 ? 'At half speed each bol fills two beats, so one theka takes two avartans. ' : KATHAK ? `The theka is said ${speed()} times in one avartan, and an arc joins the bols of one beat. ` : `${speed()} syllables stand on each count, and an arc joins them. `) + 'The claps stay on the beat. ' : '')
+    + (feet() ? !KATHAK ? 'The feet strike flat by turns, right and left, as in the first Tatta adavu. ' : (taal.syl ? 'R and L are the whole sole of the right and left foot, and heel or h is the heel alone. ' : 'R and L are the right and left foot. For this taal the feet simply take turns. ') + 'Schools differ, so follow the tatkar you were taught. ' : '') + taal.note;
   paint(at);
 }
 function controls() {
@@ -432,8 +437,13 @@ function frame() {
 }
 let startAt = 0;
 
-const names = () => { const v = $('taal').value; $('taal').innerHTML = TAALS.map(t => `<option value="${t.id}">${t.name}, ${t.n} beats${Gate.taal(t.id) ? '' : ' 🔒'}</option>`).join(''); if (v) $('taal').value = v; };
-names(); addEventListener('kathak-synced', names);
+// a student of a class finds the taals of the own level first; the others stand apart, or are missing where the teachers keep them closed
+const names = () => {
+  const v = $('taal').value, one = t => `<option value="${t.id}">${t.name}, ${t.n} ${KATHAK ? 'beats' : 'counts'}${Gate.taal(t.id) ? '' : ' 🔒'}</option>`, near = Gate.scope(), mine = TAALS.filter(t => !Gate.taalAhead(t.id)), rest = TAALS.filter(t => Gate.taalAhead(t.id) && Gate.taal(t.id));
+  $('taal').innerHTML = !near || !mine.length ? TAALS.map(one).join('') : `<optgroup label="Your level">${mine.map(one).join('')}</optgroup>${rest.length ? `<optgroup label="Beyond your level">${rest.map(one).join('')}</optgroup>` : ''}`;
+  if (v && [...$('taal').options].some(o => o.value === v)) $('taal').value = v; else if ($('taal').options.length && v) $('taal').value = taal.id;
+};
+names(); for (const e of ['kathak-synced', 'kathak-class']) addEventListener(e, names);
 // a taal that needs an account: say so, and stay with the one that is open
 const refuse = (id, more = '') => { if (Gate.taal(id)) return false; Gate.ask(TAALS.find(t => t.id === id).name, `taal.html#${id}${more && '--' + more}`); return true; };
 // a new taal or padhant starts from its first sam
@@ -442,20 +452,20 @@ function lead() { chosen = false; pad = find2(); sheet = read(); cyc = at = 0; h
 function linked() {
   const [t, p = ''] = decodeURIComponent(location.hash.slice(1)).replace('choti-sawari', 'pancham-sawari').split('--'); if (!TAALS.some(x => x.id === t)) return;
   history.replaceState(null, '', location.pathname + location.search); if (refuse(t, p)) return;
-  stop(); st.taal = t; st.pad = p; taal = find(t); lead(); tempo(st.tempos[key()] || home()); controls(); layout(); still(); show(); scrollTo(0, 0);
+  stop(); st.taal = t; st.pad = p; if (!KATHAK && p) st.jati = p; taal = find(t); lead(); tempo(st.tempos[key()] || home()); controls(); layout(); still(); show(); scrollTo(0, 0);
 }
 // what the page reader says here (read.js): the taal, then its claps, khali, fingers or steps, shown while they are told
 window.pageStory = () => {
   stop(); if (span() > 1) { cyc = 0; }
   const out = [], put = (el, say, i) => out.push({el, say:[].concat(say), act:i == null ? null : () => { cyc = 0; go(i); }});
   const list = (a, w = 'and') => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ` ${w} ` + a.at(-1), from = v => taal.vib.slice(0, v).reduce((n, x) => n + x.length, 0);
-  put($('name'), `Taal practice. ${taal.name}.`);
+  put($('name'), `${Dance.taal} practice. ${taal.name}.`);
   put($('shape'), $('shape').textContent.replaceAll(' + ', ', '));
   put(null, taal.note);
   if (pad) {
     put($('lead'), `A nrutya is chosen: ${pad.name}. It is a recording of the bols being recited, at ${pad.bpm} beats a minute, over ${pad.cycles} cycles. Press Play to hear it. The hands keep the taal, and ${sheet ? 'the written bols light up as they are said' : 'the boxes light up beat by beat'}.`);
   } else {
-    put($('grid').querySelector('.v'), 'These are the bols of the theka.');
+    put($('grid').querySelector('.v'), KATHAK ? 'These are the bols of the theka.' : 'These are the syllables of the tala.');
     taal.vib.forEach((v, k) => { const b = taal.beats.slice(from(k), from(k) + v.length).map(x => x.bol); put($('grid').querySelectorAll('.v')[k], [{sa:b.map(x => x[1].replace(/ऽ/g, ' ').trim()).filter(Boolean).join(', '), or:b.map(x => x[0].toLowerCase().replace(/–/g, ' ')).join(', ') + '.'}]); });
   }
   const box = i => $('grid').querySelector(`.b[data-i="${i}"]`);
@@ -478,7 +488,7 @@ let chosen = false;                                        // a cycle picked whi
 $('round').onchange = e => { const on = playing; cyc = +e.target.value; if (on) play(0, false); else { go(0); chosen = true; } };
 $('own').onclick = () => tempo(pad.bpm);
 $('taal').onchange = e => { if (refuse(e.target.value)) { e.target.value = taal.id; return; } const on = playing; stop(); taal = find(e.target.value); st.taal = taal.id; lead(); tempo(st.tempos[key()] || home()); controls(); layout(); still(); show(); if (on) play(0); };
-$('which').onchange = e => { const on = playing, i = at; stop(); st.theka2 = +e.target.value; save(); taal = find(taal.id); at = i; layout(); if (on) play(at, false); };
+$('which').onchange = e => { const on = playing, i = at; stop(); if (taal.jatis) { st.jati = e.target.value; save(); taal = find(taal.id); at = 0; tempo(st.tempos[key()] || home()); controls(); layout(); still(); if (on) play(0, false); return; } st.theka2 = +e.target.value; save(); taal = find(taal.id); at = i; layout(); if (on) play(at, false); };
 $('play').onclick = () => { if (Rehearse.open) Rehearse.press(); else if (playing) stop(); else { if (!chosen) cyc = 0; at = 0; chosen = false; play(0); } };
 $('prev').onclick = () => go(at - 1); $('next').onclick = () => go(at + 1);
 $('grid').onclick = e => { const b = e.target.closest('.b'); if (!b) return; if (b.dataset.c) cyc = +b.dataset.c; go(+b.dataset.i); };
@@ -525,7 +535,7 @@ addEventListener('keydown', e => {
   if (e.key === ' ' && !e.target.matches('button')) { e.preventDefault(); $('play').click(); }
   if (e.key === 'ArrowRight') go(at + 1); if (e.key === 'ArrowLeft') go(at - 1);
 });
-Rehearse.start({
+if (KATHAK) Rehearse.start({                               // the listening was made for the bols of Kathak and is not there for sollukattu yet
   net:'listen-net.js?v=1',                                 // sw.js finds this name here
   stop: () => { if (playing) stop(); else Rehearse.finish(); }, id: key, bpm: () => bpm,
   log: d => Log.add('recite', {taal:taal.id, pad:pad?.id, name:pad ? `${taal.name}, ${pad.name}` : taal.name, bpm, ...d}),
@@ -537,6 +547,19 @@ Rehearse.start({
   bol: (c, i) => sheet ? bolAt(i, c) : bolsAt(c * taal.n + i).map(b => b[script()]).join(' '),
   place: (c, i) => (sheet ? `Avartan ${c + 1}, beat ` : 'Beat ') + (i + 1)
 });
+if (!KATHAK) {
+  // the same page in the words of the other dance
+  document.title = 'Bharatanatyam tala practice';
+  const set = (sel, text) => { document.querySelector(sel).textContent = text; };
+  set('[data-mode=hands]', 'Hands'); set('[data-mode=feet]', 'Tatta adavu'); set('#tabla', 'Cymbals');
+  $('order').querySelector('[value=index]').remove(); set('#order [value=pinky]', 'Count with the fingers'); set('#order [value=none]', 'Claps and waves only');
+  $('order').previousElementSibling.textContent = 'Counting the laghu'; $('order').parentNode.querySelector('p').textContent = 'The laghu is counted from the little finger to the thumb. Schools differ in small things, so use the way you were taught.';
+  $('script').previousElementSibling.textContent = 'Syllables in'; set('#script [value="0"]', 'Roman (Ta ka)'); set('#script [value="1"]', 'Devanagari (त क)');
+  $('speed').innerHTML = '<option value="0.5">0.5× Half</option><option value="1">1× First speed</option><option value="2">2× Second speed</option><option value="4">4× Third speed</option>';
+  $('steps').innerHTML = '<option value="0">Same as the syllables</option><option value="0.5">1 step in 2 counts</option><option value="1">First speed, 1 step</option><option value="2">Second speed, 2 steps</option><option value="4">Third speed, 4 steps</option>';
+  $('fw').querySelector('p').textContent = 'Speed, beside the tempo, changes the syllables and the feet together. Pick a footwork speed here to keep the syllables steady while the feet double.';
+  document.querySelector('footer p').textContent = 'Space plays and stops, the arrow keys step one count. The cymbals and ankle bells are synthesised. The hands and feet are AI-generated pictures made with Google Flow. Schools show some talas in different ways, so your teacher has the last word.';
+}
 sheet = read(); controls(); layout(); linked(); frame();
 if (feet()) showFeet().then(look);
 showHands().then(look);

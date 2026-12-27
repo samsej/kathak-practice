@@ -284,5 +284,6 @@ devahasta | Deva hasta | A pair of hands that names a god or goddess, often by w
   // how the examination is held, as the published papers show it
   const PAPER = {'visharad-pratham':1, 'visharad-purna':1, 'madhyama-pratham':2, 'madhyama-purna':3};
   const FORM = {1:'Past Visharad papers had 75 marks and three hours: short questions and true or false first, then short notes, then compositions in notation, and one long essay. In notation, write the taal with its matras, vibhags, taali, khaali and theka first.', 2:'In past years this paper was held online for two hours with objective questions: fill in the blank, choose, true or false, one word.', 3:'The paper of November 2024 had 100 marks and two hours: fill in the blank, choose, true or false, one word, and a few sums on taal and laya.'};
+  if (!Dance.kathak) return BHARATA.course(lines, hands);      // the other dance has its own path
   return {levels:LEVELS, terms:TERMS, how:HOW, form:l => FORM[PAPER[l.id]] || ''};
 })();

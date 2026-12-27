@@ -46,11 +46,14 @@ window.Sound = (() => {
       } }),
       foot: render(.5, step([[72,1,.05],[128,.8,.04],[215,.5,.022],[390,.32,.012],[640,.2,.007]], 30, .13)),      // the whole sole, with ghungroo
       heel: render(.4, step([[165,.8,.03],[310,.75,.02],[560,.5,.012],[930,.35,.008],[1500,.2,.005]], 18, .07)),     // the heel alone: higher and lighter
+      // the small cymbals of the nattuvanar: struck open they ring, closed they only tick
+      ring: render(1.6, head(1870, [[1,.5,.42],[1.006,.4,.4],[1.52,.32,.26],[2.09,.26,.17],[2.76,.16,.1],[3.5,.1,.06]])),
+      tick: render(.2, head(1870, [[1,.5,.03],[1.52,.4,.022],[2.09,.3,.015],[2.76,.2,.01]])),
       click: render(.06, (d, r) => { for (let i = 0; i < d.length; i++) d[i] = Math.sin(TAU * 1100 * i / r) * Math.exp(-i / r / .012); })
     };
   }
-  const STROKES = {D:['ge','na'], H:['ge','tin'], N:['na'], I:['tin'], U:['tu'], G:['ge'], K:['ke'], T:['te'], R:['re'], _:[]};
-  const LEVEL = {ge:.75, na:.5, tin:.5, tu:.55, te:.3, re:.28, ke:.4, foot:.42, heel:.34, click:.4};
+  const STROKES = {D:['ge','na'], H:['ge','tin'], N:['na'], I:['tin'], U:['tu'], G:['ge'], K:['ke'], T:['te'], R:['re'], _:[], C:['ring'], c:['ring'], w:['tick'], t:['tick']};
+  const LEVEL = {ge:.75, na:.5, tin:.5, tu:.55, te:.3, re:.28, ke:.4, foot:.42, heel:.34, click:.4, ring:.2, tick:.13};
   const DRUM = {na:0, tin:0, tu:0, te:0, re:0, ge:1, ke:1};   // right drum, left drum
   let kit, out, ring = [];                                         // the stroke still sounding on each
   function hit(name, t, g = 1, rate = 1) {

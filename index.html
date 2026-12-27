@@ -46,7 +46,8 @@ button:hover{border-color:var(--ink)}
 #hero .o{display:flex;flex-wrap:wrap;gap:12px}
 #hero .alt{background:none;border-color:var(--edge)}#hero .alt:hover{background:var(--deep)}
 #hero figure{margin:0;height:100%;position:relative}#hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 60%}#hero figure::before{content:"";position:absolute;inset:0 auto -1px -1px;width:26%;background:linear-gradient(90deg,var(--stage),transparent)}#hero small{position:absolute;right:12px;bottom:6px;font-size:13px;text-shadow:0 1px 3px #000}#hero small a{color:#fff}
-#mycl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;padding-block:14px;background:var(--panel);color:var(--ink);text-decoration:none}#mycl b{font:600 21px/1.3 var(--big);color:var(--title)}#mycl i{color:var(--alta);font-style:normal;margin-left:auto}#mycl:hover b{color:var(--alta)}@media(max-width:599px){#mycl i{display:none}}
+#hero .which{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 18px;font-size:18px}#hero .which button{min-height:44px;padding:2px 18px;background:none;color:var(--on);border-color:var(--on-soft)}#hero .which [aria-pressed=true]{background:var(--card);border-color:var(--card)}
+.ahead>p{color:var(--soft);margin:4px 0 0}#chap em.ahead{color:var(--soft)}
 #home2{padding-block:40px 60px}#home2 h2{font-size:32px;font-weight:600}
 /* choose a section */
 #lib{padding-block:26px 60px}#lib>p,#home2>p{color:var(--soft);margin:10px 0 0}
@@ -209,22 +210,23 @@ footer{padding-block:22px 34px;background:var(--panel);font-size:15px;color:var(
 <script src="hub2.js?v=2"></script>
 <script src="hub3.js?v=2"></script>
 <script src="taals.js?v=8"></script>
-<script src="topics1.js?v=4"></script>
+<script src="topics1.js?v=5"></script>
 <script src="topics2.js?v=2"></script>
 <script src="topics3.js?v=2"></script>
 <script src="topics4.js?v=2"></script>
-<script src="hub.js?v=3"></script>
-<script src="course.js?v=5"></script>
+<script>if (!Dance.kathak) document.write('<script src="bharata.js?v=1"><\/script><script src="bharata2.js?v=1"><\/script>')</script>
+<script src="hub.js?v=4"></script>
+<script src="course.js?v=6"></script>
 <script src="read.js?v=10"></script>
-<script src="find.js?v=33"></script>
+<script src="find.js?v=34"></script>
 <script src="app.js?v=3"></script>
 <script src="log.js?v=5"></script>
-<script src="cloud.js?v=8"></script>
+<script src="cloud.js?v=9"></script>
 <script src="me.js"></script>
-<script src="gate.js?v=3"></script>
+<script src="gate.js?v=4"></script>
 <script src="questions.js?v=6"></script>
 <script src="papers.js?v=2"></script>
-<script src="asks.js?v=4"></script>
+<script src="asks.js?v=5"></script>
 <script>
 {
 const app = document.getElementById('app'), $ = s => app.querySelector(s), KEY = Log.key('kathak-library');
@@ -263,28 +265,30 @@ app.addEventListener('click', e => {
 Sanskrit.onVoices(() => app.querySelectorAll('.ear').forEach(b => b.hidden = !Sanskrit.ready()));
 
 // --- first page, library and sections ---
-const cover = s => s.course ? `img/${s.cover}.webp` : `img/cover-${s.extra ? 'performance' : s.id}.webp?v=2`;
+const cover = s => s.cover ? `img/${s.cover}.webp` : `img/cover-${s.extra ? 'performance' : s.id}.webp?v=2`;
 const counts = s => `<p class="count"><span>${BOOK}${s.chapters.length} chapters</span> <span>${ASK}1 quiz</span></p>`;
-const tiles = (h, l) => `<div id="cards">${l.map(s => `<a href="#${s.id}"><img src="${cover(s)}" width="800" height="500" alt=""><${h}>${s.name}</${h}><span lang="hi">${s.hi}</span>${counts(s)}</a>`).join('')}</div>`;
+const tiles = (h, l) => `<div id="cards">${l.map(s => `<a href="#${s.id}"><img src="${cover(s)}" width="800" height="500" alt=""><${h}>${s.name}</${h}><span lang="hi">${s.hi}</span>${forMe(s) && Gate.scope() ? `<p class="count"><span>${BOOK}${forMe(s)} of ${s.chapters.length} for you</span></p>` : counts(s)}</a>`).join('')}</div>`;
+// for a student of a class: how many chapters of a section belong to the level; for everyone else all of them
+const forMe = s => s.chapters.filter(c => !Gate.chapterAhead(s.id, c.id)).length;
+// what lies beyond the level is folded away, or not there at all when the teachers keep it closed
+const beyond = (what, html) => html && !Gate.scope().closed ? `<details class="more ahead"><summary>Look beyond your level</summary><p>${what}</p>${html}</details>` : '';
 const beside = () => extra.map(s => `<p class="beside">Also here: <a href="#${s.id}">${s.name}</a>, ${s.chapters.length} chapters on history, recital, padhant, theka, music and dress.</p>`).join('');
+const PICK = Object.entries(Dance.all);
 function home() {
-  document.title = 'Kathak practice';
-  app.innerHTML = `<section id="hero" class="band"><div><h1>Kathak practice</h1><p>Keep taal with your hands, and learn the stories and ideas behind the dance.</p>
-    <div class="o"><a class="go" href="taal.html">Practise a taal</a><a class="go alt" href="#syllabus">Follow the syllabus</a><a class="go alt" href="#library">Open the library</a></div><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p></div><figure><img src="${shot('ghat', 1280)}" alt="A Kathak dancer in a green and blue dress on the ghats of the Ganga in Varanasi"><small>${credit('ghat')}</small></figure></section>
-  <section id="home2" class="band"><h2>Syllabus</h2><p>Seven examination levels, from Prarambhik to Visharad Purna.</p>${levels('h3')}<h2 class="then">Library</h2><p>${main.length} sections, ${total} chapters, and a quiz for each section.</p>${tiles('h3', main)}${beside()}</section>`;
-  mine();
+  document.title = Dance.site;
+  app.innerHTML = `<section id="hero" class="band"><div><h1>${Dance.site}</h1><p>Keep ${Dance.taal.toLowerCase()} with your hands, and learn the stories and ideas behind the dance.</p>
+    <p class="which"><span>I learn</span>${PICK.map(([k, d]) => `<button data-pick="${k}" aria-pressed="${k === Dance.id}">${d.name}</button>`).join('')}</p>
+    <div class="o"><a class="go" href="taal.html">Practise a ${Dance.taal.toLowerCase()}</a><a class="go alt" href="#syllabus">Follow the syllabus</a><a class="go alt" href="#library">Open the library</a></div><p data-app><button data-install aria-haspopup="dialog">Install as an app</button></p></div><figure>${Dance.kathak ? `<img src="${shot('ghat', 1280)}" alt="A Kathak dancer in a green and blue dress on the ghats of the Ganga in Varanasi"><small>${credit('ghat')}</small>` : BHARATA.hero(shot, credit)}</figure></section>
+  <section id="home2" class="band"><h2>Syllabus</h2><p>${COURSE.about || 'Seven examination levels, from Prarambhik to Visharad Purna.'}</p>${levels('h3')}<h2 class="then">Library</h2><p>${main.length} sections, ${total} chapters, and a quiz for each section.</p>${tiles('h3', main)}${beside()}</section>`;
+  app.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => b.dataset.pick === Dance.id || Dance.choose(b.dataset.pick));
   if (Gate.shut()) $('#hero .o').insertAdjacentHTML('afterend', `<p class="opento">${Gate.NOTE} <a href="account.html?new">Create a free account</a> or <a href="account.html">sign in</a> for the rest.</p>`);
 }
-// the student's or teacher's class, on the first page
-function mine() {
-  const c = window.Cloud?.group?.(), old = $('#mycl'); old?.remove(); if (!c || !$('#hero')) return;
-  $('#hero').insertAdjacentHTML('beforebegin', '<a id="mycl" class="band"><b></b><span></span><i aria-hidden="true">→</i></a>'); const a = $('#mycl'); a.href = '#class--' + c.id; a.querySelector('b').textContent = c.name;
-  a.querySelector('span').textContent = c.role === 'student' ? c.todo ? `${c.todo} ${c.todo === 1 ? 'thing' : 'things'} to do from your teacher` : 'See what your teacher left for you' : `${c.students} ${c.students === 1 ? 'student' : 'students'}: progress, register, guidance and report cards`;
-}
-addEventListener('kathak-class', mine);
+// the first page follows who is here: a student of a class gets Today, a teacher the class (route)
+addEventListener('kathak-class', () => { if (!location.hash.slice(1).split('--')[0].replace('home', '')) route(); });
 function library(kind) {
-  document.title = 'Library · Kathak practice';
-  const l = kind ? main.filter(s => s.kind === kind) : main, on = k => k === kind ? ' aria-current="true"' : '';
+  document.title = 'Library · ' + Dance.site;
+  const near = Gate.scope(), l = near ? main.filter(forMe) : kind ? main.filter(s => s.kind === kind) : main, on = k => k === kind ? ' aria-current="true"' : '';
+  if (near) return app.innerHTML = `<section id="lib" class="band"><h1>Library</h1><p>For ${near.level.name}, and everything before it.</p>${tiles('h2', [...l, ...extra.filter(forMe)])}${beyond('These sections come later, or are only for those who are curious.', tiles('h2', [...main, ...extra].filter(s => !forMe(s))))}</section>`;
   app.innerHTML = `<section id="lib" class="band"><h1>Choose a section</h1><nav id="kinds" aria-label="Kinds of section"><a href="#library"${on()}>All sections</a>${Object.entries(HUB.kinds).map(([k, [n, hi]]) => `<a href="#library--${k}"${on(k)}>${n} <span lang="hi">${hi}</span></a>`).join('')}</nav>
     <p>${l.length} section${l.length > 1 ? 's' : ''} · pick one to see its chapters</p>${tiles('h2', l)}${kind ? '' : beside()}</section>`;
 }
@@ -296,10 +300,10 @@ const kept = () => Log.who() ? 'Your progress is saved to your account' : 'Your 
 const papers = l => (window.PAPERS[l.id] || []).map((p, i, all) => ({...p, i, key:`syllabus--${l.id}--paper${i ? '-2' : ''}`, name:'Practice paper' + (all.length > 1 ? ' ' + 'I'.repeat(i + 1) : '')}));
 const PRACTICE = l => `syllabus--${l.id}--practice`, score = s => Asks.status(st.best, s.id), marks = l => Asks.status(st.best, PRACTICE(l));
 function section(s) {
-  document.title = s.name + ' · Kathak practice';
-  const had = s.chapters.filter(c => st.read[id(s, c)]).length, next = had && s.chapters.find(c => !st.read[id(s, c)]) || s.chapters[0];
+  document.title = s.name + ' · ' + Dance.site;
+  const had = s.chapters.filter(c => st.read[id(s, c)]).length, next = s.chapters.find(c => !st.read[id(s, c)] && !Gate.chapterAhead(s.id, c.id)) || s.chapters[0];
   app.innerHTML = `<section id="sec" class="band">${crumb(s)}<div id="open"><img src="${cover(s)}" width="800" height="500" alt=""><div><p class="over">${kind(s)}</p><h1>${s.name}</h1><span lang="hi">${s.hi}</span><p>${s.blurb}</p>${counts(s)}<div class="o"><a class="go" href="#${id(s, next)}">${next === s.chapters[0] ? 'Start reading' : 'Continue reading'} →</a><small>${had ? `You have read ${had} of ${s.chapters.length}` : kept()}</small></div></div></div>
-    <div class="two-up"><div class="box"><h2>Chapters</h2><ol id="chap">${s.chapters.map((c, i) => `<li><a href="#${id(s, c)}"><i>${i + 1}</i><span><b>${c.name}</b><span>${c.line}</span></span>${!Gate.chapter(s.id, c.id) ? Gate.LOCK : st.read[id(s, c)] ? '<em>Read</em>' : ''}</a></li>`).join('')}</ol></div>
+    <div class="two-up"><div class="box"><h2>Chapters</h2><ol id="chap">${s.chapters.map((c, i) => `<li><a href="#${id(s, c)}"><i>${i + 1}</i><span><b>${c.name}</b><span>${c.line}</span></span>${!Gate.chapter(s.id, c.id) ? Gate.LOCK : st.read[id(s, c)] ? '<em>Read</em>' : Gate.chapterAhead(s.id, c.id) ? '<em class="ahead">Later</em>' : ''}</a></li>`).join('')}</ol></div>
     <div class="box"><h2>Quizzes</h2><div class="quizrow"><a href="#${s.id}--${CHECK}">${ASK}<span><b>Knowledge Check</b><span>${score(s) || 'Easy, medium and hard sets'}</span></span>${Gate.quiz() ? '<em>Start</em>' : Gate.LOCK}</a></div></div></div></section>`;
 }
 
@@ -312,17 +316,19 @@ const chapterOf = t => t.startsWith('taal:') ? null : HUB.find(...t.split('--'))
 const done = (l, x) => { const t = st.tick[l.id + '.' + x.id]; return t ? t > 0 : !x.wait && x.to.length > 0 && x.to.every(t => { const c = chapterOf(t); return c && st.read[c]; }); };
 const share = l => { const a = all(l), n = a.filter(x => done(l, x)).length; return {n, of:a.length, say:n ? `${n} of ${a.length} done` : `${a.length} lines to learn`}; };
 const meter = l => { const {n, of} = share(l); return `<div class="meter" role="img" aria-label="${n} of ${of} done"><i style="width:${100 * n / of}%"></i></div>`; };
-const levels = h => `<div id="cards" class="levels">${COURSE.levels.map((l, i) => `<a href="#syllabus--${l.id}"><img src="img/${l.image}.webp" width="560" height="350" alt=""><${h}>${i + 1}. ${l.name}</${h}><span lang="hi">${l.hi}</span><p class="count">${share(l).say}</p>${meter(l)}</a>`).join('')}</div>`;
+const levels = (h, l = COURSE.levels) => `<div id="cards" class="levels">${l.map(l => `<a href="#syllabus--${l.id}"><img src="img/${l.image}.webp" width="560" height="350" alt=""><${h}>${COURSE.levels.indexOf(l) + 1}. ${l.name}</${h}><span lang="hi">${l.hi}</span><p class="count">${share(l).say}</p>${meter(l)}</a>`).join('')}</div>`;
+window.Levels = {all, done, share, meter, target};               // for today.js
 function syllabus() {
-  document.title = 'Syllabus · Kathak practice';
-  app.innerHTML = `<section id="lib" class="band"><h1>Syllabus</h1><p>The seven levels of the Akhil Bharatiya Gandharva Mahavidyalaya. Pick yours, open each line, and tick it when it is done.</p>${levels('h2')}
-    <h2 class="then">Topics for the examinations</h2><p>What the syllabus asks for and the library does not cover.</p>${tiles('h3', topics)}</section>`;
+  document.title = 'Syllabus · ' + Dance.site; const near = Gate.scope();
+  if (near) return app.innerHTML = `<section id="lib" class="band"><h1>Your syllabus</h1><p>You are learning ${near.level.name}.</p>${levels('h2', COURSE.levels.slice(0, near.i + 1).reverse())}${near.i < COURSE.levels.length - 1 ? beyond('The levels that follow yours.', levels('h2', COURSE.levels.slice(near.i + 1))) : ''}</section>`;
+  app.innerHTML = `<section id="lib" class="band"><h1>Syllabus</h1><p>${COURSE.intro || 'The seven levels of the Akhil Bharatiya Gandharva Mahavidyalaya. Pick yours, open each line, and tick it when it is done.'}</p>${levels('h2')}
+    ${topics.length ? `<h2 class="then">Topics for the examinations</h2><p>What the syllabus asks for and the library does not cover.</p>${tiles('h3', topics)}` : ''}</section>`;
 }
 // the name of a link: the taal, the recording, the chapter or the hasta it leads to
 function target(t) {
   if (t.startsWith('taal:')) {
     const [id, p] = t.slice(5).split('--'), name = TAALS.find(x => x.id === id).name, words = p && p.replace(id + '-', '').split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
-    return {href:`taal.html#${t.slice(5)}`, name:words || name, sort:words ? 'rec' : 'taal', open:Gate.taal(id)};
+    return {href:`taal.html#${t.slice(5)}`, name:!words ? name : Dance.kathak ? words : `${words} ${name}`, sort:words && Dance.kathak ? 'rec' : 'taal', open:Gate.taal(id)};
   }
   const [a, b, x] = t.split('--'), f = HUB.find(a, b), it = x && HUB.parse(f.c).flatMap(q => q.t === 'slides' ? q.items.map(i => [i.id, i.name]) : q.t === 'items' ? STEPS[q.id].items : []).find(i => i[0] === x);
   return {href:'#' + t, name:it ? it[1] : f.c ? f.c.name : f.s.name, sort:'read', open:!b || Gate.chapter(a, b), had:!!b && !!st.read[a + '--' + b]};
@@ -330,19 +336,19 @@ function target(t) {
 const DRUM = svg('<path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7"/>'), PLAY = svg('<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>'), PEN = svg('<path d="M4 20l1-4.500L16 4.5l3.5 3.5L8.500 19z"/>');
 const chip = t => { const x = target(t); return `<a class="chip${x.had ? ' had' : ''}" href="${x.href}">${{taal:DRUM, rec:PLAY, read:BOOK}[x.sort]}${x.name}${x.open ? '' : Gate.LOCK}</a>`; };
 function levelPage(l) {
-  document.title = l.name + ' · Kathak practice'; try { sessionStorage.setItem(FROM, l.id); } catch {}
+  document.title = l.name + ' · ' + Dance.site; try { sessionStorage.setItem(FROM, l.id); } catch {}
   const i = COURSE.levels.indexOf(l), nx = COURSE.levels[i + 1];
-  app.innerHTML = `<section id="sec" class="band">${trail(['syllabus', 'Syllabus'], l.name)}<div id="open"><img src="img/${l.image}.webp" width="560" height="350" alt=""><div><p class="over">Level ${i + 1} of ${COURSE.levels.length}</p><h1>${l.name}</h1><span lang="hi">${l.hi}</span><p>${l.blurb}</p><div id="so"></div><div class="o"><a class="go" href="#syllabus--${l.id}--practice">Exam practice →</a><small>${kept()}</small></div></div></div>
+  app.innerHTML = `<section id="sec" class="band">${trail(['syllabus', 'Syllabus'], l.name)}${Gate.later(Gate.levelAhead(l.id))}<div id="open"><img src="img/${l.image}.webp" width="560" height="350" alt=""><div><p class="over">Level ${i + 1} of ${COURSE.levels.length}</p><h1>${l.name}</h1><span lang="hi">${l.hi}</span><p>${l.blurb}</p><div id="so"></div><div class="o"><a class="go" href="#syllabus--${l.id}--practice">Exam practice →</a><small>${kept()}</small></div></div></div>
     <div class="two-up"><div>${l.papers.map(p => `<div class="box paper"><h2>${p.name}</h2><ul class="lines2">${p.lines.map(x => `<li data-line="${x.id}"><button role="checkbox" aria-labelledby="ln-${x.id}"></button><div><p id="ln-${x.id}">${x.text}</p><div class="chips">${x.to.map(chip).join('')}</div>${x.wait ? `<p class="wait">${x.wait}</p>` : ''}</div></li>`).join('')}</ul></div>`).join('')}</div>
     <div class="aside"><div class="box"><h2>Exam practice</h2><div class="quizrow"><a href="#syllabus--${l.id}--practice">${PEN}<span><b>Questions, definitions, notation</b><span>${marks(l) || 'Easy, medium and hard sets on this level'}</span></span>${Gate.quiz() ? '<em>Start</em>' : Gate.LOCK}</a>${papers(l).map(paperLink).join('')}</div></div>
-    <div class="box"><h2>All levels</h2><ol id="chap">${COURSE.levels.map((x, j) => `<li><a href="#syllabus--${x.id}"${x === l ? ' aria-current="page"' : ''}><i>${j + 1}</i><span><b>${x.name}</b><span>${share(x).say}</span></span></a></li>`).join('')}</ol></div></div></div></section>`;
+    <div class="box"><h2>${Gate.scope() ? 'Your levels so far' : 'All levels'}</h2><ol id="chap">${COURSE.levels.filter(x => !Gate.levelAhead(x.id)).map((x, j) => `<li><a href="#syllabus--${x.id}"${x === l ? ' aria-current="page"' : ''}><i>${j + 1}</i><span><b>${x.name}</b><span>${share(x).say}</span></span></a></li>`).join('')}</ol></div></div></div></section>`;
   const show = () => { $('#so').innerHTML = `<p class="count">${share(l).say}</p>${meter(l)}`; app.querySelectorAll('[data-line]').forEach(e => { const on = done(l, all(l).find(x => x.id === e.dataset.line)); e.classList.toggle('on', on); e.querySelector('button').setAttribute('aria-checked', on); }); };
   $('.two-up').onclick = e => { const b = e.target.closest('[role=checkbox]'); if (!b) return; const x = all(l).find(x => x.id === b.closest('li').dataset.line); st.tick[l.id + '.' + x.id] = done(l, x) ? -Date.now() : Date.now(); save(); show(); };
   show();
 }
 // --- exam practice: ten questions to choose from, then three to say or write. Both follow the grade of the set ---
 function practice(l) {
-  document.title = `Exam practice, ${l.name} · Kathak practice`;
+  document.title = `Exam practice, ${l.name} · ${Dance.site}`;
   const head = `<section id="sec" class="band">${trail(['syllabus', 'Syllabus'], ['syllabus--' + l.id, l.name], 'Exam practice')}<article><h1>Exam practice<span>${l.name}</span></h1>`;
   if (!Gate.quiz()) { app.innerHTML = head + '<section></section></article></section>'; Gate.fill($('article>section'), `Exam practice for ${l.name}`, './' + location.hash); return; }
   // what is to be said or written: q the question, html the answer, g its grade
@@ -357,7 +363,7 @@ function practice(l) {
     <details class="more"><summary>All the definitions, written questions and notation of this level</summary>
     <h3>Definitions</h3><p class="note">Define each word in one or two sentences.</p>${terms.map(x => x.html).join('')}
     <h3>Written questions</h3><p class="note">A good answer has these points. Put them into your own sentences.</p>${written.map(x => x.html).join('')}
-    <h3>Taal notation</h3><p class="note">Write the name, matras, vibhags, taali, khaali and theka, with all the signs.</p>${taals.map(x => x.html).join('')}</details>
+    <h3>${Dance.taal} notation</h3><p class="note">${Dance.kathak ? 'Write the name, matras, vibhags, taali, khaali and theka, with all the signs.' : 'Write the name, the angas with their signs, the counts and the syllables.'}</p>${taals.map(x => x.html).join('')}</details>
     ${all(l).some(x => x.wait) ? '<p class="wait">Compositions to write in notation will follow when the teacher’s notation has arrived.</p>' : ''}
     <nav id="way" aria-label="The way on"><span>${marks(l)}</span><a class="go" href="#syllabus--${l.id}">Back to ${l.name} →</a></nav></article></section>`;
   sets({key:PRACTICE(l), name:'Exam practice, ' + l.name, pool:Asks.level(l), status:() => marks(l), then:three});
@@ -385,7 +391,7 @@ let anew = true; const KEPT = 'kathak-set';
 const lastSet = key => { try { const k = anew && JSON.parse(sessionStorage.getItem(KEPT)); return k && k.key === key ? k : null; } catch { return null; } };
 const keep = (key, o) => { try { sessionStorage.setItem(KEPT, JSON.stringify({key, ...o})); } catch {} };
 function paper(l, p) {
-  document.title = `${p.name}, ${l.name} · Kathak practice`;
+  document.title = `${p.name}, ${l.name} · ${Dance.site}`;
   const head = `<section id="sec" class="band">${trail(['syllabus', 'Syllabus'], ['syllabus--' + l.id, l.name], p.name)}<article><h1>${p.name}<span>${l.name}</span></h1>`;
   if (!Gate.quiz()) { app.innerHTML = head + '<section></section></article></section>'; Gate.fill($('article>section'), `${p.name} for ${l.name}`, './' + location.hash); return; }
   const had = lastSet(p.key)?.qs.map(x => x && Asks.again(Asks.level(l), x)), qs = had?.length === p.parts.length && p.parts.every((x, i) => x.list ? !had[i] : had[i]?.length === x.ask) ? had : Asks.paper(l, p.i, p.parts), sum = marksOf(p), first = {};
@@ -438,14 +444,14 @@ const blocks = (c, at) => HUB.parse(c).map(b => ({
 let open = null;
 // a chapter or quiz that needs an account: its name, what it is about, and the way to one
 function closed(s, c) {
-  const name = c ? c.name : 'Knowledge Check'; document.title = name + ' · Kathak practice';
+  const name = c ? c.name : 'Knowledge Check'; document.title = name + ' · ' + Dance.site;
   frame(s, c, `<p class="over nth">${c ? `Chapter ${s.chapters.indexOf(c) + 1} of ${s.chapters.length}` : 'Quiz'}</p><h1>${name}${c ? `<span lang="hi">${c.hi}</span>` : ''}</h1><p>${c ? c.line : `Questions on ${s.name}.`}</p><section></section>`);
   Gate.fill($('article>section'), c ? c.name : `The quiz on ${s.name}`, './' + location.hash);
 }
 function chapter(s, c) {
-  open = c; document.title = c.name + ' · Kathak practice';
+  open = c; document.title = c.name + ' · ' + Dance.site;
   const at = id(s, c), lesson = c.read ? LAYOUT.lesson({id:c.read}) : [], body = blocks(c, at), made = /<img src="img\/[^"?]+"|class="own"/.test(body);
-  frame(s, c, `<p class="over nth">Chapter ${s.chapters.indexOf(c) + 1} of ${s.chapters.length}</p><h1>${c.name}<span lang="hi">${c.hi}</span></h1>${body}${films(c)}
+  frame(s, c, `${Gate.later(Gate.chapterAhead(s.id, c.id))}<p class="over nth">Chapter ${s.chapters.indexOf(c) + 1} of ${s.chapters.length}</p><h1>${c.name}<span lang="hi">${c.hi}</span></h1>${body}${films(c)}
     ${lesson.length ? `<details class="more"><summary>Further reading: a longer lesson</summary>${lesson.map(x => `<h3>${x.name}</h3>${x.html}`).join('')}</details>` : ''}
     <p class="src">${made ? 'Scenes without a photographer’s name were made with AI for this site. Nobody in them is a real person.' : ''}${c.sources.length ? ` Read more: ${c.sources.map(x => `<a href="${x[1]}">${x[0]}</a>`).join(', ')}.` : ''}</p>
     <section id="prog"></section><nav id="way" aria-label="Previous and next"></nav>`);
@@ -492,7 +498,7 @@ function sets({key, link = key, name, pool, status, then}) {
   const k = lastSet(key), had = k && Asks.again(pool, k.qs); start(had ? k.g : Asks.next(st.best, key), false, had);
 }
 function quiz(s) {
-  document.title = `Knowledge Check, ${s.name} · Kathak practice`; open = null;
+  document.title = `Knowledge Check, ${s.name} · ${Dance.site}`; open = null;
   const row = s.course ? topics : main, at = row.indexOf(s), ns = at < 0 ? null : row[at + 1], end = s.course ? ['syllabus', 'the syllabus'] : ['library', 'the library'];
   frame(s, null, `<p class="over nth">Quiz</p><h1>Knowledge Check</h1><p>Ten questions on ${s.name}. Choose an answer to see at once whether it is right, and try again when it is not.</p><section id="quiz"></section>
     <nav id="way" aria-label="The way on"><span>${score(s)}</span><a id="bk" href="#${s.id}">← All chapters</a><a class="go" id="nx" href="#${ns ? ns.id : end[0]}">${ns ? 'Next section: ' + ns.name : 'Back to ' + end[1]} →</a></nav>`);
@@ -510,7 +516,7 @@ const told = l => l.map((x, i) => {
   const see = !x.pic ? '' : x.pic[0] === ':' ? `<div class="both">${x.pic.slice(1).split(',').map(image).join('')}</div>` : scene(x.pic, `${x.name}: a scene made with AI`);
   return `<section${i ? ' hidden' : ''} class="it${see ? '' : ' no'}" id="it-${x.id}" data-id="${x.id}">${see ? `<div class="see">${see}</div>` : ''}<div class="say"><h3>${x.name} <span lang="hi">${x.hi}</span></h3><p class="g">${x.means}</p>${x.html}</div></section>`;
 }).join('');
-const LABEL = {how:'How to do it', use:'What it is for', kat:'In Kathak', base:'What it is'};
+const LABEL = {how:'How to do it', use:'What it is for', kat:Dance.kathak ? 'In Kathak' : 'On the stage', base:'What it is'};
 // chapters whose slides have photo-style pictures of our own, made with Google Flow: img/<name>-<item>.webp
 const OWN = {ashtanayika:'nayika', 'nine-rasas':'rasa', 'nayika-types':'kind', sattvika:'sattvika', 'passing-moods':'mood', order:'order'};
 function look(c, x) {
@@ -612,12 +618,18 @@ async function hand3d(me) {
 
 // a page that few people open: its script is fetched only then
 function later(title, file, name) {
-  anew = false; document.title = title + ' · Kathak practice'; const at = location.hash;
+  anew = false; document.title = title + ' · ' + Dance.site; const at = location.hash;
   const go = () => location.hash === at && window[name].page(app); if (window[name]) return go();
   app.innerHTML = `<section id="sec" class="band"><article><h1>${title}</h1><p>One moment…</p></article></section>`; scrollTo({top:0, behavior:'instant'});
   const s = document.createElement('script'); s.src = file; s.onload = go; s.onerror = () => { s.remove(); app.querySelector('p').textContent = 'This page could not be opened. Check the internet and try again.'; }; document.head.append(s);
 }
 let reading = null;                                        // how long the open chapter has been in view
+// the place in the bar that is open now
+function light() {
+  const [a] = location.hash.slice(1).split('--'), s = LIBRARY.find(x => x.id === a), on = {library:!!s && !s.course || a === 'library', syllabus:!!s?.course || a === 'syllabus', home:!a || a === 'home', class:a === 'class' || !a || a === 'home'};
+  document.querySelectorAll('#top .m').forEach(x => { const k = x.hash.slice(1).split('--')[0]; if (k && !/taal/.test(x.pathname)) on[k] ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'); });
+}
+addEventListener('kathak-links', light);
 function route() {
   const [a, b, item] = decodeURIComponent(location.hash.slice(1)).split('--'), l = a === 'syllabus' && level(b), f = a === 'syllabus' ? null : b === CHECK ? {s:LIBRARY.find(x => x.id === a)} : HUB.find(a, b, item), s = f?.s, c = f?.c;
   if (c && c.id !== b) history.replaceState(null, '', `#${id(s, c)}${item ? '--' + item : ''}`);      // an address from before the chapters were rearranged
@@ -625,13 +637,15 @@ function route() {
   // another item of the page that is already open: turn to it and keep the page
   if (c && item && open === c && $('article')) return to();
   live++; Sanskrit.stop(); open = slide = null; reading?.stop(); const may = c ? Gate.chapter(s.id, c.id) : b !== CHECK || Gate.quiz(); reading = c && may ? Log.timed('chapter', {key:id(s, c), name:c.name, in:s.name}, 10) : null;
+  if (!a || a === 'home') { if (Who.student()) return later('Today', 'today.js?v=1', 'Today'); if (Who.teacher()) return later('My class', 'class.js?v=3', 'Class'); }
   if (a === 'admin') return later('Questions and answers', 'admin.js?v=1', 'Admin');
   if (a === 'guide') return later('Site guide', 'guide.js?v=1', 'Guide');
-  if (a === 'class') return later('My class', 'class.js?v=2', 'Class');
-  if (a === 'progress') { document.title = 'My progress · Kathak practice'; Log.page(app, LIBRARY.filter(x => !x.course).map(x => ({id:x.id, name:x.name, of:x.chapters.length, read:x.chapters.filter(y => st.read[id(x, y)]).length, quiz:score(x)})), COURSE.levels.map(l => ({id:'syllabus--' + l.id, name:l.name, of:all(l).length, read:all(l).filter(x => done(l, x)).length, quiz:marks(l)}))); } else
+  if (a === 'class') return later('My class', 'class.js?v=3', 'Class');
+  if (a === 'progress') { document.title = 'My progress · ' + Dance.site; Log.page(app, LIBRARY.filter(x => !x.course).map(x => ({id:x.id, name:x.name, of:x.chapters.length, read:x.chapters.filter(y => st.read[id(x, y)]).length, quiz:score(x)})), COURSE.levels.map(l => ({id:'syllabus--' + l.id, name:l.name, of:all(l).length, read:all(l).filter(x => done(l, x)).length, quiz:marks(l)}))); } else
+  if (a === 'syllabus' && l && !Gate.level(b)) { app.innerHTML = `<section id="sec" class="band"><article><h1>${l.name}</h1><section></section></article></section>`; Gate.fill($('article>section'), l.name, './#' + a + '--' + b); } else
   if (a === 'syllabus') l ? item === 'practice' ? practice(l) : papers(l).some(p => p.key === `${a}--${b}--${item}`) ? paper(l, papers(l).find(p => p.key.endsWith('--' + item))) : levelPage(l) : syllabus(); else
   s && !may ? closed(s, c) : c ? chapter(s, c) : s ? b === CHECK ? quiz(s) : section(s) : a === 'library' ? library(HUB.kinds[b] && b) : home();
-  document.querySelector('#top a[href$="#library"]').toggleAttribute('aria-current', !!s && !s.course || a === 'library'); document.querySelector('#top a[href$="#syllabus"]').toggleAttribute('aria-current', !!s?.course || a === 'syllabus'); 
+  light();
   scrollTo({top:0, behavior:'instant'}); to(true); anew = false;
 }
 addEventListener('keydown', e => { if (slide && !e.altKey && !e.metaKey && !e.ctrlKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.target.closest?.('body') && !e.target.matches('input,select,textarea,video') && !document.querySelector('dialog[open]')) { e.preventDefault(); slide.by(e.key === 'ArrowRight' ? 1 : -1); } });

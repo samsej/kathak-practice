@@ -49,7 +49,10 @@ for (const s of HUB.list) {
   }
   s.en = s.blurb;
 }
-window.LIBRARY = HUB.list;
+// The site shows one dance at a time (bar.js). These sections are about Kathak alone, those of bharata.js begin with bn-, and all others belong to both
+const KATHAK = 'kathak taal more padhati jivani katha vichar'.split(' ');
+window.LIBRARY = HUB.list.filter(s => Dance.kathak ? !s.id.startsWith('bn-') : !KATHAK.includes(s.id));
+if (!Dance.kathak) window.LIBRARY = [...LIBRARY.filter(s => s.id.startsWith('bn-')), ...LIBRARY.filter(s => !s.id.startsWith('bn-'))];      // its own sections first
 LIBRARY.find(s => s.id === 'nayika').also = 'heroes and heroines';
 
 // Where an address leads. Older addresses named a chapter that has since been split up or moved: #anga--stances--aindra is now in #anga--sthanaka-bheda.

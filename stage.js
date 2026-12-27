@@ -5,7 +5,7 @@
 // and one picture dissolves into the next. The palm turns over in four photos of the hand on the way (turn-1 to turn-4). handover/tests/cut_hands2.py made the pictures and the line AT.
 window.Stage = (() => {
   const RING = getComputedStyle(document.documentElement).getPropertyValue('--focus').trim();                    // from theme.css
-  const D = Math.PI / 180, FINGERS = {pinky:'little', ring:'ring', middle:'middle', index:'index'};
+  const D = Math.PI / 180, FINGERS = {pinky:'little', ring:'ring', middle:'middle', index:'index', thumb:'thumb'};
   // where the top left corner of each cut-out lies in the scene, which is 1074 units wide
   const AT = {'left':[-220,187], 'up-open':[596,190], 'up-little':[617,191], 'up-ring':[591,191], 'up-middle':[578,204], 'up-index':[578,199], 'up-ready':[596,191], 'open':[299,294], 'turn-1':[329,307], 'turn-2':[321,315], 'turn-3':[313,330], 'turn-4':[287,319]};
   const TURN = ['open', 'turn-1', 'turn-2', 'turn-3', 'turn-4'];                             // the hand rolling over from palm down, over the thumb side, to palm up
@@ -13,14 +13,14 @@ window.Stage = (() => {
   const VIEW = [25, 95, 1015, 930], PALM = [318, 512], SPOT = [334, 470];                    // the part of the scene to show; the middle of the left palm; the spot the fingers count on
   const POSES = {clap:{pic:'open', x:DOWN.x - 240, y:DOWN.y - 72}, rest:{pic:'open', x:DOWN.x - 165, y:DOWN.y - 125, s:1.08, h:.9}, wave:{pic:'up-open', up:true}};
   // counting with the palm down: where the fingertip is in the open hand, and how far the hand turns so that this finger leads
-  for (const [f, tip, turn] of [['pinky', [616, 350], -30], ['ring', [487, 316], -20], ['middle', [372, 340], -10], ['index', [318, 450], 0]]) {
+  for (const [f, tip, turn] of [['pinky', [616, 350], -30], ['ring', [487, 316], -20], ['middle', [372, 340], -10], ['index', [318, 450], 0], ['thumb', [347, 612], 14]]) {
     const a = turn * D, dx = DOWN.x - tip[0], dy = DOWN.y - tip[1];
     POSES[f] = {pic:'open', gold:'open-' + FINGERS[f], x:SPOT[0] + dx * Math.cos(a) - dy * Math.sin(a), y:SPOT[1] + dx * Math.sin(a) + dy * Math.cos(a), th:DOWN.th + turn, tip:SPOT};
   }
   for (const [f, tip] of Object.entries({pinky:[687, 448], ring:[692, 442], middle:[708, 438], index:[770, 408]})) POSES['up-' + f] = {pic:'up-' + FINGERS[f], gold:'up-' + FINGERS[f], up:true, tip};
   for (const p of Object.values(POSES)) Object.assign(p, {s:1, h:0, ...p.up ? UP : {th:DOWN.th}, t:p.up ? 1 : 0, ...p});
   // the gold on the counting finger: its width, then the line from the tip to the last joint, and on to the knuckle in a fainter gold
-  const GOLD = {'open-little':[56, [614, 330], [627, 400], [632, 500]], 'open-ring':[62, [482, 296], [520, 372], [560, 490]], 'open-middle':[62, [360, 318], [412, 392], [490, 505]], 'open-index':[60, [303, 440], [374, 494], [470, 565]]};
+  const GOLD = {'open-little':[56, [614, 330], [627, 400], [632, 500]], 'open-ring':[62, [482, 296], [520, 372], [560, 490]], 'open-middle':[62, [360, 318], [412, 392], [490, 505]], 'open-index':[60, [303, 440], [374, 494], [470, 565]], 'open-thumb':[66, [338, 606], [406, 646], [478, 700]]};
   // in khali the finger is bent over the palm, so its outline is given
   const BENT = {'up-little':[[620,440],[628,418],[650,410],[672,420],[684,436],[686,456],[676,466],[655,462],[638,470],[628,486]], 'up-ring':[[648,390],[655,369],[675,362],[693,370],[704,395],[709,415],[701,436],[690,453],[679,454],[668,440],[656,418]],
     'up-middle':[[686,385],[691,353],[712,340],[734,346],[744,372],[735,400],[730,428],[718,435],[698,435],[689,415]], 'up-index':[[745,378],[752,350],[775,339],[798,350],[808,382],[790,397],[776,402],[764,412],[751,410],[746,396]]};

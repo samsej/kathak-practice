@@ -97,6 +97,56 @@ create table if not exists public.class_reports (
   foreign key (student_id, class_id) references public.class_students (id, class_id) on delete cascade
 );
 
+-- === since 26 December, evening: the dance of a class, batches with a plan, lessons, fees, messages, visits ===
+alter table public.classes add column if not exists dance text not null default 'kathak' check (dance in ('kathak','bharatanatyam'));
+alter table public.classes add column if not exists money text not null default '' check (char_length(money) <= 5);        -- the sign before an amount
+-- a batch is the name that stands in class_students.batch; this row holds what the teachers chose for it
+create table if not exists public.class_batches (
+  class_id uuid not null references public.classes on delete cascade,
+  name text not null check (char_length(btrim(name)) between 1 and 40),
+  level text not null default '' check (char_length(level) <= 40),             -- for every student of the batch without a level of their own
+  reach text not null default 'guided' check (reach in ('level','guided','all')),  -- what lies beyond the level: closed, open with a word of guidance, or plainly open
+  plan jsonb not null default '[]' check (jsonb_typeof(plan) = 'array' and pg_column_size(plan) < 8000),   -- what the batch practises now: [{u: address, n: name, m: minutes, bpm: tempo}]
+  meets text not null default '' check (char_length(meets) <= 120),            -- 'Saturdays, 10 to 11'
+  fee numeric(10,2) check (fee >= 0),                                          -- the usual amount
+  primary key (class_id, name)
+);
+alter table public.class_days add column if not exists starts text not null default '' check (starts ~ '^(\d\d:\d\d)?$');
+alter table public.class_days add column if not exists plan text not null default '' check (char_length(plan) <= 2000);     -- what is planned; note is what was done
+alter table public.class_days add column if not exists links jsonb not null default '[]' check (jsonb_typeof(links) = 'array' and pg_column_size(links) < 6000);
+create table if not exists public.class_fees (                                 -- a register of fees. No money moves here
+  id uuid primary key default gen_random_uuid(),
+  class_id uuid not null,
+  student_id uuid not null,
+  label text not null check (char_length(btrim(label)) between 1 and 80),
+  amount numeric(10,2) not null check (amount >= 0),
+  due date,
+  paid date,
+  how text not null default '' check (char_length(how) <= 40),
+  at timestamptz not null default now(),
+  unique (student_id, label),
+  foreign key (student_id, class_id) references public.class_students (id, class_id) on delete cascade
+);
+create index if not exists class_fees_class on public.class_fees (class_id, at);
+create table if not exists public.class_talk (                                 -- messages between a student (a child's parent) and all teachers of the class
+  id uuid primary key default gen_random_uuid(),
+  class_id uuid not null,
+  student_id uuid not null,
+  body text not null check (char_length(btrim(body)) between 1 and 2000),
+  teacher boolean not null default false,
+  by_name text not null default '',
+  at timestamptz not null default clock_timestamp(),
+  seen timestamptz,                                                            -- when the other side read it
+  foreign key (student_id, class_id) references public.class_students (id, class_id) on delete cascade
+);
+create index if not exists class_talk_student on public.class_talk (student_id, at);
+create index if not exists class_talk_open on public.class_talk (class_id) where seen is null;
+create table if not exists public.class_visits (                               -- the days on which a student opened the site signed in
+  student_id uuid not null references public.class_students on delete cascade,
+  day date not null,
+  primary key (student_id, day)
+);
+
 -- === who is who ===
 create or replace function public.teaches(c uuid) returns boolean language sql stable security definer set search_path = '' as
   $$ select exists (select 1 from public.class_teachers where class_id = c and user_id = auth.uid()) $$;
@@ -111,19 +161,23 @@ create or replace function public.for_me(c uuid, b text, s uuid) returns boolean
   $$ select exists (select 1 from public.class_students where class_id = c and user_id = auth.uid() and left_on is null and (s is null or s = id) and (b = '' or b = batch)) $$;
 
 do $$ declare t text; p record; begin
-  foreach t in array array['classes','class_teachers','class_students','class_private','class_invites','class_days','attendance','class_posts','class_done','class_reports'] loop
+  foreach t in array array['classes','class_teachers','class_students','class_private','class_invites','class_days','attendance','class_posts','class_done','class_reports','class_batches','class_fees','class_talk','class_visits'] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('revoke all on public.%I from anon, authenticated', t);
     for p in select policyname from pg_policies where schemaname = 'public' and tablename = t loop execute format('drop policy %I on public.%I', p.policyname, t); end loop;
   end loop;
 end $$;
-grant select, update (name, logo, year_start, goal) on public.classes to authenticated;
+grant select, update (name, logo, year_start, goal, dance, money) on public.classes to authenticated;
 grant select on public.class_teachers, public.class_done to authenticated;
 grant select, insert (class_id, name, batch, level), update (name, batch, level, left_on), delete on public.class_students to authenticated;
 grant select, update (note) on public.class_private to authenticated;
 grant select, insert, update, delete on public.class_days, public.attendance to authenticated;
 grant select, insert (class_id, batch, student_id, title, body, links, due, pinned), update (batch, student_id, title, body, links, due, pinned), delete on public.class_posts to authenticated;
 grant select, insert (class_id, student_id, period, d, shared), update (class_id, student_id, period, d, shared), delete on public.class_reports to authenticated;
+
+grant select, insert, update, delete on public.class_batches, public.class_fees to authenticated;
+grant select, insert (class_id, student_id, body) on public.class_talk to authenticated;
+grant select on public.class_visits to authenticated;
 
 create policy see on public.classes for select to authenticated using (public.teaches(id) or public.attends(id));
 create policy set on public.classes for update to authenticated using (public.is_guru(id)) with check (public.is_guru(id));
@@ -141,6 +195,13 @@ create policy teach on public.class_done for select to authenticated using (exis
 create policy own   on public.class_done for select to authenticated using (public.my_seat(student_id));
 create policy teach on public.class_reports for all to authenticated using (public.teaches(class_id)) with check (public.teaches(class_id));
 create policy own   on public.class_reports for select to authenticated using (shared and public.my_seat(student_id));
+
+create policy teach on public.class_batches for all to authenticated using (public.teaches(class_id)) with check (public.teaches(class_id));
+create policy teach on public.class_fees for all to authenticated using (public.teaches(class_id)) with check (public.teaches(class_id));
+create policy own   on public.class_fees for select to authenticated using (public.my_seat(student_id));
+create policy see   on public.class_talk for select to authenticated using (public.teaches(class_id) or public.my_seat(student_id));
+create policy tell  on public.class_talk for insert to authenticated with check (public.teaches(class_id) or (public.my_seat(student_id) and public.attends(class_id)));
+create policy teach on public.class_visits for select to authenticated using (public.teaches((select class_id from public.class_students where id = student_id)));
 
 -- === what happens by itself ===
 create or replace function public.new_code() returns text language sql volatile set search_path = '' as $$ select replace(gen_random_uuid()::text, '-', '') $$;
@@ -186,14 +247,51 @@ drop trigger if exists signed_by on public.class_reports;
 create trigger signed_by before insert on public.class_posts for each row execute function public.signed_by();
 create trigger signed_by before insert or update on public.class_reports for each row execute function public.signed_by();
 
+-- who wrote a message is decided here, not by the page; two hundred a day in one thread are enough
+create or replace function public.talk_by() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if (select count(*) from public.class_talk where student_id = new.student_id and at > now() - interval '1 day') >= 200 then raise exception 'too many messages'; end if;
+  new.teacher := public.teaches(new.class_id); new.at := clock_timestamp(); new.seen := null;
+  new.by_name := coalesce(case when new.teacher then (select name from public.class_teachers where class_id = new.class_id and user_id = auth.uid()) else (select btrim(first_name || ' ' || last_name) from public.profiles where id = auth.uid()) end, '');
+  return new;
+end $$;
+drop trigger if exists talk_by on public.class_talk;
+create trigger talk_by before insert on public.class_talk for each row execute function public.talk_by();
+
 -- === what the page calls ===
-create or replace function public.make_class(title text) returns uuid language plpgsql security definer set search_path = '' as $$
+-- the other side's messages in one thread are read now
+create or replace function public.talk_seen(s uuid) returns void language plpgsql security definer set search_path = '' as $$
+declare t boolean := public.teaches((select class_id from public.class_students where id = s));
+begin
+  if not (t or public.my_seat(s)) then raise exception 'not yours'; end if;
+  update public.class_talk set seen = now() where student_id = s and seen is null and teacher <> t;
+end $$;
+-- a student opened the site today; the day of the student's own clock, never far from the server's
+create or replace function public.here_today(d date) returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if abs(d - current_date) > 1 then return; end if;
+  insert into public.class_visits (student_id, day) select id, d from public.class_students where user_id = auth.uid() and left_on is null on conflict do nothing;
+end $$;
+-- a batch gets a new name everywhere, or goes: its students stay in the class without a batch
+create or replace function public.name_batch(c uuid, old text, fresh text) returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.teaches(c) then raise exception 'not your class'; end if; fresh := btrim(fresh); if old = '' or old = fresh then return; end if;
+  if fresh <> '' and (exists (select 1 from public.class_batches where class_id = c and name = fresh) or exists (select 1 from public.class_students where class_id = c and batch = fresh)) then raise exception 'batch exists'; end if;
+  update public.class_students set batch = fresh where class_id = c and batch = old;
+  if fresh = '' then
+    delete from public.class_posts where class_id = c and batch = old; delete from public.class_days where class_id = c and batch = old; delete from public.class_batches where class_id = c and name = old;
+  else
+    update public.class_posts set batch = fresh where class_id = c and batch = old; update public.class_days set batch = fresh where class_id = c and batch = old; update public.class_batches set name = fresh where class_id = c and name = old;
+  end if;
+end $$;
+drop function if exists public.make_class(text);
+create or replace function public.make_class(title text, style text default 'kathak') returns uuid language plpgsql security definer set search_path = '' as $$
 declare c uuid; n text;
 begin
   select btrim(first_name || ' ' || last_name) into n from public.profiles where id = auth.uid();
   if n is null then raise exception 'sign in first'; end if;
   if (select count(*) from public.class_teachers where user_id = auth.uid() and role = 'guru') >= 3 then raise exception 'three classes at most'; end if;
-  insert into public.classes (name) values (btrim(title)) returning id into c;
+  insert into public.classes (name, dance) values (btrim(title), style) returning id into c;
   insert into public.class_teachers (class_id, user_id, role, name) values (c, auth.uid(), 'guru', n);
   return c;
 end $$;
@@ -255,13 +353,19 @@ end $$;
 -- my classes, as teacher and as student, with what is new
 create or replace function public.my_classes() returns jsonb language sql stable security definer set search_path = '' as $$
   select coalesce(jsonb_agg(x.j order by x.o, x.n), '[]') from (
-    select 1 o, c.name n, jsonb_build_object('id', c.id, 'name', c.name, 'logo', c.logo, 'year_start', c.year_start, 'goal', c.goal, 'role', t.role,
+    select 1 o, c.name n, jsonb_build_object('id', c.id, 'name', c.name, 'logo', c.logo, 'year_start', c.year_start, 'goal', c.goal, 'role', t.role, 'dance', c.dance, 'money', c.money,
+      'batches', (select coalesce(jsonb_agg(jsonb_build_object('name', b.name, 'level', b.level, 'reach', b.reach, 'plan', b.plan) order by b.name), '[]') from public.class_batches b where b.class_id = c.id),
+      'unread', (select count(*) from public.class_talk m where m.class_id = c.id and m.seen is null and not m.teacher),
       'students', (select count(*) from public.class_students s where s.class_id = c.id and s.left_on is null)) j
     from public.class_teachers t join public.classes c on c.id = t.class_id where t.user_id = auth.uid()
     union all
-    select 2, c.name, jsonb_build_object('id', c.id, 'name', c.name, 'logo', c.logo, 'year_start', c.year_start, 'goal', c.goal, 'role', 'student', 'seat', s.id, 'student', s.name, 'joined', s.joined,
+    select 2, c.name, jsonb_build_object('id', c.id, 'name', c.name, 'logo', c.logo, 'year_start', c.year_start, 'goal', c.goal, 'role', 'student', 'seat', s.id, 'student', s.name, 'joined', s.joined, 'dance', c.dance, 'money', c.money,
+      'batch', s.batch, 'level', coalesce(nullif(s.level, ''), b.level, ''), 'reach', coalesce(b.reach, 'guided'), 'plan', coalesce(b.plan, '[]'), 'meets', coalesce(b.meets, ''),
+      'unread', (select count(*) from public.class_talk m where m.student_id = s.id and m.seen is null and m.teacher),
+      'owed', (select count(*) from public.class_fees f where f.student_id = s.id and f.paid is null and (f.due is null or f.due <= current_date + 7)),
+      'lessons', (select coalesce(jsonb_agg(jsonb_build_object('day', q.day, 'starts', q.starts, 'plan', q.plan, 'links', q.links) order by q.day, q.starts), '[]') from (select * from public.class_days d where d.class_id = c.id and d.day between current_date - 1 and current_date + 30 and (d.batch = '' or d.batch = s.batch) and (d.starts <> '' or d.plan <> '') order by d.day, d.starts limit 4) q),
       'todo', (select count(*) from public.class_posts p where p.class_id = c.id and (p.student_id is null or p.student_id = s.id) and (p.batch = '' or p.batch = s.batch) and not exists (select 1 from public.class_done d where d.post_id = p.id and d.student_id = s.id)))
-    from public.class_students s join public.classes c on c.id = s.class_id where s.user_id = auth.uid() and s.left_on is null) x $$;
+    from public.class_students s join public.classes c on c.id = s.class_id left join public.class_batches b on b.class_id = c.id and b.name = s.batch where s.user_id = auth.uid() and s.left_on is null) x $$;
 
 -- a number out of an entry; an entry is written by the student's browser, so nothing in it is taken for granted
 create or replace function public.num(d jsonb, k text, most numeric) returns numeric language sql immutable set search_path = '' as
@@ -300,9 +404,9 @@ begin
 end $$;
 
 do $$ declare f text; begin
-  for f in select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname in ('teaches','is_guru','attends','my_seat','for_me','new_code','seat_change','seat_new','teacher_gone','signed_by','make_class','delete_class','invite_teacher','set_teacher','look_join','join_class','unlink_student','post_done','my_classes','num','class_figures','student_log') loop
+  for f in select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname in ('teaches','is_guru','attends','my_seat','for_me','new_code','seat_change','seat_new','teacher_gone','signed_by','make_class','delete_class','invite_teacher','set_teacher','look_join','join_class','unlink_student','post_done','talk_by','talk_seen','here_today','name_batch','my_classes','num','class_figures','student_log') loop
     execute 'revoke all on function ' || f || ' from public, anon, authenticated';
-    if f !~ '(new_code|seat_change|seat_new|teacher_gone|signed_by|num)\(' then execute 'grant execute on function ' || f || ' to authenticated'; end if;
+    if f !~ '(new_code|seat_change|seat_new|teacher_gone|signed_by|talk_by|num)\(' then execute 'grant execute on function ' || f || ' to authenticated'; end if;
   end loop;
 end $$;
 grant execute on function public.look_join(text) to anon;

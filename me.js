@@ -8,6 +8,7 @@
   const FACES = [['mayura', 'Mayura', 'peacock'], ['alapadma', 'Alapadma', 'full lotus'], ['hamsasya', 'Hamsasya', 'swan'], ['mrigashirsha', 'Mrigashirsha', 'deer'], ['simhamukha', 'Simhamukha', 'lion'], ['pataka', 'Pataka', 'flag'], ['chandrakala', 'Chandrakala', 'moon']];
   const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const I = {
+    dance:'<path d="M4 8.500h14M14.500 5l3.500 3.500-3.500 3.500M20 15.500H6M9.500 12 6 15.500 9.500 19"/>',
     who:'<circle cx="12" cy="8.2" r="3.9"/><path d="M4.6 20.2c.6-4 3.6-6 7.4-6s6.8 2 7.4 6"/>', go:'<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.500z"/>', up:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
     set:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.7"/><circle cx="8" cy="17" r="2.7"/>', app:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.500l3 3 3-3M10.5 18.500h3"/>', safe:'<path d="M12 3 5 5.800v5.500c0 4.5 3 7.8 7 9.7 4-1.9 7-5.2 7-9.700V5.800z"/><path d="m9 11.8 2.2 2.2 4-4.2"/>',
     out:'<path d="M14 4H6a1.5 1.5 0 0 0-1.5 1.500v13A1.5 1.5 0 0 0 6 20h8M10 12h10.500M17 8.500l3.5 3.5-3.5 3.5"/>', pen:'<path d="m4 20 1-4L16.5 4.500l3 3L8 19z"/>', ask:'<path d="M4 5.500h16v11H11L6.500 20v-3.500H4z"/><path d="m9 11 2.2 2.200L15.500 9"/>', home:'<path d="m3.5 11 8.5-7 8.5 7M6 9.500V20h12V9.5"/>', group:'<circle cx="8.5" cy="8.500" r="3.2"/><path d="M2.500 19.500c.4-3.6 2.8-5.300 6-5.300s5.600 1.700 6 5.300M15.500 5.600a3.200 3.200 0 0 1 0 6M17.500 14.600c2.300.5 3.700 2.100 4 4.900"/>', guide:'<path d="M6 3.500h12.500v17H6.500A1.800 1.800 0 0 1 4.700 18.700V5A1.500 1.500 0 0 1 6 3.500zM4.700 18.700a1.800 1.800 0 0 1 1.800-1.700h12M9 8h6M9 11.500h4"/>', list:'<path d="M9 6h11M9 12h11M9 18h11M4 6l.8.8L6 5.300M4 12l.8.8L6 11.300M4 18l.8.8L6 17.3"/>'};
@@ -43,7 +44,10 @@
   const row = (icon, name, more, at) => `<${at.startsWith('href') ? 'a' : 'button'} ${at}>${svg(I[icon])}<span>${name}${more ? `<small>${more}</small>` : ''}</span></${at.startsWith('href') ? 'a' : 'button'}>`;
   // a row for each class, taught or attended; anyone else with an account may start one
   const plain = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-  const classes = () => Cloud.groups().map(c => row('group', plain(c.name), c.role === 'student' ? c.todo ? `${c.todo} to do from your teacher` : 'Your class' : 'Students, register, guidance, report cards', `href="${TO}#class--${c.id}"`)).join('') || row('group', 'Start a class', 'For gurus: students, register, report cards', `href="${TO}#class"`);
+  const news = c => [c.todo && `${c.todo} to do`, c.unread && `${c.unread} new ${c.unread === 1 ? 'message' : 'messages'}`].filter(Boolean).join(', ');
+  const classes = () => Cloud.groups().map(c => row('group', plain(c.name), c.role === 'student' ? news(c) || 'Guidance, messages, lessons, report cards' : c.unread ? news(c) : 'Students, lessons, messages, fees', `href="${TO}#class--${c.id}"`)).join('') || row('group', 'Start a class', 'For gurus: students, lessons, report cards', `href="${TO}#class"`);
+  // the other dance, for everyone who chooses for themselves; a student of a class has the dance of the class
+  const dances = () => Dance.fixed() ? '' : Object.entries(Dance.all).filter(([k]) => k !== Dance.id).map(([k, d]) => row('dance', 'Go to ' + d.name, `You are in ${Dance.name}`, `data-dance="${k}"`)).join('');
   function fill() {
     const who = signed(), w = week(), l = Log.all(), run = Log.streak(l), min = Math.round(l.filter(e => e.t >= w[0].d && (e.k === 'play' || e.k === 'recite')).reduce((n, e) => n + (e.s || 0), 0) / 60), n = w.filter(x => x.on).length, go = next();
     const line = run > 1 ? `${run} days in a row${min ? `, ${min} min this week` : ''}` : n ? `${n} ${n === 1 ? 'day' : 'days'} this week${min ? `, ${min} min` : ''}` : 'Practise today and ring the first bell';
@@ -52,10 +56,11 @@
 ${login() && !who ? '<div class="join"><a class="yes" href="account.html?new">Create account</a><a href="account.html">Sign in</a></div>' : ''}</div>
 <div class="faces" role="group" aria-label="Your picture" hidden>${[['', who ? 'My letter' : 'Plain', ''], ...FACES].map(([i, name, what]) => `<button data-face="${i}" aria-pressed="${i === chosen()}"><span class="face"><b>${inside(i)}</b></span><span>${name}${what ? `<small>${what}</small>` : ''}</span></button>`).join('')}</div>
 <div class="list">${go ? row('go', go.how, ' ', `href="${go.to}" class="next"`) : ''}
-<div class="phone">${row('home', 'Home', '', 'href="./"')}${row('list', 'Syllabus', '', 'href="./#syllabus"')}<hr></div>
+<div class="phone">${row('home', Who.student() ? 'Today' : 'Home', '', 'href="./"')}${Who.student()?.level ? row('list', 'My level', '', `href="./#syllabus--${Who.student().level}"`) : row('list', 'Syllabus', '', 'href="./#syllabus"')}<hr></div>
 ${row('up', 'My progress', 'Recitations, scores, chapters, day by day', `href="${TO}#progress"`)}
 ${who ? row('set', 'My account', 'Name, email and password', 'href="account.html"') : ''}
 ${who && Cloud.groups ? classes() : ''}
+${dances()}
 ${who && Cloud.admin?.() ? row('ask', 'Questions and answers', 'For teachers: confirm, correct, add', `href="${TO}#admin"`) : ''}
 ${who && Cloud.owner?.() ? row('guide', 'Site guide', 'For you as super admin', `href="${TO}#guide"`) : ''}
 ${matchMedia('(display-mode: standalone)').matches || navigator.standalone ? '' : row('app', 'Install as an app', 'Also works without internet', 'data-install')}
@@ -73,6 +78,7 @@ ${who ? '<hr>' + row('out', 'Sign out', '', 'href="account.html?out"') : ''}</di
   me.onclick = e => { open(!shown()); if (shown() && !e.detail) mine.querySelector('a,.list button').focus(); };        // from the keyboard, go into the menu
   mine.addEventListener('click', e => {
     const f = e.target.closest('[data-face]'), big = e.target.closest('.big-face');
+    const other = e.target.closest('button[data-dance]'); if (other) return Dance.choose(other.dataset.dance, './');
     if (big) { const box = mine.querySelector('.faces'); box.hidden = !box.hidden; big.setAttribute('aria-expanded', !box.hidden); }
     else if (f) {
       localStorage.setItem(shelf(), JSON.stringify({...get(shelf()), face:{v:{i:f.dataset.face, t:Date.now()}}})); dispatchEvent(new Event('kathak-synced')); dispatchEvent(new Event('kathak-log'));

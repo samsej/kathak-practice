@@ -35,12 +35,9 @@ label.f{display:flex;align-items:center;gap:10px;font-weight:500}
 #taal{font-size:19px;font-weight:700;max-width:100%}
 #stage{background:var(--stage);color:var(--on);display:grid;grid-template-columns:minmax(220px,3fr) 8fr;align-items:center;gap:0 16px;position:relative}
 #say{padding-block:24px}
-#bol{font:400 clamp(52px,7.6vw,104px)/1.1 var(--big);min-height:1.1em;white-space:nowrap}
 [lang=hi]{font-family:Mukta,"Noto Sans Devanagari",sans-serif!important;font-weight:700!important}
-#bol.long{font-size:clamp(38px,4.4vw,62px);line-height:1.85}
-#count{font-weight:500;color:var(--on-soft)}
-#move{font-size:24px;font-weight:700;line-height:1.25;margin-top:6px}
-#how{color:var(--on-soft);max-width:34ch;min-height:4.5em;margin-top:4px}
+#facts{color:var(--on);padding-block:12px}#facts h3{font:400 28px/1.15 var(--big);margin:0 0 8px}
+#facts dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0;font-size:18px;line-height:1.35}#facts dl div{display:contents}#facts dt{color:var(--on-soft);font-weight:500}#facts dt small{font-size:14px;font-weight:400}#facts dd{margin:0;font-weight:700}
 #hands{height:min(50vh,470px);min-height:300px;position:relative;margin-right:calc(-1*max(16px,(100vw - 1240px)/2))}
 #hands canvas{display:block;width:100%;height:100%}
 #hands canvas.feet.feet{-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
@@ -99,24 +96,23 @@ button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:va
 /* Computers and tablets: hands and player lie low and stay on top, and the notation scrolls under them. --st is the height of the stage, --pin that of both (pinned() below) */
 @media(min-width:700px) and (min-height:501px){
  html{scroll-padding-top:calc(var(--pin,290px) + 12px)}
- #stage{position:sticky;top:0;z-index:5;grid-template-columns:minmax(510px,7fr) minmax(0,8fr);height:clamp(230px,41vh,440px);gap:0 12px}
+ #stage{position:sticky;top:0;z-index:5;grid-template-columns:minmax(540px,9fr) minmax(0,8fr);height:clamp(230px,41vh,440px);gap:0 12px}
  #say{padding:0;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:repeat(6,auto);gap:0 28px;align-content:center;align-items:center}
  #pick{grid-area:1/1/3/2}#mode{grid-area:3/1/5/2;margin:clamp(8px,2vh,20px) 0}#views{grid-area:5/1/7/2;margin:0;flex-wrap:nowrap}#pick label.f{margin:0;max-width:290px}#stage #views button{min-height:40px;padding:2px 12px;flex:1}#mode{width:100%}#stage #mode button{flex:1}
- #bol,#bol.long{grid-area:1/2/3/3;font-size:clamp(46px,10vh,92px);line-height:1.1;min-height:1.1em}#bol.long{font-size:clamp(24px,2.3vw,34px);line-height:1.5}
- #count{grid-area:3/2;font-size:15px;line-height:1.3}#move{grid-area:4/2;margin:0;font-size:21px}#how{grid-area:5/2/7/3;margin:2px 0 0;font-size:15.5px;line-height:1.35;height:4.05em;min-height:0;overflow:hidden;max-width:none}
+ #facts{grid-area:1/2/7/3;padding:0}#facts h3{font-size:clamp(24px,3.6vh,34px);margin-bottom:clamp(4px,1.2vh,12px)}#facts dl{font-size:clamp(16px,2.6vh,24px);gap:clamp(1px,.7vh,8px) 16px}
  #hands{align-self:stretch;height:auto;min-height:0}#hands canvas{position:absolute;inset:0}
  #bar{position:sticky;top:calc(var(--st,196px) - 1px);z-index:5;padding-block:8px;gap:8px 20px;box-shadow:0 3px 10px rgb(var(--shade)/.14)}#play{min-height:46px}
  body.reciting #reh{top:calc(var(--pin,290px) + 6px)!important}
 }
-@media(min-width:700px) and (max-width:999px) and (min-height:501px){#stage{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}#how{display:none}#say{gap:0 18px}#pick label.f{max-width:250px}#pick label.f>span{display:none}#hands{margin-right:0}}
+@media(min-width:700px) and (max-width:1199px){#facts dt small{display:none}}
+@media(min-width:700px) and (max-width:999px) and (min-height:501px){#stage{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}#say{gap:0 18px}#facts dl{font-size:15.5px;gap:4px 10px}#pick label.f{max-width:250px}#pick label.f>span{display:none}#hands{margin-right:0}}
 /* Phones: the hands stay on top, the player stays at the bottom, and the notation scrolls between them. */
 @media(max-width:699px),(max-height:500px) and (orientation:landscape){
  body{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
  label.f[for=taal]>span{display:none}label.f[for=taal]{flex:1}#taal{flex:1;font-size:17px}
  #stage{position:sticky;top:0;z-index:5;display:block;padding-inline:0;box-shadow:0 2px 10px rgb(var(--shade)/.19)}
- #say{display:grid;grid-template-columns:minmax(76px,auto) 1fr;gap:0 14px;padding:6px 16px;align-items:center}
- #bol,#bol.long{grid-row:span 2;font-size:36px;line-height:1.25;min-height:0}#bol.long{font-size:27px}
- #count{font-size:14px;line-height:1.3;order:2}#move{font-size:17px;line-height:1.25;margin:0;order:1}#how{display:none}
+ #say{padding:6px 16px}#facts{padding:0;min-height:44px;display:grid;align-content:center}#facts h3,#facts dt small,#facts .av4{display:none}#facts dl{display:flex;flex-wrap:wrap;gap:0 14px;font-size:15.5px;line-height:1.4}#facts dl div{display:flex;gap:6px}
+ #facts.in h3{display:block;font-size:26px;margin:0}#facts.in dl{display:none}
  #hands{height:170px;height:clamp(140px,28svh,250px);min-height:0;margin:0}#hands canvas{position:absolute;inset:0;-webkit-mask-image:none;mask-image:none}
  #views{position:absolute;inset:auto 8px 6px auto;margin:0;z-index:1;gap:4px;flex-wrap:nowrap}
  #stage #views button,#stage #mode button{padding:2px 9px;font-size:13px;min-height:36px;opacity:.92}#mode{position:absolute;left:8px;bottom:6px;z-index:2;margin:0;padding:0;gap:3px;border-radius:8px}
@@ -124,14 +120,14 @@ button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:va
  #bar button{padding:4px}#bar .grp:first-of-type{display:contents}#play{min-width:0;min-height:46px;font-size:18px}
  #tempo{display:contents}#tempo label{display:none}#prev,#next{font-size:14px;white-space:nowrap}#bar #bpm{width:54px;font-size:18px;padding:0}#bar .grp button{min-width:42px}
  #slide{grid-column:1/4;min-height:40px;order:1}.lead #slide{grid-column:1/6}#fast{grid-column:4/6;order:1}#fast label{display:none}#bar #speed{width:100%;min-width:0;padding:4px 6px;min-height:42px;font-size:15px}#tap{order:2}
- #cyc{padding-block:12px 8px}#info{gap:2px 12px;margin-bottom:10px}#info h2{font-size:21px}#shape{font-size:14px;color:var(--soft)}
+ #cyc{padding-block:12px 8px}#info{gap:2px 12px;margin-bottom:10px}#info h2{font-size:21px}
  #lead{gap:6px;margin-top:4px}#lead label{flex:1 1 100%;gap:6px;margin:0;font-size:15px}#lead #rounds{flex:1 1 0}#own{white-space:nowrap}#lead select{flex:1;min-width:0;padding-inline:8px}#own{font-size:15px;padding-inline:10px}
  .b{min-height:76px}#grid,.pair .av>div{gap:12px 10px}#grid.sheet{gap:10px}.av>div{gap:6px 0}.av>h3{margin:0 0 1px;font-size:13px}
  .sheet .b{min-height:80px;padding:2px 1px;grid-template-rows:13px 25px 15px 7px 16px;gap:0}.sheet .b b{font-size:17px;line-height:25px}.sheet .b b:not([lang]){font-size:14px}.sheet .b b.l.l{font-size:12px}.sheet .b b.l.m{font-size:11px}
  .sheet .two .b{grid-template-rows:13px 42px 26px 7px 16px}.sheet .two .b b{line-height:21px}.sheet .two .b small{line-height:13px}
  .sheet .b small{font-size:11px;line-height:1.2}.sheet .b i{height:6px}.sheet .b u{font-size:13px;line-height:1.2}
 }
-@media(max-width:345px){#bar{padding-inline:8px;gap:4px 3px;grid-template-columns:minmax(52px,1fr) repeat(3,auto) 46px auto}#bar .grp button{min-width:38px;padding:2px}#bar #bpm{width:46px;font-size:16px}#move{font-size:15px}}
+@media(max-width:345px){#bar{padding-inline:8px;gap:4px 3px;grid-template-columns:minmax(52px,1fr) repeat(3,auto) 46px auto}#bar .grp button{min-width:38px;padding:2px}#bar #bpm{width:46px;font-size:16px}}
 /* A phone on its side: the hands fill the left, the notation scrolls on the right. */
 @media(max-height:500px) and (orientation:landscape){
  body{padding:0 0 0 44vw}header,main>section,footer{padding-inline:12px}
@@ -147,10 +143,7 @@ button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:va
     <div id="say">
       <div id="pick"></div>
       <div id="mode" role="group" aria-label="What to show"><button data-mode="hands" aria-pressed="true">Padhant</button><button data-mode="feet" aria-pressed="false">Tatkar</button></div>
-      <div id="bol">Dha</div>
-      <p id="count">Beat 1</p>
-      <p id="move">Clap</p>
-      <p id="how"></p>
+      <div id="facts"><h3></h3><dl></dl></div>
       <div id="views"><button id="mine" aria-pressed="true">Your hands</button><button id="facing" aria-pressed="false">Facing you</button></div>
     </div>
     <div id="hands"><p id="wait">Loading the hands…</p></div>
@@ -166,7 +159,7 @@ button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:va
     <div class="grp" id="fast"><label for="speed">Speed</label><select id="speed"><option value="0.5">0.5× Half</option><option value="1">1× Barabar</option><option value="2">2× Dugun</option><option value="3">3× Tigun</option><option value="4">4× Chaugun</option></select></div>
   </section>
   <section id="cyc">
-    <div id="info"><h2 id="name"></h2><p id="shape"></p><label for="which" id="alt" class="pick" hidden>Theka <select id="which"></select></label>
+    <div id="info"><h2 id="name"></h2><label for="which" id="alt" class="pick" hidden>Theka <select id="which"></select></label>
       <div id="lead" class="pick" hidden><label for="pad">Nrutya <select id="pad"></select></label><label for="round" id="rounds">Cycle <select id="round"></select></label><button id="own"></button><p id="padsay" role="status"></p></div></div>
     <div id="grid"></div>
   </section>
@@ -257,11 +250,6 @@ function gesture(i) {
   const o = ['pinky', 'ring', 'middle', 'index']; if (st.order === 'index') o.reverse();
   return khali ? 'up-' + o[b.j % 4] : o[(b.j - 1) % 4];
 }
-function howStep(f, sam) {
-  const side = f[0] === 'R' ? 'right' : 'left';
-  if (f === '-') return 'Both feet stay where they are.';
-  return (sam ? 'Sam, the first beat. ' : '') + (f[1] ? `Keep the front of the ${side} foot raised and strike with the heel alone. It sounds lighter.` : `Lift the ${side} foot a little and bring the whole sole down flat.`);
-}
 function how(i) {
   const g = gesture(i), b = taal.beats[i], sam = i === 0;
   if (b.g) return g === 'clap' ? `${sam ? 'Sam, the first count. ' : ''}${taal.groups ? '' : taal.angaNames[b.v].split(' ')[0] + '. '}Bring the right palm down on the left palm.` : g === 'wave' ? `${taal.groups ? '' : 'The second count of the drutam. '}Turn the right palm up.` : g === 'rest' ? 'Hold the right hand above the left and feel the count pass.' : `Touch the ${NAMES[g].toLowerCase()} of the right hand to the left palm.`;
@@ -273,25 +261,26 @@ function how(i) {
   if (g === 'rest') return 'Hold the right hand above the left and feel the beat pass.';
   return `Touch the ${NAMES[g].toLowerCase()} of the right hand to the left palm.`;
 }
+// Beside the hands: matra, tali, khali and vibhag of the taal, as the students write them in their notebooks. A tala of Bharatanatyam has claps, waves and angas instead.
+function facts() {
+  const at = f => taal.beats.flatMap((b, i) => f(b, taal.beats[i - 1]) ? [i + 1] : []).join(', ') || 'none', from = khali => (b, was) => b.mark !== (b.j ? was?.mark : null) && (b.mark === '0') === khali;
+  const sizes = taal.vib.map(v => v.length), parts = `${sizes.length} (${sizes.length > 1 && new Set(sizes).size === 1 ? sizes[0] + ' each' : sizes.join(', ')})`;
+  return KATHAK ? [['Matra', 'beats', taal.n], ['Tali', 'claps', at(from(false))], ['Khali', 'open hand', at(from(true))], ['Vibhag', 'groups', parts], ...pad ? [['Avartan', 'cycles', pad.cycles]] : []]
+    : [['Akshara', 'counts', taal.n], ['Claps', '', at(b => b.g === 'clap')], ['Waves', '', at(b => b.g === 'wave')], taal.groups ? ['Groups', '', sizes.join(', ')] : ['Anga', 'parts', parts]];
+}
+function heading(instead) { $('facts').classList.toggle('in', !!instead); $('facts').firstChild.textContent = instead || (pad ? `${taal.name}: ${pad.name}` : taal.name); }
 // part: how far into the beat the sound is, from 0 to 1
 function paint(i, extra, part = 0) {
   const all = i < 0 ? 0 : total(i), bols = i < 0 || sheet ? null : bolsAt(all), m = bols ? Math.min(bols.length - 1, Math.floor(part * bols.length + 1e-6)) : 0;
   const steps = i < 0 ? ['-'] : stepsAt(all), f = Math.min(steps.length - 1, Math.floor(part * steps.length + 1e-6));
   const k = [i, extra || '', cyc, m, f].join('|'); if (shown === k) return; shown = k;
   document.querySelector('.b.on')?.classList.remove('on');
-  if (i < 0) { $('bol').textContent = -i; $('bol').lang = 'en'; $('bol').className = ''; $('count').textContent = 'Counting in'; $('move').textContent = 'Get ready'; $('how').textContent = 'The first beat is sam.'; return; }
-  const b = taal.beats[i], g = gesture(i), text = sheet ? bolAt(i) : bols[m][script()], cell = $('grid').querySelector(`[data-c="${sheet || $('grid').className === 'pair' ? cyc : 0}"][data-i="${i}"]`);
+  heading(i < 0 ? `Starts in ${-i}` : extra === 'q' ? 'Silent cycle' : '');
+  if (i < 0) return;
+  const cell = $('grid').querySelector(`[data-c="${sheet || $('grid').className === 'pair' ? cyc : 0}"][data-i="${i}"]`);
   cell.classList.add('on'); cell.querySelectorAll('s').forEach((s, j) => s.classList.toggle('now', j === m));
   if (sheet) document.querySelectorAll('.av').forEach((a, c) => a.classList.toggle('now', c === cyc));
-  $('bol').textContent = text; $('bol').lang = script() ? 'hi' : 'en'; $('bol').className = (sheet ? text.includes(' ') : bols[m][2].length > 1) ? 'long' : '';
-  $('count').textContent = `Beat ${i + 1} of ${taal.n}` + (span() > 1 ? `, ${pad ? 'cycle' : 'avartan'} ${cyc + 1} of ${span()}` : '') + (extra === 'q' ? ', silent cycle' : '');
   if (pad) $('round').value = cyc;
-  if (feet()) {
-    const at = Sound.parts(all, pace())[f], said = steps[f] !== '-' && taal.syl?.[mod(at[0])];
-    $('move').textContent = STEP[steps[f]] + (said ? ` (${said})` : ''); $('how').textContent = howStep(steps[f], !i && !f); return;
-  }
-  $('move').textContent = g === 'rest' ? 'Hold' : g.startsWith('up-') ? `Palm up, ${name(g).toLowerCase()}` + (b.j ? '' : ' (khali)') : name(g) + (b.g ? '' : g === 'clap' ? ' (tali)' : b.mark === '0' && !b.j ? ' (khali)' : '');
-  $('how').textContent = how(i);
 }
 // The notation moves up by itself under the hands, so the beat being played and the line after it stay in view.
 const phone = matchMedia('(max-width:699px),(max-height:500px) and (orientation:landscape)');
@@ -312,8 +301,7 @@ function follow(now) {
 function layout() {
   shown = null; sheet = read();
   $('name').innerHTML = `${taal.name} <span lang="hi">${taal.hi}</span>`;
-  const cl = taal.marks.filter(m => m !== '0').length, wv = taal.marks.length - cl, s = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-  $('shape').textContent = !KATHAK ? `${taal.n} counts${taal.vib.length > 1 ? `, ${taal.vib.map(v => v.length).join(' + ')}` : ''}.${taal.groups ? '' : ' ' + taal.angaNames.join(', ') + '.'}` : `${taal.n} beats, grouped ${taal.vib.map(v => v.length).join(' + ')}. ${s(cl, 'clap')}, ${wv ? wv + ' khali' : 'no khali'}.`;
+  heading(); $('facts').lastChild.innerHTML = facts().map(([a, b, c]) => `<div${a === 'Avartan' ? ' class="av4"' : ''}><dt>${a}${b ? ` <small>(${b})</small>` : ''}</dt><dd>${c}</dd></div>`).join('');
   const both = TAALS.find(t => t.id === taal.id); $('alt').hidden = !both.other;
   if (both.other) { const d = both.beats.findIndex((b, k) => b.key !== both.other.beats[k].key); $('which').innerHTML = [both, both.other].map((t, k) => `<option value="${k}">${t.beats[d].bol[st.script]} on beat ${d + 1}</option>`).join(''); $('which').value = +!!st.theka2; }
   if (taal.jatis) { $('alt').hidden = false; $('alt').firstChild.textContent = 'Jati '; $('which').innerHTML = Object.entries(taal.jatis).map(([k, n]) => `<option value="${k}">${n}</option>`).join(''); $('which').value = taal.jati; }
@@ -473,7 +461,7 @@ window.pageStory = () => {
   const out = [], put = (el, say, i) => out.push({el, say:[].concat(say), act:i == null ? null : () => { cyc = 0; go(i); }});
   const list = (a, w = 'and') => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ` ${w} ` + a.at(-1), from = v => taal.vib.slice(0, v).reduce((n, x) => n + x.length, 0);
   put($('name'), `${Dance.taal} practice. ${taal.name}.`);
-  put($('shape'), $('shape').textContent.replaceAll(' + ', ', '));
+  put($('facts'), facts().map(([a, b, c]) => `${a}${b ? `, the ${b}` : ''}: ${String(c).replace(/[()]/g, m => m === '(' ? ': ' : '')}.`));
   put(null, taal.note);
   if (pad) {
     put($('lead'), `A nrutya is chosen: ${pad.name}. It is a recording of the bols being recited, at ${pad.bpm} beats a minute, over ${pad.cycles} cycles. Press Play to hear it. The hands keep the taal, and ${sheet ? 'the written bols light up as they are said' : 'the boxes light up beat by beat'}.`);

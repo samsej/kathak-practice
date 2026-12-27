@@ -79,12 +79,12 @@ function mark(el, turned) {
 }
 const hush = () => { run++; clearTimeout(timer); const busy = synth.speaking || synth.pending; if (busy) { window.Sanskrit?.stop(); synth.cancel(); } return busy; };
 function read(i, from = 0) {
-  const busy = hush(), me = run; at = Math.max(0, Math.min(list.length - 1, i)); on = true; show();
+  const busy = hush(), me = run; at = Math.max(0, Math.min(list.length - 1, i)); bit = from; on = true; show();
   const p = list[at], turned = p.act?.() === true; mark(p.el, turned);
   const say = (typeof p.say === 'function' ? p.say() : p.say).flatMap(x => x.sa ? (Sanskrit.ready() ? [x] : x.or ? cut(x.or) : []) : cut(x));
   const next = k => {
     if (me !== run) return; clearTimeout(timer); bit = k;
-    if (k >= say.length) { bit = 0; if (at + 1 < list.length) timer = setTimeout(() => me === run && read(at + 1), 350); else shut(); return; }
+    if (k >= say.length) { bit = 0; if (at + 1 < list.length) { at++; timer = setTimeout(() => me === run && read(at), 350); } else shut(); return; }
     const x = say[k], u = x.sa ? Sanskrit.utter(x.sa) : new SpeechSynthesisUtterance(x);
     if (!x.sa) { const v = voice(); if (v) { u.voice = v; u.lang = v.lang; if (!/^en/i.test(v.lang)) u.text = spell(x); } else u.lang = 'en-IN'; u.rate = speed; }
     const t0 = performance.now(), long = (x.sa || x).length > 12;
@@ -100,7 +100,11 @@ function read(i, from = 0) {
   if (busy || turned) timer = setTimeout(start, turned ? 700 : 80); else start();     // the first words must come within the tap itself; words sent right after a cancel can get lost
 }
 function pause() { hush(); on = false; show(); }
+function resume() { hold = 0; read(at, bit); }      // from the sentence where it was paused
 function note(t) { if (bar) bar.querySelector('p').textContent = t; }
+// the button at the top starts the reading, then pauses it and goes on; only the cross in the reader ends it
+const idle = {text:opener.querySelector('span').textContent, label:opener.getAttribute('aria-label'), icon:opener.querySelector('svg').innerHTML}, PAUSE = '<path d="M8 5v14M16 5v14"/>';
+function face(text, label, icon) { opener.querySelector('span').textContent = text; opener.setAttribute('aria-label', label); opener.title = label; opener.querySelector('svg').innerHTML = icon; opener.setAttribute('aria-pressed', !!bar && on); }
 function show() {
   if (!bar) {
     bar = document.createElement('div'); bar.id = 'reader'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Page reader');
@@ -108,24 +112,24 @@ function show() {
       <select aria-label="Reading speed">${[.75, 1, 1.25, 1.5].map(x => `<option value="${x}">${x}×</option>`).join('')}</select><button data-x aria-label="Stop reading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
     bar.querySelector('select').value = speed;
     bar.querySelector('select').onchange = e => { speed = +e.target.value; try { localStorage.setItem('kathak-read', speed); } catch {} if (on) read(at, bit); };
-    bar.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.by) read(at + +b.dataset.by); else if ('x' in b.dataset) shut(); else if (on) pause(); else read(at, bit); };
-    document.body.append(bar); place(); opener.setAttribute('aria-pressed', 'true');
+    bar.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.by) read(at + +b.dataset.by); else if ('x' in b.dataset) shut(); else if (on) pause(); else resume(); };
+    document.body.append(bar); place();
   }
-  const b = bar.querySelector('.go1'); b.textContent = on ? 'Pause' : 'Go on'; note(`${at + 1} / ${list.length}`);
+  const b = bar.querySelector('.go1'); b.textContent = on ? 'Pause' : 'Go on'; note(`${at + 1} / ${list.length}`); face(on ? 'Pause' : 'Go on', on ? 'Pause reading' : 'Go on reading', on ? PAUSE : idle.icon);
   if (on) navigator.wakeLock?.request('screen').then(l => { if (awake || !on) l.release(); else { awake = l; l.onrelease = () => { if (awake === l) awake = null; }; } }).catch(() => {});
   else { awake?.release(); awake = null; }
 }
 // on a phone the taal player keeps the bottom edge, so the reader sits on top of it
 function place() { if (!bar) return; bar.style.bottom = bar.style.left = ''; const f = document.querySelector('#bar'); if (!f || getComputedStyle(f).position !== 'fixed') return; const r = f.getBoundingClientRect(); if (r.width > innerWidth * .9) bar.style.bottom = r.height + 'px'; else bar.style.left = r.right + 'px'; }
 addEventListener('resize', place);
-function shut() { hush(); on = false; mark(null); bar?.remove(); bar = null; awake?.release(); awake = null; opener.setAttribute('aria-pressed', 'false'); }
+function shut() { hush(); on = false; mark(null); bar?.remove(); bar = null; awake?.release(); awake = null; face(idle.text, idle.label, idle.icon); }
 
 // on a phone the taal page has no room for one more button at the top, so it stands beside the taal's name
 const small = matchMedia('(max-width:699px)'), info = document.querySelector('#info'), before = opener.nextElementSibling;
 const settle = () => info && small.matches ? info.append(opener) : before.before(opener);
 settle(); small.addEventListener('change', settle);
 opener.setAttribute('aria-pressed', 'false');
-opener.onclick = () => { if (bar) return shut(); hold = 0; list = parts(); if (list.length) read(0); };
+opener.onclick = () => { if (bar) return on ? pause() : resume(); hold = 0; list = parts(); if (list.length) read(0); };
 addEventListener('hashchange', () => bar && shut()); addEventListener('pagehide', () => bar && shut());
 // the page's own voice, its player and its choices come before the reader
 document.addEventListener('click', e => { if (on && e.target.closest('.ear')) pause(); if (bar && e.target.closest('#play,#mode button')) shut(); }, true);

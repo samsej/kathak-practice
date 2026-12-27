@@ -54,9 +54,11 @@ button:hover{border-color:var(--ink)}
 @media(max-width:699px){#doors,#doors.four{grid-template-columns:minmax(0,1fr);gap:12px}#doors a{display:grid;grid-template-columns:116px minmax(0,1fr)}#doors img{height:100%;aspect-ratio:auto}#doors div{padding:12px 14px}#doors h2{font-size:23px}#doors p{margin:3px 0 6px;font-size:16px;line-height:1.35}#begin{grid-template-columns:minmax(0,1fr)}}
 /* choose a section */
 #lib{padding-block:26px 60px}#lib>p,#home2>p{color:var(--soft);margin:10px 0 0}
-#kinds{display:flex;flex-wrap:wrap;gap:8px 6px;margin:18px 0 0}#kinds a{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 17px;border:1.5px solid var(--edge);border-radius:22px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700}#kinds a:hover{border-color:var(--ink)}#kinds a{padding-inline:7px 13px}#kinds a:first-child{padding-left:17px}
+/* the row of steps stays under the bar while the sections move (--bar: the height of the bar, set in library()) */
+#kinds{display:flex;flex-wrap:wrap;gap:8px 6px;margin:8px 0 0;padding:10px 0;position:sticky;top:calc(var(--bar,65px) - 1px);z-index:5;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}#kinds a{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 17px;border:1.5px solid var(--edge);border-radius:22px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700}#kinds a:hover{border-color:var(--ink)}#kinds a{padding-inline:7px 13px}#kinds a:first-child{padding-left:17px}
 #kinds i,.sign{display:grid;place-items:center;flex:none;border-radius:50%;background:var(--step);color:var(--ink)}#kinds i{width:30px;height:30px}#kinds svg{width:20px;height:20px}
-#kinds a[aria-current]{background:var(--deep);border-color:var(--deep);color:var(--on)}
+#kinds a[aria-current]{background:var(--deep);border-color:var(--deep);color:var(--on)}#lib>#kinds+.shelves .shelf:first-child{margin-top:12px}
+@media(max-height:479px){#kinds{position:static}}
 /* the steps: what each is about on the left, its sections on the right */
 .shelf{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px 28px;align-items:start;margin-top:26px;padding-top:26px;border-top:2px solid var(--step)}.shelf .cards{margin:0;grid-template-columns:repeat(4,minmax(0,1fr))}.shelf .tag{display:none}
 .shelf .about{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:center}.shelf .about>p{grid-column:1/-1;margin:0;color:var(--soft);line-height:1.45}.sign{width:58px;height:58px}.sign svg{width:34px;height:34px}
@@ -185,7 +187,7 @@ fieldset button:disabled{cursor:default;color:var(--ink);opacity:1}fieldset .rig
 }
 @media(max-width:599px){
  .cards,.cards.levels,.shelf .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.box.paper{padding-inline:10px}.lines2 li{gap:0 4px}
- html{scroll-padding-top:106px}.cards h2,.cards h3{font-size:16px;margin:10px 10px 2px}.cards span[lang]{font-size:14.5px;margin:0 10px 10px}.count,.asked{margin-inline:10px}#kinds{gap:6px}#kinds a{padding-right:13px}
+ html{scroll-padding-top:106px}.cards h2,.cards h3{font-size:16px;margin:10px 10px 2px}.cards span[lang]{font-size:14.5px;margin:0 10px 10px}.count,.asked{margin-inline:10px}#kinds{flex-wrap:nowrap;justify-content:space-between;gap:4px}#kinds a:has(i){position:relative;padding:0;width:44px;justify-content:center}#kinds a:first-child{padding:0 11px;white-space:nowrap}#kinds a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  #hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;height:auto;padding:0}#hero>div{padding:30px 16px 20px}#hero figure{height:190px}#hero figure::before{display:none}#hero p{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cards a{transition:none}.turned .it{animation:none}}
@@ -303,11 +305,12 @@ function home() {
 const esc = t => { const i = document.createElement('i'); i.textContent = t ?? ''; return i.innerHTML; };
 // the first page follows who is here: a student of a class gets Today, everyone else this page
 addEventListener('kathak-class', () => { if (!location.hash.slice(1).split('--')[0].replace('home', '')) route(); });
+new ResizeObserver(([e]) => document.documentElement.style.setProperty('--bar', e.target.offsetHeight + 'px')).observe(document.getElementById('top'));
 function library(kind) {
   document.title = 'Library · ' + Dance.site;
   const near = Gate.scope(), one = HUB.shelves.find(x => x.id === kind || x.was.includes(kind)), on = x => x === one ? ' aria-current="true"' : '';
   if (near) return app.innerHTML = `<section id="lib" class="band"><h1>Library</h1><p>For ${near.level.name}, and everything before it.</p>${Gate.say('lib')}${shelves(HUB.shelves, forMe)}${beyond('These sections come later, or are only for those who are curious.', shelves(HUB.shelves, s => !forMe(s)))}</section>`;
-  app.innerHTML = `<section id="lib" class="band"><h1>Library</h1><p>Six steps, in the order in which a student usually meets them. Follow them, or open what you need today.</p><nav id="kinds" aria-label="Steps of the library"><a href="#library"${on()}>All steps</a>${HUB.shelves.map(x => `<a href="#library--${x.id}"${on(x)} style="--step:var(--step-${x.id})"><i>${svg(x.pic)}</i>${x.name}</a>`).join('')}</nav>
+  app.innerHTML = `<section id="lib" class="band"><h1>Library</h1><p>Six steps, in the order in which a student usually meets them. Follow them, or open what you need today.</p><nav id="kinds" aria-label="Steps of the library"><a href="#library"${on()} aria-label="All steps">${matchMedia('(max-width:599px)').matches ? 'All' : 'All steps'}</a>${HUB.shelves.map(x => `<a href="#library--${x.id}"${on(x)} title="${x.name}" style="--step:var(--step-${x.id})"><i>${svg(x.pic)}</i><span>${x.name}</span></a>`).join('')}</nav>
     ${shelves(one ? [one] : HUB.shelves)}</section>`;
 }
 const trail = (...l) => `<nav class="crumb" aria-label="Where you are">${l.map(x => Array.isArray(x) ? `<a href="#${x[0]}">${x[1]}</a>` : `<b>${x}</b>`).join('<i aria-hidden="true">/</i>')}</nav>`;

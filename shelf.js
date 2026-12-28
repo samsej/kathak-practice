@@ -1,0 +1,65 @@
+// Documents and videos, #class--<class>--shelf: a teacher puts a file or a web address on the shelf, for everyone, for some batches or for other
+// classes of the same teacher; the students find it under Learning. class.js fetches this file and hands over what it uses (x). Files lie in
+// the private store 'class-files'; who may see what is decided in the database (class_files, class_file_for in tools/class.sql).
+window.Shelf = (() => {
+  const CSS = `#sh .things{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px;margin:0 0 22px}#sh .things .box{margin:0;overflow-wrap:anywhere}#sh .things :is(video,img){display:block;width:100%;max-height:300px;object-fit:contain;background:#1d1026;border-radius:12px;margin:0 0 10px}#sh .things audio{display:block;width:100%;margin:0 0 10px}#sh .things h3{margin:0 0 2px}#sh .txt{white-space:pre-line;margin:6px 0}#sh fieldset{border:0;padding:0;margin:0 0 14px}#sh legend{font-weight:700;padding:0}#sh fieldset .tick{margin:0}#sh fieldset .in{padding-left:33px}#sh .hide{display:none!important}#sh progress{width:100%;height:14px;accent-color:var(--accent)}`;
+  // what may be put there: ending, kind, how the store calls it
+  const TYPE = {pdf:['doc', 'application/pdf'], jpg:['picture', 'image/jpeg'], jpeg:['picture', 'image/jpeg'], png:['picture', 'image/png'], webp:['picture', 'image/webp'], mp3:['audio', 'audio/mpeg'], m4a:['audio', 'audio/mp4'], mp4:['video', 'video/mp4'], m4v:['video', 'video/mp4'], webm:['video', 'video/webm'],
+    docx:['doc', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'], pptx:['doc', 'application/vnd.openxmlformats-officedocument.presentationml.presentation'], xlsx:['doc', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet']};
+  const MOST = 50e6, NAME = {doc:'Document', video:'Video', audio:'Recording', picture:'Picture'}, mb = n => n < 1e6 ? `${Math.max(1, Math.round(n / 1e3))} KB` : `${(n / 1e6).toFixed(n < 1e7 ? 1 : 0)} MB`, web = u => { try { const y = new URL(u); return y.protocol === 'https:' ? y : null; } catch { return null; } };
+  let x, sending = null; addEventListener('hashchange', () => { sending?.abort(); sending = null; });
+  const $ = s => x.box()?.querySelector(s), put = h => { x.box().innerHTML = `<div id="sh">${h}</div>`; }, guru = () => x.k.role !== 'student', store = () => x.c.storage.from('class-files');
+
+  async function open(ctx, id) {
+    x = ctx; const me = x; if (!document.querySelector('#shcss')) { const s = document.createElement('style'); s.id = 'shcss'; s.textContent = CSS; document.head.append(s); }
+    if (guru() && /^new-(doc|video)$/.test(id || '')) return form({kind:id.slice(4)}, []);
+    // a student is shown what is for the own class and batch: the database gives no more
+    const q = x.c.from('class_files').select('id,class_id,title,note,kind,u,ext,bytes,ready,by_name,at').order('at', {ascending:false}).limit(1000), [all, to] = await Promise.all([q.then(x.need), guru() ? x.c.from('class_file_for').select('file_id,class_id,batch').limit(5000).then(x.need) : []]); if (!me.here()) return;
+    // a sending that broke off: when the file did arrive it counts, else the entry goes
+    if (guru()) for (const f of all.filter(f => !f.ready && f.class_id === x.k.id && Date.now() - new Date(f.at) > 36e5)) { const r = await x.c.rpc('file_ready', {f:f.id}); if (!r.error) f.ready = true; else if (r.error.message === 'no file') await x.c.from('class_files').delete().eq('id', f.id); }
+    const whom = f => to.filter(t => t.file_id === f.id), l = all.filter(f => f.ready && (!guru() || f.class_id === x.k.id || whom(f).some(t => t.class_id === x.k.id)));
+    if (id) { const f = l.find(f => f.id === id); return guru() && f?.class_id === x.k.id ? form(f, whom(f)) : list(l, whom); } return list(l, whom);
+  }
+
+  const names = t => { const g = x.all().find(g => g.id === t.class_id); return t.class_id === x.k.id ? t.batch || 'Everyone' : g ? `${g.name}${t.batch ? ', ' + t.batch : ''}` : 'Another class'; };
+  async function list(l, whom) {
+    const me = x, files = l.filter(f => f.ext), url = new Map(); if (files.length) try { for (let i = 0; i < files.length; i += 100) { const m = files.slice(i, i + 100), got = x.need(await store().createSignedUrls(m.map(Cloud.thing), 7200)); m.forEach((f, n) => url.set(f.id, got[n]?.signedUrl || '')); } } catch (e) { console.warn(e); } if (!me.here()) return;
+    const show = f => { const a = f.u ? web(f.u)?.href : url.get(f.id), e = x.esc(a || ''), ways = {video:`<video controls preload="metadata" playsinline src="${e}"></video>`, audio:`<audio controls preload="none" src="${e}"></audio>`, picture:`<a href="${e}" target="_blank" rel="noopener noreferrer"><img src="${e}" alt="${x.esc(f.title)}" loading="lazy"></a>`};
+      return `<article class="box">${a && f.ext ? ways[f.kind] || '' : ''}<h3>${x.esc(f.title)}</h3>${f.note ? `<p class="txt">${x.esc(f.note)}</p>` : ''}<p class="soft" style="margin:4px 0 0">${x.esc([f.u ? web(f.u)?.hostname.replace(/^www\./, '') : f.ext.toUpperCase() + ', ' + mb(f.bytes), f.by_name, x.date(f.at)].filter(Boolean).join(', '))}</p>${guru() ? `<p style="margin:8px 0 0">${whom(f).length ? whom(f).map(t => `<span class="tag">${x.esc(names(t))}</span>`).join('') : '<span class="tag">Only teachers see it</span>'}</p>` : ''}<div class="o">${a ? f.u || f.kind === 'doc' ? `<a class="go" href="${e}" target="_blank" rel="noopener noreferrer">${f.kind === 'video' ? 'Watch' : 'Open'}</a>` : '' : '<span class="soft">It cannot be opened just now.</span>'}${guru() && f.class_id === x.k.id ? `<a class="go" style="background:none" href="${x.at('shelf', f.id)}">Change</a><button data-gone="${f.id}">Delete</button>` : ''}</div></article>`; };
+    const part = (n, kinds) => { const m = l.filter(f => kinds.includes(f.kind)); return m.length ? `<h2>${n}</h2><div class="things">${m.map(show).join('')}</div>` : ''; };
+    put(`${guru() ? `<div class="o" style="margin:0 0 20px"><a class="go" href="${x.at('shelf', 'new-doc')}">Add a document</a><a class="go" href="${x.at('shelf', 'new-video')}">Add a video or recording</a></div>` : ''}${part('Documents', ['doc', 'picture'])}${part('Videos and recordings', ['video', 'audio'])}${l.length ? '' : `<p>${guru() ? 'Nothing here yet. Put your notes, books, videos and recordings here, and choose which batches see them.' : 'Nothing yet. What your teacher shares shows here.'}</p>`}`);
+    $('#sh').onclick = async e => { const b = e.target.closest('[data-gone]'); if (!b || !x.twice(b, 'Yes, delete for everyone')) return; const f = l.find(f => f.id === b.dataset.gone); if (await x.change(async () => { if (f.ext) x.need(await store().remove([Cloud.thing(f)])); return x.c.from('class_files').delete().eq('id', f.id); }, 'Deleted.')) { Cloud.classes(true).catch(() => {}); x.again(); } };
+  }
+
+  // --- put something there, or change its words and whom it is for ---
+  // every class of this teacher with its batches; the own class first
+  function picks(to) {
+    const has = (c, b) => to.some(t => t.class_id === c && t.batch === b), box = (c, b, n, more = '') => `<label class="tick${more}"><input type="checkbox" name="to" data-c="${c}" data-b="${x.esc(b)}"${has(c, b) ? ' checked' : ''}><span>${x.esc(n)}</span></label>`;
+    const g = [...x.all()].sort((a, b) => (b.id === x.k.id) - (a.id === x.k.id)); return g.map(k => { const l = k.id === x.k.id ? x.batches() : (k.batches || []).map(b => b.name); return `${box(k.id, '', g.length > 1 ? `Everyone in ${k.name}` : 'Everyone')}${l.map(b => box(k.id, b, b, ' in')).join('')}`; }).join('');
+  }
+  function form(f, to) {
+    const me = x, old = !!f.id, video = f.kind === 'video' || f.kind === 'audio';
+    put(`<p><a href="${x.at('shelf')}">← Documents and videos</a></p><form class="box form"><h2>${old ? 'Change this' : video ? 'Add a video or recording' : 'Add a document'}</h2>
+      ${old ? '' : `<label>A file<small>${video ? 'MP4, WebM, MP3 or M4A, up to 50 MB: about 3 minutes from a phone. For longer ones put the video on YouTube as “Unlisted” and paste its link below.' : 'PDF, picture, Word, PowerPoint or Excel, up to 50 MB.'}</small><input type="file" name="file" accept="${video ? '.mp4,.m4v,.webm,.mp3,.m4a,video/mp4,audio/mpeg' : '.pdf,.jpg,.jpeg,.png,.webp,.docx,.pptx,.xlsx'}" style="margin-top:6px"></label><label>or a web address<input name="u" type="url" maxlength="1000" placeholder="https://"></label>`}
+      <label>Title<input name="title" required maxlength="120" value="${x.esc(f.title)}" placeholder="${video ? 'for example Thaat, performed by me' : 'for example Notes on the ten pranas of taal'}"></label><label>A word about it<textarea name="note" maxlength="600">${x.esc(f.note)}</textarea></label>
+      <fieldset><legend>Who sees it</legend>${picks(to)}</fieldset>${old ? '' : '<p class="soft">Share only what is yours or what you may pass on.</p>'}<progress class="hide" max="100"></progress><div class="o"><button class="go">${old ? 'Save' : 'Add it'}</button><a class="go" style="background:none" href="${x.at('shelf')}">Cancel</a></div></form>`);
+    const w = $('form'), everyone = () => { for (const a of w.querySelectorAll('[data-b=""]')) w.querySelectorAll(`[data-c="${a.dataset.c}"]:not([data-b=""])`).forEach(b => { b.disabled = a.checked; if (a.checked) b.checked = false; }); }; everyone(); w.onchange = e => { if (e.target.name === 'to') everyone(); if (e.target.name === 'file' && e.target.files[0] && !w.title.value) w.elements.title.value = w.elements.title.value || e.target.files[0].name.replace(/\.\w+$/, '').replace(/[_-]+/g, ' ').slice(0, 120); };
+    w.onsubmit = async e => {
+      e.preventDefault(); const el = w.elements, title = el.title.value.trim(), note = el.note.value.trim(), whom = [...w.querySelectorAll('[name=to]:checked')].map(b => ({c:b.dataset.c, b:b.dataset.b})), go = w.querySelector('.go'), bar = w.querySelector('progress'); if (!title) return;
+      const share = id => x.c.rpc('file_share', {f:id, whom}), done = async words => { await Cloud.classes(true).catch(() => {}); if (me.here()) { x.say(words); location.hash = x.at('shelf'); } };
+      if (old) { go.disabled = true; if (await x.change(async () => { x.need(await x.c.from('class_files').update({title, note}).eq('id', f.id)); return share(f.id); }, '')) return done('Saved.'); go.disabled = false; return; }
+      const file = el.file.files[0], u = el.u.value.trim(); if (!file && !u) return x.say('Choose a file or paste a web address.', true); if (file && u) return x.say('Take either the file or the web address, not both.', true); if (u && !web(u)) return x.say('The address must begin with https://', true);
+      let ext = file ? file.name.split('.').pop().toLowerCase() : ''; if (file && !TYPE[ext]) return x.say(/^(mov|avi|hevc)$/.test(ext) ? 'This kind of video does not play on every device. Send it as MP4, or put it on YouTube and paste the link.' : /^(doc|ppt|xls|odt|pages|key)$/.test(ext) ? 'Please save it as PDF first, so that every device can open it.' : 'This kind of file cannot be shown. PDF, pictures, Office files, MP4, WebM, MP3 and M4A work.', true); if (file && file.size > MOST) return x.say(`This file has ${mb(file.size)}. The most is 50 MB. ${video ? 'Put it on YouTube as “Unlisted” and paste the link.' : ''}`, true);
+      const [kind, type] = file ? TYPE[ext] : [video ? 'video' : 'doc']; ext = {jpeg:'jpg', m4v:'mp4'}[ext] || ext; const row = {id:crypto.randomUUID(), class_id:x.k.id, title, note, kind, u, ext, bytes:file?.size || 0}; let made = false; go.disabled = true;
+      try {
+        x.need(await x.c.from('class_files').insert(row)); made = true;
+        if (file) { bar.classList.remove('hide'); await send(Cloud.thing(row), file, type, n => { bar.value = n; }); x.need(await x.c.rpc('file_ready', {f:row.id})); } x.need(await share(row.id)); await done(whom.length ? 'Added. Your students see it now.' : 'Added. Only teachers see it, until you choose for whom it is.');
+      } catch (z) { console.warn(z); if (made) { if (file) await store().remove([Cloud.thing(row)]).catch(() => {}); await x.c.from('class_files').delete().eq('id', row.id).then(() => {}, () => {}); } if (!me.here()) return; go.disabled = false; bar.classList.add('hide'); x.say(z.message === 'stopped' ? 'Stopped.' : x.why(z), true); }
+    };
+  }
+  // XMLHttpRequest, because it tells how far the sending has come
+  async function send(name, file, type, far) {
+    const {data:{session}} = await x.c.auth.getSession(); return new Promise((ok, no) => { const r = sending = new XMLHttpRequest(); r.open('POST', Cloud.store.files + name); r.setRequestHeader('authorization', 'Bearer ' + session.access_token); r.setRequestHeader('apikey', Cloud.store.key); r.setRequestHeader('content-type', type); r.upload.onprogress = e => e.lengthComputable && far(Math.round(100 * e.loaded / e.total)); r.onload = () => { sending = null; r.status < 300 ? ok() : no(new Error('store ' + r.status)); }; r.onerror = () => no(new Error('network')); r.onabort = () => no(new Error('stopped')); r.send(file); });
+  }
+  return {open};
+})();

@@ -46,7 +46,7 @@ window.Live = (() => {
   // --- the guru: choose for whom, then the room ---
   function hall() {
     const on = x.k.live;
-    put(`<p><a href="${x.at('register')}">← Lessons</a></p><div class="box form"><h2>Live class</h2><p>Your students get a Join button on Today. You see each of them in a tile and can speak to all, or to one alone. They see and hear only you.</p>${on ? '' : `<label>For<select id="who">${x.options(x.batches().map(b => [b, b]), '', 'Everyone')}</select></label>`}<ul style="padding-left:20px"><li>Up to 12 students at once. With more than 8, use a computer and a fast line.</li><li>Whoever comes in is marked present in the register.</li><li>Nothing is recorded.</li></ul><div class="o"><button class="go" id="start">${on ? 'Go back in' : 'Start'}</button>${on ? '<button id="over">End this class</button>' : ''}</div></div>`);
+    put(`<div class="box form"><h2>Live class</h2><p>Your students get a Join button on Today. You see each of them in a tile and can speak to all, or to one alone. They see and hear only you.</p>${on ? '' : `<label>For<select id="who">${x.options(x.batches().map(b => [b, b]), '', 'Everyone')}</select></label>`}<ul style="padding-left:20px"><li>Up to 12 students at once. With more than 8, use a computer and a fast line.</li><li>Whoever comes in is marked present in the register.</li><li>Nothing is recorded.</li></ul><div class="o"><button class="go" id="start">${on ? 'Go back in' : 'Start'}</button>${on ? '<button id="over">End this class</button>' : ''}</div></div>`);
     if (on) $('#over').onclick = async () => { if (await x.change(() => x.c.rpc('live_end', {l:on.id}), 'The live class is over.')) { await Cloud.classes(true); x.again(); } };
     $('#start').onclick = async e => {
       const me = x, b = e.target, batch = $('#who')?.value || ''; b.disabled = true; let mine; sound().then(() => Sound.ctx.resume()).catch(() => {});
@@ -94,14 +94,14 @@ window.Live = (() => {
     $('#hear').onclick = e => { all = !all; for (const p of peers.values()) p.hear = undefined; e.target.setAttribute('aria-pressed', all); e.target.textContent = all ? 'Hearing everyone' : 'Hearing no one'; voices(); };
     $('#tl').onchange = e => { $('#bpm').value = TAALS.find(t => t.id === e.target.value)?.bpm || 80; };
     $('#play').onclick = async e => { const b = e.target; if (theka.on) { theka.stop(); each({k:'still'}); b.textContent = 'Play for everyone'; return voices(); } const n = Math.max(20, Math.min(320, +$('#bpm').value || 80)); $('#bpm').value = n; each({k:'taal', id:$('#tl').value, bpm:n}); b.textContent = 'Stop for everyone'; await theka.play($('#tl').value, n).catch(z => { b.textContent = 'Play for everyone'; x.say(x.why(z), true); }); voices(); };
-    $('#end').onclick = async e => { if (!x.twice(e.target, 'Yes, end it for everyone')) return; if (await x.change(() => x.c.rpc('live_end', {l:id}), 'The live class is over.')) { each({k:'end'}); await wait(300); close(); await Cloud.classes(true).catch(() => {}); if (me.here()) location.hash = x.at('register'); } };
+    $('#end').onclick = async e => { if (!x.twice(e.target, 'Yes, end it for everyone')) return; if (await x.change(() => x.c.rpc('live_end', {l:id}), 'The live class is over.')) { each({k:'end'}); await wait(300); close(); await Cloud.classes(true).catch(() => {}); if (me.here()) location.hash = x.at('teach'); } };
     ice = await ways(id); look();
   }
 
   // --- the student: look into the mirror, come in, dance ---
   async function door() {
     const me = x, on = x.k.live;
-    if (!on) { put(`<p><a href="${x.at('days')}">← Lessons</a></p><p>No live class is open just now. This page looks again by itself.</p>`); let t; const ask = async () => { if (!me.here()) return; await Cloud.classes(true).catch(() => {}); if (!me.here()) return; if (Cloud.groups().find(g => g.id === me.k.id)?.live) return x.again(); t = setTimeout(ask, 10000); }; t = setTimeout(ask, 6000); close = () => clearTimeout(t); return; }
+    if (!on) { put(`<p>No live class is open just now. This page looks again by itself.</p>`); let t; const ask = async () => { if (!me.here()) return; await Cloud.classes(true).catch(() => {}); if (!me.here()) return; if (Cloud.groups().find(g => g.id === me.k.id)?.live) return x.again(); t = setTimeout(ask, 10000); }; t = setTimeout(ask, 6000); close = () => clearTimeout(t); return; }
     put(`<div class="box form"><h2>Your class is live</h2><p>${x.esc(on.by)} will see and hear you. Other students will not, and nothing is recorded.</p><ul style="padding-left:20px"><li>Stand the device so that your whole body is in the picture.</li><li>Light from the front.</li></ul><div class="o"><button class="go" id="join">Join with camera and microphone</button></div></div>`);
     $('#join').onclick = async e => { const b = e.target; b.disabled = true; sound().then(() => Sound.ctx.resume()).catch(() => {}); let mine; try { mine = await devices(); } catch (z) { console.warn(z); b.disabled = false; return x.say(WHY(z), true); } if (!me.here()) return mine.getTracks().forEach(t => t.stop()); dance(on.id, mine, on.by); };
   }
@@ -111,7 +111,7 @@ window.Live = (() => {
     const film = $('.room>video'), note = t => { const w = $('.wait'); if (w) w.textContent = t; }; $('.me video').srcObject = mine;
     const shut = () => { if (now) { now.pc.close(); now = null; } };
     close = () => { if (!on) return; on = false; clearInterval(watch); if (now) { tell(now.dc, {k:'bye'}); const {pc, key} = now; me.c.rpc('live_leave', {l:id, k:key}).then(() => {}, () => {}); setTimeout(() => pc.close(), 150); now = null; } mine.getTracks().forEach(t => t.stop()); theka.stop(); rest(); };
-    const over = async t => { close(); await Cloud.classes(true).catch(() => {}); if (!me.here()) return; put(`<div class="box form"><h2>${t}</h2><div class="o"><a class="go" href="${x.at('days')}">To my lessons</a></div></div>`); };
+    const over = async t => { close(); await Cloud.classes(true).catch(() => {}); if (!me.here()) return; put(`<div class="box form"><h2>${t}</h2><div class="o"><a class="go" href="${x.at('teach')}">To Learning</a></div></div>`); };
     const hear = m => {
       if (m.k === 'taal') theka.play(String(m.id), m.bpm).catch(() => {}); if (m.k === 'still') theka.stop(); if (m.k === 'end') return over('The live class is over.'); if (m.k === 'out') return over('Your teacher has ended the class for you.');
       if (m.k === 'only') $('#say').textContent = m.on ? 'Your teacher speaks to you alone.' : m.others ? 'Your teacher is speaking to another student. Go on practising.' : '';
@@ -140,7 +140,7 @@ window.Live = (() => {
     }, 500);
     const flip = (b, t, n) => { t.enabled = !t.enabled; b.setAttribute('aria-pressed', t.enabled); b.textContent = `${n} ${t.enabled ? 'on' : 'off'}`; };
     $('#mic').onclick = e => flip(e.target, mic, 'Microphone'); $('#cam').onclick = e => { flip(e.target, cam, 'Camera'); tell(now?.dc, {k:'cam', on:cam.enabled}); }; $('#hand').onclick = () => { hand = !hand; tell(now?.dc, {k:'hand', on:hand}); hands(); };
-    $('#loud').onclick = e => { film.muted = false; film.play().catch(() => {}); e.target.classList.add('hide'); }; $('#bye').onclick = () => { close(); location.hash = x.at('days'); };
+    $('#loud').onclick = e => { film.muted = false; film.play().catch(() => {}); e.target.classList.add('hide'); }; $('#bye').onclick = () => { close(); location.hash = x.at('teach'); };
     knock();
   }
   return {open};

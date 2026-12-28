@@ -198,7 +198,7 @@ button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:va
 <script src="find.js?v=35"></script>
 <script src="app.js?v=3"></script>
 <script src="log.js?v=5"></script>
-<script src="cloud.js?v=11"></script>
+<script src="cloud.js?v=12"></script>
 <script src="me.js"></script>
 <script src="gate.js?v=6"></script>
 <script src="listen.js?v=3"></script>
@@ -451,10 +451,11 @@ names(); for (const e of ['kathak-synced', 'kathak-class']) addEventListener(e, 
 const refuse = (id, more = '') => { const t = TAALS.find(t => t.id === id), p = KATHAK && !Gate.padhant() && PADHANTS[id]?.find(p => p.id === more); if (Gate.taal(id) && !p) return false; Gate.ask(p ? `${p.name} in ${t.name}` : t.name, `taal.html#${id}${more && '--' + more}`); return true; };
 // a new taal or padhant starts from its first sam
 function lead() { chosen = false; pad = find2(); sheet = read(); cyc = at = 0; handsUp = false; $('padsay').textContent = ''; if (pad) Sound.load(`padhants/${pad.id}.mp3`).catch(() => {}); }
-// taal.html#raas opens a taal, taal.html#raas--aamad one of its padhants
+// taal.html#raas opens a taal, taal.html#raas--aamad one of its padhants, taal.html#raas--tatkar its footwork
 function linked() {
   let [t, p = ''] = decodeURIComponent(location.hash.slice(1)).replace('choti-sawari', 'pancham-sawari').split('--'); if (!TAALS.some(x => x.id === t)) return;
   history.replaceState(null, '', location.pathname + location.search); if (refuse(t, p)) { if (!Gate.taal(t)) return; p = ''; }      // a visitor who followed a link to a nrutya gets its theka
+  const steps = KATHAK && p === 'tatkar'; if (steps) { p = ''; st.mode = 'feet'; st.feet = true; }
   stop(); st.taal = t; st.pad = p; if (!KATHAK && p) st.jati = p; taal = find(t); lead(); tempo(st.tempos[key()] || home()); controls(); layout(); still(); show(); scrollTo(0, 0);
 }
 // what the page reader says here (read.js): the taal, then its claps, khali, fingers or steps, shown while they are told

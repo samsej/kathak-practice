@@ -6,7 +6,7 @@
 // built: the recitation was put together from written notation, out of the same voice's other recordings. part: its end is still missing, so it has no landing.
 window.PADHANTS = {teentaal: [
   {id:'teentaal-chalan-01', name:'Chalan 01', bpm:100, cycles:16},
-  {id:'teentaal-chalan-02', name:'Chalan 02', bpm:80, cycles:9, built:1, part:1}
+  {id:'teentaal-chalan-02', name:'Chalan 02', bpm:80, cycles:13, built:1, take:2}
 ], raas: [
   {id:'aamad', name:'Aamad', bpm:85, cycles:4, music:43},
   {id:'chakradaar-toda', name:'Chakradaar Toda', bpm:95, cycles:6},

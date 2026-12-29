@@ -275,7 +275,7 @@ window.NOTATION = {
     'Tihaai: धिं धिं, ऽ धिं, ऽ धिं, ऽ धिं | ना, ऽ, धिं धिं, ऽ धिं | ऽ धिं, ऽ धिं, ना, ऽ | धिं धिं, ऽ धिं, ऽ धिं, ऽ धिं',
     'धा'
   ],
-  // From the owner's two handwritten pages; the recording is built from them. The rests in line 5 are our reading (one after each thei, as in line 4). The two lines on page 2 are left out until the owner says how they are counted
+  // From the owner's two handwritten pages; the recording is built from them. The rests in line 5 are our reading (one after each thei, as in line 4). In line 6 the page writes two rests after the last ta thei; the line fills its 8 beats only with two after each of the three. Tihaai: 5 beats and a half beat of thei, three times, 1 and 2 said as ek and do, half a beat each
   'teentaal-chalan-02': [
     'Music:',
     'Line 1, single speed: ता कि, ट ता, थै ता, थै ऽ | तिग् दा, दिग दिग, तिग् दा, दिग दिग | ता कि, ट ता, थै ता, थै ऽ | तिग् दा, दिग दिग, तिग् दा, दिग दिग',
@@ -285,7 +285,11 @@ window.NOTATION = {
     'Line 4: ता कि ट ता, थै ता थै ऽ, आ थै ता थै, ऽ ता थै ऽ | ता कि ट ता, थै ता थै ऽ, तिग् दा दिग दिग, तिग् दा दिग दिग | ता कि ट ता, थै ता थै ऽ, आ थै ता थै, ऽ ता थै ऽ | ता कि ट ता, थै ता थै ऽ, तिग् दा दिग दिग, तिग् दा दिग दिग',
     'Line 4: ता कि ट ता, थै ता थै ऽ, आ थै ता थै, ऽ ता थै ऽ | ता कि ट ता, थै ता थै ऽ, तिग् दा दिग दिग, तिग् दा दिग दिग | ता कि ट ता, थै ता थै ऽ, आ थै ता थै, ऽ ता थै ऽ | ता कि ट ता, थै ता थै ऽ, तिग् दा दिग दिग, तिग् दा दिग दिग',
     'Line 5: ता कि ट ता, थै ता ऽ ता, थै ऽ ता थै, ऽ ता थै ऽ | ता कि ट ता, थै ता थै ऽ, तिग् दा दिग दिग, तिग् दा दिग दिग | ता कि ट ता, थै ता ऽ ता, थै ऽ ता थै, ऽ ता थै ऽ | ता कि ट ता, थै ता थै ऽ, तिग् दा दिग दिग, तिग् दा दिग दिग',
-    'Line 5: ता कि ट ता, थै ता ऽ ता, थै ऽ ता थै, ऽ ता थै ऽ | ता कि ट ता, थै ता थै ऽ, तिग् दा दिग दिग, तिग् दा दिग दिग | ता कि ट ता, थै ता ऽ ता, थै ऽ ता थै, ऽ ता थै ऽ | ता कि ट ता, थै ता थै ऽ, तिग् दा दिग दिग, तिग् दा दिग दिग'
+    'Line 5: ता कि ट ता, थै ता ऽ ता, थै ऽ ता थै, ऽ ता थै ऽ | ता कि ट ता, थै ता थै ऽ, तिग् दा दिग दिग, तिग् दा दिग दिग | ता कि ट ता, थै ता ऽ ता, थै ऽ ता थै, ऽ ता थै ऽ | ता कि ट ता, थै ता थै ऽ, तिग् दा दिग दिग, तिग् दा दिग दिग',
+    'Line 6: ता कि ट ता, ता थै ऽ ऽ, ता थै ऽ ऽ, ता थै ऽ ऽ | ता कि ट ता, थै ता थै ऽ, तिग् दा दिग दिग, तिग् दा दिग दिग | ता कि ट ता, ता थै ऽ ऽ, ता थै ऽ ऽ, ता थै ऽ ऽ | ता कि ट ता, थै ता थै ऽ, तिग् दा दिग दिग, तिग् दा दिग दिग',
+    'Line 6: ता कि ट ता, ता थै ऽ ऽ, ता थै ऽ ऽ, ता थै ऽ ऽ | ता कि ट ता, थै ता थै ऽ, तिग् दा दिग दिग, तिग् दा दिग दिग | ता कि ट ता, ता थै ऽ ऽ, ता थै ऽ ऽ, ता थै ऽ ऽ | ता कि ट ता, थै ता थै ऽ, तिग् दा दिग दिग, तिग् दा दिग दिग',
+    'Tihaai: ता कि ट ता, थै ता थै ऽ, एक ऽ दो ऽ, तिग् दा दिग दिग | तिग् दा दिग दिग, थै ऽ ता कि, ट ता थै ता, थै ऽ एक ऽ | दो ऽ तिग् दा, दिग दिग तिग् दा, दिग दिग थै ऽ, ता कि ट ता | थै ता थै ऽ, एक ऽ दो ऽ, तिग् दा दिग दिग, तिग् दा दिग दिग',
+    'थै'
   ],
   // From the owner's two handwritten pages (28 December); the recording is built from them. The last tak of line 7 is said in one count, which is ours: with two counts, as elsewhere, the line has 21 where the page asks for 20
   'jhaptaal-chalan-02': [

@@ -241,8 +241,10 @@ window.Vani = (() => {
   // every single bol with its place in beats, for the voice and for comparing: [{dev, say, t, len}]
   // the theka of a taal as a layout: in taals.js each word of it is one beat
   const theka = (taal, which = 'theka') => lay({taal, text:taal[which].split('|').map(g => g.trim().split(/\s+/).map(w => window.BOLS?.[w]?.[1].replace(/–/g, 'ऽ') || w).join(', ')).join(' | ')});
+  // a padhant of notation.js as a layout, every avartan in its place: 'theka' becomes the bols of the theka, a line without bols (only music) becomes rests
+  const padhant = (taal, rows) => { const T_ = write(taal, theka(taal))[0], rest = Array(taal.n).fill('ऽ').join(', '); return lay({taal, text:rows.map(r => r.trim() === 'theka' ? T_ : r.replace(/^[^:]*:/, '').trim() || rest).join('\n')}); };
   const single = L => L.events.flatMap(e => e.parts.map((p, i) => ({dev:p, say:roman(p), t:(e.t + i * e.len / e.parts.length) / T, len:e.len / e.parts.length / T, first:!i, line:e.line}))).filter(x => x.dev !== 'ऽ');
   // the notation rows back into a layout, so that what was corrected in the notation counts
   const again = (taal, rows) => lay({taal, text:rows.join('\n')});
-  return {WORDS, PARTS, read, lay, write, feet, steps, theka, single, again, tihaai, closes, groups, roman, spell, word, learn, T, part};
+  return {WORDS, PARTS, read, lay, write, feet, steps, theka, padhant, single, again, tihaai, closes, groups, roman, spell, word, learn, T, part};
 })();

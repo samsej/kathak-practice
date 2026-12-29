@@ -348,7 +348,7 @@ window.Class = (() => {
   // --- the live class (live.js, fetched when it is opened): from Teaching, Learning or Today ---
   const fetched = {}, part = (name, file) => window[name] ? Promise.resolve(window[name]) : fetched[name] ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = file; s.onload = () => ok(window[name]); s.onerror = () => { delete fetched[name]; s.remove(); no(new Error('offline')); }; document.head.append(s); });
   const online = async me => !('live' in k) ? put('<p>This part is not switched on yet.</p>') : (await part('Live', 'live.js?v=2')).open(kit(me));
-  const mirror = async me => !('coach' in k) ? put('<p>This part is not switched on yet.</p>') : (await part('Coach', 'coach.js?v=2')).open(kit(me), location.hash.split('--')[3]);
+  const mirror = async me => !('coach' in k) ? put('<p>This part is not switched on yet.</p>') : (await part('Coach', 'coach.js?v=3')).open(kit(me), location.hash.split('--')[3]);
   // what the AI makes of a recording, by the guidance of the teacher (check.js)
   const review = async me => !('check' in k) ? put('<p>This part is not switched on yet.</p>') : (await part('Check', 'check.js?v=1')).open(kit(me), location.hash.split('--').slice(3).join('--'));
   const kit = me => ({c, k, at, esc, say, why, change, twice, again, need, options, batches, today, n1, date, part, pages:PAGES, name:x => list.find(s => s.id === x)?.name || '', all:() => Cloud.groups().filter(g => g.role !== 'student'), box:() => $('#clv'), here:() => me === live});

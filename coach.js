@@ -66,6 +66,12 @@ window.Coach = (() => {
     const apple = /iP(hone|ad|od)/.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform); try { return await make(apple ? 'CPU' : 'GPU'); } catch (e) { if (apple) throw e; console.warn(e); return make('CPU'); }
   })().catch(e => { delete eyes[kind]; lib = null; throw e; });
 
+  // the joints in the picture a video shows now. MediaPipe measures well only on a square, so the picture is laid into one, and the joints are put back into the picture
+  function joints(e, film, sq) {
+    const w = film.videoWidth, h = film.videoHeight, m = Math.max(w, h), k = Math.min(1, 640 / m); sq.width = sq.height = Math.round(m * k); sq.getContext('2d').drawImage(film, (m - w) / 2 * k, (m - h) / 2 * k, w * k, h * k);
+    try { const r = e.detectForVideo(sq, performance.now()); for (const p of r.landmarks[0] || []) { p.x = (p.x * m - (m - w) / 2) / w; p.y = (p.y * m - (m - h) / 2) / h; } return r; } catch (z) { console.warn(z); return null; }
+  }
+
   let x, close = () => {}; addEventListener('hashchange', () => close()); addEventListener('pagehide', () => close());
   const $ = s => x.box()?.querySelector(s), put = h => { x.box().innerHTML = `<div id="co">${h}</div>`; };
   const camera = kind => navigator.mediaDevices.getUserMedia({video:{facingMode:'user', width:{ideal:kind === 'hand' ? 640 : 960}, height:{ideal:kind === 'hand' ? 480 : 720}}, audio:false});
@@ -82,10 +88,7 @@ window.Coach = (() => {
       const look = () => {
         if (!on) return; if (!me.here()) return stop(); const t0 = performance.now();
         if (film.readyState >= 2 && !document.hidden && film.currentTime !== last) {
-          last = film.currentTime; const c = $('canvas'), w = film.videoWidth, h = film.videoHeight, m = Math.max(w, h), k = Math.min(1, 640 / m); let r = null;
-          // MediaPipe measures well only on a square, so the picture is laid into one, and the joints are put back into the picture
-          sq.width = sq.height = Math.round(m * k); sq.getContext('2d').drawImage(film, (m - w) / 2 * k, (m - h) / 2 * k, w * k, h * k);
-          try { r = e.detectForVideo(sq, t0); for (const p of r.landmarks[0] || []) { p.x = (p.x * m - (m - w) / 2) / w; p.y = (p.y * m - (m - h) / 2) / h; } } catch (z) { console.warn(z); r = null; }
+          last = film.currentTime; const c = $('canvas'), w = film.videoWidth, h = film.videoHeight, r = joints(e, film, sq);
           const l = r?.landmarks?.[0], bad = see(r && measure(kind, r, w / h)) || []; if (!on) return;
           if (c.width !== w) { c.width = w; c.height = h; } const g = c.getContext('2d'), u = Math.max(w, h) / 320; g.clearRect(0, 0, w, h);
           if (l) { g.lineWidth = u; g.strokeStyle = '#ffffffb0'; g.lineJoin = 'round'; for (const path of JOIN[kind]) { g.beginPath(); path.forEach((i, n) => g[n ? 'lineTo' : 'moveTo'](l[i].x * w, l[i].y * h)); g.stroke(); } g.lineWidth = 2 * u; g.strokeStyle = '#ffd257'; for (const i of bad) if (l[i]) { g.beginPath(); g.arc(l[i].x * w, l[i].y * h, 9 * u, 0, 7); g.stroke(); } }
@@ -144,5 +147,5 @@ window.Coach = (() => {
       const same = l.find(z => z.k === now), pick = same && same.by > top.by * .7 ? same : top; if (pick.k !== now) { now = pick.k; since = t; } if (t - since > 700) tell(pick.say, false, $('.tell').textContent !== pick.say && t - said > 2500 || t - said > 7000); return SPOT[pick.k] || [];
     }); if (!w) tell('The camera did not start. Reload the page to try again.');
   }
-  return {open, judge, measure, turn, gather};
+  return {open, judge, measure, turn, gather, eye, joints, BONES};
 })();

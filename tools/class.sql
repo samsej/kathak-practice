@@ -261,11 +261,13 @@ alter table public.class_talk add column if not exists ready boolean not null de
 alter table public.class_talk drop constraint if exists class_talk_body_check;
 alter table public.class_talk add constraint class_talk_body_check check (char_length(body) <= 2000 and (voice <> '' or char_length(btrim(body)) >= 1));
 
--- === since 28 December: a recording checked by AI, by the guidance of the teacher (check.js, functions/api/check.js) ===
--- what is right for one thing (a taal, a nritta, a gesture ...): up to 10 points {p: what should be right, fix: what to tell the student if it is not}
+-- === since 28 December: a recording checked on the student's own device, by the guidance of the teacher (check.js, measure.js) ===
+-- what is right for one thing (a taal, a nritta, a gesture ...): up to 10 points {p: what should be right, fix: what to tell the student if it is not,
+-- test: what the device measures for it (measure.js; without it the teacher judges), ref: the pose or mudra it is compared with}
 create or replace function public.good_points(l jsonb) returns boolean language sql immutable set search_path = '' as $$
   select case when jsonb_typeof(l) <> 'array' or jsonb_array_length(l) not between 1 and 10 then false else not exists (select 1 from jsonb_array_elements(l) e
-    where jsonb_typeof(e) <> 'object' or coalesce(char_length(btrim(e->>'p')) not between 1 and 240, true) or coalesce(char_length(e->>'fix'), 0) > 300 or (select count(*) from jsonb_object_keys(case when jsonb_typeof(e) = 'object' then e else '{}' end) k where k not in ('p','fix')) > 0) end $$;
+    where jsonb_typeof(e) <> 'object' or coalesce(char_length(btrim(e->>'p')) not between 1 and 240, true) or coalesce(char_length(e->>'fix'), 0) > 300 or (select count(*) from jsonb_object_keys(case when jsonb_typeof(e) = 'object' then e else '{}' end) k where k not in ('p','fix','test','ref')) > 0
+      or coalesce(e->>'test', '') !~ '^[a-z]{0,12}$' or coalesce(e->>'ref', '') !~ '^([0-9a-f-]{36})?$') end $$;
 create table if not exists public.class_guides (
   id uuid primary key default gen_random_uuid(),
   class_id uuid not null references public.classes on delete cascade,
@@ -277,7 +279,13 @@ create table if not exists public.class_guides (
   at timestamptz not null default now()
 );
 create index if not exists class_guides_class on public.class_guides (class_id, kind, name);
--- one check. The recording itself is never stored here; only what was asked and what the AI answered. Without a student: a teacher tried it
+-- an earlier draft of this file made this table with other columns, and nothing could be written into it
+do $$ declare n int; begin
+  if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'class_checks' and column_name = 'units') then
+    execute 'select count(*) from public.class_checks where marks is not null' into n; if n = 0 then drop table public.class_checks; end if;
+  end if;
+end $$;
+-- one check. The recording never leaves the student's device; here is only what was asked and what the device found. Without a student: a teacher tried it
 create table if not exists public.class_checks (
   id uuid primary key default gen_random_uuid(),
   class_id uuid not null references public.classes on delete cascade,
@@ -287,14 +295,9 @@ create table if not exists public.class_checks (
   kind text not null,
   name text not null,
   points jsonb not null,                                                       -- as they were on that day
-  facts text not null default '',                                              -- for example the bols of the taal
   media text not null check (media in ('audio','video')),
   secs int not null check (secs between 1 and 120),
-  units int not null default 0,                                                -- what it takes from the free allowance of the day
-  begun timestamptz,                                                           -- the recording has gone to the AI
-  fit real,                                                                    -- how surely the recording shows what was named
-  marks jsonb,                                                                 -- for each point {v: yes, partly, no or unsure, p: how sure}
-  beat text not null default '' check (char_length(beat) <= 200),              -- how steady the beat was, measured on the student's device
+  marks jsonb not null,                                                        -- for each point {v: yes, partly, no or unsure, say: what was measured}
   at timestamptz not null default now(),
   say text not null default '' check (char_length(say) <= 2000),               -- a teacher's own word on it
   by_name text not null default '',
@@ -582,37 +585,20 @@ begin
 end $$;
 drop trigger if exists guide_new on public.class_guides;
 create trigger guide_new before insert or update on public.class_guides for each row execute function public.guide_new();
--- a check begins: by a student of the class, or by a teacher who tries it. With guidance g its points count, otherwise the general ones (pts).
--- Cloudflare gives 10,000 units a day, counted from midnight UTC, and nothing is ever billed: the site stops a little before that
-create or replace function public.check_begin(c uuid, g uuid, what text, title text, pts jsonb, fact text, med text, len int) returns uuid language plpgsql security definer set search_path = '' as $$
-declare s uuid; n uuid; w public.class_guides; day0 timestamptz := date_trunc('day', now() at time zone 'utc') at time zone 'utc'; need int;
+-- the device of a student of the class, or of a teacher who tries it, writes what it found. With guidance g its points count, otherwise the general ones (pts)
+create or replace function public.check_save(c uuid, g uuid, what text, title text, pts jsonb, med text, len int, l jsonb) returns uuid language plpgsql security definer set search_path = '' as $$
+declare s uuid; n uuid; w public.class_guides;
 begin
   select id into s from public.class_students where class_id = c and user_id = auth.uid() and left_on is null limit 1;
   if s is null and not public.teaches(c) then raise exception 'not your class'; end if; if public.teaches(c) then s := null; end if;
-  if g is not null then select * into w from public.class_guides where id = g and class_id = c; if w.id is null then raise exception 'no such guidance'; end if; what := w.kind; title := w.name; pts := w.points; end if;
-  if med not in ('audio','video') or len is null or len < 1 or len > (case med when 'video' then 60 else 120 end) or not public.good_points(pts) or coalesce(char_length(btrim(title)), 0) not between 1 and 100 or what not in ('taal','nritta','chapter','hands','feet','say','bols','face','other') then raise exception 'not a check'; end if;
-  need := case med when 'video' then 30 + ceil(len * 3.5) else 30 + ceil(len * .2) end;
-  perform pg_advisory_xact_lock(727275);
-  if (select count(*) from public.class_checks where who = auth.uid() and at > now() - interval '1 day') >= 12 then raise exception 'enough checks'; end if;
-  if (select coalesce(sum(units), 0) from public.class_checks where at >= day0) + need > 9500 then raise exception 'AI rests'; end if;
-  delete from public.class_checks where marks is null and who = auth.uid() and at < now() - interval '2 days';
-  insert into public.class_checks (class_id, student_id, who, guide_id, kind, name, points, facts, media, secs, units) values (c, s, auth.uid(), g, what, btrim(title), pts, left(coalesce(fact, ''), 600), med, len, need) returning id into n; return n;
+  if g is not null then select * into w from public.class_guides where id = g and class_id = c; if w.id is null then raise exception 'no such guidance'; end if; what := w.kind; title := w.name; if w.points is distinct from pts then raise exception 'guidance changed'; end if; end if;
+  if coalesce(med, '') not in ('audio','video') or len is null or len not between 1 and 120 or public.good_points(pts) is not true or coalesce(char_length(btrim(title)), 0) not between 1 and 100 or coalesce(what, '') not in ('taal','nritta','chapter','hands','feet','say','bols','face','other') then raise exception 'not a check'; end if;
+  if jsonb_typeof(l) is distinct from 'array' then raise exception 'not an answer'; end if;
+  if jsonb_array_length(l) <> jsonb_array_length(pts) or exists (select 1 from jsonb_array_elements(l) e where coalesce(e->>'v', '') not in ('yes','partly','no','unsure') or coalesce(char_length(e->>'say'), 0) > 300 or (select count(*) from jsonb_object_keys(case when jsonb_typeof(e) = 'object' then e else '{}' end) k where k not in ('v','say')) > 0) then raise exception 'not an answer'; end if;
+  perform pg_advisory_xact_lock(hashtext('check' || auth.uid()::text));
+  if (select count(*) from public.class_checks where who = auth.uid() and at > now() - interval '1 day') >= 40 then raise exception 'enough checks'; end if;
+  insert into public.class_checks (class_id, student_id, who, guide_id, kind, name, points, media, secs, marks) values (c, s, auth.uid(), g, what, btrim(title), pts, med, len, l) returning id into n; return n;
 end $$;
--- the server function asks once what to look for, and afterwards writes the answer. Both only for the one who began it, within ten minutes
-create or replace function public.check_open(k uuid) returns jsonb language plpgsql security definer set search_path = '' as $$
-declare j jsonb;
-begin
-  update public.class_checks x set begun = now() where x.id = k and x.who = auth.uid() and x.begun is null and x.at > now() - interval '10 minutes'
-    returning jsonb_build_object('kind', x.kind, 'name', x.name, 'points', x.points, 'facts', x.facts, 'media', x.media, 'secs', x.secs, 'dance', (select y.dance from public.classes y where y.id = x.class_id)) into j;
-  if j is null then raise exception 'not yours'; end if; return j;
-end $$;
-create or replace function public.check_done(k uuid, sure real, l jsonb, used int) returns void language plpgsql security definer set search_path = '' as $$
-begin
-  if jsonb_typeof(l) <> 'array' or exists (select 1 from jsonb_array_elements(l) e where coalesce(e->>'v', '') not in ('yes','partly','no','unsure') or jsonb_typeof(e->'p') is distinct from 'number') then raise exception 'not an answer'; end if;
-  update public.class_checks x set fit = greatest(0, least(1, sure)), marks = l, units = greatest(1, least(400, coalesce(used, x.units))) where x.id = k and x.who = auth.uid() and x.begun is not null and x.marks is null and x.begun > now() - interval '10 minutes' and jsonb_array_length(l) = jsonb_array_length(x.points);
-  if not found then raise exception 'not yours'; end if;
-end $$;
-create or replace function public.check_beat(k uuid, words text) returns void language sql security definer set search_path = '' as $$ update public.class_checks set beat = left(btrim(words), 200) where id = k and who = auth.uid() $$;
 create or replace function public.check_say(k uuid, words text) returns void language plpgsql security definer set search_path = '' as $$
 begin
   if not exists (select 1 from public.class_checks x where x.id = k and public.teaches(x.class_id)) then raise exception 'not yours'; end if;
@@ -838,7 +824,7 @@ begin
 end $$;
 
 do $$ declare f text; begin
-  for f in select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname in ('good_points','guide_new','check_begin','check_open','check_done','check_beat','check_say','check_seen','teaches','is_guru','attends','my_seat','for_me','new_code','seat_change','seat_new','teacher_gone','signed_by','make_class','delete_class','invite_teacher','set_teacher','look_join','join_class','unlink_student','post_done','talk_by','talk_seen','here_today','name_batch','my_classes','num','my_video','may_film','video_new','video_note_by','video_ready','video_answer','video_seen','video_gone','pose_new','sees_file','may_file','store_used','file_new','file_ready','voice_ready','voice_drop','file_share','live_seat','live_host','live_member','live_start','live_end','live_room','live_answer','live_out','live_knock','live_look','live_leave','class_figures','student_log') loop
+  for f in select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname in ('good_points','guide_new','check_save','check_say','check_seen','teaches','is_guru','attends','my_seat','for_me','new_code','seat_change','seat_new','teacher_gone','signed_by','make_class','delete_class','invite_teacher','set_teacher','look_join','join_class','unlink_student','post_done','talk_by','talk_seen','here_today','name_batch','my_classes','num','my_video','may_film','video_new','video_note_by','video_ready','video_answer','video_seen','video_gone','pose_new','sees_file','may_file','store_used','file_new','file_ready','voice_ready','voice_drop','file_share','live_seat','live_host','live_member','live_start','live_end','live_room','live_answer','live_out','live_knock','live_look','live_leave','class_figures','student_log') loop
     execute 'revoke all on function ' || f || ' from public, anon, authenticated';
     if f !~ '(new_code|seat_change|seat_new|teacher_gone|signed_by|talk_by|num|video_new|video_note_by|pose_new|file_new|store_used|guide_new)\(' then execute 'grant execute on function ' || f || ' to authenticated'; end if;
   end loop;

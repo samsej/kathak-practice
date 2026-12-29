@@ -53,7 +53,7 @@ artist | Biography of a popular Kathak artist, 10 sentences | jivani--birju-maha
 tabla | Names of five Tabla artists of the present generation who accompany Kathak | jivani--tabla-today
 `)}, {name:'Lipibadha, in notation', lines:lines(`
 teental | Teental: Tihaai, simple Aamad (Ta thaiyya thaiyya tat), Paranjudi Aamad, Toda, Paran, Kavitta | taal:teentaal padhati--taal-lipi | coming
-jhaptaal | Jhaptaal: Barabar and Dugun of the Theka, Tihaai, Toda, Aamad, Paran | padhati--taal-likhit taal:jhaptaal | The theka is here in both layas. ${COMING}
+jhaptaal | Jhaptaal: Barabar and Dugun of the Theka, Tihaai, Toda, Aamad, Paran | padhati--taal-likhit taal:jhaptaal taal:jhaptaal--jhaptaal-chalan-01 | The theka is here in both layas, and one chalan with its tihaai. The other compositions are coming from the teacher.
 dadra | Dadra and Kehrava with the notation signs | padhati--taal-likhit taal:dadra taal:kaharwa
 `)}], ask:'aamad toda tukda tatkar paran chakkardar kavitta tihai anga upanga pratyanga gatbhav hastamudra loknritya', write:[
 ['Write a brief history of Kathak.', ['Kathakars who told stories in temples and villages', 'The raas and bhakti in Braj', 'The Mughal and Rajput courts', 'Wajid Ali Shah, and the gharanas', 'The 20th century: schools, films, the stage'], 3],

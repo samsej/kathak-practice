@@ -78,7 +78,7 @@ window.Class = (() => {
       if (Cloud.group()?.id !== k.id) Cloud.choose(k.id);
       if (k.role !== 'student' && (k.dance || 'kathak') !== Dance.id) try { localStorage.setItem('kathak-dance', k.dance || 'kathak'); return location.reload(); } catch {}      // the class page speaks of the dance of the class
       if (open?.k !== k.id) { batch = ''; period = ''; open = null; list = []; teachers = []; }
-      if (Dance.kathak) await part('PADHANTS', 'padhants.js?v=5').catch(() => {}); if (me !== live) return;
+      if (Dance.kathak) await part('PADHANTS', 'padhants.js?v=6').catch(() => {}); if (me !== live) return;
       if (k.role === 'student') { frame(MINE.some(x => x[0] === tab) || LIT[tab] === 'teach' ? tab : ''); scrollTo({top:0, behavior:'instant'}); return await student(me, tab); }
       const [s, t, b] = await Promise.all([every(() => c.from('class_students').select('id,name,batch,level,user_id,joined,left_on').eq('class_id', k.id).order('name').order('id')), c.from('class_teachers').select('user_id,role,name').eq('class_id', k.id).order('added_at').then(need), c.from('class_batches').select('name,level,reach,plan,meets,fee').eq('class_id', k.id).order('name').then(r => soft(r, []))]);
       if (me !== live) return; list = s; teachers = t; sets = b; open = {k:k.id}; if (batch && !batches().includes(batch)) batch = ''; const view = {'':overview, students, batch:batchPage, teach, shelf, register, guidance, talk, videos, live:online, coach:mirror, fees, reports, settings, student:one}[tab] || overview;

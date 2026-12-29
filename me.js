@@ -45,7 +45,7 @@
   // a row for each class, taught or attended; anyone else with an account may start one
   const plain = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const news = c => [c.todo && `${c.todo} to do`, c.unread && `${c.unread} new ${c.unread === 1 ? 'message' : 'messages'}`, c.videos && (c.role === 'student' ? `${c.videos === 1 ? 'an answer' : c.videos + ' answers'} to your ${c.videos === 1 ? 'video' : 'videos'}` : `${c.videos} ${c.videos === 1 ? 'video' : 'videos'} to look at`)].filter(Boolean).join(', ');
-  const classes = () => Cloud.groups().filter(c => c.role === 'student' || !Who.site()).map(c => row('group', plain(c.name), c.role === 'student' ? news(c) || 'To do, learning, schedule, report cards' : c.unread || c.videos ? news(c) : 'Teaching, schedule, students, fees', `href="${TO}#class--${c.id}"`)).join('') || (Who.roles().length ? '' : row('group', 'Start a class', 'For gurus: students, lessons, report cards', `href="${TO}#class"`));
+  const classes = () => Cloud.groups().filter(c => c.role === 'student' || !Who.site()).map(c => row('group', plain(c.name), c.role === 'student' ? news(c) || 'To do, learning, schedule, report cards' : c.unread || c.videos ? news(c) : 'Teach, attendance, progress, students', `href="${TO}#class--${c.id}"`)).join('') || (Who.roles().length ? '' : row('group', 'Start a class', 'For gurus: students, lessons, report cards', `href="${TO}#class"`));
   // with whose eyes the site is seen. An admin who also teaches is the owner of the site or the guru of a class; every teacher can look as a batch or a visitor does
   const OWNER = () => Cloud.owner?.() ? 'Site owner' : 'Admin';
   function eyes() {

@@ -2,8 +2,10 @@
 // bpm: the speed it was recorded at, exactly. cycles: how many cycles it lasts; the voice lands on the first beat of the last one.
 // music: beats that have sound, when the recording stops before its last cycle is over.
 // double: from this cycle on (counting from 0) the taal is counted twice as fast, so each of those cycles takes half the time.
+// built: the recitation was put together from written notation, out of the same voice's other recordings; it has no landing.
 window.PADHANTS = {teentaal: [
-  {id:'teentaal-chalan-01', name:'Chalan 01', bpm:100, cycles:16}
+  {id:'teentaal-chalan-01', name:'Chalan 01', bpm:100, cycles:16},
+  {id:'teentaal-chalan-02', name:'Chalan 02', bpm:80, cycles:9, built:1}
 ], raas: [
   {id:'aamad', name:'Aamad', bpm:85, cycles:4, music:43},
   {id:'chakradaar-toda', name:'Chakradaar Toda', bpm:95, cycles:6},

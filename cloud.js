@@ -103,14 +103,14 @@ window.Cloud = (() => {
   // --- the videos of a class (video.js). A file goes before its row does, because a file without a row belongs to nobody.
   // by: {student_id} or {class_id}. Before a student, a class or an account is deleted ---
   const reel = v => `${v.class_id}/${v.student_id}/${v.id}.${v.kind}`;
-  const thing = f => `${f.class_id}/shelf/${f.id}.${f.ext}`, voice = m => `${m.class_id}/${m.student_id}/${m.id}.${m.voice}`, GONE = /^(PGRST205|42P01|42703)$/;
+  const thing = f => `${f.class_id}/shelf/${f.id}.${f.ext}`, voice = m => `${m.class_id}/${m.student_id}/${m.id}.${m.voice}`, sound = f => `${f.class_id}/rachna/${f.id}.${f.ext}`, GONE = /^(PGRST205|42P01|42703)$/;
   // the shelf of a class and the spoken messages, which lie in a store of their own (shelf.js, voice.js)
   async function unfile(by) {
     const c = await client(), [col, id] = Object.entries(by)[0], away = async (table, cols, name) => {
-      let q = c.from(table).select(cols).eq(col, id); q = table === 'class_files' ? q.neq('ext', '') : q.neq('voice', ''); const r = await q.limit(1000); if (r.error && GONE.test(r.error.code)) return;
+      let q = c.from(table).select(cols).eq(col, id); q = table === 'class_talk' ? q.neq('voice', '') : q.neq('ext', ''); const r = await q.limit(1000); if (r.error && GONE.test(r.error.code)) return;
       const l = need(r); for (let i = 0; i < l.length; i += 100) need(await c.storage.from('class-files').remove(l.slice(i, i + 100).map(name))); if (l.length === 1000) throw new Error('more');
     };
-    if (col === 'class_id') await away('class_files', 'id,class_id,ext', thing); await away('class_talk', 'id,class_id,student_id,voice', voice);
+    if (col === 'class_id') { await away('class_files', 'id,class_id,ext', thing); await away('class_sounds', 'id,class_id,ext', sound); } await away('class_talk', 'id,class_id,student_id,voice', voice);
   }
   async function unfilm(by) {
     await unfile(by);
@@ -160,5 +160,5 @@ window.Cloud = (() => {
     addEventListener('storage', e => { if (e.key === 'kathak-who' && JSON.parse(e.oldValue || 'null')?.id !== JSON.parse(e.newValue || 'null')?.id) location.reload(); });      // another tab signed in or out
     if (!/account(\.html)?$/.test(location.pathname)) later(1500);
   }
-  return {on, CAPTCHA, client, who, sync, enter, bring, before, leave, waiting, clear, line, content, admin, owner, teach, need, groups, group, classes, choose, reel, thing, voice, unfilm, unfilmAll, store:{url:URL_ + '/storage/v1/object/class-videos/', files:URL_ + '/storage/v1/object/class-files/', key:KEY}, paid, get state() { return state; }, get note() { return note; }, get at() { return at; }};
+  return {on, CAPTCHA, client, who, sync, enter, bring, before, leave, waiting, clear, line, content, admin, owner, teach, need, groups, group, classes, choose, reel, thing, voice, sound, unfilm, unfilmAll, store:{url:URL_ + '/storage/v1/object/class-videos/', files:URL_ + '/storage/v1/object/class-files/', key:KEY}, paid, get state() { return state; }, get note() { return note; }, get at() { return at; }};
 })();

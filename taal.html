@@ -41,6 +41,8 @@ label.f{display:flex;align-items:center;gap:10px;font-weight:500}
 #facts dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0;font-size:18px;line-height:1.35}#facts dl div{display:contents}#facts dt{color:var(--on-soft);font-weight:500}#facts dt small{font-size:14px;font-weight:400}#facts dd{margin:0;font-weight:700}
 #hands{height:min(50vh,470px);min-height:300px;position:relative;margin-right:calc(-1*max(16px,(100vw - 1240px)/2))}
 #hands canvas{display:block;width:100%;height:100%}
+#hasta{position:absolute;right:8px;top:8px;z-index:2;margin:0;width:clamp(74px,22%,150px);background:var(--panel);border-radius:12px;padding:5px;text-align:center;box-shadow:0 2px 10px #0003}#hasta[hidden]{display:none}#hasta img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}#hasta figcaption{font-size:13px;font-weight:700;line-height:1.3}
+#pads{margin:12px auto;padding:0 16px;font-weight:700}#pads[hidden]{display:none}
 #hands canvas.feet.feet{-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
 #wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
 #mode{display:flex;gap:4px;width:fit-content;margin-bottom:14px;padding:4px;border-radius:10px;background:var(--deep)}#stage #mode button{border:0;min-height:40px;padding:4px 18px;font-weight:700;background:none}#stage #mode button[aria-pressed=true]{background:var(--card)}
@@ -147,7 +149,7 @@ button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:va
       <div id="facts"><h3></h3><dl></dl></div>
       <div id="views"><button id="mine" aria-pressed="true">Your hands</button><button id="facing" aria-pressed="false">Facing you</button></div>
     </div>
-    <div id="hands"><p id="wait">Loading the hands…</p></div>
+    <div id="hands"><p id="wait">Loading the hands…</p><figure id="hasta" hidden><img alt=""><figcaption></figcaption></figure></div>
   </section>
   <section id="bar" aria-label="Player">
     <button id="play">Play</button>
@@ -159,6 +161,7 @@ button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:va
     </div>
     <div class="grp" id="fast"><label for="speed">Speed</label><select id="speed"><option value="0.5">0.5× Half</option><option value="1">1× Barabar</option><option value="2">2× Dugun</option><option value="3">3× Tigun</option><option value="4">4× Chaugun</option></select></div>
   </section>
+  <p id="pads" role="status" hidden></p>
   <section id="cyc">
     <div id="info"><h2 id="name"></h2><label for="which" id="alt" class="pick" hidden>Theka <select id="which"></select></label>
       <div id="lead" class="pick" hidden><label for="pad">Nrutya <select id="pad"></select></label><label for="round" id="rounds">Cycle <select id="round"></select></label><button id="own"></button><p id="padsay" role="status"></p></div></div>
@@ -198,7 +201,7 @@ button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:va
 <script src="find.js?v=41"></script>
 <script src="app.js?v=3"></script>
 <script src="log.js?v=5"></script>
-<script src="cloud.js?v=12"></script>
+<script src="cloud.js?v=13"></script>
 <script src="me.js"></script>
 <script src="gate.js?v=6"></script>
 <script src="listen.js?v=3"></script>
@@ -214,6 +217,7 @@ const find = id => { const t = TAALS.find(t => t.id === id && Gate.taal(id)) || 
 let taal = find(st.taal);
 // a padhant leads the beat: it brings its own tempo, and its own choice of extra sounds on top
 const mp3 = p => `padhants/${p.id}.mp3${p.take ? '?v=' + p.take : ''}`, list = () => PADHANTS[taal.id] || [], find2 = () => Gate.padhant() ? list().find(p => p.id === st.pad) : undefined;      // a visitor has the theka only
+const load = async p => Sound.load(p.url ? await p.url() : mp3(p));     // a composition of the guru (rachna.js) makes its own sound
 let pad = find2(), rec = null;
 // the written bols of this padhant: sheet[avartan][beat] = [Roman, Devanagari], or null while only the music plays
 let sheet = null;
@@ -232,8 +236,8 @@ const LAYERS = ['tabla', 'feet', 'click'], sounds = () => pad ? st.over : st;
 let bpm = st.tempos[key()] || home(), cyc = 0, turn = 0, playing = false;       // turn: only the latest press of Play may start the sound
 // speed of the theka (bols a beat) and of the feet; a recording keeps its own. At half speed one theka fills two avartans.
 const speed = () => pad ? 1 : st.speed, pace = () => st.steps || speed(), span = () => pad ? pad.cycles : speed() < 1 || pace() < 1 ? 2 : 1;
-// a nrutya has footwork of its own, not plain tatkar, so the feet are neither shown nor heard with one
-const feet = () => st.mode === 'feet' && !pad, total = i => cyc * taal.n + i, mod = k => (k % taal.n + taal.n) % taal.n;
+// a nrutya has footwork of its own, not plain tatkar, so the feet are neither shown nor heard with one, unless the guru wrote its steps in Rachna Studio
+const feet = () => st.mode === 'feet' && (!pad || !!pad.steps?.length), total = i => cyc * taal.n + i, mod = k => (k % taal.n + taal.n) % taal.n;
 const bolsAt = all => Sound.parts(all, speed()).map(([w, a]) => a < 0 ? BOLS.S : taal.beats[mod(w)].bol);
 const stepsAt = all => Sound.parts(all, pace()).map(([w, a]) => a < 0 ? '-' : taal.steps[mod(w)]);
 const STEP = {R:'Right foot', L:'Left foot', Rh:'Right heel', Lh:'Left heel', '-':'Hold'};
@@ -269,12 +273,17 @@ function facts() {
   return KATHAK ? [['Matra', 'beats', taal.n], ['Tali', 'claps', at(from(false))], ['Khali', 'open hand', at(from(true))], ['Vibhag', 'groups', parts], ...pad ? [['Avartan', 'cycles', pad.cycles]] : []]
     : [['Akshara', 'counts', taal.n], ['Claps', '', at(b => b.g === 'clap')], ['Waves', '', at(b => b.g === 'wave')], taal.groups ? ['Groups', '', sizes.join(', ')] : ['Anga', 'parts', parts]];
 }
+// the hand gesture of this moment, where the guru has set some (Rachna Studio)
+function hasta(t) {
+  const g = pad?.hands?.filter(h => h.t <= t + 1e-6).at(-1), f = $('hasta'), id = g?.id || ''; if (f.dataset.id === id) return; f.dataset.id = id; f.hidden = !id; if (!id) return;
+  const m = [...(window.MUDRAS || []), ...(window.EXTRA_HANDS || []).map(m => ({id:m[0], name:m[1]}))].find(m => m.id === id); if (!m) { f.hidden = true; return; } f.firstChild.src = `img/${id}.webp`; f.firstChild.alt = m.name; f.lastChild.textContent = m.name;
+}
 function heading(instead) { $('facts').classList.toggle('in', !!instead); $('facts').firstChild.textContent = instead || (pad ? `${taal.name}: ${pad.name}` : taal.name); }
 // part: how far into the beat the sound is, from 0 to 1
 function paint(i, extra, part = 0) {
   const all = i < 0 ? 0 : total(i), bols = i < 0 || sheet ? null : bolsAt(all), m = bols ? Math.min(bols.length - 1, Math.floor(part * bols.length + 1e-6)) : 0;
   const steps = i < 0 ? ['-'] : stepsAt(all), f = Math.min(steps.length - 1, Math.floor(part * steps.length + 1e-6));
-  const k = [i, extra || '', cyc, m, f].join('|'); if (shown === k) return; shown = k;
+  const k = [i, extra || '', cyc, m, f].join('|'); hasta(i < 0 ? -1 : all + part); if (shown === k) return; shown = k;
   document.querySelector('.b.on')?.classList.remove('on');
   heading(i < 0 ? `Starts in ${-i}` : extra === 'q' ? 'Silent cycle' : '');
   if (i < 0) return;
@@ -326,7 +335,7 @@ function layout() {
     const size = (t, k) => two && full(t) ? '' : t[k].length > 10 ? ' class="l m"' : t[k].length > 8 ? ' class="l"' : '';
     return `<div class="av${two ? ' two' : ''}"><h3>Avartan ${c + 1}${title}</h3><div>` + parts.map(v => `<div class="v" style="flex:${v.length} 1 ${v.length * 62}px"><div>` + v.map(() => {
       const b = taal.beats[i], t = row[i], k = script(), sign = b.j ? '' : b.mark === '0' ? '0' : last ? (i ? '' : '×') : '×' + (i ? b.mark : 1);
-      return `<button class="b${t ? '' : ' mute'}" data-c="${c}" data-i="${i}" aria-label="Avartan ${c + 1}, beat ${++i}, ${t ? t[0] : 'music'}"><small>${i}</small>${t ? `<b${k ? ' lang="hi"' : ''}${size(t, k)}>${halves(t, k)}</b><small${k ? '' : ' lang="hi"'}>${halves(t, 1 - k)}</small><i></i>` : '<b>·</b><small></small><span></span>'}<u>${sign}</u></button>`;
+      return `<button class="b${t ? '' : ' mute'}" data-c="${c}" data-i="${i}" aria-label="Avartan ${c + 1}, beat ${++i}, ${t ? t[0] : 'music'}"><small>${i}</small>${t ? `<b${k ? ' lang="hi"' : ''}${size(t, k)}>${halves(t, k)}</b><small${k || feet() ? '' : ' lang="hi"'}>${feet() ? stepCell(c * taal.n + i - 1) : halves(t, 1 - k)}</small><i></i>` : '<b>·</b><small></small><span></span>'}<u>${sign}</u></button>`;
     }).join('') + '</div></div>').join('') + '</div></div>';
   }).join('');
   else {
@@ -345,7 +354,7 @@ function layout() {
     $('grid').innerHTML = two ? [0, 1].map(c => `<div class="av"><h3>Avartan ${c + 1}</h3><div>${block(c)}</div></div>`).join('') : block(0);
     $('grid').className = two ? 'pair' : '';
   }
-  $('notep').textContent = (pad ? `The recording leads: every beat of ${pad.name} is tied to the hands at any tempo. ${sheet ? `An arc joins the bols said in one beat. ×1, ×2 and so on are the claps, 0 is khali. ${taal.signs ? 'A line stands before each clap and khali' : 'A line closes each vibhag'} and a double line closes the avartan.${!pad.built && /^(ektaal|jhaptaal|teentaal)-/.test(pad.id) ? ' This notation is a draft read from the recording, waiting for a teacher to check it.' : ''}${pad.built ? ` This recitation was built from the handwritten notation, not recorded in one go${pad.part ? ', and its last two lines are still to come' : ''}.` : ''}` : 'The boxes show the theka, not the words being recited: its written notation is still to come, and with it the rehearsal with the mic.'} ${pad.part ? 'At the end it starts again.' : 'The recitation lands on sam of the last cycle, the music finishes that cycle, and it starts again.'} ` : '')
+  $('notep').textContent = (pad ? `The recording leads: every beat of ${pad.name} is tied to the hands at any tempo. ${sheet ? `An arc joins the bols said in one beat. ×1, ×2 and so on are the claps, 0 is khali. ${taal.signs ? 'A line stands before each clap and khali' : 'A line closes each vibhag'} and a double line closes the avartan.${!pad.built && /^(ektaal|jhaptaal|teentaal)-/.test(pad.id) ? ' This notation is a draft read from the recording, waiting for a teacher to check it.' : ''}${pad.own ? ` This is a composition${pad.own === true ? '' : ' by ' + pad.own}${pad.voice === 'house' ? ', recited out of recorded bols' : ''}.` : ''}${pad.built ? ` This recitation was built from the handwritten notation, not recorded in one go${pad.part ? ', and its last two lines are still to come' : ''}.` : ''}` : 'The boxes show the theka, not the words being recited: its written notation is still to come, and with it the rehearsal with the mic.'} ${pad.part || pad.own ? 'At the end it starts again.' : 'The recitation lands on sam of the last cycle, the music finishes that cycle, and it starts again.'} ` : '')
     + (!pad && speed() !== 1 ? (speed() < 1 ? 'At half speed each bol fills two beats, so one theka takes two avartans. ' : KATHAK ? `The theka is said ${speed()} times in one avartan, and an arc joins the bols of one beat. ` : `${speed()} syllables stand on each count, and an arc joins them. `) + 'The claps stay on the beat. ' : '')
     + (feet() ? !KATHAK ? 'The feet strike flat by turns, right and left, as in the first Tatta adavu. ' : (taal.syl ? 'R and L are the whole sole of the right and left foot, and heel or h is the heel alone. ' : 'R and L are the right and left foot. For this taal the feet simply take turns. ') + 'Schools differ, so follow the tatkar you were taught. ' : '') + taal.note;
   paint(at);
@@ -354,7 +363,7 @@ function controls() {
   for (const k of ['countin', 'test']) $(k).setAttribute('aria-pressed', !!st[k]);
   for (const k of LAYERS) $(k).setAttribute('aria-pressed', !!sounds()[k]);
   for (const k of ['speed', 'steps', 'order', 'script', 'ramp']) $(k).value = k === 'script' ? script() : st[k];
-  $('fast').hidden = $('feet').hidden = $('fw').hidden = document.querySelector('[data-mode=feet]').hidden = !!pad; $('bar').className = pad ? 'lead' : '';
+  $('fast').hidden = $('feet').hidden = $('fw').hidden = !!pad; document.querySelector('[data-mode=feet]').hidden = !!pad && !pad.steps?.length; $('bar').className = pad ? 'lead' : '';
   $('taal').value = taal.id; tempo(bpm);
 }
 function tempo(v) {
@@ -374,7 +383,7 @@ async function play(from = at, count = st.countin) {
   if (pad && rec?.id !== pad.id) {
     Sound.stop(); $('play').textContent = 'Loading'; $('padsay').textContent = '';
     const p = pad;
-    try { const got = await Sound.load(mp3(p)); if (me !== turn) return; rec = {...got, ...p}; }
+    try { const got = await load(p); if (me !== turn) return; rec = {...got, ...p}; }
     catch (e) { console.error(e); if (me === turn) { playing = false; Rehearse.finish(); $('play').textContent = 'Play'; $('padsay').textContent = 'This recording could not load. Check the connection and press Play again.'; } return; }
   }
   spell?.stop(); spell = null;
@@ -391,13 +400,19 @@ function go(i) {
   cyc = (cyc + Math.floor(i / taal.n) + span()) % span();     // stepping past sam moves to the next cycle of the recording
   i = (i + taal.n) % taal.n;
   if (playing) return play(i, false);
-  step = {from:handsUp ? gesture(at) : 'rest', to:gesture(i), t0:performance.now(), k:first(total(i)), last:handsUp ? lastSteps(Math.floor(before * pace() + 1e-6), 0) : {}}; handsUp = true; at = i; paint(i);
+  step = {from:handsUp ? gesture(at) : 'rest', to:gesture(i), t0:performance.now(), k:first(total(i)), last:handsUp ? lastSteps(upto(before), 0) : {}}; handsUp = true; at = i; paint(i);
 }
 // --- the feet: steps are counted from the start of the first avartan, k is the number of a step ---
-const first = all => { const [w, a] = Sound.parts(all, pace())[0]; return a < 0 ? null : w; }, code = k => taal.steps[mod(k)];
+// A composition of the guru brings a list of its own: there k is the place in pad.steps, each {t: beat, code}
+const first = all => { if (pad) { const k = pad.steps.findIndex(s => s.t >= all && s.t < all + 1); return k < 0 ? null : k; } const [w, a] = Sound.parts(all, pace())[0]; return a < 0 ? null : w; }, code = k => pad ? pad.steps[k]?.code || '-' : taal.steps[mod(k)];
+const upto = all => { if (!pad) return Math.floor(all * pace() + 1e-6); let k = -1; while (pad.steps[k + 1]?.t <= all + 1e-6) k++; return k; }, stepCell = all => pad.steps.filter(s => Math.floor(s.t + 1e-6) === all).map(s => s.code).join(' ') || '-';
 const lastSteps = (k, from) => { const o = {}; for (let j = k; j >= from && j > k - taal.n && !('R' in o && 'L' in o); j--) { const c = code(j); if (c !== '-' && !(c[0] in o)) o[c[0]] = c[1] || ''; } return o; };
 let began = null;                                          // the first step since Play was pressed
 function footwork(c, n, now) {
+  if (pad) {
+    const S = pad.steps, y = c.idle || c.i < 0 ? -1 : c.cycle * taal.n + c.i + Math.min(.999, Math.max(0, (now - c.t) / c.dur)), k = upto(y), next = S[k + 1], rise = Math.min(1, next ? next.t - (S[k]?.t ?? -1) : 1);     // after a rest the foot rises only in the last beat
+    const u = next ? Math.max(0, 1 - (next.t - y) / rise) : 0, on = k >= 0 && y - S[k].t < 1; return FootStage.pose(on ? code(k) : null, next && u > 0 ? next.code : null, lastSteps(k, 0), u, rise * c.dur, k >= 0 ? (y - S[k].t) * c.dur : -1, calm.matches);
+  }
   const p = pace(), d = c.dur / p;
   if (c.idle || c.i < 0) {
     const k = c.idle ? (n && n.i >= 0 ? first(n.cycle * taal.n + n.i) : null) : c.i === -1 ? first(total(startAt)) : null; began = null;
@@ -409,7 +424,7 @@ function footwork(c, n, now) {
 // both the hands and the feet as they stand on the beat that is showing
 function still() {
   if (Stage.ok) { const g = handsUp ? gesture(at) : 'rest'; Stage.pose(g, g, 0, 1, -1); }
-  if (FootStage.ok) FootStage.pose(null, null, handsUp ? lastSteps(Math.floor(total(at) * pace() + 1e-6), 0) : {}, 0, 1, -1);
+  if (FootStage.ok) FootStage.pose(null, null, handsUp ? lastSteps(upto(total(at)), 0) : {}, 0, 1, -1);
 }
 function frame() {
   requestAnimationFrame(frame);
@@ -450,11 +465,21 @@ names(); for (const e of ['kathak-synced', 'kathak-class']) addEventListener(e, 
 // a taal the teachers keep closed, or a nrutya without an account: say so, and stay with what is open
 const refuse = (id, more = '') => { const t = TAALS.find(t => t.id === id), p = KATHAK && !Gate.padhant() && PADHANTS[id]?.find(p => p.id === more); if (Gate.taal(id) && !p) return false; Gate.ask(p ? `${p.name} in ${t.name}` : t.name, `taal.html#${id}${more && '--' + more}`); return true; };
 // a new taal or padhant starts from its first sam
-function lead() { chosen = false; pad = find2(); sheet = read(); cyc = at = 0; handsUp = false; $('padsay').textContent = ''; if (pad) Sound.load(mp3(pad)).catch(() => {}); }
+function lead() { chosen = false; pad = find2(); sheet = read(); cyc = at = 0; handsUp = false; $('padsay').textContent = ''; if (pad) load(pad).catch(() => {}); }
 // taal.html#raas opens a taal, taal.html#raas--aamad one of its padhants, taal.html#raas--tatkar its footwork
+// a composition of the guru, taal.html#teentaal--r-<id>, is fetched first (rachna.js) and then opened like any padhant
+async function bring(t, p, quiet) {
+  const say = words => { if (!quiet) { $('pads').textContent = words; $('pads').hidden = !words; } }; say('Opening the composition…');
+  try { if (!window.Rachna) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'rachna.js?v=1'; s.onload = ok; s.onerror = () => { s.remove(); no(new Error('offline')); }; document.head.append(s); }); const q = await Rachna.open(p); if (!q) return say('This composition is not shared with you, or you are signed out. Sign in and open it from your class page.'); say(''); if (quiet && (st.pad !== p || playing)) return; link(t, p); }
+  catch (e) { console.warn(e); say(Cloud.who?.() === null ? 'Please sign in to open this composition.' : 'This composition could not load. Check the connection and open the link again.'); }
+}
 function linked() {
   let [t, p = ''] = decodeURIComponent(location.hash.slice(1)).replace('choti-sawari', 'pancham-sawari').split('--'); if (!TAALS.some(x => x.id === t)) return;
   history.replaceState(null, '', location.pathname + location.search); if (refuse(t, p)) { if (!Gate.taal(t)) return; p = ''; }      // a visitor who followed a link to a nrutya gets its theka
+  if (KATHAK && /^r-[\w-]{36}$/.test(p) && !PADHANTS[t]?.some(q => q.id === p)) return void bring(t, p);
+  link(t, p);
+}
+function link(t, p) {
   const steps = KATHAK && p === 'tatkar'; if (steps) { p = ''; st.mode = 'feet'; st.feet = true; }
   stop(); st.taal = t; st.pad = p; if (!KATHAK && p) st.jati = p; taal = find(t); lead(); tempo(st.tempos[key()] || home()); controls(); layout(); still(); show(); scrollTo(0, 0);
 }
@@ -570,7 +595,7 @@ settle(); small.addEventListener('change', settle);
 // how much of the page the hands and the player cover on a computer
 const pinned = new ResizeObserver(() => { const s = $('stage').offsetHeight, r = document.documentElement.style; r.setProperty('--st', s + 'px'); r.setProperty('--pin', s + $('bar').offsetHeight + 'px'); }); pinned.observe($('stage')); pinned.observe($('bar'));
 const told = () => { $('said').innerHTML = Gate.say('taal'); }; told(); addEventListener('kathak-class', told);
-sheet = read(); controls(); layout(); linked(); frame();
+sheet = read(); controls(); layout(); linked(); frame(); if (KATHAK && !pad && /^r-/.test(st.pad)) bring(st.taal, st.pad, true);
 if (feet()) showFeet().then(look);
 showHands().then(look);
 }

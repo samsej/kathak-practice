@@ -1,7 +1,7 @@
-// Hears a recording and sets it beside bols: finds where each bol falls (a guru's own recording), proposes the bols when none are written, and compares a
-// student with the master. All of it on this device, with the ear of listen.js; nothing is sent. Rules and numbers only, no AI service.
+// Hears a recording and sets it beside written bols: finds where each bol falls and how fast it is said, and so compares a student with the master.
+// It cannot write down bols that nobody has written: tried, and by the sound alone hardly one in ten was right. All of it on this device, with the ear of listen.js; nothing is sent. Rules and numbers only, no AI service.
 window.Hear = (() => {
-  const R = 16000, FIT = .15;
+  const R = 16000, share = (a, b) => b ? share(b, a % b) : a;
   async function samples(blob) { const c = new OfflineAudioContext(1, 1, R); const b = await c.decodeAudioData(await blob.arrayBuffer()), o = new Float32Array(b.length); for (let k = 0; k < b.numberOfChannels; k++) { const d = b.getChannelData(k); for (let i = 0; i < o.length; i++) o[i] += d[i] / b.numberOfChannels; } return o; }
   // every syllable in it: [{t, p, on}]. tell(0..1) for a progress bar; gives the page a chance to breathe
   async function syllables(x, tell) {
@@ -51,33 +51,14 @@ window.Hear = (() => {
     const heard = await syllables(x, tell); if (heard.length < Math.max(3, ev.length * .25)) return {score:0, none:true, heard:heard.length};
     if (cycle) { const one = ev, turns = (k, from = 0) => Array.from({length:k}, (_, c) => one.map(e => ({...e, t:e.t + (c + from) * cycle, round:c}))).flat(); let k = Math.max(1, Math.min(Math.ceil(24 / one.length), Math.floor(heard.length / one.length * 1.2))), p = place(turns(k), heard);
       if (p) { const q = p.q[0], a = p.t[0] - one[0].t * q, before = Math.max(0, Math.round((a - heard[0].t) / q / cycle)), all = before + Math.max(k, Math.round((heard.at(-1).t - a) / q / cycle + .25)); k = Math.min(200, all); } ev = turns(k); }
-    const l = place(ev, heard); if (!l || l.gain < FIT) return {score:0, lost:true, heard:heard.length, gain:l?.gain};
+    const l = place(ev, heard); if (!l || l.gain < .05) return {score:0, lost:true, heard:heard.length, gain:l?.gain};
+    // Is it this composition at all? The same rhythm with its bols shuffled must fit clearly worse. On real recordings the right piece was ahead of its
+    // shuffled self by .21 to .71 in all of 16, and another piece by less than .19 in 46 of 48. A theka has too few bols to shuffle, so there the fit alone counts
+    const n = ev.length; let k = 7, lead = 1; if (!cycle) { while (share(k, n) > 1) k += 2; const other = place(ev.map((e, i) => ({...e, dev:ev[(i * k + Math.floor(n / 3)) % n].dev})), heard); lead = l.gain - (other?.gain ?? 0); if (lead < .12) return {score:0, lost:true, heard:heard.length, gain:l.gain, lead}; } const doubt = cycle ? l.gain < .35 : lead < .2 || l.gain < .15;
     const wants = ev.map((e, i) => { const w = want(e.dev) || {on:'X', vo:'a'}, nx = ev[i + 1]?.t, pv = ev[i - 1]?.t; return {...w, t:l.t[i], gap:Math.min(nx === undefined ? 1 : nx - e.t, pv === undefined ? 1 : e.t - pv) * l.q[i], soft:e.t % 1 > 1e-6, i}; });
-    const got = Rehearse.pair(wants, heard, 0); wants.forEach((w, i) => w.m = Rehearse.mark(w, got[i], 0)); const said = wants.filter(w => w.m.kind !== 'miss'), firm = said.filter(w => Math.abs(w.m.dt) < .3).map(w => Math.abs(w.m.dt)).sort((a, b) => a - b), n = ev.length, mid = [...l.q].sort((a, b) => a - b)[n >> 1];
-    return {score:Math.round(Rehearse.total(wants) * Math.min(1, .45 + .55 * (l.gain - FIT) / .3)), unsure:l.gain < .35, bpm:60 / mid, bpms:[60 / l.q[0], 60 / l.q[n - 1]], start:l.t[0] - ev[0].t * l.q[0], swing:firm.length ? firm[firm.length >> 1] : 0, list:ev.map((e, i) => ({...e, kind:wants[i].m.kind, dt:wants[i].m.dt, heard:wants[i].m.heard})), of:n, said:said.length, gain:l.gain};
+    const got = Rehearse.pair(wants, heard, 0); wants.forEach((w, i) => w.m = Rehearse.mark(w, got[i], 0)); const said = wants.filter(w => w.m.kind !== 'miss'), firm = said.filter(w => Math.abs(w.m.dt) < .3).map(w => Math.abs(w.m.dt)).sort((a, b) => a - b), mid = [...l.q].sort((a, b) => a - b)[n >> 1];
+    return {score:Math.round(Rehearse.total(wants) * (doubt ? .7 : 1)), unsure:doubt, lead, bpm:60 / mid, bpms:[60 / l.q[0], 60 / l.q[n - 1]], start:l.t[0] - ev[0].t * l.q[0], swing:firm.length ? firm[firm.length >> 1] : 0, list:ev.map((e, i) => ({...e, kind:wants[i].m.kind, dt:wants[i].m.dt, heard:wants[i].m.heard})), of:n, said:said.length, gain:l.gain};
   }
 
-  // a recording whose bols are written without notation: where in the beat does each fall? bpm may be 0 (unknown); units: the bols laid evenly (Vani.lay).
-  // -> the same bols with the times that were really said, on a grid of quarters (or thirds), in beats from the first sam
-  function timing(ev, at, bpm, sam, grid = 4) {
-    const q = 60 / bpm, out = ev.map((e, i) => ({...e, t:at[i] ? Math.round((at[i].t - sam) / q * grid) / grid : null})); let sure = out.filter(e => e.t !== null).length;
-    for (let i = 0; i < out.length; i++) if (out[i].t === null) { let j = i; while (j < out.length && out[j].t === null) j++; const a = i ? out[i - 1].t : (out[j]?.t ?? 0) - (j - i + 1) / grid, b = out[j]?.t ?? a + (j - i + 1) / grid; for (let k = i; k < j; k++) out[k].t = Math.round((a + (b - a) * (k - i + 1) / (j - i + 1)) * grid) / grid; i = j; }
-    for (let i = 1; i < out.length; i++) if (out[i].t <= out[i - 1].t) out[i].t = out[i - 1].t + 1 / grid; return {ev:out, sure:sure / ev.length};
-  }
-  // the tempo and the place of the beat from the attacks alone. near: a tempo to look around, when it is known roughly
-  function tempo(heard, near = 0) {
-    const t = heard.map(h => h.t); let best = null; if (t.length < 6) return null; for (let bpm = near ? near * .94 : 50; bpm <= (near ? near * 1.06 : 130); bpm += .25) { const s = 60 / bpm / 4; for (let a = 0; a < 4; a++) { let re = 0, im = 0; for (const x of t) { const w = 2 * Math.PI * x / s; re += Math.cos(w); im += Math.sin(w); } const by = Math.hypot(re, im) / t.length - (near ? 0 : Math.abs(Math.log2(bpm / 85)) * .06); if (!best || by > best.by) best = {bpm, by, off:Math.atan2(im, re) / 2 / Math.PI * s}; break; } } return best;
-  }
-  // bols out of sound alone: the words of the master data that fit best. A draft, to be corrected. grid positions in quarters of a beat
-  function guess(heard, bpm, sam, words) {
-    const q = 60 / bpm / 4, W = words.map(w => ({dev:w.dev, parts:w.parts, w:w.parts.map(want), pay:w.pay ?? 1})).filter(w => w.w.every(Boolean)), n = heard.length, best = Array(n + 1).fill(null); best[0] = {c:0}; const slot = heard.map(h => Math.round((h.t - sam) / q));
-    for (let i = 0; i < n; i++) { if (!best[i]) continue; const put = (j, c, w) => { if (!best[j] || best[i].c + c < best[j].c) best[j] = {c:best[i].c + c, from:i, w}; }; put(i + 1, 3.2, null);
-      for (const w of W) { const m = w.w.length; if (i + m > n) continue; let c = .55 + w.pay * .5; for (let k = 0; k < m && c < 40; k++) { c += cost(heard[i + k].p, w.w[k]); if (k > 1) { const g = slot[i + k] - slot[i + k - 1], f = slot[i + 1] - slot[i]; if (g !== f) c += .8; } } put(i + m, c, w); } }
-    const out = []; for (let j = n; j;) { const b = best[j]; if (b.w) out.unshift(...b.w.parts.map((p, k) => ({dev:p, t:slot[b.from + k] / 4, word:b.w.dev, first:!k}))); j = b.from; } return out;
-  }
-  // timed bols -> the rows of a notation: beats, commas and rests
-  function rows(taal, list, title = '') {
-    const T = Vani.T, ev = list.filter(e => e.t >= 0).map((e, i, l) => ({dev:e.dev, parts:[e.dev], t:Math.round(e.t * T), len:Math.round(((l[i + 1]?.t ?? Math.floor(e.t) + 1) - e.t) * T), line:0})); return Vani.write(taal, {events:ev, end:ev.length ? (Math.floor(ev.at(-1).t / T) + 1) * T : 0, notes:[]});
-  }
-  return {R, samples, syllables, align, place, compare, timing, tempo, guess, rows, cost, want};
+  return {R, samples, syllables, align, place, compare, cost, want};
 })();

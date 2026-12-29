@@ -30,6 +30,7 @@ window.Vani = (() => {
 धा|dha dhaa|धा
 दीं|deen|दीं
 तीं|teen|तीं
+तिन||तिन
 तींतीं|tinteen|तीं तीं
 घि|ghi|घि
 तिटि|titi|ति टि
@@ -108,7 +109,7 @@ window.Vani = (() => {
 आठ|aath ath|आठ
 नौ|nau|नौ`.split('\n').map(l => { const [dev, roman, parts] = l.split('|'); return {dev, roman:roman.split(' ').filter(x => x && !x.endsWith('.')), parts:parts.split(' ')}; });
   // how one part is read in Roman letters. What is not here is spelt out letter by letter
-  const ROMAN = {'ता':'Ta', 'त':'Ta', 'थै':'Thei', 'थई':'Thei', 'तत':'Tat', 'तत्':'Tat', 'आ':'Aa', 'तिग्':'Tig', 'दा':'Da', 'दिग':'Dig', 'थोम':'Thom', 'त्राम':'Traam', 'धा':'Dha', 'धिं':'Dhin', 'धिन':'Dhin', 'धी':'Dhi', 'दी':'Di', 'ना':'Na', 'तिं':'Tin', 'ती':'Ti', 'तू':'Tu', 'का':'Ka', 'गा':'Ga', 'गी':'Gi', 'टी':'Ti', 'मी':'Mi', 'कत':'Kat', 'कत्':'Kat', 'थुं':'Thun', 'धुम':'Dhum', 'धेत':'Dhet', 'धेत्':'Dhet', 'छूम':'Chhoom', 'लां':'Laan', 'क्डान':'Kdaan', 'धान':'Dhaan', 'त्र':'Tra', 'र':'Ra', 'ड':'Da', 'एक':'Ek', 'दो':'Do', 'तीन':'Teen', 'चार':'Chaar', 'पाँच':'Paanch', 'छह':'Chhah', 'सात':'Saat', 'आठ':'Aath', 'नौ':'Nau', 'ऽ':'–', '१':'1', '२':'2', '३':'3', '४':'4', '५':'5', '६':'6', '७':'7', '८':'8', '९':'9'};
+  const ROMAN = {'ता':'Ta', 'त':'Ta', 'थै':'Thei', 'थई':'Thei', 'तत':'Tat', 'तत्':'Tat', 'आ':'Aa', 'तिग्':'Tig', 'दा':'Da', 'दिग':'Dig', 'थोम':'Thom', 'त्राम':'Traam', 'धा':'Dha', 'धिं':'Dhin', 'धिन':'Dhin', 'धी':'Dhi', 'दी':'Di', 'ना':'Na', 'तिं':'Tin', 'तिन':'Tin', 'ती':'Ti', 'तू':'Tu', 'का':'Ka', 'गा':'Ga', 'गी':'Gi', 'टी':'Ti', 'मी':'Mi', 'कत':'Kat', 'कत्':'Kat', 'थुं':'Thun', 'धुम':'Dhum', 'धेत':'Dhet', 'धेत्':'Dhet', 'छूम':'Chhoom', 'लां':'Laan', 'क्डान':'Kdaan', 'धान':'Dhaan', 'त्र':'Tra', 'र':'Ra', 'ड':'Da', 'एक':'Ek', 'दो':'Do', 'तीन':'Teen', 'चार':'Chaar', 'पाँच':'Paanch', 'छह':'Chhah', 'सात':'Saat', 'आठ':'Aath', 'नौ':'Nau', 'ऽ':'–', '१':'1', '२':'2', '३':'3', '४':'4', '५':'5', '६':'6', '७':'7', '८':'8', '९':'9'};
   const CON = {'क':'k', 'ख':'kh', 'ग':'g', 'घ':'gh', 'ङ':'n', 'च':'ch', 'छ':'chh', 'ज':'j', 'झ':'jh', 'ञ':'n', 'ट':'t', 'ठ':'th', 'ड':'d', 'ढ':'dh', 'ण':'n', 'त':'t', 'थ':'th', 'द':'d', 'ध':'dh', 'न':'n', 'प':'p', 'फ':'ph', 'ब':'b', 'भ':'bh', 'म':'m', 'य':'y', 'र':'r', 'ल':'l', 'व':'v', 'श':'sh', 'ष':'sh', 'स':'s', 'ह':'h', 'ळ':'l'}, VOW = {'ा':'aa', 'ि':'i', 'ी':'ee', 'ु':'u', 'ू':'oo', 'ृ':'ri', 'े':'e', 'ै':'ai', 'ो':'o', 'ौ':'au', 'ॉ':'o'}, INI = {'अ':'a', 'आ':'aa', 'इ':'i', 'ई':'ee', 'उ':'u', 'ऊ':'oo', 'ऋ':'ri', 'ए':'e', 'ऐ':'ai', 'ओ':'o', 'औ':'au'};
   function spell(dev) {                                     // letter by letter; the last bare consonant of a longer word keeps no a
     const s = [...dev.normalize('NFC').replace(/़/g, '')]; let o = '', sounds = 0;
@@ -119,6 +120,9 @@ window.Vani = (() => {
   const byDev = new Map(), byRoman = new Map(), plain = r => r.toLowerCase().replace(/[^a-z]/g, '');
   for (const w of WORDS) { byDev.set(w.dev, w); for (const r of w.roman) if (!byRoman.has(plain(r))) byRoman.set(plain(r), w); }
   const PARTS = new Set(WORDS.flatMap(w => w.parts)), LONG = Math.max(...WORDS.map(w => w.dev.length));
+
+  // a word that a guru teaches: learn('नवतक', 'न व त क'). For this page only; studio.js keeps it with the class and with each composition
+  function learn(dev, parts, roman = []) { parts = parts.split(/\s+/).filter(Boolean).flatMap(p => word(p)?.parts || []); if (!parts.length) return null; const w = {dev, parts, roman}; if (/[ऀ-ॿ]/.test(dev)) byDev.set(dev, w); else { const d = parts.join('').replace(/्(?=$)/, '्'); byRoman.set(plain(dev), {dev:d, parts, roman}); byDev.set(d, {dev:d, parts, roman}); } for (const p of parts) PARTS.add(p); return parts; }
 
   // --- reading ---
   const REST = /^(?:ऽ|s|–|—|-|~|\.|_)$/i;
@@ -240,5 +244,5 @@ window.Vani = (() => {
   const single = L => L.events.flatMap(e => e.parts.map((p, i) => ({dev:p, say:roman(p), t:(e.t + i * e.len / e.parts.length) / T, len:e.len / e.parts.length / T, first:!i, line:e.line}))).filter(x => x.dev !== 'ऽ');
   // the notation rows back into a layout, so that what was corrected in the notation counts
   const again = (taal, rows) => lay({taal, text:rows.join('\n')});
-  return {WORDS, PARTS, read, lay, write, feet, steps, theka, single, again, tihaai, closes, groups, roman, spell, word, T, part};
+  return {WORDS, PARTS, read, lay, write, feet, steps, theka, single, again, tihaai, closes, groups, roman, spell, word, learn, T, part};
 })();

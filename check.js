@@ -9,7 +9,7 @@ window.Check = (() => {
   // the kinds of guidance, and what is looked at when the teacher has written nothing: plain points that hold for any school. [what is right, what to say if not, the test of measure.js]
   const STEADY = ['The beat stays even, without rushing or dragging.', 'Practise it slower, with the tabla, until the beat stays even.', 'steady'];
   const KIND = {
-    taal:['Taal', 'Taals', [STEADY, ['The first beat of each cycle can be told clearly from the others.', 'Give the first beat more weight each time it comes.', 'sam'], ['The right bols are said.', 'Say it with the page of this taal open, one vibhag at a time.', 'bols'], ['Every cycle is complete, with no beat left out.', 'Count the beats aloud, one cycle at a time.', 'whole']]],
+    taal:['Taal', 'Taals', [STEADY, ['The first beat of each cycle can be told clearly from the others.', 'Give the first beat more weight each time it comes.'], ['The right bols are said.', 'Say it with the page of this taal open, one vibhag at a time.', 'bols'], ['Every cycle is complete, with no beat left out.', 'Count the beats aloud, one cycle at a time.', 'whole']]],
     bols:['Bols, padhant', 'Bols and padhant', [['The right bols are said, in the right order.', 'Say the bols slowly, and open each vowel fully.', 'bols'], ['Each bol falls on its beat.', 'Clap the beats and say it slower, until each bol lands with its beat.', 'timing'], ['No bol is left out.', 'Learn the place where it breaks off by itself, then join it to the rest.', 'whole'], ['The voice stays strong to the end.', 'Breathe at the breaks, and keep the last bols as strong as the first.', 'strong']]],
     feet:['Footwork', 'Footwork', [['Each stroke of the foot sounds clear and separate.', 'Lift the foot a little and set the whole sole down, one stroke at a time.'], ['Both feet sound equally strong.', 'Practise the weaker foot alone, slowly.'], STEADY, ['The upper body stays upright and calm.', 'Keep shoulders and hips still while the feet work.', 'still']]],
     nritta:['Nritta piece', 'Nritta', [['The body is upright.', 'Lengthen the back, as if a thread pulled the top of your head up.', 'upright'], ['The shoulders are level.', 'Let both shoulders drop, and look in a mirror whether one is higher.', 'shoulders'], ['The arms finish each line, with no loose hands.', 'Carry each movement through to the fingertips.'], STEADY, ['The piece ends in a clear, still pose.', 'Hold the last pose until you have counted to four.', 'end']]],
@@ -58,12 +58,12 @@ window.Check = (() => {
     const me = x, M = await tools(), poses = x.need(await x.c.from('class_poses').select('id,kind,name').eq('class_id', x.k.id).order('at')); if (!me.here()) return;
     const ways = Object.entries(M.TESTS), group = (n, l) => l.length ? [[n, l]] : [], sets = [...group('By the sound', ways.filter(([, t]) => t[1] === 'sound').map(([v, t]) => [v, t[0]])), ...group('By the picture', ways.filter(([, t]) => t[1] === 'body').map(([v, t]) => [v, t[0]])), ...group('Like what you showed', poses.map(p => [`${p.kind}:${p.id}`, p.name]))];
     const how = (p = {}) => { const v = p.ref ? `${p.test}:${p.ref}` : p.test || ''; return `<option value="">I judge this myself</option>${sets.map(([n, l]) => `<optgroup label="${n}">${x.options(l, v)}</optgroup>`).join('')}`; };
-    const kind = g?.kind || 'taal', line = (p = {}) => `<div class="pt"><label>What must be right<textarea name="p" maxlength="240" rows="2">${x.esc(p.p)}</textarea></label><label>If it is not, tell the student<textarea name="fix" maxlength="300" rows="2">${x.esc(p.fix)}</textarea></label><label>The device checks<select name="how">${how(p)}</select></label><button type="button" class="text" data-c="less">Remove</button></div>`;
+    const kind = g?.kind || 'taal', line = (p = {}) => `<div class="pt"><label>What must be right<textarea name="p" maxlength="240" rows="2">${x.esc(p.p)}</textarea></label><label>If it is not, tell the student<textarea name="fix" maxlength="300" rows="2">${x.esc(p.fix)}</textarea></label><label>The device checks<select name="how"${g && p.p ? ' data-own="1"' : ''}>${how(p)}</select></label><button type="button" class="text" data-c="less">Remove</button></div>`;
     put(`${home()}<form class="box form" style="max-width:900px"><h2>${g ? 'Change your guidance' : 'Your guidance'}</h2><div class="cols"><label>About<select name="kind">${x.options(Object.entries(KIND).map(([v, k]) => [v, k[0]]), kind)}</select></label><label>Which one?<input name="name" maxlength="100" required list="cknames" autocomplete="off" value="${x.esc(g?.name)}" placeholder="for example Teentaal"></label></div><datalist id="cknames"></datalist>
       <h3>The points</h3><p class="soft">One thing in each. For every point, choose what the device should check. It can follow the bols, the beat, the posture and poses you have shown it. Leave the finer things, such as expression, to yourself: the student then sees that you look at them.</p><div id="pts">${(g?.points || general(kind)).map(line).join('')}</div><button type="button" class="text" data-c="more">Add a point</button><div class="o"><button class="go">Save</button>${g ? '<button type="button" data-c="gone">Delete</button>' : ''}</div></form>`);
     const f = $('form'), fill = () => { $('#cknames').innerHTML = names(f.kind.value).map(([, n]) => `<option value="${x.esc(n)}">`).join(''); }; let touched = !!g; fill();
-    // while a point has no test yet, its words suggest one
-    $('#pts').addEventListener('change', e => { const d = e.target.closest('.pt'), w = d?.querySelector('[name=how]'); if (e.target === w) w.dataset.own = 1; else if (e.target.name === 'p' && !w.dataset.own && !w.value) w.value = M.guess(e.target.value); });
+    // until the teacher has chosen a test, the words suggest one
+    $('#pts').addEventListener('change', e => { const d = e.target.closest('.pt'), w = d?.querySelector('[name=how]'); if (e.target === w) w.dataset.own = 1; else if (e.target.name === 'p' && !w.dataset.own) w.value = M.guess(e.target.value); });
     f.kind.onchange = () => { fill(); if (!touched) $('#pts').innerHTML = general(f.kind.value).map(line).join(''); }; $('#pts').oninput = () => touched = true;
     f.onclick = async e => { const b = e.target.closest('[data-c]'); if (!b) return; const a = b.dataset.c, all = f.querySelectorAll('.pt');
       if (a === 'less') { if (all.length < 2) return x.say('One point has to stay.', true); touched = true; b.closest('.pt').remove(); } if (a === 'more') { if (all.length > 9) return x.say('Ten points are the most.', true); touched = true; $('#pts').insertAdjacentHTML('beforeend', line()); f.querySelector('.pt:last-child textarea').focus(); }
@@ -124,7 +124,7 @@ window.Check = (() => {
     const me = x, M = await tools(), need = t => M.TESTS[t]?.[1], has = n => job.points.some(p => need(p.test) === n), still = () => { if (!me.here()) throw Error('left'); }; let pcm = null, bols = null, seen = null, poses = [];
     if (has('sound')) {
       says('Listening…'); pcm = await M.hear(r.blob, r.from, r.len).catch(z => { if (!r.film) throw Error('open'); console.warn(z); return null; }); still();
-      if (pcm && job.points.some(p => M.NEEDS_MASTER.includes(p.test))) { const list = await master(job.u); still(); if (list) bols = await compare(list, pcm, n => says('Listening to the bols…', n)); still(); }
+      if (pcm && job.points.some(p => M.NEEDS_MASTER.includes(p.test))) { const list = await master(job.u); still(); if (list) bols = await compare(list, pcm, (n, more) => says(more ? 'This did not fit well. Listening whether it is another taal…' : 'Listening to the bols…', n)); still(); }
     }
     if (r.film && (has('body') || has('pose') || has('hand'))) {
       says('Getting ready to look. The first time this loads about 25 MB.'); await me.part('Coach', 'coach.js?v=3').catch(() => { throw Error('load'); }); if (has('pose') || has('hand')) poses = me.need(await me.c.from('class_poses').select('id,kind,name,marks,parts,strict').eq('class_id', me.k.id)); still();
@@ -132,20 +132,26 @@ window.Check = (() => {
     }
     const one = p => {
       if (!p.test) return {v:'unsure'}; const n = need(p.test); if (!n) return {v:'unsure', say:'This page is too old for this point. Please reload it.'};
-      if (n === 'sound') { if (!pcm) return {v:'unsure', say:'There was no sound to listen to.'}; if (p.test === 'steady') return M.steady(M.pulse(pcm, 16000)); if (p.test === 'strong') return M.strong(pcm, 16000); return bols ? M.bols(p.test, bols, pcm, 16000) : {v:'unsure', say:'There is no master piece for this on the site yet.'}; }
+      if (n === 'sound') { if (!pcm) return {v:'unsure', say:'There was no sound to listen to.'}; if (p.test === 'steady') return M.steady(M.pulse(pcm, 16000) ?? (bols?.list && !bols.unsure && !bols.other && bols.list.length > 15 ? Math.round(100 * (bols.bpms[1] / bols.bpms[0] - 1)) : null)); if (p.test === 'strong') return M.strong(pcm, 16000); return bols ? M.bols(p.test, bols, pcm) : {v:'unsure', say:'There is no master piece for this on the site yet.'}; }
       if (!r.film) return {v:'unsure', say:'This needs a video.'}; if (n === 'body') return M.body(p.test, seen.pose, seen.seen);
       const q = poses.find(q => q.id === p.ref); return q ? M.held(q, q.kind === 'hand' ? seen.hand : seen.pose) : {v:'unsure', say:'Your teacher has taken this pose away.'};
     };
     return job.points.map(one);
   }
-  // the master piece behind a page of this site: the theka of a taal, or the written bols of a padhant. t and len are beats, counted from the first sam
+  // the master piece behind a page of this site: the theka of a taal, which goes round and round, or the written bols of a padhant. t is in beats
   async function master(u) {
-    const [, id, more] = (u || '').match(/^taal\.html#([a-z]+(?:-[a-z]+)*)(?:--([\w-]+))?$/) || [], taal = window.TAALS?.find(q => q.id === id); if (!taal || more === 'tatkar') return null;
-    const theka = c => taal.beats.map((b, i) => ({say:b.bol[0], dev:b.bol[1], t:c * taal.n + i, len:1})); if (!more) return {n:taal.n, theka, name:taal.name};
-    const [all, rows, say] = await Promise.all([x.part('PADHANTS', 'padhants.js?v=11'), x.part('NOTATION', 'notation.js?v=18')]).then(l => [...l, window.SAY]).catch(() => { throw Error('load'); }), p = all[id]?.find(q => q.id === more), r = rows[more]; if (!p || !r) return null;
-    const bols = []; r.forEach((row, c) => { const fast = p.double && c >= p.double, t0 = fast ? p.double * taal.n + (c - p.double) * taal.n / 2 : c * taal.n, k = fast ? .5 : 1; if (row.trim() === 'theka') return bols.push(...theka(0).map(b => ({...b, t:t0 + b.t * k, len:k})));
-      row.replace(/^[^:]*:/, '').split(/[,|]/).map(q => q.trim()).filter(Boolean).forEach((beat, i) => { const w = beat.split(/\s+/); w.forEach((d, j) => bols.push({dev:d, say:say[d] || d, t:t0 + (i + j / w.length) * k, len:k / w.length})); }); });
-    return {n:taal.n, bols, name:p.name};
+    const [, id, more] = (u || '').match(/^taal\.html#([a-z]+(?:-[a-z]+)*?)(?:--([\w-]+))?$/) || [], taal = window.TAALS?.find(q => q.id === id); if (!taal || more === 'tatkar') return null;
+    const load = l => Promise.all(l.map(([n, f]) => x.part(n, f))).catch(() => { throw Error('load'); }); await load([['Vani', 'vani.js?v=1']]); if (!more) { const L = Vani.theka(taal); return {taal, name:taal.name, cycle:taal.n, ev:Vani.single(L)}; }
+    await load([['PADHANTS', 'padhants.js?v=11'], ['NOTATION', 'notation.js?v=18']]); const p = PADHANTS[id]?.find(q => q.id === more), rows = NOTATION[more]; if (!p || !rows) return null;
+    const said = rows.filter(r => r.trim() !== 'theka' && !/^[^:]*:$/.test(r)); let ev = Vani.single(Vani.lay({taal, text:said.join('\n')})); if (p.double) { const from = (p.double - (rows.length - said.length)) * taal.n; ev = ev.map(e => e.t < from ? e : {...e, t:from + (e.t - from) / 2}); }
+    return {taal, name:p.name, cycle:0, ev};
+  }
+  async function compare(m, pcm, tell) {
+    try { if (!window.Listen) await x.part('Listen', 'listen.js?v=3'); await Promise.all([x.part('LISTEN_NET', 'listen-net.js?v=1'), x.part('Rehearse', 'rehearse.js?v=7'), x.part('Hear', 'hear.js?v=1')]); } catch { throw Error('load'); }
+    const r = {...await Hear.compare(m.ev, pcm, tell, {cycle:m.cycle}), n:m.taal.n, name:m.name}; if (!m.cycle || r.none || r.gain > .6 || pcm.length < 160000) return r;
+    // the thekas share their bols, so when it does not fit well, see whether it is another one of the common taals
+    let best = Math.max(.45, (r.gain || 0) + .15); const others = ['raas', 'teentaal', 'jhaptaal', 'ektaal', 'rupak', 'dadra', 'kaharwa', 'dhamaar', 'chautaal']; for (const [i, id] of others.entries()) { const q = TAALS.find(z => z.id === id); if (!q || q === m.taal) continue; const o = await Hear.compare(Vani.single(Vani.theka(q)), pcm, n => tell((i + n) / others.length, true), {cycle:q.n}); if (o.list && !o.unsure && o.gain > best) { best = o.gain; r.other = q.name; } }
+    return r;
   }
 
   // --- the answer ---

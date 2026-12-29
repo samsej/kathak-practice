@@ -4,12 +4,12 @@
 window.Measure = (() => {
   // name: [what the teacher reads, what it needs: sound, body, pose or hand]
   const TESTS = {
-    bols:['The right bols are said', 'sound'], timing:['Each bol falls on its beat', 'sound'], whole:['Nothing is left out', 'sound'], steady:['The beat stays even', 'sound'], sam:['The first beat stands out', 'sound'], strong:['The sound stays strong to the end', 'sound'],
+    bols:['The right bols are said', 'sound'], timing:['Each bol falls on its beat', 'sound'], whole:['Nothing is left out', 'sound'], steady:['The beat stays even', 'sound'], strong:['The sound stays strong to the end', 'sound'],
     upright:['The body is upright', 'body'], shoulders:['The shoulders are level', 'body'], still:['The upper body stays calm', 'body'], end:['It ends in a still pose', 'body'],
     pose:['Held like your pose', 'pose'], hand:['Held like your mudra', 'hand']};
-  const NEEDS_MASTER = ['bols', 'timing', 'whole', 'sam'], clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const NEEDS_MASTER = ['bols', 'timing', 'whole'], clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   // which test a sentence of the teacher seems to mean, only as a first suggestion
-  const guess = t => [[/shoulder/i, 'shoulders'], [/upper body|torso|hips? (stay )?still/i, 'still'], [/upright|straight back|back (is )?straight|spine|posture/i, 'upright'], [/\b(ends?|last|final)\b.*\b(pose|still|hold)/i, 'end'], [/strong|loud/i, 'strong'], [/\bsam\b|first beat/i, 'sam'], [/left out|missing|complete|every (cycle|beat|bol)/i, 'whole'], [/even|steady|rush|drag|tempo|laya/i, 'steady'], [/on (the|its) beat|in time|timing/i, 'timing'], [/right bols?|correct bols?|bols? in order/i, 'bols']].find(([re]) => re.test(t || ''))?.[1] || '';
+  const guess = t => [[/shoulder/i, 'shoulders'], [/upper body|torso|hips? (stay )?still/i, 'still'], [/upright|straight back|back (is )?straight|spine|posture/i, 'upright'], [/\b(ends?|last|final)\b.*\b(pose|still|hold)/i, 'end'], [/(strong|loud|energy|full voice)\b.*\b(end|throughout|last)/i, 'strong'], [/left out|missing|complete|every (cycle|beat|bol)/i, 'whole'], [/even|steady|rush|drag|tempo|laya/i, 'steady'], [/on (the|its) beat|in time|timing/i, 'timing'], [/right bols?|correct bols?|bols? in order/i, 'bols']].find(([re]) => re.test(t || ''))?.[1] || '';
   const mid = a => [...a].sort((p, q) => p - q)[a.length >> 1], mean = a => a.reduce((s, v) => s + v, 0) / (a.length || 1), spread = a => { const m = mean(a); return Math.sqrt(mean(a.map(v => (v - m) ** 2))); };
   const grade = (n, good, fair) => n <= good ? 'yes' : n <= fair ? 'partly' : 'no', some = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 
@@ -32,11 +32,27 @@ window.Measure = (() => {
     return off > .08 || Math.abs(c) > 25 ? null : c;
   }
   const steady = c => c === null ? {v:'unsure', say:'The beat could not be followed. It needs 16 seconds or more with clear strokes.'} : Math.abs(c) < 4 ? {v:'yes', say:'The beat stayed even from beginning to end.'} : {v:Math.abs(c) < 9 ? 'partly' : 'no', say:`The beat got about ${Math.abs(c)}% ${c > 0 ? 'faster' : 'slower'} on the way.`};
+  // what hear.js found, put into words. The limits come from the site's own recordings: spoken rightly they have at most 4 in 100 bols that seem to be
+  // another one, 8 early or late and 8 not heard. One wrong bol in the middle is often not noticed, because close ones sound alike to the device
+  function bols(test, r, d) {
+    if (r.other) return test === 'bols' ? {v:'no', say:`This did not sound like ${r.name}. The bols fitted another taal better, perhaps ${r.other}.`} : {v:'unsure', say:'This was not judged, because the bols seem to be of another taal.'};
+    if (r.none) return {v:'unsure', say:'Hardly any bols were heard. Speak louder, or closer to the microphone.'}; if (r.lost) return {v:'unsure', say:`The device could not recognise ${r.name} in this. Speak clearly, without music, from the first sam.`}; const hole = test === 'whole' && r.unsure && silent(r, d); if (hole) return hole; if (r.unsure) return {v:'unsure', say:'The bols were not heard clearly enough to be certain. Speak closer to the microphone, without music.'};
+    const l = r.list, said = l.filter(b => b.kind !== 'miss'), of = k => l.filter(b => k.includes(b.kind)), at = b => { const t = b.t + 1e-6; return `${b.say} (round ${Math.floor(t / r.n) + 1}, beat ${Math.floor(t % r.n) + 1})`; }, few = a => a.slice(0, 3).map(at).join(', ') + (a.length > 3 ? ` and ${a.length - 3} more` : '');
+    if (test === 'bols') { const a = of(['off']), n = 100 * a.length / said.length, v = a.length < 2 || n < 3 ? 'yes' : a.length < 4 || n < 7 ? 'partly' : 'no'; return {v, say:v === 'yes' ? 'No wrong bol stood out. Close ones, such as Dha and Ta, sound alike to the device.' : `These may have been other bols: ${few(a)}.`}; }
+    if (test === 'whole') { const a = of(['miss']), n = 100 * a.length / l.length, v = a.length < 2 ? 'yes' : grade(n, 6, 14); return {v, say:v === 'yes' ? 'All the bols were there.' : `Not heard: ${few(a)}.`}; }
+    const a = of(['early', 'late']), e = of(['early']).length, n = 100 * a.length / said.length, v = a.length < 2 ? 'yes' : grade(n, 10, 25); return {v, say:`${Math.round(100 - n)}% of the bols fell on their beat, at about ${Math.round(r.bpm)} beats a minute.${v === 'yes' ? '' : ` ${e > a.length * .65 ? 'Most of the others came early.' : e < a.length * .35 ? 'Most of the others came late.' : ''}`}`.trim()};
+  }
+  // Where several bols in a row were not heard and the recording is silent there, they were left out, even if the whole does not fit well for that reason
+  function silent(r, d) {
+    const lv = levels(d, 16000), top = [...lv].sort((a, b) => b - a)[lv.length / 20 | 0], quiet = b => { const i = Math.round((r.start + b.t * 60 / r.bpm) * 100), w = lv.slice(Math.max(0, i - 5), i + 10); return w.length > 9 && Math.max(...w) < top - 30; }, runs = []; let at = [];
+    for (const b of [...r.list, null]) if (b?.kind === 'miss' && quiet(b)) at.push(b); else { if (at.length > 3) runs.push(at); at = []; }
+    if (!runs.length) return null; const n = runs.reduce((s, q) => s + q.length, 0), name = b => `round ${Math.floor((b.t + 1e-6) / r.n) + 1}, beat ${Math.floor((b.t + 1e-6) % r.n) + 1}`; return {v:grade(100 * n / r.list.length, 6, 14), say:`Nothing was heard from ${name(runs[0][0])} to ${name(runs[0].at(-1))}${runs.length > 1 ? `, and in ${some(runs.length - 1, 'other place')}` : ''}.`};
+  }
   // the loudest moments of the last quarter against those of the first
   function strong(d, rate) {
     const l = [...levels(d, rate)], floor = [...l].sort((a, b) => a - b)[l.length * .1 | 0], loud = l.map((v, i) => [i, v]).filter(([, v]) => v > floor + 12 && v > -55); if (loud.length < 40) return {v:'unsure', say:'The sound was too soft to tell.'};
     const a = loud[0][0], b = loud.at(-1)[0]; if (b - a < 800) return {v:'unsure', say:'That was too short to tell. It needs 8 seconds or more.'}; const top = (p, q) => { const z = l.slice(p, q).sort((x, y) => y - x); return mean(z.slice(0, Math.max(5, z.length * .1 | 0))); }, w = (b - a) >> 2, drop = Math.round(top(a, a + w) - top(b - w, b));
-    return {v:grade(drop, 3, 6), say:drop > 3 ? `The end was softer than the beginning, by about ${drop} decibels.` : 'The end was as strong as the beginning.'};
+    return {v:grade(drop, 6, 10), say:drop > 6 ? `The end was softer than the beginning, by about ${drop} decibels.` : 'The end was as strong as the beginning.'};
   }
 
   // --- the picture: looks at the video while it plays through once, several times a second. what: pose, hand or both ---
@@ -79,5 +95,5 @@ window.Measure = (() => {
     if (!best) return {v:'unsure', say:`The ${what} was not held still long enough. Hold it for two seconds.`}; const top = best.o[0]; if (!top) return {v:'yes', say:`It matched at ${clock(best.t)}.`};
     return {v:top.by < 1.6 && best.o.length < 3 ? 'partly' : 'no', say:`Closest at ${clock(best.t)}. ${best.o.slice(0, 2).map(z => z.say).join(' ')}`};
   }
-  return {TESTS, NEEDS_MASTER, guess, hear, pulse, levels, steady, strong, watch, body, held, clock, mid, mean, grade, some};
+  return {TESTS, NEEDS_MASTER, guess, hear, pulse, levels, steady, strong, bols, watch, body, held, clock, mid, mean, grade, some};
 })();

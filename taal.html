@@ -187,15 +187,15 @@ button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:va
 <footer><script src="bar.js" data-foot></script></footer>
 <script src="taals.js?v=8"></script>
 <script>if (!Dance.kathak) document.write('<script src="bharata.js?v=2"><\/script>')</script>
-<script src="course.js?v=6"></script>
-<script src="padhants.js?v=5"></script>
-<script src="notation.js?v=11"></script>
+<script src="course.js?v=7"></script>
+<script src="padhants.js?v=11"></script>
+<script src="notation.js?v=18"></script>
 <script src="sound.js?v=7"></script>
 <script src="stage.js?v=9"></script>
 <script src="foot.js?v=9"></script>
 <script src="speak.js?v=17"></script>
 <script src="read.js?v=12"></script>
-<script src="find.js?v=35"></script>
+<script src="find.js?v=41"></script>
 <script src="app.js?v=3"></script>
 <script src="log.js?v=5"></script>
 <script src="cloud.js?v=12"></script>
@@ -213,7 +213,7 @@ let base = 0;                                              // tempo to go back t
 const find = id => { const t = TAALS.find(t => t.id === id && Gate.taal(id)) || TAALS[0]; return st.theka2 && t.other || (t.jatis ? BHARATA.jati(t, st.jati) : t); };
 let taal = find(st.taal);
 // a padhant leads the beat: it brings its own tempo, and its own choice of extra sounds on top
-const list = () => PADHANTS[taal.id] || [], find2 = () => Gate.padhant() ? list().find(p => p.id === st.pad) : undefined;      // a visitor has the theka only
+const mp3 = p => `padhants/${p.id}.mp3${p.take ? '?v=' + p.take : ''}`, list = () => PADHANTS[taal.id] || [], find2 = () => Gate.padhant() ? list().find(p => p.id === st.pad) : undefined;      // a visitor has the theka only
 let pad = find2(), rec = null;
 // the written bols of this padhant: sheet[avartan][beat] = [Roman, Devanagari], or null while only the music plays
 let sheet = null;
@@ -345,7 +345,7 @@ function layout() {
     $('grid').innerHTML = two ? [0, 1].map(c => `<div class="av"><h3>Avartan ${c + 1}</h3><div>${block(c)}</div></div>`).join('') : block(0);
     $('grid').className = two ? 'pair' : '';
   }
-  $('notep').textContent = (pad ? `The recording leads: every beat of ${pad.name} is tied to the hands at any tempo. ${sheet ? `An arc joins the bols said in one beat. ×1, ×2 and so on are the claps, 0 is khali. ${taal.signs ? 'A line stands before each clap and khali' : 'A line closes each vibhag'} and a double line closes the avartan.${pad.id.startsWith('ektaal-') ? ' This notation is a draft read from the recording, waiting for a teacher to check it.' : ''}` : 'The boxes show the theka, not the words being recited: its written notation is still to come, and with it the rehearsal with the mic.'} The recitation lands on sam of the last cycle, the music finishes that cycle, and it starts again. ` : '')
+  $('notep').textContent = (pad ? `The recording leads: every beat of ${pad.name} is tied to the hands at any tempo. ${sheet ? `An arc joins the bols said in one beat. ×1, ×2 and so on are the claps, 0 is khali. ${taal.signs ? 'A line stands before each clap and khali' : 'A line closes each vibhag'} and a double line closes the avartan.${!pad.built && /^(ektaal|jhaptaal|teentaal)-/.test(pad.id) ? ' This notation is a draft read from the recording, waiting for a teacher to check it.' : ''}${pad.built ? ` This recitation was built from the handwritten notation, not recorded in one go${pad.part ? ', and its last two lines are still to come' : ''}.` : ''}` : 'The boxes show the theka, not the words being recited: its written notation is still to come, and with it the rehearsal with the mic.'} ${pad.part ? 'At the end it starts again.' : 'The recitation lands on sam of the last cycle, the music finishes that cycle, and it starts again.'} ` : '')
     + (!pad && speed() !== 1 ? (speed() < 1 ? 'At half speed each bol fills two beats, so one theka takes two avartans. ' : KATHAK ? `The theka is said ${speed()} times in one avartan, and an arc joins the bols of one beat. ` : `${speed()} syllables stand on each count, and an arc joins them. `) + 'The claps stay on the beat. ' : '')
     + (feet() ? !KATHAK ? 'The feet strike flat by turns, right and left, as in the first Tatta adavu. ' : (taal.syl ? 'R and L are the whole sole of the right and left foot, and heel or h is the heel alone. ' : 'R and L are the right and left foot. For this taal the feet simply take turns. ') + 'Schools differ, so follow the tatkar you were taught. ' : '') + taal.note;
   paint(at);
@@ -374,7 +374,7 @@ async function play(from = at, count = st.countin) {
   if (pad && rec?.id !== pad.id) {
     Sound.stop(); $('play').textContent = 'Loading'; $('padsay').textContent = '';
     const p = pad;
-    try { const got = await Sound.load(`padhants/${p.id}.mp3`); if (me !== turn) return; rec = {...got, ...p}; }
+    try { const got = await Sound.load(mp3(p)); if (me !== turn) return; rec = {...got, ...p}; }
     catch (e) { console.error(e); if (me === turn) { playing = false; Rehearse.finish(); $('play').textContent = 'Play'; $('padsay').textContent = 'This recording could not load. Check the connection and press Play again.'; } return; }
   }
   spell?.stop(); spell = null;
@@ -450,7 +450,7 @@ names(); for (const e of ['kathak-synced', 'kathak-class']) addEventListener(e, 
 // a taal the teachers keep closed, or a nrutya without an account: say so, and stay with what is open
 const refuse = (id, more = '') => { const t = TAALS.find(t => t.id === id), p = KATHAK && !Gate.padhant() && PADHANTS[id]?.find(p => p.id === more); if (Gate.taal(id) && !p) return false; Gate.ask(p ? `${p.name} in ${t.name}` : t.name, `taal.html#${id}${more && '--' + more}`); return true; };
 // a new taal or padhant starts from its first sam
-function lead() { chosen = false; pad = find2(); sheet = read(); cyc = at = 0; handsUp = false; $('padsay').textContent = ''; if (pad) Sound.load(`padhants/${pad.id}.mp3`).catch(() => {}); }
+function lead() { chosen = false; pad = find2(); sheet = read(); cyc = at = 0; handsUp = false; $('padsay').textContent = ''; if (pad) Sound.load(mp3(pad)).catch(() => {}); }
 // taal.html#raas opens a taal, taal.html#raas--aamad one of its padhants, taal.html#raas--tatkar its footwork
 function linked() {
   let [t, p = ''] = decodeURIComponent(location.hash.slice(1)).replace('choti-sawari', 'pancham-sawari').split('--'); if (!TAALS.some(x => x.id === t)) return;

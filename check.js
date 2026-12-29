@@ -141,14 +141,17 @@ window.Check = (() => {
   // the master piece behind a page of this site: the theka of a taal, which goes round and round, or the written bols of a padhant. t is in beats
   async function master(u) {
     const [, id, more] = (u || '').match(/^taal\.html#([a-z]+(?:-[a-z]+)*?)(?:--([\w-]+))?$/) || [], taal = window.TAALS?.find(q => q.id === id); if (!taal || more === 'tatkar') return null;
-    const load = l => Promise.all(l.map(([n, f]) => x.part(n, f))).catch(() => { throw Error('load'); }); await load([['Vani', 'vani.js?v=2']]); if (!more) { const L = Vani.theka(taal); return {taal, name:taal.name, cycle:taal.n, ev:Vani.single(L)}; }
+    const load = l => Promise.all(l.map(([n, f]) => x.part(n, f))).catch(() => { throw Error('load'); }); await load([['Vani', 'vani.js?v=3']]); if (!more) { const L = Vani.theka(taal); return {taal, name:taal.name, cycle:taal.n, ev:Vani.single(L)}; }
     await load([['PADHANTS', 'padhants.js?v=11'], ['NOTATION', 'notation.js?v=18']]); const p = PADHANTS[id]?.find(q => q.id === more), rows = NOTATION[more]; if (!p || !rows) return null;
-    const said = rows.filter(r => r.trim() !== 'theka' && !/^[^:]*:$/.test(r)); let ev = Vani.single(Vani.lay({taal, text:said.join('\n')})); if (p.double) { const from = (p.double - (rows.length - said.length)) * taal.n; ev = ev.map(e => e.t < from ? e : {...e, t:from + (e.t - from) / 2}); }
-    return {taal, name:p.name, cycle:0, ev};
+    let ev = Vani.single(Vani.padhant(taal, rows)); const double = (p.double || 0) * taal.n; if (double) ev = ev.map(e => e.t < double ? e : {...e, t:double + (e.t - double) / 2});
+    // many begin with a round of theka, or of music alone: a student may leave that out
+    const intro = rows.findIndex(r => r.trim() !== 'theka' && !/^[^:]*:\s*$/.test(r)) * taal.n; return {taal, name:p.name, cycle:0, ev, intro};
   }
   async function compare(m, pcm, tell) {
-    try { if (!window.Listen) await x.part('Listen', 'listen.js?v=3'); await Promise.all([x.part('LISTEN_NET', 'listen-net.js?v=1'), x.part('Rehearse', 'rehearse.js?v=7'), x.part('Hear', 'hear.js?v=2')]); } catch { throw Error('load'); }
-    const r = {...await Hear.compare(m.ev, pcm, tell, {cycle:m.cycle}), n:m.taal.n, name:m.name}; if (!m.cycle || r.none || r.gain > .6 || pcm.length < 160000) return r;
+    try { if (!window.Listen) await x.part('Listen', 'listen.js?v=3'); await Promise.all([x.part('LISTEN_NET', 'listen-net.js?v=1'), x.part('Rehearse', 'rehearse.js?v=7'), x.part('Hear', 'hear.js?v=3')]); } catch { throw Error('load'); }
+    let h = await Hear.compare(m.ev, pcm, tell, {cycle:m.cycle}); const first = m.ev.filter(e => e.t < m.intro);
+    if (first.length && !h.none && (h.lost || h.list.slice(0, first.length).filter(b => b.kind === 'miss').length > first.length / 2)) { const q = await Hear.compare(m.ev.slice(first.length).map(e => ({...e, t:e.t - m.intro})), pcm, tell); if (q.list && (h.lost || q.gain > h.gain)) h = q; }
+    const r = {...h, n:m.taal.n, name:m.name}; if (!m.cycle || r.none || r.gain > .6 || pcm.length < 160000) return r;
     // the thekas share their bols, so when it does not fit well, see whether it is another one of the common taals
     let best = Math.max(.45, (r.gain || 0) + .15); const others = ['raas', 'teentaal', 'jhaptaal', 'ektaal', 'rupak', 'dadra', 'kaharwa', 'dhamaar', 'chautaal']; for (const [i, id] of others.entries()) { const q = TAALS.find(z => z.id === id); if (!q || q === m.taal) continue; const o = await Hear.compare(Vani.single(Vani.theka(q)), pcm, n => tell((i + n) / others.length, true), {cycle:q.n}); if (o.list && !o.unsure && o.gain > best) { best = o.gain; r.other = q.name; } }
     return r;

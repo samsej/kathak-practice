@@ -43,11 +43,11 @@ addEventListener('message', e => { if (e.data === 'keep') e.waitUntil(keep(e.por
 async function keep(port) {
   if (busy) await busy.catch(() => {});
   const site = await caches.open(SITE), read = async f => { const r = await site.match(here(f), {ignoreSearch:true}); return r ? r.text() : ''; };
-  const audio = [...(await read('padhants.js')).matchAll(/\{id:'([\w-]+)'/g)].map(m => `padhants/${m[1]}.mp3`), stills = [...(await read('clips.js')).matchAll(/^'([\w-]+)':/gm)].map(m => `clips/${m[1]}.jpg`);
+  const audio = [...(await read('padhants.js')).matchAll(/\{id:'([\w-]+)'(?:[^}\n]*?take:(\d+))?/g)].map(m => `padhants/${m[1]}.mp3${m[2] ? '?v=' + m[2] : ''}`), stills = [...(await read('clips.js')).matchAll(/^'([\w-]+)':/gm)].map(m => `clips/${m[1]}.jpg`);
   let saved = 0;
   for (const [name, list] of [[AUDIO, audio], [SEEN, stills]]) {
     const c = await caches.open(name);
-    for (const u of list.map(here)) try { if (!await c.match(u)) await c.put(u, await get(u)); if (name === AUDIO) saved++; } catch { /* tried again the next time the app opens */ }
+    for (const u of list.map(here)) try { if (!await c.match(u)) { const r = await get(u); await c.delete(u, {ignoreSearch:true}); await c.put(u, r); } if (name === AUDIO) saved++; } catch { /* tried again the next time the app opens */ }
   }
   port?.postMessage({saved, of:audio.length});
 }
@@ -93,5 +93,5 @@ async function file(q) {
 // something that never changes: fetched once, then kept
 async function once(name, q) {
   const c = await caches.open(name), hit = await c.match(q.url); if (hit) return hit;
-  const r = await get(q.url); c.put(q.url, r.clone()).catch(() => {}); return r;
+  const r = await get(q.url), copy = r.clone(); c.delete(q.url, {ignoreSearch:true}).then(() => c.put(q.url, copy)).catch(() => {}); return r;     // an earlier take of a recording goes
 }

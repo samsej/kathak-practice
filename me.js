@@ -8,6 +8,7 @@
   const FACES = [['mayura', 'Mayura', 'peacock'], ['alapadma', 'Alapadma', 'full lotus'], ['hamsasya', 'Hamsasya', 'swan'], ['mrigashirsha', 'Mrigashirsha', 'deer'], ['simhamukha', 'Simhamukha', 'lion'], ['pataka', 'Pataka', 'flag'], ['chandrakala', 'Chandrakala', 'moon']];
   const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const I = {
+    all:'<rect x="3.500" y="4" width="17" height="5" rx="1.500"/><path d="M5 9v9.500A1.500 1.500 0 0 0 6.500 20h11a1.500 1.500 0 0 0 1.500-1.500V9M9.500 13h5"/>',
     dance:'<path d="M4 8.500h14M14.500 5l3.500 3.500-3.500 3.500M20 15.500H6M9.500 12 6 15.500 9.500 19"/>',
     who:'<circle cx="12" cy="8.2" r="3.9"/><path d="M4.6 20.2c.6-4 3.6-6 7.4-6s6.8 2 7.4 6"/>', go:'<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.500z"/>', up:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
     set:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.7"/><circle cx="8" cy="17" r="2.7"/>', app:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.500l3 3 3-3M10.5 18.500h3"/>', safe:'<path d="M12 3 5 5.800v5.500c0 4.5 3 7.8 7 9.7 4-1.9 7-5.2 7-9.700V5.800z"/><path d="m9 11.8 2.2 2.2 4-4.2"/>',
@@ -74,6 +75,7 @@ ${login() && !who ? '<div class="join"><a class="yes" href="account.html?new">Cr
 ${row('up', 'My progress', 'Recitations, scores, chapters, day by day', `href="${TO}#progress"`)}
 ${who ? row('set', 'My account', 'Name, email and password', 'href="account.html"') : ''}
 ${who && Cloud.groups ? classes() : ''}
+${who && Cloud.groups && (Cloud.owner?.() || Cloud.groups().some(c => c.role !== 'student')) ? row('all', 'Sangrah', Cloud.owner?.() && !Who.teacher() ? 'All content of the portal, to search and manage' : 'All your content, to search and manage', `href="${TO}#sangrah"`) : ''}
 ${who && Cloud.admin?.() ? row('ask', 'Questions and answers', 'For teachers: confirm, correct, add', `href="${TO}#admin"`) : ''}
 ${who && Cloud.owner?.() ? row('guide', 'Site guide', 'For you as super admin', `href="${TO}#guide"`) : ''}
 ${matchMedia('(display-mode: standalone)').matches || navigator.standalone ? '' : row('app', 'Install as an app', 'Also works without internet', 'data-install')}

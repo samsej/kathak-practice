@@ -47,12 +47,13 @@ const load = () => ready ||= (async () => {
     if (has[f] ? has[f]() : lib) continue;                 // this page has it already
     await new Promise((ok, no) => { const e = document.createElement('script'); e.src = `${f}.js?${version}`; e.onload = ok; e.onerror = () => { e.remove(); no(Error(f)); }; document.head.append(e); });
   }
-  build();
+  window.Hidden?.apply(); build();
 })().catch(e => { ready = null; throw e; });
 
 // Spellings of Indian words vary, so both sides are folded: teen taal = Teental, padant = padhant, rasa = raas.
 const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\u0900-\u097f]+/g, ' ').trim()
   .replace(/sh/g, 's').replace(/ee|ii/g, 'i').replace(/oo|uu/g, 'u').replace(/w/g, 'v').replace(/([bcdgjkpt])h/g, '$1').replace(/([a-z])\1/g, '$1');
+window.Find = {fold};                                      // sangrah.js searches with the same spelling
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
 const plain = h => { const d = new DOMParser().parseFromString(h.replace(/\[\[\w+\|(.*?)\]\]/g, ' $1 ').replace(/</g, ' <'), 'text/html'); return d.body.textContent.replace(/\s+/g, ' ').trim(); };
 const page = /\/taal(\.html)?$/.test(location.pathname) ? 'taal' : 'library';

@@ -226,9 +226,10 @@ fieldset button:disabled{cursor:default;color:var(--ink);opacity:1}fieldset .rig
 <script src="topics4.js?v=2"></script>
 <script>if (!Dance.kathak) document.write('<script src="bharata.js?v=2"><\/script><script src="bharata2.js?v=2"><\/script>')</script>
 <script src="hub.js?v=5"></script>
+<script src="hidden.js?v=1"></script>
 <script src="course.js?v=7"></script>
 <script src="read.js?v=12"></script>
-<script src="find.js?v=41"></script>
+<script src="find.js?v=42"></script>
 <script src="app.js?v=3"></script>
 <script src="log.js?v=5"></script>
 <script src="cloud.js?v=13"></script>
@@ -355,7 +356,7 @@ function target(t) {
   return {href:'#' + t, name:it ? it[1] : f.c ? f.c.name : f.s.name, sort:'read', open:!b || Gate.chapter(a, b), had:!!b && !!st.read[a + '--' + b]};
 }
 const DRUM = svg('<path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7"/>'), PLAY = svg('<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>'), PEN = svg('<path d="M4 20l1-4.500L16 4.5l3.5 3.5L8.500 19z"/>');
-const chip = t => { const x = target(t); return `<a class="chip${x.had ? ' had' : ''}" href="${x.href}">${{taal:DRUM, rec:PLAY, read:BOOK}[x.sort]}${x.name}${x.open ? '' : Gate.LOCK}</a>`; };
+const chip = t => { if (window.Hidden?.has('padhant:' + t.split('--')[1])) return ''; const x = target(t); return `<a class="chip${x.had ? ' had' : ''}" href="${x.href}">${{taal:DRUM, rec:PLAY, read:BOOK}[x.sort]}${x.name}${x.open ? '' : Gate.LOCK}</a>`; };
 function levelPage(l) {
   document.title = l.name + ' · ' + Dance.site; try { sessionStorage.setItem(FROM, l.id); } catch {}
   const i = COURSE.levels.indexOf(l), nx = COURSE.levels[i + 1];
@@ -661,7 +662,8 @@ function route() {
   if (!a || a === 'home') { if (Who.student()) return later('Today', 'today.js?v=5', 'Today'); }
   if (a === 'admin') return later('Questions and answers', 'admin.js?v=1', 'Admin');
   if (a === 'guide') return later('Site guide', 'guide.js?v=1', 'Guide');
-  if (a === 'class') return later('My class', 'class.js?v=23', 'Class');
+  if (a === 'sangrah') return later('Sangrah', 'sangrah.js?v=1', 'Sangrah');
+  if (a === 'class') return later('My class', 'class.js?v=24', 'Class');
   if (a === 'progress') { document.title = 'My progress · ' + Dance.site; Log.page(app, LIBRARY.filter(x => !x.course).map(x => ({id:x.id, name:x.name, of:x.chapters.length, read:x.chapters.filter(y => st.read[id(x, y)]).length, quiz:score(x)})), COURSE.levels.map(l => ({id:'syllabus--' + l.id, name:l.name, of:all(l).length, read:all(l).filter(x => done(l, x)).length, quiz:marks(l)}))); } else
   if (a === 'syllabus' && l && !Gate.level(b)) { app.innerHTML = `<section id="sec" class="band"><article><h1>${l.name}</h1><section></section></article></section>`; Gate.fill($('article>section'), l.name, './#' + a + '--' + b); } else
   if (a === 'syllabus') l ? item === 'practice' ? practice(l) : papers(l).some(p => p.key === `${a}--${b}--${item}`) ? paper(l, papers(l).find(p => p.key.endsWith('--' + item))) : levelPage(l) : syllabus(); else

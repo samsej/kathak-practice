@@ -65,12 +65,12 @@ function mailed(kind, email) {
 form('#fin', async () => {
   const email = $('#ie').value.trim(), t = await token(), r = await auth(a => a.signInWithPassword({email, password:$('#ip').value, options:{captchaToken:t}}));
   if (r.bad?.code === 'email_not_confirmed') { mailed('signup', email); return; }
-  if (r.bad) return r.bad; $('#ip').value = ''; await home(r.data.user);
+  if (r.bad) return r.bad; $('#ip').value = ''; await home(r.data.user, true);
 });
 form('#fup', async () => {
   const email = $('#ue').value.trim(), first_name = $('#uf').value.trim(), last_name = $('#ul').value.trim(); if (!first_name || !last_name) return 'Please fill in both names.';
   const t = await token(), r = await auth(a => a.signUp({email, password:$('#up').value, options:{captchaToken:t, emailRedirectTo:here, data:{first_name, last_name, adult:$('#ua').checked, ...($('#fup [name=part]:checked').value && {guru:true}), ...(code() && {join:code()})}}}));
-  if (r.bad) return r.bad; $('#up').value = ''; if (r.data.session) await home(r.data.user); else mailed('signup', email);
+  if (r.bad) return r.bad; $('#up').value = ''; if (r.data.session) await home(r.data.user, true); else mailed('signup', email);
 });
 $('#forgot').onclick = () => { $('#le').value = $('#ie').value; show('lost'); };
 const lost = async email => { const t = await token(); return (await auth(a => a.resetPasswordForEmail(email, {redirectTo:here, captchaToken:t}))).bad; };
@@ -82,13 +82,20 @@ $('#again').onclick = async e => {
 };
 
 // --- a new password ---
-let pass = null;
-const newPass = user => { $('#fe').value = user?.email || ''; pass = user; show('fresh'); };
-form('#ffresh', async () => { const r = await auth(a => a.updateUser({password:$('#fp').value})); if (r.bad) return r.bad; $('#fp').value = ''; await home(r.data.user); say($('#outsay'), 'Your new password is saved.'); });
+let came = false;                                          // by the letter for a forgotten password, not from the account page
+const newPass = (user, letter) => { $('#fe').value = user?.email || ''; came = !!letter; show('fresh'); };
+form('#ffresh', async () => { const r = await auth(a => a.updateUser({password:$('#fp').value})); if (r.bad) return r.bad; $('#fp').value = ''; await home(r.data.user, came); say($('#outsay'), 'Your new password is saved.'); });
 
 // --- signed in ---
-async function home(user) {
+// who has just signed in goes on to the class; the names stay here, under My account in the menu. '' when there is no class, or an invitation waits
+async function onward(user) {
+  const k = code(user); if (/^[0-9a-f]{32}$/.test(k || '')) { c ||= await Cloud.client(); if (Cloud.need(await c.rpc('look_join', {k}))) return ''; localStorage.removeItem('kathak-join'); }      // a used link is no invitation any more
+  sessionStorage.removeItem('kathak-as'); await Promise.all([Cloud.classes(true), Cloud.content(true).catch(() => {})]);      // content: whether this account runs the site
+  if (Who.site()) return './#home'; const g = Cloud.group(); return g ? './#class--' + g.id : user.user_metadata?.guru ? './#class' : '';
+}
+async function home(user, fresh) {
   Cloud.enter(user, user.user_metadata?.first_name || '');
+  if (fresh) { const to = await Promise.race([onward(user).catch(() => ''), new Promise(ok => setTimeout(ok, 8000, ''))]); if (to) return location.replace(to); }
   const name = f => { $('#hi').textContent = f ? `Namaste, ${f}` : 'Your account'; };
   name(user.user_metadata?.first_name); $('#nf').value = user.user_metadata?.first_name || ''; $('#nl').value = user.user_metadata?.last_name || ''; $('#em').textContent = `Email: ${user.email}`;
   const b = Cloud.before(), old = [b.log && `${b.log} ${b.log === 1 ? 'entry' : 'entries'} of practice history`, b.read && `${b.read} chapters and quizzes done`].filter(Boolean);
@@ -154,13 +161,13 @@ if (h.get('error_code') || q.get('error_code')) { const code = h.get('error_code
 if (q.get('token_hash')) {                                    // our own letters: nothing happens until the button is pressed, since some mail programs open every link
   const type = q.get('type') === 'recovery' ? 'recovery' : q.get('type') === 'email_change' ? 'email_change' : 'email', token_hash = q.get('token_hash'); tidy();
   $('#lh').textContent = type === 'recovery' ? 'Choose a new password' : 'Confirm your email'; $('#lp').textContent = type === 'recovery' ? 'Press the button to go on.' : 'One press, and your account is ready.'; $('#lgo').textContent = type === 'recovery' ? 'Go on' : 'Confirm'; show('link');
-  $('#lgo').onclick = async e => { e.target.disabled = true; const r = await auth(a => a.verifyOtp({type, token_hash})); e.target.disabled = false; if (r.bad) return say($('#link'), why(r.bad), true); if (type === 'recovery') newPass(r.data.user); else home(r.data.user); };
+  $('#lgo').onclick = async e => { e.target.disabled = true; const r = await auth(a => a.verifyOtp({type, token_hash})); e.target.disabled = false; if (r.bad) return say($('#link'), why(r.bad), true); if (type === 'recovery') newPass(r.data.user, true); else home(r.data.user, true); };
   return;
 }
 if (h.get('join')) { localStorage.setItem('kathak-join', JSON.stringify({code:h.get('join'), t:Date.now()})); tidy(); }
 const recovery = h.get('type') === 'recovery';
 if (!Cloud.who() && !h.get('access_token') && !localStorage.getItem('kathak-login')) { const up = q.has('new') || q.has('guru') || location.hash === '#new' || !!code(); if (q.has('guru')) $('#part [value=guru]').checked = true; if (code()) $('#part').hidden = true; tab(up); return invited('#out'); }
 const r = await auth(a => a.getSession()); if (h.get('access_token')) tidy();
-if (r.data?.session) { if (recovery) newPass(r.data.session.user); else { await home(r.data.session.user); if (q.has('out')) { tidy(); await bye('local'); } } }      // ?out: Sign out in the menu (me.js)
+if (r.data?.session) { if (recovery) newPass(r.data.session.user, true); else { await home(r.data.session.user, !!h.get('access_token')); if (q.has('out')) { tidy(); await bye('local'); } } }      // ?out: Sign out in the menu (me.js)
 else { tab(false); if (r.bad) say($('#fin'), why(r.bad), true); }
 })();

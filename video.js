@@ -18,8 +18,11 @@ window.Films = (() => {
   const $ = s => x.box()?.querySelector(s), put = h => { stop(); stop = () => {}; x.box().innerHTML = `<div id="fm">${h}</div>`; };
   const teacher = () => x.k.role !== 'student', store = () => x.c.storage.from('class-videos');
 
+  const dress = () => { if (!document.querySelector('#fmcss')) { const s = document.createElement('style'); s.id = 'fmcss'; s.textContent = CSS; document.head.append(s); } };
+  // another page may borrow the camera (check.js): {most: seconds, size: [width, height, pictures a second], bits, back(), done(blob, seconds)}
+  let way = null; const film = (ctx, how) => { x = ctx; way = how; dress(); if (!type()) { x.say('This browser cannot record a video. Choose a file instead.', true); return; } camera('user'); };
   async function open(ctx) {
-    x = ctx; stop(); stop = () => {}; if (!document.querySelector('#fmcss')) { const s = document.createElement('style'); s.id = 'fmcss'; s.textContent = CSS; document.head.append(s); }
+    x = ctx; way = null; stop(); stop = () => {}; dress();
     return x.id === 'new' ? (teacher() ? list() : fresh()) : x.id ? one() : list();
   }
 
@@ -54,22 +57,22 @@ window.Films = (() => {
     $('#file').onchange = e => e.target.files[0] && chosen(e.target.files[0]);
   }
   async function camera(face) {
-    const me = x; let s; put('<p>Your browser asks whether this site may use the camera and the microphone. Please allow both.</p>');
-    try { s = await navigator.mediaDevices.getUserMedia({video:{facingMode:face, width:{ideal:1280}, height:{ideal:720}, frameRate:{ideal:30}}, audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}}); }
-    catch (e) { console.warn(e); if (!me.here()) return; fresh(); return x.say(e.name === 'NotAllowedError' ? 'The camera is not allowed for this site. Allow it in the settings of your browser, or choose a video.' : 'No camera and microphone found. You can choose a video instead.', true); }
+    const me = x, most = way?.most || MOST, home = way?.back || fresh; let s; put('<p>Your browser asks whether this site may use the camera and the microphone. Please allow both.</p>');
+    try { s = await navigator.mediaDevices.getUserMedia({video:{facingMode:face, width:{ideal:way?.size[0] || 1280}, height:{ideal:way?.size[1] || 720}, frameRate:{ideal:way?.size[2] || 30}}, audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}}); }
+    catch (e) { console.warn(e); if (!me.here()) return; home(); return x.say(e.name === 'NotAllowedError' ? 'The camera is not allowed for this site. Allow it in the settings of your browser, or choose a video.' : 'No camera and microphone found. You can choose a video instead.', true); }
     if (!me.here()) return s.getTracks().forEach(t => t.stop());
     const phone = matchMedia('(pointer:coarse)').matches;
     put(`<div class="stage cam${face === 'user' ? ' flip' : ''}"><video muted autoplay playsinline></video><span class="big" aria-live="assertive"></span><span class="rec hide"></span></div><div class="bar"><button class="go" data-v="go">Start</button>${phone ? '<button data-v="turn">Other camera</button>' : ''}<button data-v="no">Cancel</button><span class="soft">There are five seconds to step back.</span></div>`);
     const v = $('video'), big = $('.big'), rec = $('.rec'), go = $('[data-v=go]'); v.srcObject = s; let on = true, tp, lock, begun = 0, tick;
     const off = () => { on = false; clearInterval(tick); s.getTracks().forEach(t => t.stop()); lock?.release?.().catch(() => {}); if (tp?.r.state === 'recording') tp.end(); }; stop = off;
-    $('[data-v=no]').onclick = fresh; if (phone) $('[data-v=turn]').onclick = () => camera(face === 'user' ? 'environment' : 'user');
-    const end = async () => { if (!tp || go.disabled) return; go.disabled = true; clearInterval(tick); const secs = Math.min(MOST, (performance.now() - begun) / 1000), blob = await tp.end(); if (on && me.here()) ready(blob, secs); };
+    $('[data-v=no]').onclick = home; if (phone) $('[data-v=turn]').onclick = () => camera(face === 'user' ? 'environment' : 'user');
+    const end = async () => { if (!tp || go.disabled) return; go.disabled = true; clearInterval(tick); const secs = Math.min(most, (performance.now() - begun) / 1000), blob = await tp.end(); if (on && me.here()) way ? way.done(blob, secs) : ready(blob, secs); };
     go.onclick = async () => {
       if (tp) return end(); go.disabled = true; phone && $('[data-v=turn]').remove(); navigator.wakeLock?.request('screen').then(w => on ? lock = w : w.release(), () => {});
       for (let n = 5; n; n--) { big.textContent = n; await wait(1000); if (!on) return; } big.textContent = '';
-      try { tp = tape(s, 2e6); } catch (e) { console.warn(e); fresh(); return x.say('Recording does not work in this browser. Choose a video instead.', true); }
+      try { tp = tape(s, way?.bits || 2e6); } catch (e) { console.warn(e); home(); return x.say('Recording does not work in this browser. Choose a video instead.', true); }
       begun = performance.now(); go.textContent = 'Stop'; go.disabled = false; rec.classList.remove('hide');
-      tick = setInterval(() => { const n = (performance.now() - begun) / 1000; rec.textContent = `${clock(n)} of ${clock(MOST)}`; if (n >= MOST) end(); }, 250); rec.textContent = clock(0);
+      tick = setInterval(() => { const n = (performance.now() - begun) / 1000; rec.textContent = `${clock(n)} of ${clock(most)}`; if (n >= most) end(); }, 250); rec.textContent = clock(0);
     };
   }
   // the length of a file; some recordings name none until one jumps to their end
@@ -104,15 +107,15 @@ window.Films = (() => {
     };
   }
   // plays the file once, unheard, and records it anew: at most 1280 pixels, small enough to travel, with nothing in it but picture and sound
-  async function copy(url, secs, tell, halts) {
+  async function copy(url, secs, tell, halts, {side = 1280, bits = rate(secs), fps = 30, from = 0} = {}) {
     const v = document.createElement('video'), draw = document.createElement('canvas'), a = new AudioContext(); let tp, gone = false, raf = 0, watch; v.playsInline = true; v.src = url;
     halts(() => { gone = true; v.pause(); });
     try {
-      await a.resume(); await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = () => no(Error('prepare')); }); const f = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight)), even = n => Math.max(2, Math.round(n * f / 2) * 2); draw.width = even(v.videoWidth); draw.height = even(v.videoHeight);
+      await a.resume(); await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = () => no(Error('prepare')); }); if (from) await new Promise(ok => { v.onseeked = ok; v.currentTime = from; }); const f = Math.min(1, side / Math.max(v.videoWidth, v.videoHeight)), even = n => Math.max(2, Math.round(n * f / 2) * 2); draw.width = even(v.videoWidth); draw.height = even(v.videoHeight);
       const g = draw.getContext('2d', {alpha:false}), out = a.createMediaStreamDestination(), paint = () => g.drawImage(v, 0, 0, draw.width, draw.height); a.createMediaElementSource(v).connect(out); paint();
-      const next = () => { paint(); tell(Math.min(1, v.currentTime / secs)); raf = v.requestVideoFrameCallback ? v.requestVideoFrameCallback(next) : requestAnimationFrame(next); };
-      tp = tape(new MediaStream([...draw.captureStream(30).getVideoTracks(), ...out.stream.getAudioTracks()]), rate(secs));
-      const ended = new Promise((ok, no) => { v.onended = ok; v.onerror = () => no(Error('prepare')); watch = setInterval(() => { if (gone) no(Error('left')); }, 200); });
+      const next = () => { paint(); tell(Math.min(1, (v.currentTime - from) / secs)); raf = v.requestVideoFrameCallback ? v.requestVideoFrameCallback(next) : requestAnimationFrame(next); };
+      tp = tape(new MediaStream([...draw.captureStream(fps).getVideoTracks(), ...out.stream.getAudioTracks()]), bits);
+      const ended = new Promise((ok, no) => { v.onended = ok; v.onerror = () => no(Error('prepare')); watch = setInterval(() => { if (gone) no(Error('left')); if (v.currentTime >= from + secs) ok(); }, 200); });
       // another tab in front would stop the picture, so the copying waits
       const hide = () => { if (document.hidden) { v.pause(); if (tp.r.state === 'recording') tp.r.pause(); } else { if (tp.r.state === 'paused') tp.r.resume(); if (!v.ended) v.play().catch(() => {}); } }; document.addEventListener('visibilitychange', hide);
       let lock; navigator.wakeLock?.request('screen').then(w => lock = w, () => {});
@@ -165,5 +168,5 @@ window.Films = (() => {
         if (await x.change(async () => { x.need(await x.c.from('class_video_notes').insert({video_id:v.id, t:at_, tag:kind, body, x:ring && !lit ? ring[0] : null, y:ring && !lit ? ring[1] : null})); notes = x.need(await x.c.from('class_video_notes').select('id,t,tag,body,x,y,by_name').eq('video_id', v.id).order('t').order('at')); }, 'Added.') && me.here()) { add.reset(); ring = null; lit = null; marks(); } b.disabled = false; }; }
     show();
   }
-  return {open};
+  return {film, tools:{length, copy}, open};
 })();

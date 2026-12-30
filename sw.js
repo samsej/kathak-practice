@@ -56,7 +56,7 @@ addEventListener('fetch', e => {
   const q = e.request, u = new URL(q.url), scope = new URL(registration.scope); if (q.method !== 'GET' || q.headers.has('range')) return;
   if (u.origin === scope.origin) {
     if (!u.pathname.startsWith(scope.pathname)) return;
-    const f = u.pathname.slice(scope.pathname.length);
+    const f = u.pathname.slice(scope.pathname.length); if (/^api\//.test(f)) return;
     if (q.mode === 'navigate') { const p = f === '' || /^index(\.html)?$/.test(f) ? './' : PAGES.includes(f + '.html') ? f + '.html' : f; if (PAGES.includes(p)) e.respondWith(page(e, p)); }
     else if (/^((theme|plain|top)\.css|(bar|me)\.js)$/.test(f)) e.respondWith(theme(e, f));
     else if (/^padhants\/.+\.mp3$/.test(f)) e.respondWith(once(AUDIO, q));

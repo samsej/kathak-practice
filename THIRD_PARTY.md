@@ -127,3 +127,10 @@ Photographs and paintings load from Wikimedia Commons and stay under their own l
 The folder `coach/` holds `@mediapipe/tasks-vision` 0.10.21 and the models "Pose landmarker (full)" and "Hand landmarker" of
 [MediaPipe](https://github.com/google-ai-edge/mediapipe), Copyright The MediaPipe Authors, under the
 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). Unchanged, but for the line that names a source map.
+
+# The Young woman voice
+
+The recitations in `padhants/young-woman/` were made from the original ones, whose reciter agreed to it. No model is part of this site; these made the files:
+[kNN-VC](https://github.com/bshall/knn-vc) (MIT licence, Copyright (c) 2023 MediaLab, Stellenbosch University) with WavLM-Large by [Microsoft](https://github.com/microsoft/unilm/tree/master/wavlm),
+the voice `hf_alpha` of [Kokoro-82M](https://github.com/hexgrad/kokoro) (Apache License 2.0),
+and [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui) by Anjok07 and aufr33, whose MDX-Net models parted voice and music.

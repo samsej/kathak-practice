@@ -86,7 +86,7 @@ window.Class = (() => {
       if (Cloud.group()?.id !== k.id) Cloud.choose(k.id);
       if (k.role !== 'student' && (k.dance || 'kathak') !== Dance.id) try { localStorage.setItem('kathak-dance', k.dance || 'kathak'); return location.reload(); } catch {}      // the class page speaks of the dance of the class
       if (open?.k !== k.id) { batch = ''; period = ''; open = null; list = []; teachers = []; }
-      if (Dance.kathak) await part('PADHANTS', 'padhants.js?v=11').then(() => window.Hidden?.apply()).catch(() => {}); if (me !== live) return;
+      if (Dance.kathak) await part('PADHANTS', 'padhants.js?v=12').then(() => window.Hidden?.apply()).catch(() => {}); if (me !== live) return;
       if (k.role === 'student') { frame(MINE.some(x => x[0] === tab) || LIT[tab] === 'teach' ? tab : ''); scrollTo({top:0, behavior:'instant'}); return await student(me, tab); }
       const [s, t, b] = await Promise.all([every(() => c.from('class_students').select('id,name,batch,level,user_id,joined,left_on').eq('class_id', k.id).order('name').order('id')), c.from('class_teachers').select('user_id,role,name').eq('class_id', k.id).order('added_at').then(need), c.from('class_batches').select('name,level,reach,plan,meets,fee').eq('class_id', k.id).order('name').then(r => soft(r, []))]);
       if (me !== live) return; list = s; teachers = t; sets = b; open = {k:k.id}; if (batch && !batches().includes(batch)) batch = ''; const view = {'':overview, progress, homework, lessons, students, batch:batchPage, teach, studio, shelf, register, guidance, talk, videos, live:online, coach:mirror, check:review, fees, reports, settings, student:one}[tab] || overview;
@@ -350,7 +350,7 @@ window.Class = (() => {
   const online = async me => !('live' in k) ? put('<p>This part is not switched on yet.</p>') : (await part('Live', 'live.js?v=2')).open(kit(me));
   const mirror = async me => !('coach' in k) ? put('<p>This part is not switched on yet.</p>') : (await part('Coach', 'coach.js?v=3')).open(kit(me), location.hash.split('--')[3]);
   // what the AI makes of a recording, by the guidance of the teacher (check.js)
-  const review = async me => !('check' in k) ? put('<p>This part is not switched on yet.</p>') : (await part('Check', 'check.js?v=2')).open(kit(me), location.hash.split('--').slice(3).join('--'));
+  const review = async me => !('check' in k) ? put('<p>This part is not switched on yet.</p>') : (await part('Check', 'check.js?v=3')).open(kit(me), location.hash.split('--').slice(3).join('--'));
   const kit = me => ({c, k, at, esc, say, why, change, twice, again, need, options, batches, today, n1, date, part, pages:PAGES, name:x => list.find(s => s.id === x)?.name || '', all:() => Cloud.groups().filter(g => g.role !== 'student'), box:() => $('#clv'), here:() => me === live});
   // --- the shelf: documents and videos for batches and classes (shelf.js) ---
   const shelf = async me => !('shelf' in k) ? put('<p>This part is not switched on yet.</p>') : (await part('Shelf', 'shelf.js?v=2')).open(kit(me), location.hash.split('--')[3]);

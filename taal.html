@@ -124,7 +124,7 @@ button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:va
  #tempo{display:contents}#tempo label{display:none}#prev,#next{font-size:14px;white-space:nowrap}#bar #bpm{width:54px;font-size:18px;padding:0}#bar .grp button{min-width:42px}
  #slide{grid-column:1/4;min-height:40px;order:1}.lead #slide{grid-column:1/6}#fast{grid-column:4/6;order:1}#fast label{display:none}#bar #speed{width:100%;min-width:0;padding:4px 6px;min-height:42px;font-size:15px}#tap{order:2}
  #cyc{padding-block:12px 8px}#info{gap:2px 12px;margin-bottom:10px}#info h2{font-size:21px}
- #lead{gap:6px;margin-top:4px}#lead label{flex:1 1 100%;gap:6px;margin:0;font-size:15px}#lead #rounds{flex:1 1 0}#own{white-space:nowrap}#lead select{flex:1;min-width:0;padding-inline:8px}#own{font-size:15px;padding-inline:10px}
+ #lead{gap:6px;margin-top:4px}#lead label{flex:1 1 100%;gap:6px;margin:0;font-size:15px}#lead #rounds{flex:1 1 0}#lead label[for=pad]:has(+#voices:not([hidden])){flex:1 1 calc(52% - 3px);min-width:0;font-size:0;gap:0}#lead #voices{flex:1 1 calc(48% - 3px);min-width:0}#voices{font-size:0!important;gap:0!important}#lead select{font-size:15px}#own{white-space:nowrap}#lead select{flex:1;min-width:0;padding-inline:8px}#own{font-size:15px;padding-inline:10px}
  .b{min-height:76px}#grid,.pair .av>div{gap:12px 10px}#grid.sheet{gap:10px}.av>div{gap:6px 0}.av>h3{margin:0 0 1px;font-size:13px}
  .sheet .b{min-height:80px;padding:2px 1px;grid-template-rows:13px 25px 15px 7px 16px;gap:0}.sheet .b b{font-size:17px;line-height:25px}.sheet .b b:not([lang]){font-size:14px}.sheet .b b.l.l{font-size:12px}.sheet .b b.l.m{font-size:11px}
  .sheet .two .b{grid-template-rows:13px 42px 26px 7px 16px}.sheet .two .b b{line-height:21px}.sheet .two .b small{line-height:13px}
@@ -164,7 +164,7 @@ button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:va
   <p id="pads" role="status" hidden></p>
   <section id="cyc">
     <div id="info"><h2 id="name"></h2><label for="which" id="alt" class="pick" hidden>Theka <select id="which"></select></label>
-      <div id="lead" class="pick" hidden><label for="pad">Nrutya <select id="pad"></select></label><label for="round" id="rounds">Cycle <select id="round"></select></label><button id="own"></button><p id="padsay" role="status"></p></div></div>
+      <div id="lead" class="pick" hidden><label for="pad">Nrutya <select id="pad"></select></label><label for="voice" id="voices"><span>Voice </span><select id="voice"></select></label><label for="round" id="rounds">Cycle <select id="round"></select></label><button id="own"></button><p id="padsay" role="status"></p></div></div>
     <div id="grid"></div>
   </section>
   <section id="note"><div id="said"></div><p id="notep"></p></section>
@@ -191,7 +191,7 @@ button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:va
 <script src="taals.js?v=8"></script>
 <script>if (!Dance.kathak) document.write('<script src="bharata.js?v=2"><\/script>')</script>
 <script src="course.js?v=7"></script>
-<script src="padhants.js?v=11"></script>
+<script src="padhants.js?v=12"></script>
 <script src="hidden.js?v=1"></script>
 <script src="notation.js?v=18"></script>
 <script src="sound.js?v=7"></script>
@@ -210,14 +210,16 @@ button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:va
 <script>
 {
 const $ = id => document.getElementById(id), KEY = 'kathak-taal' + (Dance.kathak ? '' : '-bn'), KATHAK = Dance.kathak;
-const st = {taal:TAALS[0].id, jati:'', tempos:{}, tabla:true, feet:false, click:false, speed:1, steps:0, mode:'hands', order:'pinky', script:0, countin:false, test:false, ramp:0, pad:'', over:{}};
+const st = {taal:TAALS[0].id, jati:'', tempos:{}, tabla:true, feet:false, click:false, speed:1, steps:0, mode:'hands', order:'pinky', voice:'', script:0, countin:false, test:false, ramp:0, pad:'', over:{}};
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY))); } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
 let base = 0;                                              // tempo to go back to after a speed-up run
 const find = id => { const t = TAALS.find(t => t.id === id && Gate.taal(id)) || TAALS[0]; return st.theka2 && t.other || (t.jatis ? BHARATA.jati(t, st.jati) : t); };
 let taal = find(st.taal);
 // a padhant leads the beat: it brings its own tempo, and its own choice of extra sounds on top
-const mp3 = p => `padhants/${p.id}.mp3${p.take ? '?v=' + p.take : ''}`, list = () => PADHANTS[taal.id] || [], find2 = () => Gate.padhant() ? list().find(p => p.id === st.pad) : undefined;      // a visitor has the theka only
+// the voices a recording can be heard in: the reciter's own, or the same recitation, instant for instant, said by a computer-made voice (VOICES in padhants.js)
+const voice = p => p && !p.url && VOICES.some(v => v.id === st.voice) ? st.voice : '';
+const mp3 = p => VOICES.find(v => v.id === voice(p)).music.replace('<id>', p.id) + (p.take ? '?v=' + p.take : ''), list = () => PADHANTS[taal.id] || [], find2 = () => Gate.padhant() ? list().find(p => p.id === st.pad) : undefined;      // a visitor has the theka only
 const load = async p => Sound.load(p.url ? await p.url() : mp3(p));     // a composition of the guru (rachna.js) makes its own sound
 let pad = find2(), rec = null;
 // the written bols of this padhant: sheet[avartan][beat] = [Roman, Devanagari], or null while only the music plays
@@ -319,7 +321,7 @@ function layout() {
   if (taal.jatis) { $('alt').hidden = false; $('alt').firstChild.textContent = 'Jati '; $('which').innerHTML = Object.entries(taal.jatis).map(([k, n]) => `<option value="${k}">${n}</option>`).join(''); $('which').value = taal.jati; }
   $('lead').hidden = !list().length;
   pads();
-  $('rounds').hidden = $('own').hidden = !pad;
+  $('rounds').hidden = $('own').hidden = !pad; $('voices').hidden = !pad || !!pad.url; $('voice').value = voice(pad);
   if (pad) { $('round').innerHTML = Array.from({length:pad.cycles}, (_, k) => `<option value="${k}">${k + 1} of ${pad.cycles}${k === pad.cycles - 1 ? ', landing' : ''}</option>`).join(''); $('own').textContent = `Recorded tempo, ${pad.bpm}`; }
   // where claps and khalis fall inside a group too, the heading names each one with its beat
   const inside = vi => taal.beats.flatMap((b, k) => b.v !== vi || b.j ? [] : [k === 0 ? 'X  Sam, clap' : b.mark === '0' ? `0  Khali on ${k + 1}` : `${b.mark}  Clap on ${k + 1}`]).join(', ');
@@ -355,7 +357,7 @@ function layout() {
     $('grid').innerHTML = two ? [0, 1].map(c => `<div class="av"><h3>Avartan ${c + 1}</h3><div>${block(c)}</div></div>`).join('') : block(0);
     $('grid').className = two ? 'pair' : '';
   }
-  $('notep').textContent = (pad ? `The recording leads: every beat of ${pad.name} is tied to the hands at any tempo. ${sheet ? `An arc joins the bols said in one beat. ×1, ×2 and so on are the claps, 0 is khali. ${taal.signs ? 'A line stands before each clap and khali' : 'A line closes each vibhag'} and a double line closes the avartan.${!pad.built && /^(ektaal|jhaptaal|teentaal)-/.test(pad.id) ? ' This notation is a draft read from the recording, waiting for a teacher to check it.' : ''}${pad.own ? ` This is a composition${pad.own === true ? '' : ' by ' + pad.own}${pad.voice === 'house' ? ', recited out of recorded bols' : ''}.` : ''}${pad.built ? ` This recitation was built from the handwritten notation, not recorded in one go${pad.part ? ', and its last two lines are still to come' : ''}.` : ''}` : 'The boxes show the theka, not the words being recited: its written notation is still to come, and with it the rehearsal with the mic.'} ${pad.part || pad.own ? 'At the end it starts again.' : 'The recitation lands on sam of the last cycle, the music finishes that cycle, and it starts again.'} ` : '')
+  $('notep').textContent = (pad ? `The recording leads: every beat of ${pad.name} is tied to the hands at any tempo. ${sheet ? `An arc joins the bols said in one beat. ×1, ×2 and so on are the claps, 0 is khali. ${taal.signs ? 'A line stands before each clap and khali' : 'A line closes each vibhag'} and a double line closes the avartan.${!pad.built && /^(ektaal|jhaptaal|teentaal)-/.test(pad.id) ? ' This notation is a draft read from the recording, waiting for a teacher to check it.' : ''}${pad.own ? ` This is a composition${pad.own === true ? '' : ' by ' + pad.own}${pad.voice === 'house' ? ', recited out of recorded bols' : ''}.` : ''}${voice(pad) ? ` The ${VOICES.find(v => v.id === voice(pad)).name} voice is made by a computer from the original recitation, with every bol at its own moment.` : ''}${pad.built ? ` This recitation was built from the handwritten notation, not recorded in one go${pad.part ? ', and its last two lines are still to come' : ''}.` : ''}` : 'The boxes show the theka, not the words being recited: its written notation is still to come, and with it the rehearsal with the mic.'} ${pad.part || pad.own ? 'At the end it starts again.' : 'The recitation lands on sam of the last cycle, the music finishes that cycle, and it starts again.'} ` : '')
     + (!pad && speed() !== 1 ? (speed() < 1 ? 'At half speed each bol fills two beats, so one theka takes two avartans. ' : KATHAK ? `The theka is said ${speed()} times in one avartan, and an arc joins the bols of one beat. ` : `${speed()} syllables stand on each count, and an arc joins them. `) + 'The claps stay on the beat. ' : '')
     + (feet() ? !KATHAK ? 'The feet strike flat by turns, right and left, as in the first Tatta adavu. ' : (taal.syl ? 'R and L are the whole sole of the right and left foot, and heel or h is the heel alone. ' : 'R and L are the right and left foot. For this taal the feet simply take turns. ') + 'Schools differ, so follow the tatkar you were taught. ' : '') + taal.note;
   paint(at);
@@ -381,10 +383,10 @@ function words(c, i) {
 function lastSaid() { let n = pad.cycles * taal.n; while (n > 1 && !words(Math.floor((n - 1) / taal.n), (n - 1) % taal.n).length) n--; return n; }
 async function play(from = at, count = st.countin) {
   const me = ++turn; playing = true;
-  if (pad && rec?.id !== pad.id) {
+  if (pad && (rec?.id !== pad.id || rec.voice !== voice(pad))) {
     Sound.stop(); $('play').textContent = 'Loading'; $('padsay').textContent = '';
-    const p = pad;
-    try { const got = await load(p); if (me !== turn) return; rec = {...got, ...p}; }
+    const p = pad, v = voice(p);
+    try { const got = await load(p); if (me !== turn) return; rec = {...got, ...p, voice:v}; }
     catch (e) { console.error(e); if (me === turn) { playing = false; Rehearse.finish(); $('play').textContent = 'Play'; $('padsay').textContent = 'This recording could not load. Check the connection and press Play again.'; } return; }
   }
   spell?.stop(); spell = null;
@@ -514,6 +516,9 @@ window.pageStory = () => {
   return out;
 };
 addEventListener('hashchange', linked);
+$('voice').innerHTML = VOICES.map(v => `<option value="${v.id}">${v.name}</option>`).join('');
+// another voice goes on from the same beat
+$('voice').onchange = e => { const on = playing, i = at, c = cyc; stop(); st.voice = e.target.value; save(); cyc = c; at = i; $('padsay').textContent = ''; layout(); if (on) play(i); else if (pad) load(pad).catch(() => {}); };
 $('pad').onchange = e => { if (refuse(taal.id, e.target.value)) { e.target.value = ''; return; } const on = playing; stop(); st.pad = e.target.value; lead(); tempo(st.tempos[key()] || home()); controls(); layout(); still(); show(); if (on) play(0); };
 let chosen = false;                                        // a cycle picked while stopped is where Play begins
 $('round').onchange = e => { const on = playing; cyc = +e.target.value; if (on) play(0, false); else { go(0); chosen = true; } };

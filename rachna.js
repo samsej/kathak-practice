@@ -6,7 +6,7 @@
 //   text   what the guru typed, for changing it later
 window.Rachna = (() => {
   const got = {}, part = src => got[src] ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = () => ok(); s.onerror = () => { delete got[src]; s.remove(); no(new Error('offline')); }; document.head.append(s); });
-  const FILE = {Vani:'vani.js?v=3', Awaaz:'awaaz.js?v=1', Listen:'listen.js?v=3', LISTEN_NET:'listen-net.js?v=1', Rehearse:'rehearse.js?v=7', Hear:'hear.js?v=3', MUDRAS:'mudras.js?v=17', NOTATION:'notation.js?v=18', Coach:'coach.js?v=2', Hasta:'hasta.js?v=1', Tesseract:'reader/tesseract.min.js?v=1', EXTRA_HANDS:'mudras.js?v=17'};
+  const FILE = {Vani:'vani.js?v=3', Awaaz:'awaaz.js?v=1', Listen:'listen.js?v=3', LISTEN_NET:'listen-net.js?v=1', Rehearse:'rehearse.js?v=7', Hear:'hear.js?v=3', MUDRAS:'mudras.js?v=17', NOTATION:'notation.js?v=18', Coach:'coach.js?v=3', Hasta:'hasta.js?v=1', Tesseract:'reader/tesseract.min.js?v=1', EXTRA_HANDS:'mudras.js?v=17'};
   const need = async (...l) => { for (const n of l) if (!window[n]) await part(FILE[n]); }, ear = () => need('NOTATION', 'Vani', 'Listen', 'LISTEN_NET', 'Rehearse', 'Hear');
   const COLS = 'id,class_id,title,kind,taal,bpm,whom,d,sound_id,by_name,at';
   const clean = t => String(t).replace(/[<>&"'`]/g, '');               // these go into the page of a student as they are

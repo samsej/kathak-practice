@@ -79,7 +79,7 @@ window.SHELVES ||= [
     ...(s ? [] : [['Library', SHELVES.map(x => [home + '#library--' + x.id, x.name])]]),
     ['For you', [[home + '#progress', 'My progress'], [home + (s || t ? '#class--' + (s || t).id : '#class'), s || t ? 'My class' : 'For gurus: your class'], ['account.html', 'Account']]]
   ]; };
-  const CREDITS = () => `<p>Thekas follow common Hindustani teaching and can vary by gharana. The tabla strokes were recorded by dio_333 on freesound.org (CC0). Cymbal and ghungroo sounds are synthesised, padhants are recordings. The hands and feet of the taal page are AI-generated pictures made with Google Flow.</p>
+  const CREDITS = () => `<p>Thekas follow common Hindustani teaching and can vary by gharana. The tabla strokes were recorded by dio_333 on freesound.org (CC0). Cymbal and ghungroo sounds are synthesised, padhants are recordings. The hands and feet of the taal page are AI-generated pictures made with Google Flow. Printed pages in Rachna Studio are read by Tesseract (Apache License 2.0).</p>
 <p>Videos belong to the dancers and channels named beside them, and play from YouTube. Photographs and paintings come from Wikimedia Commons, with the maker and licence under each one.</p>
 <p>Verses follow the texts at <a href="https://sanskritdocuments.org">sanskritdocuments.org</a>. The meanings, drawings and lessons are our own. The verses are read by the voice built into your device.</p>
 <p>Hand model: MakeHuman, CC0, on the joints of the WebXR generic hand, © 2019 Amazon, MIT licence.</p>`;

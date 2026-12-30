@@ -261,6 +261,46 @@ alter table public.class_talk add column if not exists ready boolean not null de
 alter table public.class_talk drop constraint if exists class_talk_body_check;
 alter table public.class_talk add constraint class_talk_body_check check (char_length(body) <= 2000 and (voice <> '' or char_length(btrim(body)) >= 1));
 
+-- === since 29 December: Rachna Studio, the guru's own compositions (studio.js) ===
+-- a recording for them: 'voice' = the guru's own bols, one after the other, with d = where each lies; 'take' = one whole recitation. In 'class-files' as <class>/rachna/<id>.<ext>
+create table if not exists public.class_sounds (
+  id uuid primary key default gen_random_uuid(),
+  class_id uuid not null references public.classes on delete cascade,
+  kind text not null check (kind in ('voice','take')),
+  d jsonb not null default '{}' check (jsonb_typeof(d) = 'object' and length(d::text) < 200000),
+  ext text not null check (ext in ('mp3','m4a','webm','wav')),
+  bytes bigint not null default 0 check (bytes between 0 and 50000000),
+  ready boolean not null default false,
+  by_name text not null default '',
+  at timestamptz not null default now(),
+  unique (id, class_id)
+);
+create index if not exists class_sounds_class on public.class_sounds (class_id);
+-- one composition. whom: the batches that see it, '' = everyone, none = a draft for the teachers. d: {rows: notation, feet: steps, hands, voice, guide} (HANDOVER.md, "Rachna Studio")
+create table if not exists public.class_rachna (
+  id uuid primary key default gen_random_uuid(),
+  class_id uuid not null references public.classes on delete cascade,
+  title text not null check (char_length(btrim(title)) between 1 and 100),
+  kind text not null default 'other' check (kind ~ '^[a-z]{2,20}$'),
+  taal text not null check (taal ~ '^[a-z0-9-]{2,30}$'),
+  bpm real not null check (bpm between 20 and 300),
+  whom text[] not null default '{}' check (cardinality(whom) <= 60 and array_position(whom, null) is null),
+  d jsonb not null check (jsonb_typeof(d) = 'object' and jsonb_typeof(d->'rows') = 'array' and length(d::text) < 200000),
+  sound_id uuid,
+  by_name text not null default '',
+  at timestamptz not null default now(),
+  foreign key (sound_id, class_id) references public.class_sounds (id, class_id)
+);
+create index if not exists class_rachna_class on public.class_rachna (class_id, at);
+create index if not exists class_rachna_sound on public.class_rachna (sound_id);
+-- a word of this guru that the table in vani.js does not know, taught once: 'ta ka' for how it is counted
+create table if not exists public.class_words (
+  class_id uuid not null references public.classes on delete cascade,
+  word text not null check (char_length(btrim(word)) between 1 and 40),
+  parts text not null check (char_length(btrim(parts)) between 1 and 80),
+  primary key (class_id, word)
+);
+
 -- === since 28 December: a recording checked on the student's own device, by the guidance of the teacher (check.js, measure.js) ===
 -- what is right for one thing (a taal, a nritta, a gesture ...): up to 10 points {p: what should be right, fix: what to tell the student if it is not,
 -- test: what the device measures for it (measure.js; without it the teacher judges), ref: the pose or mudra it is compared with}
@@ -331,16 +371,23 @@ create or replace function public.may_film(n text, part text) returns boolean la
 create or replace function public.sees_file(f uuid) returns boolean language sql stable security definer set search_path = '' as
   $$ select exists (select 1 from public.class_files x where x.id = f and public.teaches(x.class_id))
     or exists (select 1 from public.class_file_for t join public.class_files x on x.id = t.file_id where t.file_id = f and x.ready and (public.teaches(t.class_id) or public.for_me(t.class_id, t.batch, null))) $$;
+create or replace function public.sees_rachna(r uuid) returns boolean language sql stable security definer set search_path = '' as
+  $$ select exists (select 1 from public.class_rachna x where x.id = r and (public.teaches(x.class_id) or exists (select 1 from public.class_students s where s.class_id = x.class_id and s.user_id = auth.uid() and s.left_on is null and ('' = any (x.whom) or (s.batch <> '' and s.batch = any (x.whom)))))) $$;
+create or replace function public.sees_sound(f uuid) returns boolean language sql stable security definer set search_path = '' as
+  $$ select exists (select 1 from public.class_sounds x where x.id = f and public.teaches(x.class_id)) or exists (select 1 from public.class_rachna r join public.class_sounds x on x.id = r.sound_id where r.sound_id = f and x.ready and public.sees_rachna(r.id)) $$;
 create or replace function public.may_file(n text, part text) returns boolean language sql stable security definer set search_path = '' as $$
   select case when split_part(n, '/', 2) = 'shelf'
     then exists (select 1 from public.class_files x where x.id::text = split_part(split_part(n, '/', 3), '.', 1) and n = x.class_id || '/shelf/' || x.id || '.' || x.ext
       and case part when 'put' then not x.ready and public.teaches(x.class_id) when 'see' then public.sees_file(x.id) when 'drop' then public.teaches(x.class_id) else false end)
+    when split_part(n, '/', 2) = 'rachna'
+    then exists (select 1 from public.class_sounds x where x.id::text = split_part(split_part(n, '/', 3), '.', 1) and n = x.class_id || '/rachna/' || x.id || '.' || x.ext
+      and case part when 'put' then not x.ready and public.teaches(x.class_id) when 'see' then public.sees_sound(x.id) when 'drop' then public.teaches(x.class_id) else false end)
     else exists (select 1 from public.class_talk m where m.id::text = split_part(split_part(n, '/', 3), '.', 1) and m.voice <> '' and n = m.class_id || '/' || m.student_id || '/' || m.id || '.' || m.voice
       and case part when 'put' then not m.ready and case when m.teacher then public.teaches(m.class_id) else public.my_seat(m.student_id) and public.attends(m.class_id) end
         when 'see' then public.teaches(m.class_id) or public.my_seat(m.student_id) when 'drop' then public.teaches(m.class_id) or (not m.teacher and public.my_seat(m.student_id)) else false end) end $$;
 
 do $$ declare t text; p record; begin
-  foreach t in array array['classes','class_teachers','class_students','class_private','class_invites','class_days','attendance','class_posts','class_done','class_reports','class_batches','class_fees','class_talk','class_visits','class_videos','class_video_notes','class_live','class_live_seats','class_poses','class_files','class_file_for','class_guides','class_checks'] loop
+  foreach t in array array['classes','class_teachers','class_students','class_private','class_invites','class_days','attendance','class_posts','class_done','class_reports','class_batches','class_fees','class_talk','class_visits','class_videos','class_video_notes','class_live','class_live_seats','class_poses','class_files','class_file_for','class_sounds','class_rachna','class_words','class_guides','class_checks'] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('revoke all on public.%I from anon, authenticated', t);
     for p in select policyname from pg_policies where schemaname = 'public' and tablename = t loop execute format('drop policy %I on public.%I', p.policyname, t); end loop;
@@ -358,6 +405,9 @@ grant select, insert, update, delete on public.class_batches, public.class_fees 
 grant select, insert (id, class_id, student_id, body, voice, secs, bytes) on public.class_talk to authenticated;
 grant select, insert (id, class_id, title, note, kind, u, ext, bytes), update (title, note), delete on public.class_files to authenticated;
 grant select on public.class_file_for to authenticated;
+grant select, insert (id, class_id, kind, d, ext, bytes), delete on public.class_sounds to authenticated;
+grant select, insert (id, class_id, title, kind, taal, bpm, whom, d, sound_id), update (title, kind, taal, bpm, whom, d, sound_id), delete on public.class_rachna to authenticated;
+grant select, insert, update (parts), delete on public.class_words to authenticated;
 grant select on public.class_visits to authenticated;
 grant select, insert (id, class_id, student_id, title, u, note, secs, bytes, kind), delete on public.class_videos to authenticated;
 grant select, insert (video_id, t, tag, body, x, y), delete on public.class_video_notes to authenticated;
@@ -389,6 +439,11 @@ create policy see   on public.class_talk for select to authenticated using (publ
 create policy teach on public.class_files for all to authenticated using (public.teaches(class_id)) with check (public.teaches(class_id));
 create policy see   on public.class_files for select to authenticated using (public.sees_file(id));
 create policy see   on public.class_file_for for select to authenticated using (public.teaches(class_id) or exists (select 1 from public.class_files x where x.id = file_id and public.teaches(x.class_id)));
+create policy teach on public.class_sounds for all to authenticated using (public.teaches(class_id)) with check (public.teaches(class_id));
+create policy see   on public.class_sounds for select to authenticated using (public.sees_sound(id));
+create policy teach on public.class_rachna for all to authenticated using (public.teaches(class_id)) with check (public.teaches(class_id));
+create policy see   on public.class_rachna for select to authenticated using (public.sees_rachna(id));
+create policy teach on public.class_words for all to authenticated using (public.teaches(class_id)) with check (public.teaches(class_id));
 create policy tell  on public.class_talk for insert to authenticated with check (public.teaches(class_id) or (public.my_seat(student_id) and public.attends(class_id)));
 create policy teach on public.class_visits for select to authenticated using (public.teaches((select class_id from public.class_students where id = student_id)));
 create policy see   on public.class_videos for select to authenticated using (public.teaches(class_id) or public.my_seat(student_id));
@@ -413,7 +468,7 @@ do $$ begin
   create policy class_videos_put  on storage.objects for insert to authenticated with check (bucket_id = 'class-videos' and public.may_film(name, 'put'));
   create policy class_videos_see  on storage.objects for select to authenticated using (bucket_id = 'class-videos' and public.may_film(name, 'use'));
   create policy class_videos_drop on storage.objects for delete to authenticated using (bucket_id = 'class-videos' and public.may_film(name, 'use'));
-  insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values ('class-files', 'class-files', false, 50000000, array['application/pdf','image/jpeg','image/png','image/webp','audio/mpeg','audio/mp4','audio/webm','video/mp4','video/webm',
+  insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values ('class-files', 'class-files', false, 50000000, array['application/pdf','image/jpeg','image/png','image/webp','audio/mpeg','audio/mp4','audio/webm','audio/wav','video/mp4','video/webm',
     'application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.openxmlformats-officedocument.presentationml.presentation','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'])
     on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
   drop policy if exists class_files_put on storage.objects;
@@ -471,7 +526,7 @@ create trigger signed_by before insert or update on public.class_reports for eac
 -- who wrote a message is decided here, not by the page; two hundred a day in one thread are enough
 -- what the store holds, or is about to: the free plan gives 1 GB for the whole site
 create or replace function public.store_used() returns bigint language sql stable security definer set search_path = '' as
-  $$ select (select coalesce(sum(bytes), 0) from public.class_videos where kept) + (select coalesce(sum(bytes), 0) from public.class_files) + (select coalesce(sum(bytes), 0) from public.class_talk where voice <> '') $$;
+  $$ select (select coalesce(sum(bytes), 0) from public.class_videos where kept) + (select coalesce(sum(bytes), 0) from public.class_files) + (select coalesce(sum(bytes), 0) from public.class_sounds) + (select coalesce(sum(bytes), 0) from public.class_talk where voice <> '') $$;
 create or replace function public.talk_by() returns trigger language plpgsql security definer set search_path = '' as $$
 begin
   if (select count(*) from public.class_talk where student_id = new.student_id and at > now() - interval '1 day') >= 200 then raise exception 'too many messages'; end if;
@@ -554,6 +609,30 @@ begin
   select (o.metadata->>'size')::bigint into n from storage.objects o join public.class_files x on o.name = x.class_id || '/shelf/' || x.id || '.' || x.ext where x.id = f and o.bucket_id = 'class-files';
   if n is null then raise exception 'no file'; end if; update public.class_files set ready = true, bytes = n where id = f;
 end $$;
+create or replace function public.sound_new() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  perform pg_advisory_xact_lock(727274);
+  if (select count(*) from public.class_sounds where class_id = new.class_id) >= 300 then raise exception 'too many files'; end if;
+  if new.bytes < 1 or public.store_used() + new.bytes > 900000000 then raise exception 'no room for files'; end if;
+  new.ready := false; new.by_name := coalesce((select name from public.class_teachers where class_id = new.class_id and user_id = auth.uid()), ''); return new;
+end $$;
+drop trigger if exists sound_new on public.class_sounds;
+create trigger sound_new before insert on public.class_sounds for each row execute function public.sound_new();
+create or replace function public.sound_ready(f uuid) returns void language plpgsql security definer set search_path = '' as $$
+declare n bigint;
+begin
+  if not exists (select 1 from public.class_sounds x where x.id = f and public.teaches(x.class_id)) then raise exception 'not yours'; end if;
+  select (o.metadata->>'size')::bigint into n from storage.objects o join public.class_sounds x on o.name = x.class_id || '/rachna/' || x.id || '.' || x.ext where x.id = f and o.bucket_id = 'class-files';
+  if n is null then raise exception 'no file'; end if; update public.class_sounds set ready = true, bytes = n where id = f;
+end $$;
+create or replace function public.rachna_new() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if tg_op = 'INSERT' and (select count(*) from public.class_rachna where class_id = new.class_id) >= 500 then raise exception 'too many files'; end if;
+  if tg_op = 'INSERT' then new.by_name := coalesce((select name from public.class_teachers where class_id = new.class_id and user_id = auth.uid()), ''); end if;
+  new.at := now(); return new;
+end $$;
+drop trigger if exists rachna_new on public.class_rachna;
+create trigger rachna_new before insert or update on public.class_rachna for each row execute function public.rachna_new();
 create or replace function public.voice_ready(m uuid) returns void language plpgsql security definer set search_path = '' as $$
 declare n bigint;
 begin
@@ -687,9 +766,11 @@ begin
   if fresh <> '' and (exists (select 1 from public.class_batches where class_id = c and name = fresh) or exists (select 1 from public.class_students where class_id = c and batch = fresh)) then raise exception 'batch exists'; end if;
   update public.class_students set batch = fresh where class_id = c and batch = old;
   if fresh = '' then
+    update public.class_rachna set whom = array_remove(whom, old) where class_id = c and old = any (whom);
     delete from public.class_file_for where class_id = c and batch = old;
     delete from public.class_posts where class_id = c and batch = old; delete from public.class_days where class_id = c and batch = old; delete from public.class_batches where class_id = c and name = old;
   else
+    update public.class_rachna set whom = array_replace(array_remove(whom, fresh), old, fresh) where class_id = c and old = any (whom);
     delete from public.class_file_for t where t.class_id = c and t.batch = fresh; update public.class_file_for set batch = fresh where class_id = c and batch = old;
     update public.class_posts set batch = fresh where class_id = c and batch = old; update public.class_days set batch = fresh where class_id = c and batch = old; update public.class_batches set name = fresh where class_id = c and name = old;
   end if;
@@ -768,6 +849,7 @@ create or replace function public.my_classes() returns jsonb language sql stable
       'unread', (select count(*) from public.class_talk m where m.class_id = c.id and m.seen is null and m.ready and not m.teacher),
       'coach', (select count(*) from public.class_poses p where p.class_id = c.id),
       'shelf', (select count(*) from public.class_files f where f.class_id = c.id),
+      'rachna', (select count(*) from public.class_rachna r where r.class_id = c.id),
       'check', (select count(*) from public.class_guides g where g.class_id = c.id),
       'live', (select jsonb_build_object('id', v.id, 'batch', v.batch) from public.class_live v where v.class_id = c.id and v.host = auth.uid() and v.ended is null and v.started > now() - interval '12 hours' order by v.started desc limit 1),
       'videos', (select count(*) from public.class_videos v where v.class_id = c.id and v.ready and v.kept and v.reviewed is null),
@@ -778,6 +860,7 @@ create or replace function public.my_classes() returns jsonb language sql stable
       'batch', s.batch, 'level', coalesce(nullif(s.level, ''), b.level, ''), 'reach', coalesce(b.reach, 'guided'), 'plan', coalesce(b.plan, '[]'), 'meets', coalesce(b.meets, ''),
       'unread', (select count(*) from public.class_talk m where m.student_id = s.id and m.seen is null and m.ready and m.teacher),
       'coach', (select count(*) from public.class_poses p where p.class_id = c.id),
+      'rachna', (select count(*) from public.class_rachna r where r.class_id = c.id and ('' = any (r.whom) or (s.batch <> '' and s.batch = any (r.whom)))),
       'shelf', (select count(distinct t.file_id) from public.class_file_for t join public.class_files f on f.id = t.file_id where t.class_id = c.id and f.ready and (t.batch = '' or t.batch = s.batch)),
       'check', (select count(*) from public.class_checks x where x.student_id = s.id and x.say <> '' and x.seen is null),
       'live', (select jsonb_build_object('id', v.id, 'by', v.by_name) from public.class_live v where v.class_id = c.id and v.ended is null and v.beat > now() - interval '1 minute' and (v.batch = '' or v.batch = s.batch) order by v.started desc limit 1),
@@ -824,9 +907,9 @@ begin
 end $$;
 
 do $$ declare f text; begin
-  for f in select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname in ('good_points','guide_new','check_save','check_say','check_seen','teaches','is_guru','attends','my_seat','for_me','new_code','seat_change','seat_new','teacher_gone','signed_by','make_class','delete_class','invite_teacher','set_teacher','look_join','join_class','unlink_student','post_done','talk_by','talk_seen','here_today','name_batch','my_classes','num','my_video','may_film','video_new','video_note_by','video_ready','video_answer','video_seen','video_gone','pose_new','sees_file','may_file','store_used','file_new','file_ready','voice_ready','voice_drop','file_share','live_seat','live_host','live_member','live_start','live_end','live_room','live_answer','live_out','live_knock','live_look','live_leave','class_figures','student_log') loop
+  for f in select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname in ('good_points','guide_new','check_save','check_say','check_seen','teaches','is_guru','attends','my_seat','for_me','new_code','seat_change','seat_new','teacher_gone','signed_by','make_class','delete_class','invite_teacher','set_teacher','look_join','join_class','unlink_student','post_done','talk_by','talk_seen','here_today','name_batch','my_classes','num','my_video','may_film','video_new','video_note_by','video_ready','video_answer','video_seen','video_gone','pose_new','sees_file','sees_rachna','sees_sound','sound_new','sound_ready','rachna_new','may_file','store_used','file_new','file_ready','voice_ready','voice_drop','file_share','live_seat','live_host','live_member','live_start','live_end','live_room','live_answer','live_out','live_knock','live_look','live_leave','class_figures','student_log') loop
     execute 'revoke all on function ' || f || ' from public, anon, authenticated';
-    if f !~ '(new_code|seat_change|seat_new|teacher_gone|signed_by|talk_by|num|video_new|video_note_by|pose_new|file_new|store_used|guide_new)\(' then execute 'grant execute on function ' || f || ' to authenticated'; end if;
+    if f !~ '(new_code|seat_change|seat_new|teacher_gone|signed_by|talk_by|num|video_new|video_note_by|pose_new|file_new|sound_new|rachna_new|store_used|guide_new)\(' then execute 'grant execute on function ' || f || ' to authenticated'; end if;
   end loop;
 end $$;
 grant execute on function public.look_join(text) to anon;

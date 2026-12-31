@@ -89,16 +89,19 @@ window.Cloud = (() => {
   }
 
   // --- the classes this account teaches or attends (class.js, tools/class.sql). This copy is for the bar and the menu; the database decides what each may see ---
-  const CLASS = 'kathak-class', CHOSEN = 'kathak-class-on', VISIT = 'kathak-visit'; let looked = 0;
+  const CLASS = 'kathak-class', NEWS = 'kathak-forms', CHOSEN = 'kathak-class-on', VISIT = 'kathak-visit'; let looked = 0;
   const groups = () => who() ? Who.groups() : [], group = () => who() ? Who.group() : undefined;      // bar.js reads the copy
   async function classes(now) {
     if (!who() || !now && Date.now() - looked < 12e4) return groups(); looked = Date.now();
-    const c = await client(), id = who().id, l = need(await c.rpc('my_classes')); if (who()?.id !== id) return [];
+    const c = await client(), id = who().id, [l, n] = await Promise.all([c.rpc('my_classes').then(need), c.rpc('forms_news').then(r => r.error ? r.error.code === 'PGRST202' ? {} : null : r.data, () => null)]); if (who()?.id !== id) return [];
     const day = new Date(), d = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;      // the daily visit, once a day, for the class
     if (l.some(x => x.role === 'student') && localStorage.getItem(VISIT) !== id + d) c.rpc('here_today', {d}).then(r => { if (!r.error) localStorage.setItem(VISIT, id + d); }, () => {});
+    const old = JSON.stringify(news()), fresh = n || news(); set(NEWS, {id, n:fresh}); if (JSON.stringify(fresh) !== old && JSON.stringify(l) === JSON.stringify(groups())) dispatchEvent(new Event('kathak-class'));
     if (JSON.stringify(l) !== JSON.stringify(groups())) { set(CLASS, {id, l}); dispatchEvent(new Event('kathak-class')); }
     return l;
   }
+  // what waits in the forms: for a parent, a student and a teacher (forms_news in tools/forms.sql). Empty until that script has run
+  const news = () => { const n = get(NEWS); return who() && n?.id === who().id && n.n || {}; };
   const choose = id => { localStorage.setItem(CHOSEN, id); const g = groups().find(x => x.id === id); if (g && g.role !== 'student') localStorage.setItem('kathak-dance', g.dance || 'kathak'); dispatchEvent(new Event('kathak-class')); };
 
   // --- the videos of a class (video.js). A file goes before its row does, because a file without a row belongs to nobody.
@@ -141,7 +144,7 @@ window.Cloud = (() => {
   function leave(me = Log.who(), all = false) {
     if (!me) return; const wait = all ? [] : Log.all(me.id).filter(e => e.n);
     if (wait.length) Log.store(wait, me.id); else localStorage.removeItem('kathak-log:' + me.id);
-    localStorage.removeItem('kathak-library:' + me.id); localStorage.removeItem('kathak-sync:' + me.id); localStorage.removeItem('kathak-who'); localStorage.removeItem(ADMIN); localStorage.removeItem(SUPER); localStorage.removeItem(CLASS); localStorage.removeItem(CHOSEN); localStorage.removeItem('kathak-given'); localStorage.removeItem('kathak-role'); localStorage.removeItem(PLAN); sessionStorage.removeItem('kathak-as'); tell(); dispatchEvent(new Event('kathak-class')); says('idle');
+    localStorage.removeItem('kathak-library:' + me.id); localStorage.removeItem('kathak-sync:' + me.id); localStorage.removeItem('kathak-who'); localStorage.removeItem(ADMIN); localStorage.removeItem(SUPER); localStorage.removeItem(CLASS); localStorage.removeItem(NEWS); localStorage.removeItem(CHOSEN); localStorage.removeItem('kathak-given'); localStorage.removeItem('kathak-role'); localStorage.removeItem(PLAN); sessionStorage.removeItem('kathak-as'); tell(); dispatchEvent(new Event('kathak-class')); says('idle');
   }
   const waiting = () => Log.all().filter(e => e.n).length;
   async function clear() { try { const c = await client(); need(await c.rpc('clear_history')); return true; } catch { return false; } }
@@ -161,5 +164,5 @@ window.Cloud = (() => {
     addEventListener('storage', e => { if (e.key === 'kathak-who' && JSON.parse(e.oldValue || 'null')?.id !== JSON.parse(e.newValue || 'null')?.id) location.reload(); });      // another tab signed in or out
     if (!/account(\.html)?$/.test(location.pathname)) later(1500);
   }
-  return {on, CAPTCHA, client, who, sync, enter, bring, before, leave, waiting, clear, line, content, admin, owner, teach, need, groups, group, classes, choose, reel, thing, voice, sound, unfilm, unfilmAll, store:{url:URL_ + '/storage/v1/object/class-videos/', files:URL_ + '/storage/v1/object/class-files/', key:KEY}, paid, get state() { return state; }, get note() { return note; }, get at() { return at; }};
+  return {on, CAPTCHA, client, who, sync, enter, bring, before, leave, waiting, clear, line, content, admin, owner, teach, need, groups, group, classes, news, choose, reel, thing, voice, sound, unfilm, unfilmAll, store:{url:URL_ + '/storage/v1/object/class-videos/', files:URL_ + '/storage/v1/object/class-files/', key:KEY}, paid, get state() { return state; }, get note() { return note; }, get at() { return at; }};
 })();

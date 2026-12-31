@@ -89,9 +89,11 @@ form('#ffresh', async () => { const r = await auth(a => a.updateUser({password:$
 // --- signed in ---
 // who has just signed in goes on to the class; the names stay here, under My account in the menu. '' when there is no class, or an invitation waits
 async function onward(user) {
+  let next = ''; try { const n = JSON.parse(localStorage.getItem('kathak-next')); if (n?.t > Date.now() - 1728e5 && /^\.\/#(register|parent)--[0-9a-f]{32}$/.test(n.at)) next = n.at; } catch {}
+  if (next) { await Cloud.classes(true); return next; }      // the link of a class or for a parent comes first (forms.js)
   const k = code(user); if (/^[0-9a-f]{32}$/.test(k || '')) { c ||= await Cloud.client(); if (Cloud.need(await c.rpc('look_join', {k}))) return ''; localStorage.removeItem('kathak-join'); }      // a used link is no invitation any more
   sessionStorage.removeItem('kathak-as'); await Promise.all([Cloud.classes(true), Cloud.content(true).catch(() => {})]);      // content: whether this account runs the site
-  if (Who.site()) return './#home'; const g = Cloud.group(); return g ? './#class--' + g.id : user.user_metadata?.guru ? './#class' : '';
+  if (Who.site()) return './#home'; const g = Cloud.group(); return g ? './#class--' + g.id : user.user_metadata?.guru ? './#class' : Cloud.news().children || Cloud.news().waiting ? './#family' : '';
 }
 async function home(user, fresh) {
   Cloud.enter(user, user.user_metadata?.first_name || '');
@@ -112,7 +114,7 @@ $('#on').onclick = () => $('#old').hidden = true;
 // --- the personal link into a class: account.html#join=... (class.js makes it, tools/class.sql checks it) ---
 // kept in this browser until it is used, and with a new account, since the letter may be opened on another device
 const code = user => { let j; try { j = JSON.parse(localStorage.getItem('kathak-join')); } catch {} return j?.t > Date.now() - 12096e5 ? j.code : user?.user_metadata?.join; };
-const NOJOIN = {'you teach here':'You teach in this class, so this link is not for you. Send it to the student.', 'already here':'This account already has a place in the class. For another child, make another account with another email.', 'link used':'This link has been used already. Ask the teacher for a new one.', 'you are a student here':'This account is a student of the class. A teacher needs another account.'};
+const NOJOIN = {'you teach here':'You teach in this class, so this link is not for you. Send it to the student.', 'already here':'This account already has a place in the class. For another child, ask the teacher for a parent’s link: one parent’s login can hold several children.', 'link used':'This link has been used already. Ask the teacher for a new one.', 'you are a student here':'This account is a student of the class. A teacher needs another account.'};
 async function invited(at, user) {
   const k = code(user), box = $(at + ' .invite'); box.hidden = true; if (!/^[0-9a-f]{32}$/.test(k || '')) return false;
   let j; try { c ||= await Cloud.client(); j = Cloud.need(await c.rpc('look_join', {k})); } catch { return false; }

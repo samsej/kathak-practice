@@ -232,7 +232,7 @@ fieldset button:disabled{cursor:default;color:var(--ink);opacity:1}fieldset .rig
 <script src="find.js?v=42"></script>
 <script src="app.js?v=3"></script>
 <script src="log.js?v=5"></script>
-<script src="cloud.js?v=14"></script>
+<script src="cloud.js?v=15"></script>
 <script src="me.js"></script>
 <script src="gate.js?v=6"></script>
 <script src="questions.js?v=6"></script>
@@ -659,11 +659,12 @@ function route() {
   // another item of the page that is already open: turn to it and keep the page
   if (c && item && open === c && $('article')) return to();
   light(); live++; Sanskrit.stop(); open = slide = null; reading?.stop(); const may = c ? Gate.chapter(s.id, c.id) : b !== CHECK || Gate.quiz(); reading = c && may ? Log.timed('chapter', {key:id(s, c), name:c.name, in:s.name}, 10) : null;
-  if (!a || a === 'home') { if (Who.student()) return later('Today', 'today.js?v=5', 'Today'); }
+  if (!a || a === 'home') { if (Who.student()) return later('Today', 'today.js?v=6', 'Today'); }
   if (a === 'admin') return later('Questions and answers', 'admin.js?v=1', 'Admin');
   if (a === 'guide') return later('Site guide', 'guide.js?v=1', 'Guide');
   if (a === 'sangrah') return later('Sangrah', 'sangrah.js?v=4', 'Sangrah');
-  if (a === 'class') return later('My class', 'class.js?v=29', 'Class');
+  if (a === 'class') return later('My class', 'class.js?v=30', 'Class');
+  if (a === 'family' || a === 'register' || a === 'parent') return later(a === 'register' ? 'Registration' : 'My children', 'forms.js?v=1', 'Forms');
   if (a === 'progress') { document.title = 'My progress · ' + Dance.site; Log.page(app, LIBRARY.filter(x => !x.course).map(x => ({id:x.id, name:x.name, of:x.chapters.length, read:x.chapters.filter(y => st.read[id(x, y)]).length, quiz:score(x)})), COURSE.levels.map(l => ({id:'syllabus--' + l.id, name:l.name, of:all(l).length, read:all(l).filter(x => done(l, x)).length, quiz:marks(l)}))); } else
   if (a === 'syllabus' && l && !Gate.level(b)) { app.innerHTML = `<section id="sec" class="band"><article><h1>${l.name}</h1><section></section></article></section>`; Gate.fill($('article>section'), l.name, './#' + a + '--' + b); } else
   if (a === 'syllabus') l ? item === 'practice' ? practice(l) : papers(l).some(p => p.key === `${a}--${b}--${item}`) ? paper(l, papers(l).find(p => p.key.endsWith('--' + item))) : levelPage(l) : syllabus(); else

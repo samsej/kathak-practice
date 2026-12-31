@@ -254,7 +254,7 @@ window.Forms = (() => {
   let live = 0;
   async function page_(app) {
     const me = ++live, at = location.hash; app.onclick = app.onchange = app.onsubmit = null; style(); app.innerHTML = '<section class="band"><p>One moment…</p></section>'; scrollTo({top:0, behavior:'instant'});
-    try { if (!window.Class) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'class.js?v=30'; s.onload = ok; s.onerror = () => { s.remove(); no(new Error('offline')); }; document.head.append(s); });
+    try { if (!window.Class) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'class.js?v=31'; s.onload = ok; s.onerror = () => { s.remove(); no(new Error('offline')); }; document.head.append(s); });
       Class.style(); x = {...Class.tools, app, c:await Cloud.client(), need:Cloud.need, here:() => me === live && location.hash === at, again:() => page_(app)}; box = app; const [a, b, sub] = at.slice(1).split('--'); await (a === 'register' ? register(b) : a === 'parent' ? parent(b) : family(b, sub));
     } catch (e) { console.warn(e); if (me === live && location.hash === at) { app.innerHTML = `<section id="cl" class="band"><h1>${/^#family/.test(at) ? 'My children' : 'Registration'}</h1><p>${/switched on/.test(window.Class ? Class.tools.why(e) : '') ? 'This part is not switched on yet.' : 'The page could not be opened. Check the internet and try again.'}</p><div class="o"><button>Try again</button></div></section>`; app.querySelector('#cl button').onclick = () => page_(app); } }
   }

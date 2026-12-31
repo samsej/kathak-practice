@@ -336,7 +336,7 @@ const cameFrom = () => { try { return sessionStorage.getItem(FROM); } catch { re
 // Without one, a line is done when every chapter it links to has been read. Taals and sections are never done by themselves.
 const chapterOf = t => t.startsWith('taal:') ? null : HUB.find(...t.split('--'))?.c && t.split('--').slice(0, 2).join('--');
 const done = (l, x) => { const t = st.tick[l.id + '.' + x.id]; return t ? t > 0 : !x.wait && x.to.length > 0 && x.to.every(t => { const c = chapterOf(t); return c && st.read[c]; }); };
-const share = l => { const a = all(l), n = a.filter(x => done(l, x)).length; return {n, of:a.length, say:n ? `${n} of ${a.length} done` : `${a.length} lines to learn`}; };
+const share = l => { const a = all(l), n = a.filter(x => done(l, x)).length; return {n, of:a.length, say:n ? `${n} of ${a.length} done` : `${a.length} topics to cover`}; };
 const meter = l => { const {n, of} = share(l); return `<div class="meter" role="img" aria-label="${n} of ${of} done"><i style="width:${100 * n / of}%"></i></div>`; };
 const levels = (h, l = COURSE.levels) => `<div class="cards levels">${l.map(l => `<a href="#syllabus--${l.id}"><img src="img/${l.image}.webp" width="560" height="350" alt=""><${h}>${COURSE.levels.indexOf(l) + 1}. ${l.name}</${h}><span lang="hi">${l.hi}</span><p class="count">${share(l).say}</p>${meter(l)}</a>`).join('')}</div>`;
 window.Levels = {all, done, share, meter, target};               // for today.js

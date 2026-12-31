@@ -81,8 +81,9 @@ window.Class = (() => {
     const plain = h => { app.innerHTML = `<section id="cl" class="band"><h1>My class</h1>${h}</section>`; };
     if (!Cloud.who()) { try { localStorage.setItem('kathak-next', JSON.stringify({at:'./' + (location.hash || '#class'), name:'your class', t:Date.now()})); } catch {} return plain('<p>A class needs an account, so that teachers see only their own students and students only their own page.</p><div class="o"><a class="go" href="account.html?guru">I am a guru: start a class</a><a class="go" href="account.html">Sign in</a></div><p class="soft" style="margin-top:16px">Students: open the personal link from your teacher.</p><h2>What a guru can do here</h2>' + offer()); }
     try {
-      c = await Cloud.client(); const all = await Cloud.classes(true); if (me !== live) return; if (Who.roles().some(x => !id || x.id === id)) Who.be('class');      // who opens a class is its guru now, not the one who runs the site
-      k = all.find(x => x.id === id) || (id ? null : Cloud.group()); if (!k) { if (id && all.length) return location.replace('#class'); return start(); }
+      c = await Cloud.client(); const all = await Cloud.classes(true); if (me !== live) return; const eye = Who.as(), seen = eye && (!id || id === eye.id);
+      if (!seen && (id || Who.role() !== 'student') && Who.roles().some(x => !id || x.id === id)) Who.be('class');      // who opens a class is its guru now, not the one who runs the site
+      k = seen ? eye : all.find(x => x.id === id) || (id ? null : Cloud.group()); if (k?.seat && Who.role()) Who.be('student'); if (!k) { if (id && all.length) return location.replace('#class'); return start(); }
       if (Cloud.group()?.id !== k.id) Cloud.choose(k.id);
       if (k.role !== 'student' && (k.dance || 'kathak') !== Dance.id) try { localStorage.setItem('kathak-dance', k.dance || 'kathak'); return location.reload(); } catch {}      // the class page speaks of the dance of the class
       if (open?.k !== k.id) { batch = ''; period = ''; open = null; list = []; teachers = []; }

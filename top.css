@@ -42,6 +42,7 @@ footer.sitefoot{position:relative;overflow:hidden;background:var(--foot);color:v
 #mymenu .list .next{background:var(--panel)}#mymenu .list .next:hover{background:var(--deep)}#mymenu .join{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}#mymenu .join a{display:grid;place-items:center;min-height:46px;border-radius:24px;font-weight:700;text-decoration:none;border:1.5px solid var(--card);background:var(--card);color:var(--on);text-align:center;line-height:1.15}#mymenu .join .yes{background:var(--fill);border-color:var(--fill)}
 #mymenu .phone{display:none}
 /* an owner or a teacher chooses with whose eyes to see the site */
+#mymenu .roles{padding:8px 10px 6px}#mymenu .roles>div{display:flex;gap:4px;margin-top:4px;padding:4px;border:1.5px solid var(--edge);border-radius:14px}#mymenu .roles button{display:block;flex:1 1 auto;width:auto;min-height:44px;margin:0;padding:0 8px;font:inherit;font-weight:700;text-align:center;white-space:nowrap;color:var(--ink);background:none;border:0;border-radius:10px;cursor:pointer}#mymenu .roles button[aria-pressed=true]{background:var(--deep);color:var(--on)}
 #mymenu .eyes{display:block;padding:8px 10px 12px;font-weight:700}#mymenu .eyes select{display:block;width:100%;min-height:46px;margin-top:4px;padding:0 10px;font:inherit;font-weight:500;color:var(--ink);background:var(--card);border:1.5px solid var(--edge);border-radius:12px;cursor:pointer}
 
 /* the site seen as a batch or a visitor sees it (bar.js) */

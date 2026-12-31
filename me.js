@@ -46,19 +46,30 @@
   // a row for each class, taught or attended; anyone else with an account may start one
   const plain = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const news = c => [c.todo && `${c.todo} to do`, c.unread && `${c.unread} new ${c.unread === 1 ? 'message' : 'messages'}`, c.videos && (c.role === 'student' ? `${c.videos === 1 ? 'an answer' : c.videos + ' answers'} to your ${c.videos === 1 ? 'video' : 'videos'}` : `${c.videos} ${c.videos === 1 ? 'video' : 'videos'} to look at`)].filter(Boolean).join(', ');
-  const classes = () => Cloud.groups().filter(c => c.role === 'student' || !Who.site()).map(c => row('group', plain(c.name), c.role === 'student' ? news(c) || 'To do, learning, schedule, report cards' : c.unread || c.videos ? news(c) : 'Teach, attendance, progress, students', `href="${TO}#class--${c.id}"`)).join('') || (Who.roles().length ? '' : row('group', 'Start a class', 'For gurus: students, lessons, report cards', `href="${TO}#class"`));
+  const looking = () => !!Who.as() || Who.guest() || Who.role() === 'student';      // with a student's or a visitor's eyes: nothing of a teacher in the menu
+  const classes = () => Who.guest() ? '' : (Who.as() ? [Who.as()] : Who.mine()).map(c => row('group', plain(c.name), c.role === 'student' ? news(c) || 'To do, learning, schedule, report cards' : c.unread || c.videos ? news(c) : 'Teach, attendance, progress, students', `href="${TO}#class--${c.id}"`)).join('') || (Who.roles().length || Who.role() === 'student' ? '' : row('group', 'Start a class', 'For gurus: students, lessons, report cards', `href="${TO}#class"`));
+  // a super admin is one of three people. Student: the own place in a class of another guru; without one, a student's view of the own class
+  const ROLES = [['site', 'Super User'], ['class', 'Guru'], ['student', 'Student']];
+  const roles = () => { const r = Who.guest() ? '' : Who.as() ? 'student' : Who.role(); return `<div class="roles" role="group" aria-label="Your role"><b>Your role</b><div>${ROLES.map(([k, n]) => `<button data-role="${k}" aria-pressed="${k === r}">${n}</button>`).join('')}</div></div>`; };
+  function turn(r) {
+    const l = Cloud.groups(), last = m => m.find(c => c.id === localStorage.getItem('kathak-class-on')) || m[0], t = last(l.filter(c => c.role !== 'student')), s = last(l.filter(c => c.role === 'student'));
+    if (r === 'class' && t) return see('guru:' + t.id); if (r === 'student' && !s && t) return see(`as:${t.id}:${t.batches?.[0]?.name || ''}`);
+    if (r === 'student' && s) localStorage.setItem('kathak-class-on', s.id); sessionStorage.removeItem('kathak-as'); Who.be(r); front(r === 'class' ? '#class' : '');
+  }
+  const front = (hash = '') => { if (HERE) { history.replaceState(null, '', location.pathname + hash); location.reload(); } else location.href = './' + hash; };
   // with whose eyes the site is seen. An admin who also teaches is the owner of the site or the guru of a class; every teacher can look as a batch or a visitor does
   const OWNER = () => Cloud.owner?.() ? 'Site owner' : 'Admin';
   function eyes() {
-    const admin = !!Cloud.admin?.(), taught = Cloud.groups().filter(c => c.role !== 'student'); if (!admin && !taught.length) return '';
+    const admin = !!Cloud.admin?.(), taught = Cloud.groups().filter(c => c.role !== 'student'); if (!admin && !taught.length && !Who.role()) return '';
     const a = Who.as(), t = Who.teacher(), now = Who.guest() ? 'visitor' : a ? `as:${a.id}:${a.batch}` : t ? 'guru:' + t.id : 'site', opt = (v, n) => `<option value="${plain(v)}"${v === now ? ' selected' : ''}>${plain(n)}</option>`, sets = taught.flatMap(c => (c.batches || []).map(b => opt(`as:${c.id}:${b.name}`, taught.length > 1 ? `${b.name}, ${c.name}` : b.name)));
+    if (Who.role()) return `${roles()}<label class="eyes">Look at the site as<select data-eyes>${opt(now === 'visitor' || a ? 'own' : now, 'Myself, in this role')}${sets.length ? `<optgroup label="A student of the batch">${sets.join('')}</optgroup>` : ''}${opt('visitor', 'A visitor without an account')}</select></label><hr>`;
     return `<label class="eyes">See the site as<select data-eyes>${admin ? opt('site', OWNER()) : ''}${taught.map(c => opt('guru:' + c.id, (c.role === 'guru' ? 'Guru of ' : 'Teacher of ') + c.name)).join('')}${sets.length ? `<optgroup label="A student of the batch">${sets.join('')}</optgroup>` : ''}${opt('visitor', 'A visitor without an account')}</select></label><hr>`;
   }
   function see(v) {
-    const [k, id, ...b] = v.split(':'), front = () => { if (HERE) { history.replaceState(null, '', location.pathname); location.reload(); } else location.href = './'; };
+    const [k, id, ...b] = v.split(':');
     if (k === 'visitor' || k === 'as') { sessionStorage.setItem('kathak-as', JSON.stringify(k === 'visitor' ? 'visitor' : {c:id, b:b.join(':')})); return front(); }
     const was = Who.guest() || Who.as(); sessionStorage.removeItem('kathak-as');
-    if (k === 'site') { Who.be('site'); return front(); }
+    if (k === 'own') return front(); if (k === 'site') { Who.be('site'); return front(); }
     if (HERE) { location.hash = '#class--' + id; if (was) location.reload(); } else location.href = './#class--' + id;
   }
   // the other dance, for everyone who chooses for themselves; a student of a class has the dance of the class
@@ -75,9 +86,9 @@ ${login() && !who ? '<div class="join"><a class="yes" href="account.html?new">Cr
 ${row('up', 'My progress', 'Recitations, scores, chapters, day by day', `href="${TO}#progress"`)}
 ${who ? row('set', 'My account', 'Name, email and password', 'href="account.html"') : ''}
 ${who && Cloud.groups ? classes() : ''}
-${who && Cloud.groups && (Cloud.owner?.() || Cloud.groups().some(c => c.role !== 'student')) ? row('all', 'Sangrah', Cloud.owner?.() && !Who.teacher() ? 'All content of the portal, to search and manage' : 'All your content, to search and manage', `href="${TO}#sangrah"`) : ''}
-${who && Cloud.admin?.() ? row('ask', 'Questions and answers', 'For teachers: confirm, correct, add', `href="${TO}#admin"`) : ''}
-${who && Cloud.owner?.() ? row('guide', 'Site guide', 'For you as super admin', `href="${TO}#guide"`) : ''}
+${who && Cloud.groups && !looking() && (Cloud.owner?.() || Cloud.groups().some(c => c.role !== 'student')) ? row('all', 'Sangrah', Cloud.owner?.() && !Who.teacher() ? 'All content of the portal, to search and manage' : 'All your content, to search and manage', `href="${TO}#sangrah"`) : ''}
+${who && Cloud.admin?.() && !looking() ? row('ask', 'Questions and answers', 'For teachers: confirm, correct, add', `href="${TO}#admin"`) : ''}
+${who && Cloud.owner?.() && Who.site() && !looking() ? row('guide', 'Site guide', 'For you as super admin', `href="${TO}#guide"`) : ''}
 ${matchMedia('(display-mode: standalone)').matches || navigator.standalone ? '' : row('app', 'Install as an app', 'Also works without internet', 'data-install')}
 ${row('safe', 'Privacy', '', 'href="privacy.html"')}
 ${who ? '<hr>' + row('out', 'Sign out', '', 'href="account.html?out"') : ''}</div>`;
@@ -92,6 +103,7 @@ ${who ? '<hr>' + row('out', 'Sign out', '', 'href="account.html?out"') : ''}</di
   me.setAttribute('aria-haspopup', 'dialog'); me.setAttribute('aria-expanded', 'false');
   me.onclick = e => { open(!shown()); if (shown() && !e.detail) mine.querySelector('a,.list button').focus(); };        // from the keyboard, go into the menu
   mine.addEventListener('click', e => {
+    const r = e.target.closest('[data-role]'); if (r) { open(false); return turn(r.dataset.role); }
     const f = e.target.closest('[data-face]'), big = e.target.closest('.big-face');
     const other = e.target.closest('button[data-dance]'); if (other) return Dance.choose(other.dataset.dance, './');
     if (big) { const box = mine.querySelector('.faces'); box.hidden = !box.hidden; big.setAttribute('aria-expanded', !box.hidden); }

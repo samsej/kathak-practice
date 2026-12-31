@@ -71,7 +71,8 @@ window.Cloud = (() => {
     if (!who() || !now && Date.now() - asked < 6e5) return; asked = Date.now();
     const c = await client(), may = need(await c.rpc('is_admin')) === true, id = who()?.id; if (!id) return;
     if (may !== admin()) { if (may) localStorage.setItem(ADMIN, id); else localStorage.removeItem(ADMIN); dispatchEvent(new Event('kathak-synced')); }
-    if (may) c.rpc('is_super').then(r => { if (r.error || who()?.id !== id || (r.data === true) === owner()) return; if (r.data === true) localStorage.setItem(SUPER, id); else localStorage.removeItem(SUPER); dispatchEvent(new Event('kathak-synced')); }, () => {}); else localStorage.removeItem(SUPER);
+    if (may) await c.rpc('is_super').then(r => { if (r.error || who()?.id !== id || (r.data === true) === owner()) return; if (r.data === true) localStorage.setItem(SUPER, id); else localStorage.removeItem(SUPER); dispatchEvent(new Event('kathak-synced')); }, () => {}); else localStorage.removeItem(SUPER);
+    if (who()?.id !== id) return;
     const had = get(CONTENT) || {rows:{}, at:''}, rows = had.rows; let from = had.at, some = false;
     for (let n = 0; n < 50; n++) {                           // a page of 500 at a time, by the time of the change
       let q = c.from('content').select('id,d,at').order('at').order('id').limit(500); if (from) q = q.gte('at', n ? from : new Date(new Date(from) - 12e4).toISOString());

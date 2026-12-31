@@ -295,7 +295,7 @@ function home() {
   app.innerHTML = `<section id="hero" class="band"><div><h1>${Dance.name}</h1><p>Keep ${T.toLowerCase()} with your hands, prepare for your examinations, and read the stories and ideas behind the dance.</p></div><figure>${Dance.kathak ? `<img src="${shot('ghat', 1280)}" alt="A Kathak dancer in a green and blue dress on the ghats of the Ganga in Varanasi"><small>${credit('ghat')}</small>` : BHARATA.hero(shot, credit)}</figure></section>
   <section id="home2" class="band"><div id="doors"${t ? ' class="four"' : ''}>${t ? door(`#class--${t.id}`, 'img/guru-student.webp', 'My class', `${esc(t.name)}: students, lessons, messages and what each batch learns.`, 'Open') : ''}
     ${door('taal.html', `img/${look.taal}.webp`, T, `See the hands, hear the ${Dance.kathak ? 'tabla and the padhant' : 'cymbals'}, and practise ${TAALS.length} ${T.toLowerCase()}s at your own speed.`, 'Practise')}
-    ${door('#syllabus', `img/${look.syllabus}.webp`, 'Syllabus', 'Seven examination levels, each with its lines to learn, exam practice and question papers.', 'Prepare')}
+    ${door('#syllabus', `img/${look.syllabus}.webp`, 'Syllabus', 'Seven examination levels, each with its topics to cover, exam practice and question papers.', 'Prepare')}
     ${door('#library', look.library, 'Library', `${total} chapters on the hands, the feelings, the gurus and the old texts, with a quiz for each section.`, 'Read')}</div>
     ${Gate.tier() === 'visitor' ? `<h2 class="then">How to begin</h2><ul id="begin">
       <li><h3>Look around</h3><p>${Gate.NOTE} You need no account for that, and you can change between Kathak and Bharatanatyam at the top.</p></li>
@@ -662,7 +662,7 @@ function route() {
   if (!a || a === 'home') { if (Who.student()) return later('Today', 'today.js?v=5', 'Today'); }
   if (a === 'admin') return later('Questions and answers', 'admin.js?v=1', 'Admin');
   if (a === 'guide') return later('Site guide', 'guide.js?v=1', 'Guide');
-  if (a === 'sangrah') return later('Sangrah', 'sangrah.js?v=2', 'Sangrah');
+  if (a === 'sangrah') return later('Sangrah', 'sangrah.js?v=3', 'Sangrah');
   if (a === 'class') return later('My class', 'class.js?v=27', 'Class');
   if (a === 'progress') { document.title = 'My progress · ' + Dance.site; Log.page(app, LIBRARY.filter(x => !x.course).map(x => ({id:x.id, name:x.name, of:x.chapters.length, read:x.chapters.filter(y => st.read[id(x, y)]).length, quiz:score(x)})), COURSE.levels.map(l => ({id:'syllabus--' + l.id, name:l.name, of:all(l).length, read:all(l).filter(x => done(l, x)).length, quiz:marks(l)}))); } else
   if (a === 'syllabus' && l && !Gate.level(b)) { app.innerHTML = `<section id="sec" class="band"><article><h1>${l.name}</h1><section></section></article></section>`; Gate.fill($('article>section'), l.name, './#' + a + '--' + b); } else

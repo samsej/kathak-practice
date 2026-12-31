@@ -62,7 +62,7 @@ function make({dance, shelves, src}) {
 
   // --- the syllabus ---
   for (const l of levels) {
-    put({id:'level:' + l.id, kind:'read', type:'Syllabus', name:l.name, sub:`${l.papers.reduce((n, p) => n + p.lines.length, 0)} lines to learn`, pic:`img/${l.image}.webp`, href:'#syllabus--' + l.id, text:`${l.hi} exam level ${plain(l.papers.flatMap(p => p.lines.map(x => x.text)).join('. '))}`, body:plain(l.blurb)});
+    put({id:'level:' + l.id, kind:'read', type:'Syllabus', name:l.name, sub:`${l.papers.reduce((n, p) => n + p.lines.length, 0)} topics to cover`, pic:`img/${l.image}.webp`, href:'#syllabus--' + l.id, text:`${l.hi} exam level ${plain(l.papers.flatMap(p => p.lines.map(x => x.text)).join('. '))}`, body:plain(l.blurb)});
     put({id:'practice:' + l.id, kind:'quiz', type:'Exam practice', name:'Exam practice: ' + l.name, sub:'Questions, definitions, notation', href:`#syllabus--${l.id}--practice`, text:'questions exam practice'});
     (PAPERS[l.id] || []).forEach((p, i, a) => put({id:`paper:${l.id}:${i}`, kind:'quiz', type:'Question paper', name:`Question paper${a.length > 1 ? ' ' + (i + 1) : ''}: ${l.name}`, sub:`${p.minutes} minutes`, href:`#syllabus--${l.id}--paper${i ? '-2' : ''}`, text:'exam practice paper ' + p.parts.map(x => x.name).join(' ')}));
   }

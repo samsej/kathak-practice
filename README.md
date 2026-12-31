@@ -32,7 +32,7 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `taal.html`: the practice page
 - `taals.js`: thekas, claps and khali for each taal
 - `padhants.js`, `padhants/`: recorded padhants that can lead a taal, shown on the page as Nrutya (Raas Taal has 8, Dhamaar 7, Pancham Sawari 7), with their tempo and length
-- `padhants/young-woman/`, `padhants/original/`: the same recordings in another voice, and the voice alone (`--voice.mp3`). `VOICES` in `padhants.js` lists the voices; the choice stands beside Nrutya on the taal page. A new recording needs its files here too
+- `padhants/young-woman/`, `padhants/original/`: the same recordings in another voice, and the voice alone (`--voice.mp3`). `VOICES` in `padhants.js` lists the voices; the first is the default, and the choice stands beside Nrutya on the taal page. A new recording needs its files here too
 - `notation.js`: the recited bols of a padhant, avartan by avartan, in Bhatkhande notation
 - `tools/prepare_padhant.py`: finds the beat in a new recording and makes the mp3 the site needs
 - Theka speeds and tatkar: `parts()` in `sound.js` says which bols or steps fall inside a beat at 0.5, 1, 2, 3 or 4 a beat. The sound, the boxes and the feet all read it. The steps of each taal are set in `tatkar()` in `taals.js`
@@ -64,7 +64,7 @@ Plain HTML and JavaScript with no build step. To run it locally: `python3 -m htt
 - `hands.js`: the skin of the two hands from the MakeHuman base mesh in MPFB2 (CC0), fitted to the joints of the hands in `@webxr-input-profiles/assets` (MIT, © 2019 Amazon)
 
 - `read.js`: the Read page button. Pressed again it pauses, and once more it goes on from the same sentence; only the cross ends the reading. It reads a lesson from the page itself (new chapters need nothing), family trees are left out. On the taal page `pageStory()` in `taal.html` says what is being shown. It uses the voices of the device: an Indian English one if there is one, and the verse voice of `speak.js` for Sanskrit and bols
-- `app.js`, `sw.js`, `manifest.webmanifest`, `img/icon-*.png`: the site as an installed app. `sw.js` saves the pages and every script they name, so it needs no list to keep up; `theme.css` is asked for afresh at every visit; a changed page is noticed and saved the next time the site opens with internet. In the installed app `app.js` also saves the padhants (about 15 MB). Saved recordings are never fetched again: if an mp3 changes, give it a new name, or raise the number in `AUDIO` in `sw.js`
+- `app.js`, `sw.js`, `manifest.webmanifest`, `img/icon-*.png`: the site as an installed app. `sw.js` saves the pages and every script they name, so it needs no list to keep up; `theme.css` is asked for afresh at every visit; a changed page is noticed and saved the next time the site opens with internet. In the installed app `app.js` also saves the padhants in the default voice and the original (about 55 MB). Saved recordings are never fetched again: if an mp3 changes, give it a new name, or raise the number in `AUDIO` in `sw.js`
 
 ## Adding a padhant
 

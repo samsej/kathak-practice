@@ -31,7 +31,7 @@ function make({dance, shelves, src}) {
   }
   if (kathak) {
     put({id:'portal:tabla', kind:'audio', type:'Tabla strokes', name:'Tabla strokes of the theka', sub:'All strokes, one after the other', versions:[{voice:'', sound:'Tabla only', file:src.tabla}], href:'taal.html', text:'tabla theka bol stroke sound', facts:[['Source', 'dio_333, freesound.org, CC0']]});
-    put({id:'portal:house', kind:'audio', type:'Voice for Rachna Studio', name:'House voice, bol by bol', sub:'Cut from the padhants', versions:[{voice:'Original', sound:'Voice only', file:'awaaz/house.mp3'}], href:'', text:'rachna studio voice bank bols', facts:[['Used for', 'compositions in Rachna Studio that have no voice of their own']]});
+    put({id:'portal:house', kind:'audio', type:'Voice for Rachna Studio', name:'Voices of the site, bol by bol', sub:'Cut from the padhants', versions:[{voice:'Young woman', sound:'Voice only', file:'awaaz/young.mp3'}, {voice:'Original', sound:'Voice only', file:'awaaz/house.mp3'}], href:'', text:'rachna studio voice bank bols', facts:[['Used for', 'compositions in Rachna Studio that have no voice of their own']]});
   }
 
   // --- the library: chapters, and what hangs in them ---

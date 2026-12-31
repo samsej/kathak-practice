@@ -5,10 +5,10 @@
 // take: raise it when an mp3 is replaced under the same name, or devices that have kept the old one go on playing it.
 // built: the recitation was put together from written notation, out of the same voice's other recordings. part: its end is still missing, so it has no landing.
 // VOICES: every recording can be heard in each of these. music: the recitation with its music. only: the voice alone. <id> is the padhant's id.
-// (id stands second: sw.js takes every line that opens with an id for a recording.) The first is the reciter. The others are made by computer from that recitation, at the same instants, so tempo, cycles and notation hold for all.
+// (id stands second: sw.js takes every line that opens with an id for a recording.) The first is what everyone hears until they choose. Original is the reciter; any other is made by computer from that recitation, at the same instants, so tempo, cycles and notation hold for all.
 window.VOICES = [
-  {name:'Original', id:'', music:'padhants/<id>.mp3', only:'padhants/original/<id>--voice.mp3'},
-  {name:'Young woman', id:'young-woman', music:'padhants/young-woman/<id>.mp3', only:'padhants/young-woman/<id>--voice.mp3'}
+  {name:'Young woman', id:'young-woman', music:'padhants/young-woman/<id>.mp3', only:'padhants/young-woman/<id>--voice.mp3'},
+  {name:'Original', id:'', music:'padhants/<id>.mp3', only:'padhants/original/<id>--voice.mp3'}
 ];
 window.PADHANTS = {teentaal: [
   {id:'teentaal-chalan-01', name:'Chalan 01', bpm:100, cycles:16},

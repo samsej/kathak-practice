@@ -156,7 +156,7 @@ window.Check = (() => {
   async function master(u) {
     const [, id, more] = (u || '').match(/^taal\.html#([a-z]+(?:-[a-z]+)*?)(?:--([\w-]+))?$/) || [], taal = window.TAALS?.find(q => q.id === id); if (!taal || more === 'tatkar') return null;
     const load = l => Promise.all(l.map(([n, f]) => x.part(n, f))).catch(() => { throw Error('load'); }); await load([['Vani', 'vani.js?v=3']]); if (!more) { const L = Vani.theka(taal); return {taal, name:taal.name, cycle:taal.n, ev:Vani.single(L)}; }
-    await load([['PADHANTS', 'padhants.js?v=12'], ['NOTATION', 'notation.js?v=18']]); const p = PADHANTS[id]?.find(q => q.id === more), rows = NOTATION[more]; if (!p || !rows) return null;
+    await load([['PADHANTS', 'padhants.js?v=13'], ['NOTATION', 'notation.js?v=18']]); const p = PADHANTS[id]?.find(q => q.id === more), rows = NOTATION[more]; if (!p || !rows) return null;
     let ev = Vani.single(Vani.padhant(taal, rows)); const double = (p.double || 0) * taal.n; if (double) ev = ev.map(e => e.t < double ? e : {...e, t:double + (e.t - double) / 2});
     // many begin with a round of theka, or of music alone: a student may leave that out
     const intro = rows.findIndex(r => r.trim() !== 'theka' && !/^[^:]*:\s*$/.test(r)) * taal.n; return {taal, name:p.name, cycle:0, ev, intro};

@@ -20,7 +20,7 @@ if ('serviceWorker' in navigator) addEventListener('load', async () => {
     if (!installed || navigator.connection?.saveData) return;
     navigator.storage?.persist?.();
     const sw = (await navigator.serviceWorker.ready).active;
-    setTimeout(() => sw.postMessage('keep'), 5000);                       // the recordings, about 15 MB, after the page has settled
+    setTimeout(() => sw.postMessage('keep'), 5000);                       // the recordings, about 55 MB, after the page has settled
   } catch (e) { console.error(e); }
 });
 

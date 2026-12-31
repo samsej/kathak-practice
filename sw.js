@@ -43,11 +43,12 @@ addEventListener('message', e => { if (e.data === 'keep') e.waitUntil(keep(e.por
 async function keep(port) {
   if (busy) await busy.catch(() => {});
   const site = await caches.open(SITE), read = async f => { const r = await site.match(here(f), {ignoreSearch:true}); return r ? r.text() : ''; };
-  const audio = [...(await read('padhants.js')).matchAll(/\{id:'([\w-]+)'(?:[^}\n]*?take:(\d+))?/g)].map(m => `padhants/${m[1]}.mp3${m[2] ? '?v=' + m[2] : ''}`), stills = [...(await read('clips.js')).matchAll(/^'([\w-]+)':/gm)].map(m => `clips/${m[1]}.jpg`);
+  const list = await read('padhants.js'), voices = [...new Set([list.match(/VOICES = \[\s*\{[^}]*?music:'([^']+)'/)?.[1], 'padhants/<id>.mp3'])].filter(Boolean);      // the voice heard by default, and the reciter
+  const takes = [...list.matchAll(/\{id:'([\w-]+)'(?:[^}\n]*?take:(\d+))?/g)], audio = voices.flatMap(v => takes.map(m => v.replace('<id>', m[1]) + (m[2] ? '?v=' + m[2] : ''))), stills = [...(await read('clips.js')).matchAll(/^'([\w-]+)':/gm)].map(m => `clips/${m[1]}.jpg`);
   let saved = 0;
-  for (const [name, list] of [[AUDIO, audio], [SEEN, stills]]) {
+  for (const [name, files] of [[AUDIO, audio], [SEEN, stills]]) {
     const c = await caches.open(name);
-    for (const u of list.map(here)) try { if (!await c.match(u)) { const r = await get(u); await c.delete(u, {ignoreSearch:true}); await c.put(u, r); } if (name === AUDIO) saved++; } catch { /* tried again the next time the app opens */ }
+    for (const u of files.map(here)) try { if (!await c.match(u)) { const r = await get(u); await c.delete(u, {ignoreSearch:true}); await c.put(u, r); } if (name === AUDIO) saved++; } catch { /* tried again the next time the app opens */ }
   }
   port?.postMessage({saved, of:audio.length});
 }

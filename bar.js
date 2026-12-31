@@ -13,15 +13,17 @@ if (!window.Who) {
   window.SITE = 'Nritya practice';                          // the name of the site in the bar and the footer, the same for both dances
   const get = (k, s = localStorage) => { try { return JSON.parse(s.getItem(k)); } catch { return null; } };
   const groups = () => { const me = get('kathak-who'), c = get('kathak-class'); return me && c?.id === me.id && Array.isArray(c.l) ? c.l : []; };
-  // an admin who also teaches is one of two people: the one who runs the site (the usual one, with the site's own name), or the guru of a class. ROLE says which
+  // an admin who also teaches is one of two people: the one who runs the site (the usual one, with the site's own name), or the guru of a class. ROLE says which.
+  // a super admin is one of three, by the buttons in the menu of me.js: 'site' (Super User), 'class' (Guru) or 'student', and has only the classes of that role
   const ROLE = 'kathak-role', read = k => { try { return localStorage.getItem(k); } catch { return null; } };
-  const roles = () => { const me = get('kathak-who'); return me && read('kathak-admin') === me.id ? groups().filter(c => c.role !== 'student') : []; }, site = () => roles().length > 0 && read(ROLE) !== 'class';
+  const roles = () => { const me = get('kathak-who'); return me && read('kathak-admin') === me.id ? groups().filter(c => c.role !== 'student') : []; }, role = () => { const me = get('kathak-who'); return !me || read('kathak-super') !== me.id ? '' : ['class', 'student'].find(r => r === read(ROLE)) || 'site'; }, site = () => role() ? role() === 'site' : roles().length > 0 && read(ROLE) !== 'class';
+  const mine = () => { const r = role(); return groups().filter(c => c.role === 'student' ? !r || r === 'student' : r ? r === 'class' : !site()); };
   const be = role => { if (read(ROLE) === role) return; try { localStorage.setItem(ROLE, role); } catch {} dispatchEvent(new Event('kathak-class')); };
-  const group = () => { if (guest()) return; const l = groups().filter(c => c.role === 'student' || !site()), on = read('kathak-class-on'); return l.find(c => c.id === on) || l[0]; };
-  const as = () => { const a = get('kathak-as', sessionStorage), c = a && groups().find(c => c.id === a.c && c.role !== 'student'), b = c?.batches?.find(b => b.name === a.b); return b && {...c, ...b, id:c.id, name:c.name, batch:b.name, role:'student', preview:true, student:'', todo:0, unread:0, videos:0, live:null, coach:0, shelf:0, check:0, owed:0, lessons:[]}; };
+  const group = () => { if (guest()) return; const l = mine(), on = read('kathak-class-on'); return as() || l.find(c => c.id === on) || l[0]; };
+  const as = () => { const a = get('kathak-as', sessionStorage), c = a && groups().find(c => c.id === a.c && c.role !== 'student'), b = c && (a.b ? c.batches?.find(b => b.name === a.b) : {name:''}); return b && {...c, ...b, id:c.id, name:c.name, batch:b.name, role:'student', preview:true, student:'', todo:0, unread:0, videos:0, live:null, coach:0, shelf:0, check:0, owed:0, lessons:[]}; };
   const guest = () => get('kathak-as', sessionStorage) === 'visitor' && !!get('kathak-who');
   const student = () => { const g = group(); return as() || (g?.role === 'student' ? g : null); }, teacher = () => { const g = group(); return g && g.role !== 'student' && !as() ? g : null; };
-  window.Who = {groups, group, as, student, teacher, roles, site, be, guest};
+  window.Who = {groups, group, as, student, teacher, roles, role, mine, site, be, guest};
 
   const DANCES = {kathak:{name:'Kathak', taal:'Taal', site:'Kathak practice'}, bharatanatyam:{name:'Bharatanatyam', taal:'Tala', site:'Bharatanatyam practice'}};
   // addresses that belong to one dance only: an individual who follows such a link is taken to that dance
@@ -108,7 +110,7 @@ ${FOOT().map(([name, l]) => `<nav aria-label="${name}"><h2>${name}</h2>${l.map((
   // whoever looks at the site with other eyes is told so on every page
   function note() {
     const s = Who.as(), v = Who.guest(); document.querySelector('#asnote')?.remove(); if (!s && !v) return;
-    const p = document.createElement('p'), b = document.createElement('button'), w = document.createElement('span'); p.id = 'asnote'; w.textContent = v ? 'You see the site as a visitor does.' : `You see the site as the batch ${s.batch} does.`; b.textContent = 'Back to your own view';
+    const p = document.createElement('p'), b = document.createElement('button'), w = document.createElement('span'); p.id = 'asnote'; w.textContent = v ? 'You see the site as a visitor does.' : s.batch ? `You see the site as the batch ${s.batch} does.` : `You see the site as a student of ${s.name} does.`; b.textContent = 'Back to your own view';
     b.onclick = () => { sessionStorage.removeItem('kathak-as'); location.href = v || Who.site() ? './#home' : './#class--' + s.id + '--students'; if (page === 'home') location.reload(); }; p.append(w, b); document.querySelector('#top').after(p);
   }
   const links = () => LINKS().map(([to, name, pic, more, kind]) => `<a class="m${kind ? ' ' + kind : ''}" href="${to}"${more ? ' ' + more : ''}>${svg(I[pic])}<span>${name}</span></a>`).join('');

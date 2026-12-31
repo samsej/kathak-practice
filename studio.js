@@ -29,7 +29,7 @@ window.Studio = (() => {
     free(); free = () => {}; x = ctx; const me = x; if (!document.querySelector('#stcss')) { const s = document.createElement('style'); s.id = 'stcss'; s.textContent = CSS; document.head.append(s); }
     try { await Rachna.need('NOTATION', 'Vani', 'MUDRAS'); } catch (e) { return me.here() && put('<p>This page could not load. Please check the connection and open it again.</p>'); } if (!me.here()) return;
     if (guru() && window.Lekha) Lekha.drop(); if (guru() && (id === 'new' || id === 'example')) return edit(null, id === 'example'); const change = guru() && /^edit-/.test(id); if (id) { const r = await Rachna.fetchOne(id.replace(/^edit-/, '')); if (!me.here()) return; if (r && T(r.taal)) return change ? edit(r) : one(r); }
-    const l = x.need(await x.c.from('class_rachna').select('id,class_id,title,kind,taal,bpm,whom,by_name,at').eq('class_id', x.k.id).order('at', {ascending:false}).limit(500)); if (me.here()) list(l);
+    const l = x.need(await x.c.from('class_rachna').select('id,class_id,title,kind,taal,bpm,whom,by_name,at').eq('class_id', x.k.id).neq('kind', 'choreo').order('at', {ascending:false}).limit(500)); if (me.here()) list(l);
   }
 
   // --- the list ---

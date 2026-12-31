@@ -1,5 +1,5 @@
 // Hears a recording and sets it beside written bols: finds where each bol falls and how fast it is said, and so compares a student with the master.
-// It cannot write down bols that nobody has written: tried, and by the sound alone hardly one in ten was right. All of it on this device, with the ear of listen.js; nothing is sent. Rules and numbers only, no AI service.
+// Bols that nobody has written are the work of likh.js. All of it on this device, with the ear of listen.js; nothing is sent. Rules and numbers only, no AI service.
 window.Hear = (() => {
   const R = 16000, share = (a, b) => b ? share(b, a % b) : a;
   async function samples(blob) { const c = new OfflineAudioContext(1, 1, R); const b = await c.decodeAudioData(await blob.arrayBuffer()), o = new Float32Array(b.length); for (let k = 0; k < b.numberOfChannels; k++) { const d = b.getChannelData(k); for (let i = 0; i < o.length; i++) o[i] += d[i] / b.numberOfChannels; } return o; }

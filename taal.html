@@ -474,7 +474,7 @@ function lead() { chosen = false; pad = find2(); sheet = read(); cyc = at = 0; h
 // a composition of the guru, taal.html#teentaal--r-<id>, is fetched first (rachna.js) and then opened like any padhant
 async function bring(t, p, quiet) {
   const say = words => { if (!quiet) { $('pads').textContent = words; $('pads').hidden = !words; } }; say('Opening the composition…');
-  try { if (!window.Rachna) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'rachna.js?v=1'; s.onload = ok; s.onerror = () => { s.remove(); no(new Error('offline')); }; document.head.append(s); }); const q = await Rachna.open(p); if (!q) return say('This composition is not shared with you, or you are signed out. Sign in and open it from your class page.'); say(''); if (quiet && (st.pad !== p || playing)) return; link(t, p); }
+  try { if (!window.Rachna) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'rachna.js?v=2'; s.onload = ok; s.onerror = () => { s.remove(); no(new Error('offline')); }; document.head.append(s); }); const q = await Rachna.open(p); if (!q) return say('This composition is not shared with you, or you are signed out. Sign in and open it from your class page.'); say(''); if (quiet && (st.pad !== p || playing)) return; link(t, p); }
   catch (e) { console.warn(e); say(Cloud.who?.() === null ? 'Please sign in to open this composition.' : 'This composition could not load. Check the connection and open the link again.'); }
 }
 function linked() {

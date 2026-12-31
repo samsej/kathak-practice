@@ -1,7 +1,7 @@
 // Awaaz: gives a composition a voice, out of real recorded bols. Nothing is synthesised: the bols of one voice are cut from its recordings and laid on the
 // beat, whole words where the voice has said that word, else bol by bol. A word said a little slower or quicker is stretched without changing its pitch.
-// A voice is a sound file and a list of clips: [[bols], [where each begins, in seconds after the pulse], begin, end]. The house voice is awaaz/house.mp3
-// (made by handover/voice/bank.py from the padhants of the site); a guru's own voice is made in Rachna Studio, one bol at a time.
+// A voice is a sound file and a list of clips: [[bols], [where each begins, in seconds after the pulse], begin, end]. The voices of the site are
+// awaaz/young.mp3, the Young woman, which everyone hears first, and awaaz/house.mp3, the reciter (both cut from the padhants of the site, handover/studio); a guru's own voice is made in Rachna Studio, one bol at a time.
 window.Awaaz = (() => {
   const RATE = 24000, LEAD = .06;
   // sounds that a listener takes for the same bol, tried in this order when the voice has never said the one that is written
@@ -10,7 +10,7 @@ window.Awaaz = (() => {
   // sound file and list -> a voice. The pulse at the start says where the file begins, because every browser adds its own delay
   async function decode(data) { const c = new OfflineAudioContext(1, 1, RATE); return (await new Promise((ok, no) => c.decodeAudioData(data, ok, no))).getChannelData(0); }
   function make(x, list, zero = null) { let p = 0; if (zero === null) { for (let i = 0; i < .4 * RATE; i++) if (Math.abs(x[i]) > Math.abs(x[p])) p = i; p += RATE; } else p = zero; return {x, zero:p, list:list.map(([p, t, a, z], i) => ({p, t, a, z, i}))}; }
-  let house; const home = () => house ||= Promise.all([fetch('awaaz/house.mp3?v=1').then(r => { if (!r.ok) throw Error('voice ' + r.status); return r.arrayBuffer(); }).then(decode), fetch('awaaz/house.json?v=1').then(r => r.json())]).then(([x, l]) => make(x, l)).catch(e => { house = null; throw e; });
+  const homes = {}, home = (name = 'young') => homes[name] ||= Promise.all([fetch(`awaaz/${name}.mp3?v=1`).then(r => { if (!r.ok) throw Error('voice ' + r.status); return r.arrayBuffer(); }).then(decode), fetch(`awaaz/${name}.json?v=1`).then(r => r.json())]).then(([x, l]) => make(x, l)).catch(e => { delete homes[name]; throw e; });
   const has = (v, d) => v.list.some(c => c.p.includes(d)), stand = (v, d) => has(v, d) ? d : (LIKE[d] || []).find(o => has(v, o)) || null;
   // the bols of a composition that this voice cannot say
   const missing = (v, ev) => [...new Set(ev.map(e => e.dev))].filter(d => !stand(v, d));

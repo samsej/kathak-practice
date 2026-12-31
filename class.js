@@ -351,13 +351,13 @@ window.Class = (() => {
   const online = async me => !('live' in k) ? put('<p>This part is not switched on yet.</p>') : (await part('Live', 'live.js?v=2')).open(kit(me));
   const mirror = async me => !('coach' in k) ? put('<p>This part is not switched on yet.</p>') : (await part('Coach', 'coach.js?v=3')).open(kit(me), location.hash.split('--')[3]);
   // what the AI makes of a recording, by the guidance of the teacher (check.js)
-  const review = async me => !('check' in k) ? put('<p>This part is not switched on yet.</p>') : (await part('Check', 'check.js?v=4')).open(kit(me), location.hash.split('--').slice(3).join('--'));
+  const review = async me => !('check' in k) ? put('<p>This part is not switched on yet.</p>') : (await part('Check', 'check.js?v=5')).open(kit(me), location.hash.split('--').slice(3).join('--'));
   const kit = me => ({c, k, at, esc, say, why, change, twice, again, need, options, batches, today, n1, date, part, pages:PAGES, name:x => list.find(s => s.id === x)?.name || '', all:() => Cloud.groups().filter(g => g.role !== 'student'), box:() => $('#clv'), here:() => me === live});
   // --- the shelf: documents and videos for batches and classes (shelf.js) ---
   const shelf = async me => !('shelf' in k) ? put('<p>This part is not switched on yet.</p>') : (await part('Shelf', 'shelf.js?v=2')).open(kit(me), location.hash.split('--')[3]);
 
   // --- Rachna Studio: the guru's own compositions, with notation, footwork and voice (studio.js, rachna.js) ---
-  const studio = async me => !('rachna' in k) || !Dance.kathak ? put('<p>This part is not switched on yet.</p>') : (await part('Rachna', 'rachna.js?v=1'), await part('Studio', 'studio.js?v=2')).open(kit(me), location.hash.split('--')[3]);
+  const studio = async me => !('rachna' in k) || !Dance.kathak ? put('<p>This part is not switched on yet.</p>') : (await part('Rachna', 'rachna.js?v=2'), await part('Studio', 'studio.js?v=3')).open(kit(me), location.hash.split('--')[3]);
 
   // --- Teaching, and Learning for the student: four parts, each with what belongs to it. Everything of the class that is taught hangs from this page ---
   const row = (t, n, more, x = '', to = '') => `<li><a href="${to || at(t)}"><span><b>${n}</b><small>${more}</small></span>${x}<i aria-hidden="true">›</i></a></li>`, box4 = (n, words, l, foot = '') => `<div class="box"><h2>${n}</h2><p class="soft">${words}</p><ul class="ways">${l.filter(Boolean).join('')}</ul>${foot}</div>`;

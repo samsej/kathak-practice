@@ -35,7 +35,7 @@ window.Check = (() => {
     : `<ol><li>Press <b>Check a recording</b> and choose what it is.</li><li>Record sound for bols, or video for movement, in a quiet room and without tabla or music.</li><li>For a taal: ${ROUNDS[0].toLowerCase() + ROUNDS.slice(1)}</li><li>Listen to it once more, then press <b>Check it</b>.</li></ol>`}${means()}</details>`;
   // a ready-made recording: the theka of Teentaal three times round in the voice of the site, with four beats left out on purpose. It is checked like any other
   async function example() {
-    const me = x; put(`${home()}<p role="status">Preparing the example…</p>`); try { await Promise.all([x.part('Vani', 'vani.js?v=3'), x.part('Awaaz', 'awaaz.js?v=1')]);
+    const me = x; put(`${home()}<p role="status">Preparing the example…</p>`); try { await Promise.all([x.part('Vani', 'vani.js?v=3'), x.part('Awaaz', 'awaaz.js?v=2')]);
       const taal = TAALS.find(t => t.id === 'teentaal'), one = Vani.single(Vani.theka(taal)), ev = [0, 1, 2].flatMap(r => one.map(b => ({...b, t:b.t + r * taal.n}))), y = Awaaz.speak(await Awaaz.home(), ev, 80, 3 * taal.n), at = b => Math.round((1.1 + b * .75 - .08) * Awaaz.RATE); if (!me.here()) return; y.fill(0, at(20), at(24));
       const job = {g:null, kind:'taal', points:general('taal'), name:'Teentaal, example', u:'taal.html#teentaal'}; look(job, Awaaz.wav(y), y.length / Awaaz.RATE, false, () => { location.hash = x.at('check'); });
       $('form h2').insertAdjacentHTML('afterend', '<p>This is a ready-made recording: the theka of Teentaal, three times round. In the second round, beats 5 to 8 are left out on purpose. Listen to it, then press “Check it” and see whether the device finds the gap.</p>'); $('[data-c=no]').textContent = 'Back'; $('.soft').textContent = 'It is checked on this device. Only teachers see the result, and you can delete it afterwards.';
@@ -162,7 +162,7 @@ window.Check = (() => {
     const intro = rows.findIndex(r => r.trim() !== 'theka' && !/^[^:]*:\s*$/.test(r)) * taal.n; return {taal, name:p.name, cycle:0, ev, intro};
   }
   async function compare(m, pcm, tell) {
-    try { if (!window.Listen) await x.part('Listen', 'listen.js?v=3'); await Promise.all([x.part('LISTEN_NET', 'listen-net.js?v=1'), x.part('Rehearse', 'rehearse.js?v=7'), x.part('Hear', 'hear.js?v=3')]); } catch { throw Error('load'); }
+    try { if (!window.Listen) await x.part('Listen', 'listen.js?v=3'); await Promise.all([x.part('LISTEN_NET', 'listen-net.js?v=1'), x.part('Rehearse', 'rehearse.js?v=7'), x.part('Hear', 'hear.js?v=4')]); } catch { throw Error('load'); }
     let h = await Hear.compare(m.ev, pcm, tell, {cycle:m.cycle}); const first = m.ev.filter(e => e.t < m.intro);
     if (first.length && !h.none && (h.lost || h.list.slice(0, first.length).filter(b => b.kind === 'miss').length > first.length / 2)) { const q = await Hear.compare(m.ev.slice(first.length).map(e => ({...e, t:e.t - m.intro})), pcm, tell); if (q.list && (h.lost || q.gain > h.gain)) h = q; }
     const r = {...h, n:m.taal.n, name:m.name, round:!!m.cycle}; if (!m.cycle || r.none || r.gain > .6 || pcm.length < 160000) return r;

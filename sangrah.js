@@ -48,7 +48,7 @@ window.Sangrah = (() => {
     const text = (await Promise.all(['./', 'taal.html'].map(p => fetch(p).then(r => { if (!r.ok) throw Error(p); return r.text(); })))).join('\n'), src = {tabla:new URL('tabla.wav', location.href).href};
     for (const [, f, v] of text.matchAll(/\b([\w-]+)\.js(\?v=\d+)/g)) src[f] ||= new URL(f + '.js' + v, location.href).href; const t = /tabla\.wav\?v=\d+/.exec(text); if (t) src.tabla = new URL(t[0], location.href).href;
     const shelves = SHELVES.map(({id, was, has}) => ({id, was, has}));
-    const one = d => new Promise((ok, no) => { const w = new Worker('sangrah-list.js?v=1'); w.onmessage = e => { w.terminate(); e.data.error ? no(Error(e.data.error)) : ok(e.data.list); }; w.onerror = e => { w.terminate(); no(Error(e.message || 'worker')); }; w.postMessage({dance:{...d}, shelves, src}); });
+    const one = d => new Promise((ok, no) => { const w = new Worker('sangrah-list.js?v=2'); w.onmessage = e => { w.terminate(); e.data.error ? no(Error(e.data.error)) : ok(e.data.list); }; w.onerror = e => { w.terminate(); no(Error(e.message || 'worker')); }; w.postMessage({dance:{...d}, shelves, src}); });
     const out = new Map(); for (const l of await Promise.all(Object.entries(Dance.all).map(([id, d]) => one({id, ...d})))) for (const x of l) { const y = out.get(x.id); if (!y) out.set(x.id, {...x, site:true, from:'The portal', dance:[x.dance]}); else { y.dance.push(x.dance); for (const u of x.used) if (!y.used.some(v => v[1] === u[1])) y.used.push(u); } }
     const guides = [['guide', 'Site guide', 'How the portal is kept running. Only you can open it.', '#guide'], ['privacy', 'Privacy', 'What is stored, and who can see it.', 'privacy.html']].map(([k, name, sub, href]) => ({id:'doc:' + k, kind:'read', type:'Guide', name, sub, href, site:true, from:'The portal', dance:[], used:[], facts:[], text:'manual help document', body:''}));
     return [...out.values(), ...guides];
@@ -139,7 +139,7 @@ window.Sangrah = (() => {
   async function source(x, v) {
     if (v.file) { if (!/^padhants\//.test(v.file)) return {u:v.file}; const r = await fetch(v.file); if (!r.ok) throw Error('sound ' + r.status); return {b:await r.blob(), from:.94}; }
     if (x.sort !== 'rachna' || x.raw.sound) return {u:(await sign([x]))[0]};
-    if (!window.Rachna) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'rachna.js?v=1'; s.onload = ok; s.onerror = () => { s.remove(); no(new Error('offline')); }; document.head.append(s); });
+    if (!window.Rachna) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'rachna.js?v=2'; s.onload = ok; s.onerror = () => { s.remove(); no(new Error('offline')); }; document.head.append(s); });
     await Rachna.need('NOTATION', 'Vani', 'Awaaz'); const r = {...x.raw, id:x.uid, d:{rows:x.rows, words:x.raw.words || {}, voice:'house'}}, whole = x.raw.voice === 'own' && !all && await Rachna.fetchOne(x.uid).catch(() => null);
     return {b:await Rachna.render(whole || r), from:.94, say:x.raw.voice === 'own' && !whole ? 'played here in the house voice' : ''};
   }

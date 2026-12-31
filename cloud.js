@@ -93,10 +93,10 @@ window.Cloud = (() => {
   const groups = () => who() ? Who.groups() : [], group = () => who() ? Who.group() : undefined;      // bar.js reads the copy
   async function classes(now) {
     if (!who() || !now && Date.now() - looked < 12e4) return groups(); looked = Date.now();
-    const c = await client(), id = who().id, [l, n] = await Promise.all([c.rpc('my_classes').then(need), c.rpc('forms_news').then(r => r.error ? r.error.code === 'PGRST202' ? {} : null : r.data, () => null)]); if (who()?.id !== id) return [];
+    const c = await client(), id = who().id, [l, f, t] = await Promise.all([c.rpc('my_classes').then(need), ...['forms_news', 'together_news'].map(f => c.rpc(f).then(r => r.error ? r.error.code === 'PGRST202' ? {} : null : r.data, () => null))]); if (who()?.id !== id) return [];
     const day = new Date(), d = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;      // the daily visit, once a day, for the class
     if (l.some(x => x.role === 'student') && localStorage.getItem(VISIT) !== id + d) c.rpc('here_today', {d}).then(r => { if (!r.error) localStorage.setItem(VISIT, id + d); }, () => {});
-    const old = JSON.stringify(news()), fresh = n || news(); set(NEWS, {id, n:fresh}); if (JSON.stringify(fresh) !== old && JSON.stringify(l) === JSON.stringify(groups())) dispatchEvent(new Event('kathak-class'));
+    const old = JSON.stringify(news()), was = news(), fresh = {...(f || was), ...(t ? t.classes ? {together:t} : {} : was.together ? {together:was.together} : {})}; set(NEWS, {id, n:fresh}); if (JSON.stringify(fresh) !== old && JSON.stringify(l) === JSON.stringify(groups())) dispatchEvent(new Event('kathak-class'));
     if (JSON.stringify(l) !== JSON.stringify(groups())) { set(CLASS, {id, l}); dispatchEvent(new Event('kathak-class')); }
     return l;
   }
@@ -114,7 +114,14 @@ window.Cloud = (() => {
       let q = c.from(table).select(cols).eq(col, id); q = table === 'class_talk' ? q.neq('voice', '') : q.neq('ext', ''); const r = await q.limit(1000); if (r.error && GONE.test(r.error.code)) return;
       const l = need(r); for (let i = 0; i < l.length; i += 100) need(await c.storage.from('class-files').remove(l.slice(i, i + 100).map(name))); if (l.length === 1000) throw new Error('more');
     };
+    await pictures(c, col, id);
     if (col === 'class_id') { await away('class_files', 'id,class_id,ext', thing); await away('class_sounds', 'id,class_id,ext', sound); } await away('class_talk', 'id,class_id,student_id,voice', voice);
+  }
+  // the pictures of performances and of the journeys (together.js). Nothing to do before tools/together.sql has run
+  async function pictures(c, col, id) {
+    const of = async (table, cols, name, only) => { let q = c.from(table).select(cols).eq(col, id); if (only) q = q.eq(only, true); const r = await q.limit(1000); if (r.error && GONE.test(r.error.code)) return; const l = need(r); for (let i = 0; i < l.length; i += 100) need(await c.storage.from('class-moments').remove(l.slice(i, i + 100).map(name))); if (l.length === 1000) throw new Error('more'); };
+    if (col === 'class_id') await of('class_show_photos', 'id,show_id,class_id', p => `${p.class_id}/show/${p.show_id}/${p.id}.jpg`);
+    await of('class_journey', 'id,student_id,class_id', e => `${e.class_id}/journey/${e.student_id}/${e.id}.jpg`, 'photo');
   }
   async function unfilm(by) {
     await unfile(by);
